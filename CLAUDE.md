@@ -39,6 +39,12 @@ at the start of a session). Read `STATUS.md` first, every session. Plan is in `R
 (gitignored, copyrighted — never ship). Subtitles, objectives ("THOUGHTS_*"), flowchart, observation (Connor's scan
 labels) and menu strings are all there.
 
+## Repository
+
+Local git repo, branch `main` (user request 2026-11-28): commit at each verified step with a message saying what
+was verified. `.gitignore` keeps copyrighted material (extract/, re/ except NAV_RE.md, saves/) and local data (dumps/,
+shots/, build output) out; `.gitattributes` stores files byte-exact (`* -text`: .sh scripts must stay LF). No remote.
+
 ## Toolchain
 
 - MSVC 2022 Community (`vcvars64.bat`) + CMake + Ninja (same as `..\gta_sa\build.ps1`). MinGW gcc also present.
