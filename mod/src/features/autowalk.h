@@ -15,6 +15,9 @@ void WalkTo(const world::Vec3& target, const std::string& name, float arrive = 2
 // Right after WalkTo: on arrival turn the camera to `look` instead of the walk's target (a spot in front of a
 // graffiti: look at the graffiti, whose prompt shows only while it is on screen).
 void LookOnArrival(const world::Vec3& look);
+// Right after WalkTo: more places to try when the target has no path, after the points around it (the script zones
+// of a graffiti behind a fence: one is on the street side, where its prompt is offered).
+void AddApproaches(const std::vector<world::Vec3>& pts);
 unsigned long StartedAt();  // GetTickCount when the current walk started (0: none yet)
 void Cancel(bool quiet = false);  // any thread; quiet: no "walk cancelled" (the mod's own stop)
 // Restarts the walk cancelled within the last `withinMs` (a choice stopped it but turned out optional). Any thread.

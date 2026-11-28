@@ -125,4 +125,6 @@ analysis_start_1=Analysis: 1 clue. Enter analyses it.
 walk_short_1=Stopped {1} meter away.
 select_view=Search view: {1} targets. Enter aims at the next one; Backspace leaves.
 select_view_1=Search view: 1 target. Enter aims at it; Backspace leaves.
+select_view_hidden=Search view: a symbol is hidden, none in sight. Enter looks around for it; Backspace leaves.
+select_sweep=Looking around the wall.
 select_search=Looking for it.

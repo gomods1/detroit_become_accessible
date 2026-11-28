@@ -81,6 +81,9 @@ std::atomic<bool> g_markerBusy{false};
 DWORD g_roundAt = 0;      // a new round (view) started (g_mu)
 bool g_viewSaid = false;  // "marker_view" said this round (g_mu)
 
+std::atomic<int> g_clueTotal{0}, g_clueFound{0};
+std::atomic<DWORD> g_thoughtAt{0};  // a thought (not the view's own instructions) was shown
+
 void OnTrace(void* movie, const gfx::Value* a, unsigned n) {
     if (n < 2) return;
     std::string tag = gfx::ToString(a[1]);
@@ -118,6 +121,14 @@ void OnTrace(void* movie, const gfx::Value* a, unsigned n) {
         g_markers.insert(movie);
     }
     if (n < 3) return;
+    // The symbol-search HUD's counter ("2 de 3"): a symbol can be left with no locator registered (05M Qr Code 04:
+    // the third is behind a plank; looking at its spot shows "SÍMBOLO OCULTO" and unlocks the way under the fence).
+    if (tag == "MP_ANALYZEHUD_2D.QDF_setText" && gfx::IsObject(a[2])) {
+        g_clueTotal = int(gfx::GetNumber(a[2], "iTotalClue", 0));
+        g_clueFound = int(gfx::GetNumber(a[2], "iCurrentClue", 0));
+    } else if (tag == "MP_ANALYZEHUD_2D.QDF_updateCounter" && gfx::IsObject(a[2])) {
+        g_clueFound = int(gfx::GetNumber(a[2], "iNumberFind", 0));
+    }
     if (tag == "MP_ANALYSE_RETICLE.QDF_update" && gfx::IsObject(a[2])) {
         const gfx::Value& d = a[2];
         std::vector<Target> t;
@@ -428,9 +439,15 @@ void WaitAndPerform(const std::string& name, DWORD waitMs) {
 }
 
 // True when a selection view handled Enter.
+bool HiddenSweep(int job);
+
 bool AimSelection(int job) {
     selection::Snapshot s;
-    if (!selection::Get(s) || s.targets.empty()) return false;
+    if (!selection::Get(s)) return false;
+    bool pending = false;
+    for (auto& t : s.targets) pending |= !SelDone(t.name);
+    if (!pending && g_clueTotal > g_clueFound) return HiddenSweep(job);
+    if (s.targets.empty()) return false;
     // Already on a target with its prompt drawn: perform it.
     for (auto& t : s.targets)
         if (t.onScreen && t.dist < s.radius && prompts::AnyVisible()) {
@@ -549,6 +566,46 @@ bool AimSelection(int job) {
         return true;
     }
     WaitAndPerform(want, DWORD(std::max(0.0f, s.delay) * 1000) + 1500);
+    return true;
+}
+
+// A symbol the view counts but has no locator for (hidden behind something): look the view around in a serpentine
+// grid, as a sighted player scans the wall, until the game shows a thought about it ("SÍMBOLO OCULTO"), the counter
+// moves or the view closes; then let the view go. 05M Qr Code 04, 2026-11-28 (found by a 150 px grid sweep).
+bool HiddenSweep(int job) {
+    LOG("selection: %d of %d symbols, none registered: sweeping for a hidden one", int(g_clueFound), int(g_clueTotal));
+    speech::Say(text::Mod("select_sweep"));
+    const DWORD t0 = GetTickCount();
+    const int found0 = g_clueFound, kStep = 150, kCols = 11, kRows = 7;
+    auto stop = [&] {
+        selection::Snapshot s;
+        DWORD th = g_thoughtAt;
+        return g_job != job || !selection::Get(s) || (th && LONG(th - t0) >= 0) || g_clueFound != found0;
+    };
+    auto move = [&](int dx, int dy, int steps) {
+        for (int i = 0; i < steps && !stop(); ++i) {
+            Mouse(dx / steps, dy / steps);
+            Sleep(15);
+        }
+    };
+    move(-kStep * (kCols / 2), -kStep * (kRows / 2), 24);
+    for (int r = 0; r < kRows && !stop(); ++r) {
+        for (int c = 0; c < kCols && !stop(); ++c) {
+            Sleep(280);
+            if (c < kCols - 1) move(r % 2 == 0 ? kStep : -kStep, 0, 6);
+        }
+        move(0, kStep, 6);
+    }
+    DWORD th = g_thoughtAt;
+    bool hit = th && LONG(th - t0) >= 0, more = g_clueFound != found0;
+    LOG("selection: hidden sweep ended (%s)", hit ? "thought shown" : more ? "counter moved" : g_job != job ? "cancelled" :
+                                                  "nothing found");
+    if (hit || more) {
+        Sleep(1500);  // let the thought be read with the view still up
+        if (g_job == job) RequestLeave();
+    } else if (g_job == job) {
+        speech::Say(text::Mod("analysis_unreachable"));
+    }
     return true;
 }
 
@@ -694,7 +751,16 @@ void Init() { as3::On("DBHA_trace", OnTrace); }
 bool SelectionView() {
     // Not gated on the reticle movie's updates: they start a few frames after the engine's scan (2026-11-28).
     selection::Snapshot s;
-    return selection::Get(s) && !s.targets.empty();
+    if (!selection::Get(s)) return false;
+    // With no locator left it is still the view while its counter says a symbol remains (hidden ones).
+    return !s.targets.empty() || g_clueTotal > g_clueFound;
+}
+
+void NoteThought(const std::string& key) {
+    // The view's own instructions are not findings.
+    for (const char* k : {"DECIPHER", "FIND_THE_SYMBOL", "TRIANGLE_TO_ANALYZE", "TUTO", "DATA_DOWNLOADED"})
+        if (key.find(k) != std::string::npos) return;
+    g_thoughtAt = GetTickCount();
 }
 
 std::atomic<DWORD> g_leaveAt{0};
@@ -710,8 +776,31 @@ bool LeaveRequested(unsigned long since) {
 
 void Tick() {
     selection::Snapshot s;
+    // Only hidden symbols left (none registered, or every registered one analysed) for 1.5 s (the counter is updated
+    // a moment after the last analysis): say so once per view.
+    static DWORD hiddenSince = 0;
+    static bool hiddenSaid = false;
+    bool onlyHidden = false;
+    if (Active() && selection::Get(s) && g_clueTotal > g_clueFound) {
+        onlyHidden = true;
+        for (auto& t : s.targets) onlyHidden &= SelDone(t.name);
+    }
+    if (!onlyHidden) hiddenSince = 0;
+    else if (!hiddenSince) hiddenSince = GetTickCount();
+    if (onlyHidden && s.targets.empty()) {
+        g_selSeenAt = GetTickCount();
+        if (!g_selSaid) {
+            g_selSaid = true;
+            g_selDone.clear();
+        }
+    }
+    if (onlyHidden && !hiddenSaid && GetTickCount() - hiddenSince > 1500) {
+        hiddenSaid = true;
+        speech::SayEvent(text::Mod("select_view_hidden"));
+    }
+    if (onlyHidden && s.targets.empty()) return;
     if (!Active() || !selection::Get(s) || s.targets.empty()) {
-        if (g_selSaid && GetTickCount() - g_selSeenAt > 2000) g_selSaid = false;
+        if (g_selSaid && GetTickCount() - g_selSeenAt > 2000) g_selSaid = false, hiddenSaid = false;
         return;
     }
     g_selSeenAt = GetTickCount();

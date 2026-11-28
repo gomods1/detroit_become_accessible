@@ -609,7 +609,15 @@ void Announce(const PendingShow& ps) {
         LOG("prompt %p: follows a held prompt, performing it", ps.movie);
     }
     if (repeat && p.type != kTypeFight) return;
-    if (!IsLookHint(p) && p.type != kTypeFight) {
+    // Markus' clue hint ("SIGUIENTE GRAFITI, mantén Mayúsculas") is drawn again and again: it does not take Enter from
+    // a real action announced just before (05M fence, 2026-11-28: Enter held Shift instead of AGACHARSE).
+    auto isClue = [](const Prompt& q) { return q.key.rfind("$GUI_ACTION_CLUE", 0) == 0; };
+    bool keepOther = false;
+    if (isClue(p) && g_announced && g_announced != ps.movie && now - g_announcedAt < kAnnouncedMs) {
+        auto an = g_prompts.find(g_announced);
+        keepOther = an != g_prompts.end() && an->second.visible && !an->second.ended && !isClue(an->second);
+    }
+    if (!IsLookHint(p) && p.type != kTypeFight && !keepOther) {
         g_announced = ps.movie;
         g_announcedAt = now;
     }
@@ -895,6 +903,8 @@ bool SharesWord(const std::string& a, const std::string& b) {
 
 const Prompt* FocusPromptLocked(void*& movie) {
     auto acts = world::Interactions();
+    world::Pose me;
+    const bool haveMe = world::PlayerPose(me);
     float bestD = 1.5f;
     const Prompt* best = nullptr;
     for (auto& [m, p] : g_prompts) {
@@ -926,6 +936,15 @@ const Prompt* FocusPromptLocked(void*& movie) {
             if (a.label != want) continue;
             float raw = std::hypot(a.pos.x - g_focusPos.x, a.pos.z - g_focusPos.z);
             float dyRef = std::fabs(a.pos.y - g_focusPos.y);
+            // An action anchored on the player (05M graffiti EXAMINE: always 0.3 m from Markus, wherever he stands)
+            // does not say where it belongs: take it for a destination within 8 m, if it appeared after that
+            // destination was chosen (one already up belongs to where the player stands: Qr Code 04's EXAMINAR stopped
+            // a walk to the plank behind the fence).
+            if (haveMe && p.shownAt >= g_focusAt && std::hypot(a.pos.x - me.pos.x, a.pos.z - me.pos.z) < 0.6f &&
+                std::fabs(a.pos.y - me.pos.y) < 2.0f && std::hypot(g_focusPos.x - me.pos.x, g_focusPos.z - me.pos.z) < 8.0f) {
+                raw = 0.5f;
+                dyRef = 0;
+            }
             // The place's prompt may be anchored at its approach spot (05M: graffiti EXAMINE sits at the zone on the
             // street, 4.5 m below and in front of the locator on the wall).
             if (g_hasApproach) {

@@ -125,4 +125,6 @@ analysis_start_1=Análisis: 1 pista. Intro la analiza.
 walk_short_1=Detenido a {1} metro.
 select_view=Vista de búsqueda: {1} objetivos. Intro apunta al siguiente; Retroceso sale.
 select_view_1=Vista de búsqueda: 1 objetivo. Intro apunta a él; Retroceso sale.
+select_view_hidden=Vista de búsqueda: queda un símbolo oculto, ninguno a la vista. Intro mira alrededor; Retroceso sale.
+select_sweep=Mirando por la pared.
 select_search=Buscándolo.

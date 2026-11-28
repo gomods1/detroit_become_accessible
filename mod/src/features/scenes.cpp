@@ -15,6 +15,7 @@
 #include "core/speech.h"
 #include "core/text.h"
 #include "features/scanner.h"
+#include "features/analysis.h"
 #include "features/screens.h"
 #include "features/trail.h"
 #include "game/as3bridge.h"
@@ -99,8 +100,11 @@ void Fire(const std::string& key, const char* why) {
         std::lock_guard lk(g_mu);
         EnsureLoaded();
         bool first = g_seen.insert(key).second;
-        // A new objective: the scanner looks for the thing it names nearby (on the mod thread).
-        if (first && !g_listing && key.rfind("THOUGHTS_", 0) == 0) scanner::QueueObjective(key);
+        // A new objective: the scanner looks for the thing it names nearby (on the mod thread). Hinted ones each time
+        // they show (05M "PISTA ACTUALIZADA" follows every graffiti: the next one is named each time).
+        if (!g_listing && key.rfind("THOUGHTS_", 0) == 0 && (first || scanner::HasHint(key)))
+            scanner::QueueObjective(key);
+        if (key.rfind("THOUGHTS_", 0) == 0) analysis::NoteThought(key);
         if (g_fired.count(key)) return;
         auto it = g_desc.find(key);
         for (auto v = g_desc.lower_bound(key + "|"); v != g_desc.end() && v->first.rfind(key + "|", 0) == 0; ++v)

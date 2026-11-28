@@ -24,6 +24,7 @@ void FocusSelected();  // make the chosen item Enter's destination (prompts::Set
 // for a nearby thing whose name the key mentions ("Bus"), selects it and says so: B then walks there at once (timed
 // scenes leave seconds, 02K's bus: about 12 s).
 void QueueObjective(const std::string& key);
+bool HasHint(const std::string& key);  // hints.txt names a place for this objective key
 void Tick();  // mod thread
 
 }  // namespace dbha::scanner

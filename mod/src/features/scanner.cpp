@@ -73,6 +73,7 @@ struct Item {
     bool zone = false;   // a script trigger zone (listed after the interaction points)
     bool hasApproach = false;  // a spot to stand on for its prompt (the script zone named after it)
     world::Vec3 approach{};
+    std::vector<world::Vec3> approaches;  // every shape of those zones within 8 m, nearest first
 };
 
 // Letters and digits, lower case: "slQrCode03" -> "slqrcode03", "zQRCode03Rainbow - SHARED" -> "zqrcode03rainbowshared".
@@ -214,6 +215,9 @@ void WalkToSelected() {
     // (The walk goes to the place itself even when it has an approach spot: Qr Code 02's prompt shows near the
     // graffiti, not at its zone. The walk stops where the place's prompt is drawn: prompts::Tick.)
     autowalk::WalkTo(it.pos, it.name, arrive, it.cat == 1);
+    // No path to the place itself (05M Qr Code 04, behind a fence): its script zones' spots next; the one on the
+    // street side is where EXAMINAR is offered.
+    if (!it.approaches.empty()) autowalk::AddApproaches(it.approaches);
 }
 
 void FaceSelected() {
@@ -428,6 +432,8 @@ bool SuggestFor(std::vector<std::string> keys) {
 }
 }  // namespace
 
+bool HasHint(const std::string& key) { return Hints().count(key) > 0; }
+
 void QueueObjective(const std::string& key) {
     std::lock_guard lk(g_objMu);
     g_objQueue.push_back(key);
@@ -444,9 +450,9 @@ void Tick() {
         keys.swap(g_objQueue);
     }
     if (autowalk::Active() || facing::Steering() || prompts::Searching()) return;  // the player is already going
+    static int retries = 0;
     if (SuggestFor(keys)) {
-        static int retries = 0;
-        if (++retries <= 5) {  // again in 2 s, up to 10 s
+        if (++retries <= 8) {  // again in 2 s, up to 16 s (05M: the next graffiti registers ~5 s after the clue)
             std::lock_guard lk(g_objMu);
             if (g_objQueue.empty()) {
                 g_objQueue = keys;
@@ -455,6 +461,8 @@ void Tick() {
         } else {
             retries = 0;
         }
+    } else {
+        retries = 0;  // found (or no hint): the next objective starts its own count
     }
 }
 
@@ -521,12 +529,16 @@ bool Scan(world::Pose& me) {
                     if (zn.size() < 2 || zn[0] != 'z' || zn.compare(1, key.size(), key) != 0) continue;
                     for (auto& sp : z.shapes) {
                         float sd = std::hypot(sp.x - it.pos.x, sp.z - it.pos.z);
+                        if (sd < 8.0f) item.approaches.push_back(sp);
                         float cur = item.hasApproach ? std::hypot(item.approach.x - it.pos.x, item.approach.z - it.pos.z)
                                                      : 8.0f;
                         if (sd < cur) item.approach = sp, item.hasApproach = true;
                     }
                 }
         }
+        std::sort(item.approaches.begin(), item.approaches.end(), [&](const world::Vec3& a, const world::Vec3& b) {
+            return std::hypot(a.x - it.pos.x, a.z - it.pos.z) < std::hypot(b.x - it.pos.x, b.z - it.pos.z);
+        });
         items.push_back(item);
     }
     // Trigger zones of the level's scripts ("zStudioPlaceCarl": the studio scene starts when Carl's wheelchair is pushed

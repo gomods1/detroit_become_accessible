@@ -1,4 +1,5 @@
 #pragma once
+#include <string>
 
 // Crime-scene analysis assist (MP_ANALYSE_RETICLE): announces the clues, and aims at / analyses the next one.
 namespace dbha::analysis {
@@ -18,6 +19,8 @@ bool SelectionView();
 // Backspace in a selection view: the hold that keeps it open lets go (the view closes).
 void RequestLeave();
 bool LeaveRequested(unsigned long since);  // a leave was requested after `since` (GetTickCount)
+// Every thought key shown (scenes): a hidden-symbol sweep stops when one appears.
+void NoteThought(const std::string& key);
 bool InMarkerView();  // Kara's quick-thinking view is up (prompts drawn now are planned moves)
 void NextMarker(int delta);
 

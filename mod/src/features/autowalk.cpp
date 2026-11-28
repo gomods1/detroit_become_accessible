@@ -70,6 +70,7 @@ DWORD g_lastMove = 0;
 float g_speed = 1.0f;
 world::Vec3 g_walkTarget;  // main thread copy
 world::Vec3 g_lookNext, g_look;  // LookOnArrival (g_mu / main thread copy)
+std::vector<world::Vec3> g_extraNext, g_extra;  // AddApproaches (g_mu / main thread copy)
 bool g_hasLookNext = false, g_hasLook = false;
 float g_arriveNext = 2.5f, g_arrive = 2.5f;
 float g_bestDist = 1e9f;   // closest distance to the target so far
@@ -83,6 +84,7 @@ constexpr int kAlts = 1 + 8;  // floor below + 8 points at 1 m (4.5 s before doo
 bool g_onFloorNext = false, g_onFloor = false;
 
 world::Vec3 AltPoint(const world::Vec3& t, int k) {
+    if (k >= kAlts && k - kAlts < int(g_extra.size())) return g_extra[k - kAlts];  // AddApproaches
     // Objects on furniture: the floor below them; people upstairs: the same height (02K, 2026-11-27: Alice's point
     // lowered by 1.3 m led Kara down the stairs for a minute).
     float drop = g_onFloor ? 0.0f : 1.3f;
@@ -230,6 +232,7 @@ void Frame(void*) {
             g_arrive = g_arriveNext;
             g_onFloor = g_onFloorNext;
             g_look = g_lookNext;
+            g_extra = g_extraNext;
             g_hasLook = g_hasLookNext;
         }
         g_pendingStart = g_pendingCancel = false;
@@ -276,12 +279,14 @@ void Frame(void*) {
             g_lastMove = now;
         }
     }
-    float tdx = g_walkTarget.x - p.pos.x, tdz = g_walkTarget.z - p.pos.z;
+    // Walking to an extra approach place (AddApproaches): that place is the destination now.
+    const world::Vec3 dest = g_alt >= kAlts ? AltPoint(g_walkTarget, g_alt) : g_walkTarget;
+    float tdx = dest.x - p.pos.x, tdz = dest.z - p.pos.z;
     float hdist = std::sqrt(tdx * tdx + tdz * tdz);
     float tdist = hdist;
     // Another storey (targets sit up to ~1.3 m above their floor, storeys ~2.6 m apart): not there yet, whatever the
     // horizontal distance (Todd's guitar is right above the living room).
-    if (std::fabs(g_walkTarget.y - p.pos.y) > 2.2f) tdist += 100.0f;
+    if (std::fabs(dest.y - p.pos.y) > 2.2f) tdist += 100.0f;
     if (tdist < g_bestDist - 0.5f) {
         g_bestDist = tdist;
         g_bestAt = now;
@@ -301,7 +306,7 @@ void Frame(void*) {
         facing::Face(g_hasLook ? g_look : g_walkTarget);  // the target's prompt is drawn only while it is on screen
     }
     else if (pre) Stop("preempted", nullptr);
-    else if (err && g_alt + 1 < kAlts && now - g_started > (g_alt ? 350u : 1500u)) {
+    else if (err && g_alt + 1 < kAlts + int(g_extra.size()) && now - g_started > (g_alt ? 350u : 1500u)) {
         // Next approach point (the old request is left to the engine: it may still reference it).
         world::Vec3 a = AltPoint(g_walkTarget, ++g_alt);
         uintptr_t ch = PlayerCharacter(), req = 0, loco = 0;
@@ -382,6 +387,7 @@ void WalkTo(const world::Vec3& target, const std::string& name, float arrive, bo
     std::lock_guard lk(g_mu);
     g_onFloorNext = onFloor;
     g_hasLookNext = false;
+    g_extraNext.clear();
     if (!g_retrying) g_storeyRetries = 0;  // a new destination
     g_retryAt = 0;
     g_arriveNext = arrive;
@@ -441,6 +447,11 @@ void SetPathErrorHandler(PathErrorHandler h) { g_onPathError = h; }
 bool PathFailedSince(unsigned long tick) { DWORD f = g_pathFailedAt; return f && f - tick < 0x80000000u; }
 
 unsigned long StartedAt() { return g_active ? g_begun : 0; }
+
+void AddApproaches(const std::vector<world::Vec3>& pts) {
+    std::lock_guard lk(g_mu);
+    g_extraNext = pts;
+}
 
 void LookOnArrival(const world::Vec3& look) {
     std::lock_guard lk(g_mu);
