@@ -87,6 +87,7 @@ bool g_labelsLoaded = false;
 std::string g_focusKey, g_focusName;
 world::Vec3 g_focusPos;
 world::Vec3 g_focusApproach;  // where to stand for its prompt (SetApproach)
+DWORD g_steerStoppedFor = 0;  // shownAt of the traversal prompt a straight-line steer stopped at
 DWORD g_focusWalkStopped = 0;  // g_focusAt of the focus whose walk was stopped at its prompt
 bool g_hasApproach = false;
 bool g_focusIsPlace = true;  // the focus is a point of interest (else an object or a person)
@@ -562,7 +563,9 @@ void Announce(const PendingShow& ps) {
     }
     // Kara's planned moves (marker view) act on people; the nearest named point is furniture ("Alice Lamp Floor").
     // Timed (fight) prompts are scripted choices: the nearest named point is unrelated ("Downstairs Window 01").
-    std::string target = analysis::InMarkerView() || p.type == kTypeFight ? std::string() : TargetName(p.key);
+    // Markus' clue hint points at the next graffiti, not at whatever locator is nearest ("SIGUIENTE GRAFITI (Alias Prop)").
+    bool clue = p.key.rfind("$GUI_ACTION_CLUE", 0) == 0;
+    std::string target = analysis::InMarkerView() || p.type == kTypeFight || clue ? std::string() : TargetName(p.key);
     std::string line = label;
     if (!target.empty() && !line.empty()) line += " (" + target + ")";
     std::string input = InputText(p, keyLabel);
@@ -613,9 +616,13 @@ void Announce(const PendingShow& ps) {
     // a real action announced just before (05M fence, 2026-11-28: Enter held Shift instead of AGACHARSE).
     auto isClue = [](const Prompt& q) { return q.key.rfind("$GUI_ACTION_CLUE", 0) == 0; };
     bool keepOther = false;
-    if (isClue(p) && g_announced && g_announced != ps.movie && now - g_announcedAt < kAnnouncedMs) {
+    // (Not only just before: 05M gap, 2026-11-28: the hint redrawn 10 s after PRECONSTRUIR took Enter from it.)
+    if (isClue(p) && g_announced && g_announced != ps.movie) {
         auto an = g_prompts.find(g_announced);
         keepOther = an != g_prompts.end() && an->second.visible && !an->second.ended && !isClue(an->second);
+        if (!keepOther && an != g_prompts.end())
+            LOG("prompt: clue hint takes 'announced' from '%s' (visible %d ended %d)", an->second.spoken.c_str(),
+                an->second.visible, an->second.ended);
     }
     if (!IsLookHint(p) && p.type != kTypeFight && !keepOther) {
         g_announced = ps.movie;
@@ -1090,7 +1097,10 @@ bool OpenDoorLocked(const world::Vec3& target, const Resume& resume) {
         std::string ln = name;
         for (auto& c : ln) c = char(tolower((unsigned char)c));
         for (const char* f : {"machine", "washing", "fridge", "oven", "cupboard", "cabinet", "wardrobe",
-                              "locker", "closet", "drawer", "car ", "truck", "dryer"})
+                              "locker", "closet", "drawer", "car ", "truck", "dryer",
+                              // named locked by the level designers (05M ship, 2026-11-28: "Boat Cabin Door Locked -
+                              // 06" was circled for a minute; it plays a "locked" clip and never opens)
+                              "locked"})
             if (ln.find(f) != std::string::npos) return;
         float d = std::hypot(pos.x - me.pos.x, pos.z - me.pos.z);
         float toTarget = std::hypot(pos.x - target.x, pos.z - target.z);
@@ -1170,11 +1180,22 @@ void Tick() {
         g_autoPerform.pop_front();
         auto it = g_prompts.find(m);
         if (it != g_prompts.end() && it->second.visible && !Holding(m)) {
+            // PerformCurrent takes the selected prompt: borrow the selection for this one, then give the player's
+            // own choice back (a stale borrowed slot later took Enter, 05M 2026-11-28).
+            void* prevSel = g_selected;
+            std::string prevSpoken = g_selectedSpoken;
+            DWORD prevAt = g_selectedAt;
             g_selected = m;
             g_selectedSpoken = it->second.spoken;
             g_selectedAt = GetTickCount();
             lk.unlock();
             PerformCurrent();
+            lk.lock();
+            if (g_selected == m) {
+                g_selected = prevSel;
+                g_selectedSpoken = prevSpoken;
+                g_selectedAt = prevAt;
+            }
             return;
         }
     }
@@ -1213,6 +1234,30 @@ void Tick() {
                 speech::Say(text::Mod("walk_arrived"));
                 return;
             }
+        }
+    }
+    // A straight-line steer (no navmesh path to the walk target) reaches a way across - a drop, climb or jump
+    // drawn after the target was set: stop there and say it; Enter performs it (05M roof, 2026-11-28: the steer
+    // paced along the edge for 30 s past "DEJARSE CAER" and ended "Atascado").
+    if (!g_search.active && g_focusAt && facing::Steering()) {
+        for (auto& [m, p] : g_prompts) {
+            if (!p.visible || p.ended || p.spoken.empty() || LONG(p.shownAt - g_focusAt) <= 0 ||
+                p.shownAt == g_steerStoppedFor)
+                continue;
+            static const char* kWays[] = {"GETDOWN", "CLIMB", "JUMP", "GETUP", "CRAWL", "CROUCH", "SLIDE", "DROP",
+                                          "GOOVER", "STEPOVER", "SQUEEZE", "LADDER", "VAULT"};
+            bool way = false;
+            for (const char* w : kWays) way |= p.key.find(w) != std::string::npos;
+            if (!way) continue;
+            g_steerStoppedFor = p.shownAt;
+            g_announced = m;  // Enter performs it (announced after the walk target was set)
+            g_announcedAt = now;
+            std::string said = p.spoken;
+            LOG("walk: way across '%s' drawn while steering to '%s'; stopping", said.c_str(), g_focusName.c_str());
+            lk.unlock();
+            facing::CancelSteer();
+            speech::Say(text::Format("walk_way_found", said));
+            return;
         }
     }
     if (!g_search.active) return;
@@ -1389,6 +1434,9 @@ void PerformCurrent() {
                     sel = it;
                     break;
                 }
+            // Not shown anywhere: its slot may now hold another prompt (05M, 2026-11-28: the composite "hold the mouse
+            // down" was auto-performed from a slot that then showed the clue hint; Enter took the hint over SUBIR).
+            if (sel != g_prompts.end() && sel->second.spoken != g_selectedSpoken) sel = g_prompts.end();
         }
         if (sel != g_prompts.end() && sel->second.visible) {
             best = &sel->second;
@@ -1413,11 +1461,27 @@ void PerformCurrent() {
         // A scripted prompt that appeared after that walk (no engine action behind it: the programming wall's "hold
         // Q", QTE prompts) is what the scene wants now: it wins over the old walk target (02K, 2026-11-27: Enter
         // searched the stairs again instead of pushing the wall).
-        if (!best && g_announced && GetTickCount() - g_announcedAt < kAnnouncedMs) {
+        // Also later, as long as it came after the current walk target was set (05M gap: PRECONSTRUIR announced
+        // 10 s before Enter; Enter searched around the old target instead).
+        if (!best && g_announced &&
+            (GetTickCount() - g_announcedAt < kAnnouncedMs || (g_focusAt && LONG(g_announcedAt - g_focusAt) > 0))) {
             auto an = g_prompts.find(g_announced);
+            // The clue hint is redrawn beside every action: a real action on screen goes first (05M roof, 2026-11-28:
+            // EXAMINAR and the hint announced 0.4 s apart, Enter held Shift + RMB and the view did not open).
+            if (an != g_prompts.end() && an->second.key.rfind("$GUI_ACTION_CLUE", 0) == 0) {
+                for (auto it = g_prompts.begin(); it != g_prompts.end(); ++it) {
+                    const Prompt& q = it->second;
+                    if (it == an || !q.visible || q.ended || IsLookHint(q) || q.key.rfind("$GUI_ACTION_CLUE", 0) == 0)
+                        continue;
+                    if (an->second.key.rfind("$GUI_ACTION_CLUE", 0) == 0 || q.shownAt > an->second.shownAt) {
+                        LOG("perform: announced clue hint; taking '%s' instead", q.spoken.c_str());
+                        an = it;
+                    }
+                }
+            }
             if (an != g_prompts.end() && an->second.visible && !an->second.ended) {
                 best = &an->second;
-                movie = g_announced;
+                movie = an->first;
                 sel = an;
                 if (g_focusAt) LOG("perform: '%s' just announced; dropping focus '%s'", best->spoken.c_str(),
                                    g_focusName.c_str());
@@ -1430,6 +1494,9 @@ void PerformCurrent() {
                 world::Interaction act;
                 // ...or one whose engine action sits at the place walked to: the scene's next step there (03C
                 // reception: "CONECTAR, hold A" after the talk; Enter searched the desk instead).
+                // Markus' clue hint is redrawn after every prompt and has no engine action: never "the scene's next
+                // step" (05M roof, 2026-11-28: Enter held Shift + EXAMINAR, and the search view did not open).
+                if (p.key.rfind("$GUI_ACTION_CLUE", 0) == 0) continue;
                 bool scripted = p.key.empty() || !ActionFor(p.key, act);
                 bool atFocus = !scripted && std::hypot(act.pos.x - g_focusPos.x, act.pos.z - g_focusPos.z) < 3.0f;
                 if (p.visible && !p.ended && !IsLookHint(p) && int(p.shownAt - g_focusAt) > 0 && (scripted || atFocus) &&
@@ -1531,6 +1598,12 @@ void PerformCurrent() {
         g.start = p.start;
         LOG("perform: '%s' kind %d behavior %d angle %.0f rot %.0f key '%s'", p.spoken.c_str(), g.kind, g.behavior,
             g.angle, p.rotation, g.key.c_str());
+        // A straight-line steer must not keep walking and turning the camera through the action (05M Qr Code 08,
+        // 2026-11-28: it kept detouring inside the symbol view EXAMINAR opened).
+        if (facing::Steering()) {
+            LOG("perform: stopping the steer");
+            facing::CancelSteer();
+        }
         // Holds shown together are one composite action (Markus carrying Carl: hold Q and hold the mouse up at the
         // same time, 2026-11-27): hold every other one too.
         if (g.behavior == gesture::kHold) {
@@ -1561,7 +1634,7 @@ void PerformCurrent() {
     // A view held open by the right button stays as long as the player searches in it (05M Qr Code 02, 2026-11-28:
     // the 30 s cap let go while the assist was aiming at the second symbol); Backspace leaves it.
     if (rmbHold) g.maxHoldMs = 300000;
-    g.finished = [movie, started, rmbHold, doneAt] {
+    auto finished = [movie, started, rmbHold, doneAt] {
         // A hold of the right button that opened a screen-selection view (05M EXAMINAR on the graffiti: the symbol
         // search lasts only while it is held) is kept while the view is up; the analysis assist works inside it.
         if (rmbHold && analysis::SelectionView()) return analysis::LeaveRequested(started);
@@ -1609,7 +1682,17 @@ void PerformCurrent() {
             *doneAt = GetTickCount();
             return false;
         }
-        if (done) g_holdingAt.erase(movie);
+        return done;
+    };
+    // However the hold ends, its prompt slot is free again: the game reuses GLOBAL_ACTION_01 movies, and a stale mark
+    // made the next prompt in that slot look already held (05M, 2026-11-28: Backspace closed the symbol view, and 30 s
+    // later the dumpster's "hold the mouse down" in the same slot was not performed with MOVER).
+    g.finished = [movie, finished] {
+        bool done = finished();
+        if (done) {
+            std::lock_guard lk(g_mu);
+            g_holdingAt.erase(movie);
+        }
         return done;
     };
     // A look-around sweep still turning the camera would spoil the gesture's mouse motion: stop it first.
@@ -1662,6 +1745,13 @@ void SetApproach(const world::Vec3& pos) {
     std::lock_guard lk(g_mu);
     g_focusApproach = pos;
     g_hasApproach = true;
+}
+
+unsigned long AnnouncedAt() {
+    std::lock_guard lk(g_mu);
+    auto an = g_prompts.find(g_announced);
+    if (!g_announced || an == g_prompts.end() || !an->second.visible || an->second.ended) return 0;
+    return g_announcedAt;
 }
 
 unsigned long FocusTick() {

@@ -1,3 +1,4 @@
+#include "features/preconstruct.h"
 #include "features/screens.h"
 
 #include <windows.h>
@@ -197,6 +198,11 @@ std::set<uint64_t> g_heardObjectives;
 void SpeakNewTexts(const gfx::Value& root, void* movie, const char* why, bool event, bool silent = false,
                    const std::vector<std::string>* stable = nullptr) {
     auto now = ScreenTexts(root, false);
+    // The preconstruction timeline: a running timer and its key letters (features/preconstruct says the keys).
+    if (ClassName(root) == "MP_TIMELINE_PRECONSTRUCT") {
+        preconstruct::NoteTimelineTexts(now);
+        return;
+    }
     auto& prev = g_snap[movie];
     auto has = [](const std::vector<std::string>& v, const std::string& t) {
         return std::find(v.begin(), v.end(), t) != v.end();

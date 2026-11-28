@@ -19,6 +19,7 @@ bool InActionsView();  // the Actions view (visible prompts) is the current one
 // The player chose a place / person / object (Tab, PageUp/Down, the objective helper) after `tick` (GetTickCount):
 // Enter then acts on that item (walks there and performs or searches its action), not on an older walk target.
 bool ChosenSince(unsigned long tick);
+unsigned long ChosenTick();  // GetTickCount of the last choice (0: none)
 void FocusSelected();  // make the chosen item Enter's destination (prompts::SetFocus), without walking
 // A new objective appeared (its key, e.g. THOUGHTS_0201K_TAKEBUS; any thread). On the next Tick the scanner looks
 // for a nearby thing whose name the key mentions ("Bus"), selects it and says so: B then walks there at once (timed

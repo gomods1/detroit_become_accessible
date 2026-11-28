@@ -168,6 +168,8 @@ void Select(int delta) {
     speech::Say(Describe(me, g_items[g_sel]) + ". " + text::NofM(g_sel + 1, n));
 }
 
+unsigned long ChosenTick() { return g_chosenAt; }
+
 bool ChosenSince(unsigned long tick) {
     return g_view != 0 && !g_items.empty() && g_chosenAt && g_chosenAt != g_chosenUsed &&
            (!tick || int(g_chosenAt - tick) > 0);

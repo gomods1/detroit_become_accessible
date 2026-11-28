@@ -31,6 +31,8 @@
 #include "features/scanner.h"
 #include "features/facing.h"
 #include "features/prompts.h"
+#include "features/preconstruct.h"
+#include <functional>
 
 namespace dbha::analysis {
 namespace {
@@ -127,7 +129,9 @@ void OnTrace(void* movie, const gfx::Value* a, unsigned n) {
         g_clueTotal = int(gfx::GetNumber(a[2], "iTotalClue", 0));
         g_clueFound = int(gfx::GetNumber(a[2], "iCurrentClue", 0));
     } else if (tag == "MP_ANALYZEHUD_2D.QDF_updateCounter" && gfx::IsObject(a[2])) {
-        g_clueFound = int(gfx::GetNumber(a[2], "iNumberFind", 0));
+        // The HUD counts up ("1 de 3") as each symbol is analysed: say it (only the view's opening was said).
+        int found = int(gfx::GetNumber(a[2], "iNumberFind", 0)), was = g_clueFound.exchange(found);
+        if (found > was && g_clueTotal > 0) speech::SayEvent(text::NofM(found, g_clueTotal));
     }
     if (tag == "MP_ANALYSE_RETICLE.QDF_update" && gfx::IsObject(a[2])) {
         const gfx::Value& d = a[2];
@@ -193,6 +197,7 @@ void OnTrace(void* movie, const gfx::Value* a, unsigned n) {
                     live = GetTickCount() - g_lastUpdate < 500;
                     markers = !g_markers.empty();
                 }
+                if (preconstruct::Active()) return;  // routes: features/preconstruct says the view
                 if (live) speech::SayEvent(text::Plural("analysis_start", count));
                 else if (markers && g_reticleShown && !g_markerBusy) {
                     {
@@ -438,35 +443,12 @@ void WaitAndPerform(const std::string& name, DWORD waitMs) {
     Mouse(0, 0, MOUSEEVENTF_LEFTUP);
 }
 
-// True when a selection view handled Enter.
-bool HiddenSweep(int job);
-
-bool AimSelection(int job) {
+// Brings a registered locator of the selection view onto the reticle (within half the selection radius).
+// 1 centred, 0 the view closed or the job was replaced, -1 not reachable (said).
+int CentreOn(const std::string& want, int job) {
     selection::Snapshot s;
-    if (!selection::Get(s)) return false;
-    bool pending = false;
-    for (auto& t : s.targets) pending |= !SelDone(t.name);
-    if (!pending && g_clueTotal > g_clueFound) return HiddenSweep(job);
-    if (s.targets.empty()) return false;
-    // Already on a target with its prompt drawn: perform it.
-    for (auto& t : s.targets)
-        if (t.onScreen && t.dist < s.radius && prompts::AnyVisible()) {
-            WaitAndPerform(t.name, 100);
-            return true;
-        }
-    const selection::Target* pick = nullptr;
-    for (auto& t : s.targets) {
-        if (SelDone(t.name)) continue;
-        if (!pick || (t.onScreen && (!pick->onScreen || t.dist < pick->dist))) pick = &t;
-    }
-    if (!pick) {
-        speech::Say(text::Mod("analysis_none"));
-        return true;
-    }
-    const std::string want = pick->name;
-    selection::Target t = *pick;
-    LOG("selection: aiming at '%s' (%s, dist %.3g, radius %.3f, delay %.2f)", want.c_str(), t.onScreen ? "on" : "off",
-        t.dist, s.radius, s.delay);
+    selection::Target t;
+    if (!SelFind(s, want, t)) return 0;
     // 1. On screen: turn the camera in a growing square spiral until the engine projects it inside the screen.
     if (!t.onScreen) {
         speech::Say(text::Mod("select_search"));
@@ -477,7 +459,7 @@ bool AimSelection(int job) {
             for (int k = 0; k < leg && !t.onScreen && g_job == job; ++k, ++moves) {
                 Mouse(kDx[dir] * kStep, kDy[dir] * kStep);
                 Sleep(60);
-                if (!SelFind(s, want, t)) return true;  // the view closed
+                if (!SelFind(s, want, t)) return 0;  // the view closed
             }
             dir = (dir + 1) % 4;
             if (dir % 2 == 0) ++leg;
@@ -485,7 +467,7 @@ bool AimSelection(int job) {
         if (!t.onScreen) {
             LOG("selection: '%s' never came on screen", want.c_str());
             speech::Say(text::Mod("analysis_unreachable"));
-            return true;
+            return -1;
         }
     }
     // 1b. A target beyond a screen edge is clamped to it (05M subway graffiti, 2026-11-28: y = -1.000 while the mouse
@@ -538,10 +520,10 @@ bool AimSelection(int job) {
     };
     bool centred = false;
     int recoveries = 0;
-    if (!Settle(s, want, t)) return true;
+    if (!Settle(s, want, t)) return 0;
     bool ok = (!lost() || freeEdges()) && measure();
     for (int i = 0; ok && i < 40 && g_job == job; ++i) {
-        if (!Settle(s, want, t)) return true;
+        if (!Settle(s, want, t)) return 0;
         if (lost()) {
             // Overshot off the screen: free it again and re-measure (the gain changes across the view).
             LOG("selection: lost '%s' at %.3f,%.3f; recovering", want.c_str(), t.x, t.y);
@@ -559,13 +541,45 @@ bool AimSelection(int job) {
         Mouse(dx, dy);
         Sleep(70);
     }
-    if (!SelFind(s, want, t)) return true;  // the view closed
+    if (!SelFind(s, want, t)) return 0;  // the view closed
     LOG("selection: '%s' %s (dist %.3g)", want.c_str(), centred ? "centred" : "not centred", t.dist);
     if (!centred) {
+        if (g_job != job) return 0;  // replaced (another Tab): not a failure
         speech::Say(text::Mod("analysis_unreachable"));
+        return -1;
+    }
+    return 1;
+}
+
+// True when a selection view handled Enter.
+bool HiddenSweep(int job);
+
+bool AimSelection(int job) {
+    selection::Snapshot s;
+    if (!selection::Get(s)) return false;
+    bool pending = false;
+    for (auto& t : s.targets) pending |= !SelDone(t.name);
+    if (!pending && g_clueTotal > g_clueFound) return HiddenSweep(job);
+    if (s.targets.empty()) return false;
+    // Already on a target with its prompt drawn: perform it.
+    for (auto& t : s.targets)
+        if (t.onScreen && t.dist < s.radius && prompts::AnyVisible()) {
+            WaitAndPerform(t.name, 100);
+            return true;
+        }
+    const selection::Target* pick = nullptr;
+    for (auto& t : s.targets) {
+        if (SelDone(t.name)) continue;
+        if (!pick || (t.onScreen && (!pick->onScreen || t.dist < pick->dist))) pick = &t;
+    }
+    if (!pick) {
+        speech::Say(text::Mod("analysis_none"));
         return true;
     }
-    WaitAndPerform(want, DWORD(std::max(0.0f, s.delay) * 1000) + 1500);
+    const std::string want = pick->name;
+    LOG("selection: aiming at '%s' (%s, dist %.3g, radius %.3f, delay %.2f)", want.c_str(), pick->onScreen ? "on" : "off",
+        pick->dist, s.radius, s.delay);
+    if (CentreOn(want, job) == 1) WaitAndPerform(want, DWORD(std::max(0.0f, s.delay) * 1000) + 1500);
     return true;
 }
 
@@ -749,6 +763,18 @@ void SweepMarkers(int job) {
 
 void Init() { as3::On("DBHA_trace", OnTrace); }
 
+void AimLocator(const std::string& name, std::function<void(int)> done) {
+    int job = ++g_job;
+    std::thread([name, job, done] {
+        LOG("selection: aiming at '%s' (chosen)", name.c_str());
+        int r = CentreOn(name, job);
+        LOG("selection: aim at '%s' -> %d", name.c_str(), r);
+        if (done && g_job == job) done(r);
+    }).detach();
+}
+
+void CancelAim() { ++g_job; }
+
 bool SelectionView() {
     // Not gated on the reticle movie's updates: they start a few frames after the engine's scan (2026-11-28).
     selection::Snapshot s;
@@ -776,6 +802,7 @@ bool LeaveRequested(unsigned long since) {
 }
 
 void Tick() {
+    if (preconstruct::Active()) return;  // routes, not symbols: features/preconstruct
     selection::Snapshot s;
     // Only hidden symbols left (none registered, or every registered one analysed) for 1.5 s (the counter is updated
     // a moment after the last analysis): say so once per view.

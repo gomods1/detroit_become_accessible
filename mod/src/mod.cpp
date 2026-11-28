@@ -15,6 +15,7 @@
 #include "features/trail.h"
 #include "features/facing.h"
 #include "features/analysis.h"
+#include "features/preconstruct.h"
 #include "features/choices.h"
 #include "features/subtitles.h"
 #include "core/history.h"
@@ -52,6 +53,7 @@ void Init() {
     choices::Init();
     subtitles::Init();
     analysis::Init();
+    preconstruct::Init();
     scenes::Init();
     difilter::SetGate([] { return !screens::MenuOpen(); });
 }
@@ -106,6 +108,7 @@ void Tick() {
     DevCommands();
     prompts::Tick();
     analysis::Tick();
+    preconstruct::Tick();
     scanner::Tick();
     if (!input::GameInFront()) return;
     const bool ctrl = input::Ctrl(), alt = input::Alt(), shift = input::Shift();
@@ -126,7 +129,8 @@ void Tick() {
     if (input::Pressed(VK_PRIOR)) scanner::NextCategory(-1);
     // Kara's quick-thinking view: Tab moves the reticle between the planned moves (the markers).
     if (input::Pressed(VK_TAB)) {
-        if (analysis::MarkerMode()) analysis::NextMarker(shift ? -1 : 1);
+        if (preconstruct::Active()) preconstruct::Next(shift ? -1 : 1);
+        else if (analysis::MarkerMode()) analysis::NextMarker(shift ? -1 : 1);
         else scanner::Select(shift ? -1 : 1);
     }
     if (!shift && input::Pressed('B')) {
@@ -143,10 +147,15 @@ void Tick() {
     if (!shift && input::Pressed('M')) scanner::FaceSelected();
     if (input::Pressed(VK_F1)) speech::Say(text::Mod("help_keys"));
     // Backspace leaves a search view the mod holds open with the right button (05M graffiti symbols).
-    if (input::Pressed(VK_BACK) && analysis::SelectionView()) analysis::RequestLeave();
+    // In a preconstruction it rewinds the timeline instead.
+    if (input::Pressed(VK_BACK)) {
+        if (preconstruct::Active()) preconstruct::Rewind();
+        else if (analysis::SelectionView()) analysis::RequestLeave();
+    }
     // Virtual keyboard: Enter performs the chosen / current prompt's gesture (drag, rotation, hold, mash, key).
     if (input::Pressed(VK_RETURN)) {
-        if (analysis::Active()) analysis::AnalyzeNext();
+        if (preconstruct::HasRoutes() || (preconstruct::Active() && !prompts::AnyVisible())) preconstruct::Enter();
+        else if (analysis::Active()) analysis::AnalyzeNext();
         else if (analysis::MarkerMode() && prompts::VisibleActions().empty()) analysis::NextMarker(1);
         // A choice on screen and no prompt: the scene waits for a number key; Enter repeats the choices instead of
         // searching around (03C reception: the search walked Connor away from "1: HABLAR").
@@ -154,7 +163,11 @@ void Tick() {
         else {
             // A place / person / object chosen after the last walk target: Enter acts on it (walks, then performs
             // or searches its action). 03C: Tab to "Computer Connor", Enter searched around Hank, the B target.
-            if (scanner::ChosenSince(prompts::FocusTick())) {
+            // A prompt announced after that choice is newer still: Enter performs it (05M gap, 2026-11-28: the
+            // objective helper chose "Qr Code 08", then PRECONSTRUIR was drawn; Enter walked off toward the first).
+            unsigned long announced = prompts::AnnouncedAt();
+            bool promptNewer = announced && LONG(announced - scanner::ChosenTick()) > 0;
+            if (scanner::ChosenSince(prompts::FocusTick()) && !promptNewer) {
                 scanner::FocusSelected();
                 // A magazine / close-up is open: leave it first (its exit prompt), then go (as B does).
                 if (prompts::LeaveView()) {

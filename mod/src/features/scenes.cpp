@@ -16,6 +16,7 @@
 #include "core/text.h"
 #include "features/scanner.h"
 #include "features/analysis.h"
+#include "features/preconstruct.h"
 #include "features/screens.h"
 #include "features/trail.h"
 #include "game/as3bridge.h"
@@ -33,9 +34,15 @@ std::multimap<uint64_t, Anchor> g_anchors;  // text hash -> description key
 std::map<std::string, std::string> g_desc;  // key -> description (current language, ENG fallback)
 std::string g_descLang;
 std::set<std::string> g_fired;  // keys described since the last load
+// Keys described while a level loads (between the flowchart states and the loading bar's hide): the load's own
+// sequences (05M CONTINUAR replays sShowL2Tuto then, and again at every clue hint) stay described after it.
+std::set<std::string> g_loadFired;
+bool g_loading = false;
 bool g_listing = false;          // the text being observed lists several objectives (g_mu)
 std::set<std::string> g_seen;   // anchor keys whose text appeared since the last load (with a description or not)
 std::string g_chapter, g_pendingChapter;
+// The last flowchart state reached in the loading chapter ("continueTrail"): a checkpoint inside the chapter.
+std::string g_pendingState;
 std::set<std::string> g_seqLogged;  // sequence/movie pairs logged since the last load (authoring list)
 
 std::vector<std::string> ReadLines(const std::wstring& path) {
@@ -104,7 +111,10 @@ void Fire(const std::string& key, const char* why) {
         // they show (05M "PISTA ACTUALIZADA" follows every graffiti: the next one is named each time).
         if (!g_listing && key.rfind("THOUGHTS_", 0) == 0 && (first || scanner::HasHint(key)))
             scanner::QueueObjective(key);
-        if (key.rfind("THOUGHTS_", 0) == 0) analysis::NoteThought(key);
+        if (key.rfind("THOUGHTS_", 0) == 0) {
+            analysis::NoteThought(key);
+            preconstruct::NoteThought(key);
+        }
         if (g_fired.count(key)) return;
         auto it = g_desc.find(key);
         for (auto v = g_desc.lower_bound(key + "|"); v != g_desc.end() && v->first.rfind(key + "|", 0) == 0; ++v)
@@ -117,11 +127,47 @@ void Fire(const std::string& key, const char* why) {
             d = it->second;
         }
         g_fired.insert(key);
+        if (g_loading) g_loadFired.insert(key);
     }
     if (!variant.empty()) LOG("scenes: variant %s", variant.c_str());
     LOG("scenes: %s %s", why, key.c_str());
     history::Add(history::kDescriptions, d);
     speech::SayEvent(d);
+}
+
+// A chapter loaded at its start: its opening description ("@05M"). Loaded at a checkpoint further on (the last
+// reached flowchart state is not "start"): "@05M:<state>" describes where the player resumes; without one, only the
+// chapter's title (the opening description's first sentence) - the opening scene is long past.
+void FireChapter(const std::string& ch) {
+    std::string state, title;
+    bool hasResume = false;
+    {
+        std::lock_guard lk(g_mu);
+        EnsureLoaded();
+        state = g_pendingState;
+        g_pendingState.clear();
+        if (state.empty() || state == "start") {
+            title.clear();
+        } else {
+            hasResume = g_desc.count("@" + ch + ":" + state) != 0;
+            auto it = g_desc.find("@" + ch);
+            if (it != g_desc.end()) title = it->second.substr(0, it->second.find(". "));
+        }
+    }
+    if (state.empty() || state == "start") return Fire("@" + ch, "chapter");
+    LOG("scenes: chapter %s resumed at state %s", ch.c_str(), state.c_str());
+    {
+        std::lock_guard lk(g_mu);
+        g_fired.insert("@" + ch);  // the opening description belongs to the chapter's start
+    }
+    if (hasResume) {
+        if (!title.empty()) speech::SayEvent(title);
+        return Fire("@" + ch + ":" + state, "resume");
+    }
+    if (!title.empty()) {
+        history::Add(history::kDescriptions, title);
+        speech::SayEvent(title);
+    }
 }
 
 uint32_t NextCp(const std::string& s, size_t& i) {
@@ -139,13 +185,16 @@ void OnTrace(void*, const gfx::Value* a, unsigned n) {
     std::string tag = gfx::ToString(a[1]);
     if (tag == "MAIN_MENU_FLOWCHART.QDF_initAllStates" && n >= 3 && gfx::IsObject(a[2])) {
         std::map<std::string, int> count, reached;
+        std::vector<std::pair<std::string, bool>> states;  // in the object's order = story order
         gfx::VisitMembers(a[2], [&](const char* name, const gfx::Value& v) {
             std::string s = name;
             size_t us = s.find('_');
             if (us == std::string::npos || us < 3 || us > 6) return;
             std::string p = s.substr(0, us);
             ++count[p];
-            if (gfx::ToNumber(v, 0) > 0) ++reached[p];
+            bool r = gfx::ToNumber(v, 0) > 0;
+            if (r) ++reached[p];
+            states.emplace_back(s, r);
         });
         // One level's flowchart holds its sub-chapters (01KA_… and 01KB_… in Todd's house): the current one is the
         // last (in story order = code order) with a reached state; else the most frequent prefix.
@@ -157,10 +206,18 @@ void OnTrace(void*, const gfx::Value* a, unsigned n) {
             for (auto& [p, k] : count)
                 if (k > c) ch = p, c = k;
         }
+        // Optional branches (magazines, dead androids) are listed after or between the main states: the last
+        // reached state is where the checkpoint is.
+        std::string last;
+        for (auto& [name, r] : states)
+            if (r && name.rfind(ch + "_", 0) == 0) last = name.substr(ch.size() + 1);
         bool fresh;
         {
             std::lock_guard lk(g_mu);
             g_pendingChapter = ch;
+            g_pendingState = last;
+            g_loading = true;
+            g_loadFired.clear();
             fresh = !ch.empty() && ch != g_chapter;
         }
         // A chapter that follows another streams in without a loading bar (01KB -> 01MB, 2026-11-27): announce it
@@ -176,13 +233,15 @@ void OnTrace(void*, const gfx::Value* a, unsigned n) {
                     if (g_chapter == ch || g_pendingChapter != ch) return;  // the loading bar path handled it
                     g_chapter = ch;
                     g_pendingChapter.clear();
-                    g_fired.clear();
+                    g_fired = std::move(g_loadFired);
+                    g_loadFired.clear();
+                    g_loading = false;
                     g_seen.clear();
                     g_seqLogged.clear();
                 }
                 LOG("scenes: chapter %s started", ch.c_str());
                 trail::Reset();
-                Fire("@" + ch, "chapter");
+                FireChapter(ch);
             }).detach();
         }
     } else if (tag == "GLOBAL_LOADING_BARPMU.QDF_hide") {
@@ -193,13 +252,16 @@ void OnTrace(void*, const gfx::Value* a, unsigned n) {
             g_pendingChapter.clear();
             if (ch.empty()) return;
             g_chapter = ch;
-            g_fired.clear();  // a load replays the scene: its descriptions apply again
+            // A load replays the scene: its descriptions apply again (except those the load itself just fired).
+            g_fired = std::move(g_loadFired);
+            g_loadFired.clear();
+            g_loading = false;
             g_seen.clear();
             g_seqLogged.clear();
         }
         LOG("scenes: chapter %s loaded", ch.c_str());
         trail::Reset();
-        Fire("@" + ch, "chapter");
+        FireChapter(ch);
     } else if (tag == "GLOBAL_SUBTITLES_01.QDF_createText" && n >= 3 && gfx::IsObject(a[2])) {
         Observe(gfx::GetString(a[2], "txtInput"));
     }

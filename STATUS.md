@@ -1,5 +1,44 @@
 # STATUS
 
+## SESSION 12 (2026-11-28) - 05M: both preconstructions played blind, to the office door
+
+**Story position**: 05M "Jericho", at the door of the office building after the second preconstruction (graffiti
+Qr Code 08 done; the helper names Qr Code 09). The game's CONTINUAR checkpoint is still the parking entrance
+(flowchart state continueTrail): replay with tools/playtest/route_05m_prec.sh [--relaunch] (player keys only, ~15
+min: Qr Code 05, dumpster, roof symbol, preconstruction 1, drop into the yard, Qr Code 08, preconstruction 2;
+--stop-after qr5|prec1|qr8). Next (walkthrough): office - line up a pillar with the wall so the symbol reads as an
+X (THOUGHTS_0501M_ROUSSESCAN "find a good spot to observe"; level Lua only flags ACTIVE_/VALIDATED_ROUSSE*, the
+puzzle is engine-side: explore in game), hole in the wall, bridge collapses, crane, ship.
+
+**Preconstruction (features/preconstruct.cpp, verified twice in game)**: MP_TIMELINE_PRECONSTRUCT traces
+(addChunk / highlightChunk / setProgress / onShow / onHide) + the selection view's route locators (slPrec2_N01_Fail
+/ _Succ ...; slPrec3 starts at N00). On open: "Preconstrucción: tramo 1, 2 rutas. Tab elige una ruta, Intro la
+previsualiza (mantiene D), Retroceso rebobina." Tab: "Ruta 1 de 2: delante a la derecha, 5 metros, 1 metro más
+arriba" (world position of the locator from Markus, nearest first; never says which works) and aims at it
+(analysis::AimLocator, the selection centring split out as CentreOn) -> "Apuntada. Intro la previsualiza." Enter
+holds the preview key until the timeline stops / the next section shows / a failure thought shows; failure: the
+game's reason is read ("SERÍA DEMASIADO INESTABLE", PRECFAIL01-06) + "Esta ruta falla. Retroceso rebobina; Tab elige
+otra." Backspace holds the rewind key until the section's routes show again. Next section: "Tramo 2: 2 rutas".
+After the last: CALCULAR (Enter), EJECUTAR (Enter). The timeline's timer text is not spoken (its key letters are
+read as the keys). Keys D / A are taken from the timeline's letters (rewind first) - HYPOTHESIS for other layouts.
+
+**Other fixes this session (verified unless marked)**
+- Descriptions: SEQ:0501M_sShowL2Tuto/Movie_2 was the clue-hint tutorial clip (plays at load and at every hint),
+  not the station hall: the hall description moved to SEQ:0501M_sTrainLeaveStation/Start. Keys fired while a level
+  loads stay fired after it (no second reading).
+- Checkpoint loads inside a chapter: "Jericho" + @05M:continueTrail (where you resume) instead of the train opening
+  (the last reached flowchart state; resume descriptions "@<ch>:<state>", else the title alone).
+- Enter: a prompt announced after the objective helper's / player's choice wins over walking to that choice
+  (PRECONSTRUIR after "Qr Code 08" chosen); the clue hint never counts as "the scene's next step" after a walk
+  (roof EXAMINAR took two Enters); the clue hint never takes "just announced" from a real action.
+- Performing a prompt stops a straight-line steer (it kept detouring inside the Qr Code 08 symbol view).
+- A straight-line steer stops at a way across drawn on the way (DEJARSE CAER, climb, jump...): "<prompt>: un paso
+  en el camino. Intro lo hace." (built; route step 5 checks it)
+- Hold marks are cleared however a hold ends (a Backspace-closed view left one; the dumpster's composite mouse-down
+  in the reused prompt slot was then skipped).
+- Symbol counter spoken as it rises ("1 de 3"); clue hint no longer named after a random nearby locator.
+- Descriptions (ENG+SPA) for the preconstruction previews and runs (sPreconstruct2 / sPreconstruct3 clips).
+
 ## SESSION 11 (2026-11-28) - 05M: escalator passed, graffiti 2-4 solved blind
 
 **Story position**: 05M "Jericho", across the first roof gap (preconstruction done; see below); before that: behind the street fence, Qr Code 04 done ("PISTA ACTUALIZADA"); the helper names

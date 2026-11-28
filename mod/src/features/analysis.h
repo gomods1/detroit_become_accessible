@@ -1,4 +1,6 @@
 #pragma once
+#include <functional>
+#include <string>
 #include <string>
 
 // Crime-scene analysis assist (MP_ANALYSE_RETICLE): announces the clues, and aims at / analyses the next one.
@@ -23,5 +25,9 @@ bool LeaveRequested(unsigned long since);  // a leave was requested after `since
 void NoteThought(const std::string& key);
 bool InMarkerView();  // Kara's quick-thinking view is up (prompts drawn now are planned moves)
 void NextMarker(int delta);
+// Brings a selection-view locator onto the reticle without acting on it (any thread); `done` gets 1 centred,
+// 0 view closed / replaced, -1 unreachable. A later call or CancelAim replaces it.
+void AimLocator(const std::string& name, std::function<void(int)> done);
+void CancelAim();
 
 }  // namespace dbha::analysis

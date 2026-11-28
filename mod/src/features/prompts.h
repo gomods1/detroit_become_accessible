@@ -43,6 +43,8 @@ void SetFocus(const std::string& key, const world::Vec3& pos, const std::string&
 // Where to stand for the focused place's prompt, when that is not at the place itself (a graffiti high on a wall: its
 // script zone on the street in front). Set after SetFocus, which clears it.
 void SetApproach(const world::Vec3& pos);
+// When the prompt Enter would take as "just announced" was said (0: none drawn now).
+unsigned long AnnouncedAt();
 unsigned long FocusTick();  // when the current Enter destination was set (0: none)
 // Mod thread, every tick: drives the search around a focused place whose prompt is not drawn.
 void Tick();
