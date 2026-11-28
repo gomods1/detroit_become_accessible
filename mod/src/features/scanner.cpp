@@ -76,6 +76,18 @@ struct Item {
 // Storeys are about 2.6 m apart; interaction points sit up to ~1.3 m above the floor.
 int FloorOf(float dy) { return dy > 2.2f ? 1 : dy < -2.2f ? -1 : 0; }
 std::vector<Item> g_all;    // last scan, every category
+// Name parts (lower case) of the current objective's hint (hints.txt): places matching one are listed at any distance
+// and on any floor (05M: the next graffiti of the trail is 45 m away, a storey down; the usual 40 m cut hid it).
+std::vector<std::string> g_wanted;
+bool Wanted(const std::string& prettyName) {
+    if (g_wanted.empty()) return false;
+    std::string l = prettyName;
+    for (auto& c : l) c = char(std::tolower((unsigned char)c));
+    for (auto& w : g_wanted)
+        if (l.find(w) != std::string::npos) return true;
+    return false;
+}
+constexpr float kWantedRange = 200.0f;
 std::vector<Item> g_items;  // the current category
 int g_cat = 0;        // item category of the views 1..3
 int g_view = 0;       // 0 actions (visible prompts / current choices), 1 places, 2 people, 3 objects
@@ -292,12 +304,19 @@ const std::map<std::string, std::string>& Hints() {
     return h;
 }
 
-void SuggestFor(std::vector<std::string> keys) {
+// Returns true when an objective has a hint but nothing matching it was found (the game may register the place a
+// moment after it shows the objective: 05M "BUSCA ESTE GRAFITI", 2026-11-28): the caller retries.
+bool SuggestFor(std::vector<std::string> keys) {
     std::string chapter = scenes::Chapter();
     std::erase_if(keys, [&](const std::string& k) { return !KeyInChapter(k, chapter); });
-    if (keys.empty()) return;
+    if (keys.empty()) return false;
+    g_wanted.clear();
+    for (auto& k : keys) {
+        auto h = Hints().find(k);
+        if (h != Hints().end()) g_wanted.push_back(h->second);
+    }
     world::Pose me;
-    if (!Scan(me)) return;
+    if (!Scan(me)) return false;
     for (auto& k : keys) {
         auto h = Hints().find(k);
         if (h == Hints().end()) continue;
@@ -315,7 +334,11 @@ void SuggestFor(std::vector<std::string> keys) {
         g_chosenAt = GetTickCount();
         LOG("scanner: objective %s -> '%s' (hint '%s')", k.c_str(), chosen.name.c_str(), h->second.c_str());
         speech::Say(text::Format("objective_target", Describe(me, chosen)));
-        return;
+        return false;
+    }
+    if (!g_wanted.empty()) {
+        LOG("scanner: objective %s: hint '%s' matches nothing yet", keys[0].c_str(), g_wanted[0].c_str());
+        return true;
     }
     // Objective ids end with what they are about (TAKEBUS, GOTOALICE, TURNTHELIGHT): a name word at the end of the
     // stem beats one inside it ("take" in "Plates Take"); then a name that is just that word, people, a longer
@@ -372,7 +395,7 @@ void SuggestFor(std::vector<std::string> keys) {
     }
     if (!best) {
         LOG("scanner: objective %s: nothing nearby named after it", keys.empty() ? "" : keys[0].c_str());
-        return;
+        return false;
     }
     Item chosen = *best;
     g_cat = chosen.cat;
@@ -384,6 +407,7 @@ void SuggestFor(std::vector<std::string> keys) {
     g_chosenAt = GetTickCount();
     LOG("scanner: objective %s -> '%s' (%.1f m), selected", why.c_str(), chosen.name.c_str(), chosen.dist);
     speech::Say(text::Format("objective_target", Describe(me, chosen)));
+    return false;
 }
 }  // namespace
 
@@ -399,11 +423,22 @@ void Tick() {
         std::lock_guard lk(g_objMu);
         // The same text can be several keys (chapters share objectives): take them together, after the objective
         // itself was spoken.
-        if (g_objQueue.empty() || GetTickCount() - g_objAt < 400) return;
+        if (g_objQueue.empty() || int(GetTickCount() - g_objAt) < 400) return;  // signed: retries set it ahead
         keys.swap(g_objQueue);
     }
     if (autowalk::Active() || facing::Steering() || prompts::Searching()) return;  // the player is already going
-    SuggestFor(keys);
+    if (SuggestFor(keys)) {
+        static int retries = 0;
+        if (++retries <= 5) {  // again in 2 s, up to 10 s
+            std::lock_guard lk(g_objMu);
+            if (g_objQueue.empty()) {
+                g_objQueue = keys;
+                g_objAt = GetTickCount() + 1600;
+            }
+        } else {
+            retries = 0;
+        }
+    }
 }
 
 bool InActionsView() { return g_view == 0; }
@@ -450,7 +485,7 @@ bool Scan(world::Pose& me) {
         if (n.rfind("A3D", 0) == 0) n = n.substr(3);
         float dx = it.pos.x - me.pos.x, dy = it.pos.y - me.pos.y, dz = it.pos.z - me.pos.z;
         float d = std::sqrt(dx * dx + dz * dz);
-        if (d > 40) continue;
+        if (d > (Wanted(Pretty(n)) ? kWantedRange : 40)) continue;
         Item item{Pretty(n), d, it.pos, 0};
         // "Hokami" spots are things to look at (the game's "hold Q to look" hints), not places to use.
         if (item.name.rfind("Hokami ", 0) == 0) item.name = text::Format("look_spot", item.name.substr(7));
@@ -489,7 +524,8 @@ bool Scan(world::Pose& me) {
             if (dup) continue;
             float dx = z.center.x - me.pos.x, dy = z.center.y - me.pos.y, dz = z.center.z - me.pos.z;
             float d = std::sqrt(dx * dx + dz * dz);
-            if (d > 40 || std::fabs(dy) > 6) continue;
+            bool wanted = Wanted(Pretty(z.name.substr(1)));
+            if (d > (wanted ? kWantedRange : 40) || (!wanted && std::fabs(dy) > 6)) continue;
             Item item{Pretty(z.name.substr(1)), d, z.center, 0};
             item.floor = FloorOf(dy);
             item.zone = true;

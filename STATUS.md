@@ -41,8 +41,25 @@ the collector's own call is skipped) crashloop.sh still gave 4 loaded / 2 crashe
 - OPEN: moving in the options category list (Down) speaks nothing - no focus event arrives and no game trace either;
   not known whether the key reached the list (menu buttons do not show in screenshots). Investigate next session.
 
+**Story position (end of session 10 work so far)**: 05M, station hall. The first symbol (subway graffiti) is solved
+blind: tools/playtest/route_05m_qr.sh replays it (CONTINUAR, COMPROBAR SÍMBOLO, B to "QRCode 01Subway", EXAMINAR,
+Enter aims + clicks -> "PISTA ACTUALIZADA", "BUSCA ESTE GRAFITI"). The objective helper then says "Para el
+objetivo: Qr Code 02, 45 metros, a la izquierda, abajo. B: ir." (verified).
+**BLOCKED**: B walks to the top of the down escalators ((9.6,-55.7) / (7.4,-56.4)) and stops "no progress"; W with
+the camera on the "Escalator Down" zone does not move Markus forward either, A/S/D do. Shift hint ("SIGUIENTE
+GRAFITI", 8 s hold) only shows the next graffiti's picture in Markus' hand; it did not unblock. Next: find what
+lets Markus onto the escalators (a script zone / gate, the "Exit Station" zone, or another stair), e.g. Lua of the
+level around zEscalatorDown / zExitStation (tools/luadis.py), or ask the user how a sighted player leaves the hall.
+
+**Session 10 verified in game**
+- 05M symbol search (selection view assist): see story position. Shift clue hints released after 3 s (Shift stayed
+  held 30 s and blocked walking). RMB hold kept while a selection view is up (1.5 s grace after the prompt ends).
+- Objective hints may name places beyond 40 m / other floors (scanner g_wanted, up to 200 m); a hinted objective
+  whose place is not registered yet is retried every 2 s for 10 s. hints.txt: THOUGHTS_0501M_FIND_THIS_GRAFFITI=qr
+  code (only graffiti not yet decoded keep their "sl" point).
+
 **Session 10 other work (built, not verified in game)**
-- 05M symbol search: the view is the engine's SCREEN_SELECTION_CONTROLLER (class 0xfe4; same controller under
+- 05M symbol search (now verified, above): the view is the engine's SCREEN_SELECTION_CONTROLLER (class 0xfe4; same controller under
   GM_fAnalyse, GM_fFacialScanner, GM_fPreconstructScan, GM_fBBloodScanner, fQrCodesAnalyseV2 - every analysis
   view). game/selection.cpp hooks its scan (FUN_140b44fc0) and reads each registered locator's screen position and
   reticle distance (PATCH_TARGETS.md). analysis: Enter in such a view brings the nearest pending locator on screen
