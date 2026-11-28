@@ -122,3 +122,10 @@ SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=Hank turns round and finds Conno
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=Connor joins Hank at a round standing table outside the food truck. Hank, in his worn leather jacket, drinks from a paper cup, his burger box open in front of him.
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=A flash of memory in a pale white haze: Connor's face, close up, on the terrace of the hostage scene.
 SEQ:0501C_sShelterIntro/INTRO=An old apartment building. Connor stands motionless in a cage lift, his face blank, the LED at his temple glowing blue.
+
+# 06MA Time to Decide (observed in shots/capture/06MA, 2026-11-28)
+@06MA=Time to Decide. In the dark hold of the ship, Markus, in a torn shirt, holds up a flashlight. Androids in worn uniforms stand around him.
+THOUGHTS_0601M_SETTLEIN=The hold of Jericho: rusty walls streaked with red, water on the floor, small groups of androids in the gloom.
+SEQ:0601M_sLucy/LUCY=A dark nook hung with thick, ribbed cables. Lucy waits there in the shadows.
+SEQ:0601M_sLucy/TAKE=A hand holds out a bottle of blue thirium.
+SEQ:0601M_sLucy/PYTHIE_2=Lucy reaches her open hand out toward Markus.

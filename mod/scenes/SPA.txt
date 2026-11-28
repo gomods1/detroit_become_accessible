@@ -113,3 +113,10 @@ SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=Hank se da la vuelta y se encuen
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=Connor se une a Hank en una mesa alta y redonda junto al puesto de comida. Hank, con su chaqueta de cuero gastada, bebe de un vaso de papel, con la caja de la hamburguesa abierta delante.
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=Un destello de memoria, en una neblina blanca y pálida: la cara de Connor, de cerca, en la terraza de la escena del rehén.
 SEQ:0501C_sShelterIntro/INTRO=Un viejo edificio de apartamentos. Connor está inmóvil en un ascensor de reja, con la cara inexpresiva y el LED de la sien brillando en azul.
+
+# 06MA Hora de decidir (observado en shots/capture/06MA, 2026-11-28)
+@06MA=Hora de decidir. En la bodega oscura del barco, Markus, con la camisa rota, sostiene una linterna. A su alrededor hay androides con uniformes gastados.
+THOUGHTS_0601M_SETTLEIN=La bodega de Jericho: paredes oxidadas con manchas rojas, agua en el suelo y pequeños grupos de androides en la penumbra.
+SEQ:0601M_sLucy/LUCY=Un rincón oscuro del que cuelgan cables gruesos y estriados. Lucy espera allí, en la sombra.
+SEQ:0601M_sLucy/TAKE=Una mano ofrece una botella de thirium azul.
+SEQ:0601M_sLucy/PYTHIE_2=Lucy tiende la mano abierta hacia Markus.

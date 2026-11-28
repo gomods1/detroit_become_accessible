@@ -451,7 +451,16 @@ void Tick() {
         if (g_objQueue.empty() || int(GetTickCount() - g_objAt) < 400) return;  // signed: retries set it ahead
         keys.swap(g_objQueue);
     }
-    if (autowalk::Active() || facing::Steering() || prompts::Searching()) return;  // the player is already going
+    // The player is already going somewhere: keep the objective for when the walk / search ends (06MA, 2026-11-28:
+    // "PROPONLE UN PLAN A SIMON" arrived while the crate's search was finishing and was dropped).
+    if (autowalk::Active() || facing::Steering() || prompts::Searching()) {
+        std::lock_guard lk(g_objMu);
+        if (g_objQueue.empty()) {
+            g_objQueue = keys;
+            g_objAt = GetTickCount() + 600;
+        }
+        return;
+    }
     static int retries = 0;
     if (SuggestFor(keys)) {
         if (++retries <= 8) {  // again in 2 s, up to 16 s (05M: the next graffiti registers ~5 s after the clue)
@@ -483,6 +492,28 @@ void DumpAll() {
 }
 
 namespace {
+// The CHARACTER class also holds props and animals: collectible magazines ("Magazine The Nest"), cars ("Hank Car"),
+// doors ("Wardrobe Door"), spare body parts in Jericho ("Arms R (2)", "Leg L 02"), pigeons, placeholders ("Empty
+// Character Hamburger") - observed 05C / 06MA, 2026-11-28. Those are objects, not people.
+bool PropName(const std::string& pretty) {
+    static const char* kWords[] = {"magazine", "car", "door", "arms", "arm", "leg", "legs", "head", "torso",
+                                   "pigeon", "pigeons", "bird", "fish", "feathers", "debris"};
+    std::string lower = pretty;
+    for (auto& ch : lower) ch = char(std::tolower(static_cast<unsigned char>(ch)));
+    if (lower.rfind("empty character", 0) == 0) return true;
+    std::string word;
+    for (char c : lower + " ") {
+        if (isalpha(static_cast<unsigned char>(c))) {
+            word += c;
+            continue;
+        }
+        for (const char* w : kWords)
+            if (word == w) return true;
+        word.clear();
+    }
+    return false;
+}
+
 bool Scan(world::Pose& me) {
     uintptr_t self = 0;
     if (!world::PlayerPose(me, &self)) {
@@ -516,7 +547,9 @@ bool Scan(world::Pose& me) {
         if (d > (Wanted(Pretty(n)) ? kWantedRange : 40)) continue;
         Item item{Pretty(n), d, it.pos, 0};
         // "Hokami" spots are things to look at (the game's "hold Q to look" hints), not places to use.
+        // Also "OKAMI..." spots (06MA Jericho: "slOKAMIra9Ground", rA9 written on the floor).
         if (item.name.rfind("Hokami ", 0) == 0) item.name = text::Format("look_spot", item.name.substr(7));
+        else if (n.rfind("OKAMI", 0) == 0 && n.size() > 5) item.name = text::Format("look_spot", Pretty(n.substr(5)));
         item.floor = FloorOf(dy);
         item.action = actionAt(it.pos);
         if (!item.action.empty()) item.name = prompts::LabelFor(item.action) + ": " + item.name;
@@ -628,7 +661,7 @@ bool Scan(world::Pose& me) {
             float d = std::sqrt(dx * dx + dz * dz);
             if (d > (cid == world::kCharacter ? 40.0f : floor ? 12.0f : 20.0f) || (d < 0.6f && !floor))
                 continue;  // < 0.6 m on the same storey: carried (coin, tie)
-            Item item{Pretty(e.name), d, e.pos, cid == world::kCharacter ? 1 : 2};
+            Item item{Pretty(e.name), d, e.pos, cid == world::kCharacter && !PropName(Pretty(e.name)) ? 1 : 2};
             item.floor = floor;
             items.push_back(item);
         }

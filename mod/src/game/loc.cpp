@@ -109,7 +109,10 @@ void Resolve(const gfx::Value& self) {
         }
         std::lock_guard lk(g_mu);
         if (failed) g_queue.insert(key);
-        else g_cache[key] = out;  // "" = unknown to the game
+        // "" = unknown to the game. The game's lookup answers "[LOCALIZATION_ERROR]" for some system keys
+        // (06MA, 2026-11-28: X0000X_SYSTEM_CHOICEGROUP_PC_CHOICE_TALKTO, drawn as HABLAR): unknown too, so callers
+        // fall back to the drawn text.
+        else g_cache[key] = out.rfind("[LOCALIZATION", 0) == 0 ? std::string() : out;
     }
 }
 

@@ -122,9 +122,16 @@ void Tick() {
             speech::Say("Detroit Access. " + speech::BackendName() + ". " + text::Language());
         return;
     }
-    if (alt || difilter::Injecting()) return;
+    if (alt || difilter::Injecting()) {
+        // 05C (2026-11-28): two Enters in the apartment did nothing and logged nothing; say why a key was dropped.
+        if (input::Down(VK_RETURN)) LOG("keys: Enter ignored (%s)", alt ? "Alt held" : "mod injecting");
+        return;
+    }
     if (input::Pressed(VK_F1) && screens::MenuOpen()) speech::Say(text::Mod("help_keys"));
-    if (screens::MenuOpen()) return;  // menus: the game owns the keys (Tab = statistics on the flowchart)
+    if (screens::MenuOpen()) {
+        if (input::Down(VK_RETURN)) LOG("keys: Enter left to the game (menu open)");
+        return;  // menus: the game owns the keys (Tab = statistics on the flowchart)
+    }
     if (input::Pressed(VK_NEXT)) scanner::NextCategory(1);
     if (input::Pressed(VK_PRIOR)) scanner::NextCategory(-1);
     // Kara's quick-thinking view: Tab moves the reticle between the planned moves (the markers).
@@ -154,6 +161,8 @@ void Tick() {
     }
     // Virtual keyboard: Enter performs the chosen / current prompt's gesture (drag, rotation, hold, mash, key).
     if (input::Pressed(VK_RETURN)) {
+        LOG("keys: Enter (precon %d/%d, analysis %d, markers %d, prompt %d)", preconstruct::HasRoutes(),
+            preconstruct::Active(), analysis::Active(), analysis::MarkerMode(), prompts::AnyVisible());
         if (preconstruct::HasRoutes() || (preconstruct::Active() && !prompts::AnyVisible())) preconstruct::Enter();
         else if (analysis::Active()) analysis::AnalyzeNext();
         else if (analysis::MarkerMode() && prompts::VisibleActions().empty()) analysis::NextMarker(1);

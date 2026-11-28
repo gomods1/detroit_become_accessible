@@ -109,7 +109,9 @@ void Fire(const std::string& key, const char* why) {
         bool first = g_seen.insert(key).second;
         // A new objective: the scanner looks for the thing it names nearby (on the mod thread). Hinted ones each time
         // they show (05M "PISTA ACTUALIZADA" follows every graffiti: the next one is named each time).
-        if (!g_listing && key.rfind("THOUGHTS_", 0) == 0 && (first || scanner::HasHint(key)))
+        // In an objective summary (several objectives in one text) only the ones never seen before are new
+        // (06MA: "BUSCA A LUCY. EXPLORA JERICHO" arrives as one text).
+        if (key.rfind("THOUGHTS_", 0) == 0 && (first || (!g_listing && scanner::HasHint(key))))
             scanner::QueueObjective(key);
         if (key.rfind("THOUGHTS_", 0) == 0) {
             analysis::NoteThought(key);

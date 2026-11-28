@@ -80,7 +80,9 @@ DWORD g_bestAt = 0;
 // toward the floor below it, then toward points around it, before doors are tried.
 int g_alt = 0;  // 0 = the target itself, 1.. = approach point index
 bool g_altMoved = false;  // the player moved during the current approach-point walk
-constexpr int kAlts = 1 + 8;  // floor below + 8 points at 1 m (4.5 s before doors / steering)
+// Floor below + 8 points at 1 m + 8 at 2.5 m (~7 s before doors / steering). The outer ring: 06MA Jericho
+// (2026-11-28), Lucy sits in a cable-hung nook; no path to her or 1 m around her, the straight steer got stuck.
+constexpr int kAlts = 1 + 16;
 bool g_onFloorNext = false, g_onFloor = false;
 
 world::Vec3 AltPoint(const world::Vec3& t, int k) {
@@ -89,7 +91,7 @@ world::Vec3 AltPoint(const world::Vec3& t, int k) {
     // lowered by 1.3 m led Kara down the stairs for a minute).
     float drop = g_onFloor ? 0.0f : 1.3f;
     if (k == 1) return {t.x, t.y - drop, t.z};
-    float r = k <= 9 ? 1.0f : 1.8f;
+    float r = k <= 9 ? 1.0f : 2.5f;
     float a = float((k - 2) % 8) * 0.785398f;
     return {t.x + std::sin(a) * r, t.y - drop, t.z + std::cos(a) * r};
 }

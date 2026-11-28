@@ -89,7 +89,11 @@ void OnTrace(void* movie, const gfx::Value* a, unsigned n) {
     if (tag.rfind("MP_TEXTBLOCK_01.", 0) != 0 || n < 3) return;
     // Choices are offered only while the character stays put: a mod walk or search still running takes the
     // character out of range and the game withdraws them (02K "reason with Todd", 2026-11-27: gone after 0.8 s).
-    if (tag == "MP_TEXTBLOCK_01.QDF_setText" && (autowalk::Active() || prompts::Searching() || facing::Steering())) {
+    // Only when the choice is shown (onDefault): 06MA Jericho (2026-11-28) sets the text of an NPC's talk option
+    // that is never shown on the way, and stopping at setText ended the walk to Lucy for nothing.
+    if (tag == "MP_TEXTBLOCK_01.QDF_setState" && gfx::IsObject(a[2]) &&
+        gfx::GetString(a[2], "stateName") == "onDefault" &&
+        (autowalk::Active() || prompts::Searching() || facing::Steering())) {
         LOG("choices: stopping the walk / search");
         prompts::CancelSearch();
         autowalk::Cancel(true);
