@@ -2,7 +2,7 @@
 
 ## SESSION 11 (2026-11-28) - 05M: escalator passed, graffiti 2-4 solved blind
 
-**Story position**: 05M "Jericho", behind the street fence, Qr Code 04 done ("PISTA ACTUALIZADA"); the helper names
+**Story position**: 05M "Jericho", across the first roof gap (preconstruction done; see below); before that: behind the street fence, Qr Code 04 done ("PISTA ACTUALIZADA"); the helper names
 "Qr Code 05" (26 m, behind right, up: zQRCode05RoofFromParking (-54.51, 0.49, 44.93), junkyard / parking). The
 05M checkpoint is now at the bottom of the station escalator (CONTINUAR). Replay: tools/playtest/route_05m_qr4.sh
 --relaunch (~8 min: Qr Code 02, 03, 04 with player keys only; route_05m_qr2/qr3.sh are its first parts).
@@ -36,6 +36,25 @@ another storey when the walk never got going (built, NOT verified: the checkpoin
 
 **Built, not verified**: Backspace leaves a search view; RMB hold the game did not take (no progress) released after
 3 s; autowalk::LookOnArrival (unused).
+
+**Later in session 11 (verified)**: Qr Code 05 (junkyard / parking): 2 of 3 from the ground, the hidden-symbol
+sweep correctly finds nothing (the third is only visible from the roof), Backspace leaves the view (verified);
+"BUSCA EL MODO DE LLEGAR AL TEJADO" -> helper "Parking Push Dumpster 02" (hint REACH_ROOF=push dumpster), Enter
+"MOVER, mantén E" (+ "mantén el ratón hacia abajo" composite), Enter "SUBIR ... pulsa Espacio", EXAMINAR on the roof,
+last symbol -> "PISTA ACTUALIZADA" -> helper "Qr Code 08, 39 m". The checkpoint (CONTINUAR) is now at the parking
+entrance (-45.4, 0.1, 31.5), past the fence.
+**Preconstruction (first one, roof gap, done once)**: prompt "PRECONSTRUIR, mantén F" (scanner Actions view + Enter;
+B toward Qr Code 08 has no path and steered instead). The view is a selection view with route locators
+slPrec2_N01_Fail / slPrec2_N01_Succ, then N02_*; MP_TIMELINE_PRECONSTRUCT traces QDF_addChunk {chunkId, start, end,
+successful, childId, lastChunk}, QDF_highlightChunk {chunkId} (route aimed at), QDF_setProgress {fProgressValue,
+chunkId}. Tutorials: THOUGHTS_0801M_TUTOPREC01/02/03_PC (preview key D, rewind key A, mouse selects a route); failing
+routes show THOUGHTS_0501M_PRECFAIL01..06 ("WOULD BE TOO HIGH"...). Flow done: Enter (analysis aims at a route marker:
+-102 then -103, both happened to be the Succ ones), D held 4-5 s (preview plays, next node appears), after the last
+node "ConfirmPath": "CALCULAR, mantén botón izquierdo del ratón" (Enter), "EJECUTAR, pulsa W" (Enter) -> Markus
+climbs across. NEEDED: a route chooser (Tab between the node's routes, each announced; which one is aimed), D/A
+explained in the view announcement, failure thoughts read, and silence the timeline's timer HUD ("00:489").
+**Also seen**: after a CONTINUAR load at the parking, the station-hall descriptions (SEQ 0501M_sShowL2Tuto... / VID)
+were spoken at load and again later: description anchors firing out of place.
 
 **Open (session 11)**
 1. Continue 05M from Qr Code 05 (walkthrough above). Preconstruction (route preview: L2/R2 on pad) is new UI.

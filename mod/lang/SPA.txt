@@ -127,4 +127,5 @@ select_view=Vista de búsqueda: {1} objetivos. Intro apunta al siguiente; Retroc
 select_view_1=Vista de búsqueda: 1 objetivo. Intro apunta a él; Retroceso sale.
 select_view_hidden=Vista de búsqueda: queda un símbolo oculto, ninguno a la vista. Intro mira alrededor; Retroceso sale.
 select_sweep=Mirando por la pared.
+select_sweep_none=Nada a la vista desde aquí: quizá se vea desde otro sitio. Retroceso sale.
 select_search=Buscándolo.

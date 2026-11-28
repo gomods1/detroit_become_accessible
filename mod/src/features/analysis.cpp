@@ -604,7 +604,8 @@ bool HiddenSweep(int job) {
         Sleep(1500);  // let the thought be read with the view still up
         if (g_job == job) RequestLeave();
     } else if (g_job == job) {
-        speech::Say(text::Mod("analysis_unreachable"));
+        // 05M Qr Code 05: the last symbol shows only from the roof.
+        speech::Say(text::Mod("select_sweep_none"));
     }
     return true;
 }

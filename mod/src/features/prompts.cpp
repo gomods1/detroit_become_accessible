@@ -1476,8 +1476,11 @@ void PerformCurrent() {
                 g_focusAt = 0;  // the game offers nothing there now: fall back to what is drawn
             }
         }
-        // Else the most recent visible prompt, but real actions before look-at hints ("Hokami": hold Q to look).
-        auto rank = [](const Prompt& p) { return IsLookHint(p) ? 0 : 1; };
+        // Else the most recent visible prompt, but real actions before Markus' clue hint (05M: "SIGUIENTE GRAFITI" is
+        // redrawn all the time; Enter held Shift instead of SUBIR) and before look-at hints ("Hokami": hold Q to look).
+        auto rank = [](const Prompt& p) {
+            return IsLookHint(p) ? 0 : p.key.rfind("$GUI_ACTION_CLUE", 0) == 0 ? 1 : 2;
+        };
         for (auto& [m, p] : g_prompts)
             if (!(sel != g_prompts.end() && sel->second.visible) && p.visible &&
                 (!best || rank(p) > rank(*best) || (rank(p) == rank(*best) && p.shownAt > best->shownAt))) {
