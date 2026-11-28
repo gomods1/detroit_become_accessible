@@ -400,8 +400,13 @@ void WaitAndPerform(const std::string& name, DWORD waitMs) {
             prompts::PerformCurrent();
             return;
         }
-    LOG("selection: no prompt on '%s'", name.c_str());
-    speech::Say(text::Mod("analysis_unreachable"));
+    // No interaction prompt: the 05M symbol search says "PULSA EL BOTÓN IZQUIERDO DEL RATÓN PARA ANALIZAR EL SÍMBOLO"
+    // as HUD text once the reticle is on the symbol (2026-11-28): the left click analyses it.
+    LOG("selection: no prompt on '%s'; left click", name.c_str());
+    g_selDone[name] = GetTickCount();
+    Mouse(0, 0, MOUSEEVENTF_LEFTDOWN);
+    Sleep(80);
+    Mouse(0, 0, MOUSEEVENTF_LEFTUP);
 }
 
 // True when a selection view handled Enter.
@@ -444,6 +449,29 @@ bool AimSelection(int job) {
         }
         if (!t.onScreen) {
             LOG("selection: '%s' never came on screen", want.c_str());
+            speech::Say(text::Mod("analysis_unreachable"));
+            return true;
+        }
+    }
+    // 1b. A target beyond a screen edge is clamped to it (05M subway graffiti, 2026-11-28: y = -1.000 while the mouse
+    // moved down; the error does not respond, so no gain can be measured). Step the camera along each pinned axis,
+    // one way and then the other, until the value leaves the edge.
+    auto pinned = [](float v) { return std::fabs(v) >= 0.995f; };
+    for (int axis = 0; axis < 2 && g_job == job; ++axis) {
+        auto val = [&] { return axis == 0 ? t.x : t.y; };
+        if (!pinned(val())) continue;
+        bool freed = false;
+        for (int dir : {1, -1}) {
+            for (int k = 0; k < (dir == 1 ? 8 : 16) && !freed && g_job == job; ++k) {
+                Mouse(axis == 0 ? dir * 120 : 0, axis == 1 ? dir * 120 : 0);
+                Sleep(90);
+                if (!SelFind(s, want, t)) return true;
+                freed = !pinned(val());
+            }
+            if (freed) break;
+        }
+        LOG("selection: axis %d %s the edge (now %.3f,%.3f)", axis, freed ? "left" : "stuck at", t.x, t.y);
+        if (!freed) {
             speech::Say(text::Mod("analysis_unreachable"));
             return true;
         }
@@ -626,7 +654,7 @@ void SweepMarkers(int job) {
 void Init() { as3::On("DBHA_trace", OnTrace); }
 
 bool SelectionView() {
-    if (!Active()) return false;
+    // Not gated on the reticle movie's updates: they start a few frames after the engine's scan (2026-11-28).
     selection::Snapshot s;
     return selection::Get(s) && !s.targets.empty();
 }

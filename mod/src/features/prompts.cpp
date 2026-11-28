@@ -1495,10 +1495,14 @@ void PerformCurrent() {
     };
     DWORD started = GetTickCount();
     const bool rmbHold = g.kind == gesture::kKey && g.key == "RMB" && g.behavior == gesture::kHold;
-    g.finished = [movie, started, rmbHold] {
+    auto doneAt = std::make_shared<DWORD>(0);
+    g.finished = [movie, started, rmbHold, doneAt] {
         // A hold of the right button that opened a screen-selection view (05M EXAMINAR on the graffiti: the symbol
         // search lasts only while it is held) is kept while the view is up; the analysis assist works inside it.
         if (rmbHold && analysis::SelectionView()) return false;
+        // Its prompt ends the moment the view opens, a frame before the view's scan runs (2026-11-28: released after
+        // 0.2 s, the view closed): after the prompt ends, wait 1.5 s for a view before letting go.
+        if (rmbHold && *doneAt && GetTickCount() - *doneAt < 1500) return false;
         std::lock_guard lk(g_mu);
         bool done = [&] {
         auto it = g_prompts.find(movie);
@@ -1519,8 +1523,16 @@ void PerformCurrent() {
         // Look-at hints never "win": the progress fills at once, then the timer runs to 1 while Q stays held and the
         // thought shows (03K pliers, 03C nameplate: ~2 s). Stop at the timer's end or after 4 s (Q blocks walking).
         if (IsLookHint(it->second)) return it->second.timer >= 0.95 || GetTickCount() - started > 4000;
+        // Markus' clue hints (05M "COMPROBAR SÍMBOLO" / "SIGUIENTE GRAFITI, mantén Mayúsculas": the symbol or the next
+        // graffiti shows while Shift is held) never end by themselves: Shift stayed held 30 s and blocked walking
+        // (B ignored, 2026-11-28). Hold long enough to see it, then let go.
+        if (it->second.key.rfind("$GUI_ACTION_CLUE", 0) == 0) return GetTickCount() - started > 3000;
         return false;
         }();
+        if (done && rmbHold && !*doneAt) {
+            *doneAt = GetTickCount();
+            return false;
+        }
         if (done) g_holdingAt.erase(movie);
         return done;
     };
