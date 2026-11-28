@@ -12,6 +12,10 @@ void Init();
 // onFloor: the target stands on the floor (a person): approach points keep its height instead of looking for the
 // floor below it (which, for someone upstairs, is the storey below).
 void WalkTo(const world::Vec3& target, const std::string& name, float arrive = 2.5f, bool onFloor = false);  // any thread
+// Right after WalkTo: on arrival turn the camera to `look` instead of the walk's target (a spot in front of a
+// graffiti: look at the graffiti, whose prompt shows only while it is on screen).
+void LookOnArrival(const world::Vec3& look);
+unsigned long StartedAt();  // GetTickCount when the current walk started (0: none yet)
 void Cancel(bool quiet = false);  // any thread; quiet: no "walk cancelled" (the mod's own stop)
 // Restarts the walk cancelled within the last `withinMs` (a choice stopped it but turned out optional). Any thread.
 bool ResumeRecent(unsigned long withinMs);

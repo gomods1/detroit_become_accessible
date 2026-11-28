@@ -62,12 +62,15 @@ std::string g_name;
 // main-thread state
 uintptr_t g_req = 0, g_loco = 0;
 DWORD g_started = 0;
+DWORD g_begun = 0;  // the walk's first start (g_started restarts with each approach point)
 std::atomic<bool> g_active{false};
 world::Vec3 g_last;
 world::Vec3 g_startPos;  // where the current walk began
 DWORD g_lastMove = 0;
 float g_speed = 1.0f;
 world::Vec3 g_walkTarget;  // main thread copy
+world::Vec3 g_lookNext, g_look;  // LookOnArrival (g_mu / main thread copy)
+bool g_hasLookNext = false, g_hasLook = false;
 float g_arriveNext = 2.5f, g_arrive = 2.5f;
 float g_bestDist = 1e9f;   // closest distance to the target so far
 DWORD g_bestAt = 0;
@@ -226,6 +229,8 @@ void Frame(void*) {
             g_walkName = g_name;
             g_arrive = g_arriveNext;
             g_onFloor = g_onFloorNext;
+            g_look = g_lookNext;
+            g_hasLook = g_hasLookNext;
         }
         g_pendingStart = g_pendingCancel = false;
     }
@@ -244,6 +249,7 @@ void Frame(void*) {
         g_req = req;
         g_loco = loco;
         g_started = g_lastMove = g_bestAt = GetTickCount();
+        g_begun = g_started;
         g_bestDist = 1e9f;
         g_alt = 0;
         g_active = true;
@@ -292,7 +298,7 @@ void Frame(void*) {
     // spot beside the furniture may not be reachable exactly, and it then paces back and forth (Carl's bed).
     else if (tdist <= (g_alt && g_altMoved ? std::max(g_arrive, 3.0f) : g_arrive) && now - g_started > 300) {
         Stop("within 2.5 m", "walk_arrived");
-        facing::Face(g_walkTarget);  // the target's prompt is drawn only while it is on screen
+        facing::Face(g_hasLook ? g_look : g_walkTarget);  // the target's prompt is drawn only while it is on screen
     }
     else if (pre) Stop("preempted", nullptr);
     else if (err && g_alt + 1 < kAlts && now - g_started > (g_alt ? 350u : 1500u)) {
@@ -328,7 +334,7 @@ void Frame(void*) {
         float d = tdist;
         if (d <= std::max(2.0f, g_arrive + 0.3f)) {
             Stop("arrived", "walk_arrived");
-            facing::Face(g_walkTarget);
+            facing::Face(g_hasLook ? g_look : g_walkTarget);
         } else {
             Stop("ended short", nullptr);
             if (!RetryStorey(g_walkTarget.y - p.pos.y)) speech::SayEvent(ShortText(hdist, g_walkTarget.y - p.pos.y));
@@ -339,6 +345,13 @@ void Frame(void*) {
         if (FollowTrail(p.pos)) return;
         speech::Say(text::Mod("walk_steer"));
         facing::SteerTo(g_walkTarget);
+    }
+    // Right below / above a target on another storey and no closer for 4 s: there (05M, 2026-11-28: graffiti high on
+    // a wall; Markus paced under it for 100 s, moving all the time, so the standing-still rule never ended the walk).
+    else if (std::fabs(g_walkTarget.y - p.pos.y) > 2.2f && hdist <= std::max(g_arrive, 2.5f) && now - g_bestAt > 4000) {
+        Stop("under / over the target", nullptr);
+        speech::SayEvent(ShortText(hdist, g_walkTarget.y - p.pos.y));
+        if (!prompts::AnyVisible()) facing::Face(g_hasLook ? g_look : g_walkTarget);
     }
     // Paths detour: 10 s without getting closer ends the walk, except toward another storey (the way to the stairs
     // leads away from a target right above), where only standing still counts.
@@ -357,7 +370,7 @@ void Frame(void*) {
         }
         if (RetryStorey(g_walkTarget.y - p.pos.y)) return;
         speech::SayEvent(ShortText(hdist, g_walkTarget.y - p.pos.y));
-        if (!prompts::AnyVisible()) facing::Face(g_walkTarget);  // turning would clear it
+        if (!prompts::AnyVisible()) facing::Face(g_hasLook ? g_look : g_walkTarget);  // turning would clear it
     }
 }
 
@@ -368,6 +381,7 @@ void Init() { uiframe::On(Frame); }
 void WalkTo(const world::Vec3& target, const std::string& name, float arrive, bool onFloor) {
     std::lock_guard lk(g_mu);
     g_onFloorNext = onFloor;
+    g_hasLookNext = false;
     if (!g_retrying) g_storeyRetries = 0;  // a new destination
     g_retryAt = 0;
     g_arriveNext = arrive;
@@ -425,5 +439,13 @@ bool ResumeRecent(unsigned long withinMs) {
 bool Active() { return g_active; }
 void SetPathErrorHandler(PathErrorHandler h) { g_onPathError = h; }
 bool PathFailedSince(unsigned long tick) { DWORD f = g_pathFailedAt; return f && f - tick < 0x80000000u; }
+
+unsigned long StartedAt() { return g_active ? g_begun : 0; }
+
+void LookOnArrival(const world::Vec3& look) {
+    std::lock_guard lk(g_mu);
+    g_lookNext = look;
+    g_hasLookNext = true;
+}
 
 }  // namespace dbha::autowalk

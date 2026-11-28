@@ -40,6 +40,9 @@ std::string PadButtonKeyName(const gfx::Value& self, int button);
 // performs the prompt of the engine action at that place, and if none is drawn yet (off screen, another spot's
 // prompt shown) walks closer to it.
 void SetFocus(const std::string& key, const world::Vec3& pos, const std::string& name, bool place = true);
+// Where to stand for the focused place's prompt, when that is not at the place itself (a graffiti high on a wall: its
+// script zone on the street in front). Set after SetFocus, which clears it.
+void SetApproach(const world::Vec3& pos);
 unsigned long FocusTick();  // when the current Enter destination was set (0: none)
 // Mod thread, every tick: drives the search around a focused place whose prompt is not drawn.
 void Tick();

@@ -737,6 +737,9 @@ void Tick() {
     }
     if (g_selSaid) return;
     g_selSaid = true;
+    // A view that opens starts afresh: analysed symbols leave its list, and the next graffiti's symbols reuse the
+    // same locator names (05M: "slA3DLocalPart01/02" on Qr Code 02 and 03; remembered, they read "no clues left").
+    g_selDone.clear();
     size_t n = 0;
     for (auto& t : s.targets) n += SelDone(t.name) ? 0 : 1;
     speech::SayEvent(text::Plural("select_view", n));

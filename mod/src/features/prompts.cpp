@@ -86,6 +86,9 @@ std::map<std::string, std::string> g_labels;
 bool g_labelsLoaded = false;
 std::string g_focusKey, g_focusName;
 world::Vec3 g_focusPos;
+world::Vec3 g_focusApproach;  // where to stand for its prompt (SetApproach)
+DWORD g_focusWalkStopped = 0;  // g_focusAt of the focus whose walk was stopped at its prompt
+bool g_hasApproach = false;
 bool g_focusIsPlace = true;  // the focus is a point of interest (else an object or a person)
 DWORD g_focusAt = 0;
 
@@ -922,6 +925,16 @@ const Prompt* FocusPromptLocked(void*& movie) {
         for (auto& a : acts) {
             if (a.label != want) continue;
             float raw = std::hypot(a.pos.x - g_focusPos.x, a.pos.z - g_focusPos.z);
+            float dyRef = std::fabs(a.pos.y - g_focusPos.y);
+            // The place's prompt may be anchored at its approach spot (05M: graffiti EXAMINE sits at the zone on the
+            // street, 4.5 m below and in front of the locator on the wall).
+            if (g_hasApproach) {
+                float ra = std::hypot(a.pos.x - g_focusApproach.x, a.pos.z - g_focusApproach.z);
+                if (ra <= 2.5f && std::fabs(a.pos.y - g_focusApproach.y) < 2.5f) {
+                    raw = std::min(raw, ra * 0.2f);
+                    dyRef = 0;
+                }
+            }
             // Without the action's key, a neighbour's prompt must not stand in for it: accept only a prompt naming
             // the focused thing, or one whose action sits on it.
             // A place (point of interest) has its own prompt: one naming another place is a neighbour's. An object or a
@@ -931,7 +944,7 @@ const Prompt* FocusPromptLocked(void*& movie) {
                 (g_focusIsPlace ? (raw > 0.6f || other) : raw > 1.2f))
                 continue;
             float d = raw - (named ? 1.0f : 0.0f);
-            if (d < bestD && std::fabs(a.pos.y - g_focusPos.y) < 1.5f) {
+            if (d < bestD && dyRef < 1.5f) {
                 bestD = d;
                 best = &p;
                 movie = m;
@@ -954,15 +967,24 @@ void SearchStepLocked() {  // walk to the next search point; g_mu held
     world::Vec3 t = g_focusPos;
     world::Vec3 pt = t;
     float arrive = 0.8f;
-    if (g_search.attempt > 0) {
-        // Sides relative to the first approach: the near side, left, right, far side, 1.1 m from the target.
+    // A target high above the player (05M graffiti up on a wall, 2026-11-28): its prompt shows only while the camera
+    // can look up at it, which it cannot from right below (pitch at its limit). Search from the player's floor, back
+    // from the wall by about its height.
+    world::Pose me;
+    float above = world::PlayerPose(me) ? t.y - me.pos.y : 0.0f;
+    const bool high = above > 2.2f;
+    const float radius = high ? std::clamp(above * 1.2f, 2.5f, 5.0f) : 1.1f;
+    if (g_search.attempt <= 0 && g_hasApproach) {
+        pt = g_focusApproach;  // the place's own spot to stand on (its script zone)
+    } else if (g_search.attempt > 0 || high) {
+        // Sides relative to the first approach: the near side, left, right, far side, `radius` from the target.
         static const float kAngle[] = {0, 0, 90, -90, 180};
         float dx = g_search.from.x - t.x, dz = g_search.from.z - t.z, len = std::hypot(dx, dz);
         if (len < 0.01f) dx = 1, dz = 0, len = 1;
-        float r = kAngle[g_search.attempt] * 0.0174533f, c = std::cos(r), sn = std::sin(r);
+        float r = kAngle[std::max(0, g_search.attempt)] * 0.0174533f, c = std::cos(r), sn = std::sin(r);
         float ux = (dx * c - dz * sn) / len, uz = (dx * sn + dz * c) / len;
-        pt = {t.x + ux * 1.1f, t.y, t.z + uz * 1.1f};
-        arrive = 0.35f;
+        pt = {t.x + ux * radius, high ? me.pos.y : t.y, t.z + uz * radius};
+        arrive = high ? 0.8f : 0.35f;
     }
     void* exitMovie = nullptr;
     if (ExitVisibleLocked(exitMovie)) {  // a close-up / reading view: walking is impossible until it is left
@@ -1155,6 +1177,24 @@ void Tick() {
         }
         StartSearchLocked();
         return;
+    }
+    // A walk to the focused place (B) passes where its prompt is drawn: stop there, the player performs it with Enter
+    // (05M Qr Code 03, 2026-11-28: EXAMINAR showed 4 m out; Markus walked on under the wall and lost it).
+    if (!g_search.active && g_focusAt && g_focusWalkStopped != g_focusAt) {
+        DWORD st = autowalk::StartedAt();
+        if (st && st - g_focusAt < 2000 && now - st > 600) {
+            void* m = nullptr;
+            const Prompt* fp = FocusPromptLocked(m);
+            world::Interaction act;
+            if (fp && fp->visible && !fp->spoken.empty() && (!ActionFor(fp->key, act) || act.interactive)) {
+                LOG("walk: '%s' drawn on the way to '%s'; stopping here", fp->spoken.c_str(), g_focusName.c_str());
+                g_focusWalkStopped = g_focusAt;
+                autowalk::Cancel(true);
+                lk.unlock();
+                speech::Say(text::Mod("walk_arrived"));
+                return;
+            }
+        }
     }
     if (!g_search.active) return;
     if (g_search.phase == 0) {  // walking
@@ -1506,7 +1546,18 @@ void PerformCurrent() {
         // Its prompt ends the moment the view opens, a frame before the view's scan runs (2026-11-28: released after
         // 0.2 s, the view closed): after the prompt ends, wait 1.5 s for a view before letting go.
         if (rmbHold && *doneAt && GetTickCount() - *doneAt < 1500) return false;
+        // Without a view the long hold (gesture maxHoldMs) is not wanted: the usual 30 s.
+        if (rmbHold && GetTickCount() - started > 30000) return true;
         std::lock_guard lk(g_mu);
+        // A right-button hold the game did not take (05M Qr Code 02, 2026-11-28: pressed as a walk was being stopped;
+        // the prompt stayed up with no progress and no view): let go after 3 s; Enter presses it again.
+        if (rmbHold && GetTickCount() - started > 3000) {
+            auto it = g_prompts.find(movie);
+            if (it != g_prompts.end() && it->second.visible && !it->second.ended && it->second.progress <= 0.001) {
+                LOG("hold: right button not taken (no progress, no view); releasing");
+                return true;
+            }
+        }
         bool done = [&] {
         auto it = g_prompts.find(movie);
         if (it == g_prompts.end() || it->second.ended) return true;
@@ -1579,9 +1630,16 @@ void SetFocus(const std::string& key, const world::Vec3& pos, const std::string&
     g_focusKey = key.size() > 1 && key[0] == '$' ? key.substr(1) : key;
     g_focusPos = pos;
     g_focusAt = GetTickCount();
+    g_hasApproach = false;
     g_selected = nullptr;  // a new destination replaces an earlier F4 choice
     g_search = {};
     g_resume = {};
+}
+
+void SetApproach(const world::Vec3& pos) {
+    std::lock_guard lk(g_mu);
+    g_focusApproach = pos;
+    g_hasApproach = true;
 }
 
 unsigned long FocusTick() {

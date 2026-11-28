@@ -130,7 +130,13 @@ void Tick() {
         else scanner::Select(shift ? -1 : 1);
     }
     if (!shift && input::Pressed('B')) {
-        if (autowalk::Active()) autowalk::Cancel();
+        // B stops a search's walks too (05M Qr Code 03, 2026-11-28: the search started its next walk right after).
+        if (autowalk::Active() || prompts::Searching()) {
+            if (!autowalk::Active()) speech::Say(text::Mod("walk_cancelled"));  // between two of the search's walks
+            autowalk::Cancel();
+            prompts::CancelSearch();
+            facing::CancelSteer();  // a search may be steering in a straight line
+        }
         else if (facing::Steering()) facing::CancelSteer();
         else scanner::WalkToSelected();
     }

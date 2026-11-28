@@ -71,7 +71,17 @@ struct Item {
     std::string action;  // engine action label at this place ("GUI_ACTION_CLEAN"), if one is offered now
     int floor = 0;       // +1 above the player (another storey), -1 below
     bool zone = false;   // a script trigger zone (listed after the interaction points)
+    bool hasApproach = false;  // a spot to stand on for its prompt (the script zone named after it)
+    world::Vec3 approach{};
 };
+
+// Letters and digits, lower case: "slQrCode03" -> "slqrcode03", "zQRCode03Rainbow - SHARED" -> "zqrcode03rainbowshared".
+std::string Alnum(const std::string& s) {
+    std::string o;
+    for (char c : s)
+        if (isalnum((unsigned char)c)) o += char(tolower((unsigned char)c));
+    return o;
+}
 
 // Storeys are about 2.6 m apart; interaction points sit up to ~1.3 m above the floor.
 int FloorOf(float dy) { return dy > 2.2f ? 1 : dy < -2.2f ? -1 : 0; }
@@ -168,6 +178,7 @@ void FocusSelected() {
     g_chosenUsed = g_chosenAt;
     LOG("scanner: Enter on chosen '%s'", it.name.c_str());
     prompts::SetFocus(it.action, it.pos, it.name, it.cat == 0);
+    if (it.hasApproach) prompts::SetApproach(it.approach);
 }
 
 void WalkToSelected() {
@@ -186,6 +197,7 @@ void WalkToSelected() {
     LOG("scanner: walk to '%s' (%.2f, %.2f, %.2f) action %s", it.name.c_str(), it.pos.x, it.pos.y, it.pos.z,
         it.action.c_str());
     prompts::SetFocus(it.action, it.pos, it.name, it.cat == 0);  // Enter then performs (or searches for) its action
+    if (it.hasApproach) prompts::SetApproach(it.approach);
     // People: stop next to them (scenes start when the player reaches the character, e.g. Todd at his door);
     // places and objects: 2.5 m, where their prompt is drawn.
     float arrive = it.cat == 1 ? 1.3f : 2.5f;
@@ -199,6 +211,8 @@ void WalkToSelected() {
         }).detach();
         return;
     }
+    // (The walk goes to the place itself even when it has an approach spot: Qr Code 02's prompt shows near the
+    // graffiti, not at its zone. The walk stops where the place's prompt is drawn: prompts::Tick.)
     autowalk::WalkTo(it.pos, it.name, arrive, it.cat == 1);
 }
 
@@ -310,11 +324,14 @@ bool SuggestFor(std::vector<std::string> keys) {
     std::string chapter = scenes::Chapter();
     std::erase_if(keys, [&](const std::string& k) { return !KeyInChapter(k, chapter); });
     if (keys.empty()) return false;
-    g_wanted.clear();
+    // A thought without a hint (tutorial lines, "PISTA ACTUALIZADA") keeps the hinted objective's places listed far
+    // away (05M, 2026-11-28: after Qr Code 02 the next graffiti, 48 m off, dropped out of the list).
+    std::vector<std::string> wanted;
     for (auto& k : keys) {
         auto h = Hints().find(k);
-        if (h != Hints().end()) g_wanted.push_back(h->second);
+        if (h != Hints().end()) wanted.push_back(h->second);
     }
+    if (!wanted.empty()) g_wanted = wanted;
     world::Pose me;
     if (!Scan(me)) return false;
     for (auto& k : keys) {
@@ -336,7 +353,7 @@ bool SuggestFor(std::vector<std::string> keys) {
         speech::Say(text::Format("objective_target", Describe(me, chosen)));
         return false;
     }
-    if (!g_wanted.empty()) {
+    if (!wanted.empty()) {
         LOG("scanner: objective %s: hint '%s' matches nothing yet", keys[0].c_str(), g_wanted[0].c_str());
         return true;
     }
@@ -479,6 +496,7 @@ bool Scan(world::Pose& me) {
         }
         return label;
     };
+    const auto zones = world::Zones();
     for (auto& it : acts) {
         if (it.name.size() < 3 || it.name.compare(0, 2, "sl") != 0) continue;
         std::string n = it.name.substr(2);
@@ -492,6 +510,23 @@ bool Scan(world::Pose& me) {
         item.floor = FloorOf(dy);
         item.action = actionAt(it.pos);
         if (!item.action.empty()) item.name = prompts::LabelFor(item.action) + ": " + item.name;
+        // The script zone named after the locator is where its prompt is offered (05M, 2026-11-28: "slQrCode03" is
+        // high on a wall; "zQRCode03Rainbow"'s shapes are on the street in front; walking under the locator never
+        // showed EXAMINAR). Its shape nearest the locator, within 8 m.
+        {
+            std::string key = Alnum(it.name.substr(2));
+            if (key.size() >= 4)
+                for (auto& z : zones) {
+                    std::string zn = Alnum(z.name);
+                    if (zn.size() < 2 || zn[0] != 'z' || zn.compare(1, key.size(), key) != 0) continue;
+                    for (auto& sp : z.shapes) {
+                        float sd = std::hypot(sp.x - it.pos.x, sp.z - it.pos.z);
+                        float cur = item.hasApproach ? std::hypot(item.approach.x - it.pos.x, item.approach.z - it.pos.z)
+                                                     : 8.0f;
+                        if (sd < cur) item.approach = sp, item.hasApproach = true;
+                    }
+                }
+        }
         items.push_back(item);
     }
     // Trigger zones of the level's scripts ("zStudioPlaceCarl": the studio scene starts when Carl's wheelchair is pushed
@@ -506,7 +541,7 @@ bool Scan(world::Pose& me) {
                                        // "zUTurnBusStop", "zRestartAliceFollowAtExit", "zIncommingGarbageTruck"
                                        "activate", "launcher", "uturn", "restart", "incomming", "incoming",
                                        "callback"};
-        for (auto& z : world::Zones()) {
+        for (auto& z : zones) {
             if (z.name.size() < 3 || z.name[0] != 'z') continue;
             std::string lower = z.name;
             for (auto& ch : lower) ch = char(std::tolower(static_cast<unsigned char>(ch)));
