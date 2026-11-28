@@ -1,0 +1,115 @@
+# Opisy scen, polski. Zob. ENG.txt.
+
+# Menu główne
+X5002X_MAINMENU_*=Menu główne. Chloe, android o jasnych włosach ze świecącym pierścieniem na skroni, patrzy na ciebie w zbliżeniu i mówi do ciebie.
+
+# Rozdziały
+@01C=Zakładniczka. Connor, android negocjator policji, przybywa do luksusowego apartamentu wysoko nad Detroit. Android o imieniu Daniel postrzelił policjanta i przetrzymuje małą dziewczynkę, Emmę, na skraju tarasu. Czeka oddział SWAT kapitana Allena.
+@01MA=Odcienie koloru. Markus, android, idzie ruchliwą ulicą Detroit, załatwiając sprawunek dla swojego właściciela, malarza Carla Manfreda.
+@01KA=Wstęp. Kara, android domowy, przybywa do zaniedbanego domu swojego właściciela, Todda Williamsa, który mieszka z córką Alice.
+@01KB=Nowy dom. Kara zajmuje się domem Todda. Todd wrócił do swoich gier wideo; Alice trzyma się z dala, na górze.
+
+# 01KB Nowy dom (zaobserwowano w shots/capture/01KB, 2026-11-27)
+X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Pokój Alice. Alice wczołguje się do namiotu z prześcieradeł w kącie, oświetlonego sznurami kolorowych lampek.
+X0101K_ALICE_BOOK_PC_X01KKARA_TITLE=Kara trzyma książkę: ilustrowaną "Alicję w Krainie Czarów", z Alicją w niebieskiej sukience wśród olbrzymich kart do gry i krzaków róż.
+@02K=Burzowa noc. Noc zapada nad zaniedbanym domem Todda, gdzie Kara usługuje Toddowi i jego córce Alice.
+
+# 02K Burzowa noc (zaobserwowano w shots/capture/02K, 2026-11-27)
+X0201K_DINNER_ANDROIDS_*=Kolacja: dwa talerze spaghetti na stole. Todd poci się i jest pobudzony; Alice siedzi obok niego.
+X0201K_DINNER_GOWILD_*=Todd traci panowanie nad sobą. Stoi nad Alice, krzyczy i próbuje ją złapać; ona mu się wyrywa.
+X0201K_TODD_FIGHT_*=Todd rzuca się na Karę. Jego pięść spada na nią; z nosa i ust cieknie jej niebieska krew, a on chwyta ją za gardło.
+X0201K_TIMEOUT_ALICEDEAD_*=Za późno. W pokoju Alice Todd stoi nad Alice, która leży bez ruchu, i kładzie dłoń na jej twarzy.
+X0201K_RUNAWAY_MAINDOOR_PC_X02KDAD_TODD=Drzwi wejściowe. Kara mocuje się z łańcuchem zamka, a Alice tuli się do niej.
+X0201K_RUNAWAY_SUCCESS_*=Autobus. Alice wsiada i idzie przejściem między siedzeniami, z dłonią Kary na ramieniu. Todd, który został w deszczu, krzyczy za nimi.
+[02K]
+THOUGHTS_0201K_RUN=Korytarz na piętrze. Kara, z posiniaczoną twarzą umazaną na niebiesko, prowadzi Alice za rękę w stronę schodów.
+X0201K_INTRO_DINNER_*=Todd leży rozwalony na kanapie w mrocznym salonie, z odchyloną głową i otwartymi ustami; na stoliku walają się czerwone kryształki i puszka aerozolu. Kara stoi obok niego. Alice patrzy.
+THOUGHTS_0201K_DONTMOVE=Przedpokój u stóp schodów, ciemny i poplamiony. Kara stoi nieruchomo, z rękami splecionymi za plecami, tak jak jej kazano. Jeśli ruszy w stronę schodów, wyrasta przed nią czerwona ściana: świecące pasy ostrzegawcze i rozkaz, powtarzany i zakłócony. To jej oprogramowanie.
+THOUGHTS_0201K_GOTOALICE=Czerwona ściana pęka i rozpryskuje się burzą czerwonych odłamków. Kara stoi w przedpokoju, wolna od rozkazu.
+THOUGHTS_0201K_REASONTODD=Obraz w oczach Kary staje się szary i przezroczysty: salon widać jako skan obrysowany światłem, z pomiarami unoszącymi się w powietrzu.
+X0201K_TIMEOUT_ALICEDEAD_*|THOUGHTS_0201K_OVERFENCE=Kara leży zniszczona na mokrym trawniku przed domem, w deszczu. W środku drzwi pokoju Alice są uchylone; widać puste łóżko i małą różową lampkę. Twarz Todda w cieniu. Łza spływa po twarzy Kary, jej usta są umazane na niebiesko.
+THOUGHTS_0201K_TAKEBUS=Na zewnątrz, w deszczu. Kara i Alice biegną ulicą obok podświetlonego billboardu. Na przystanku stoi autobus z napisem 53 Downtown, z zapalonymi światłami.
+[]
+# 02M Upadek (zaobserwowano w shots/capture/02M, 2026-11-28)
+@02M=Upadek. Noc. Markus przywozi swojego właściciela, malarza Carla Manfreda, z przyjęcia do domu.
+X0201M_INTRO_ARRIVAL_VO_X02MHOUSEALARMVOICE_WELCOMEKCH=Hol w domu Carla: ciemna boazeria, kinkiety, dywan ze skóry zebry i duże malowane płótno przy schodach. Markus wwozi Carla na wózku; stary malarz ma na sobie ciemny płaszcz i kolorowy szalik w paski.
+X0201M_WORKSHOP_LEO_PC_X02MCARL_STOP=Pracownia: ceglane ściany, półki zastawione farbami i zwiniętymi płótnami. Młody mężczyzna w ciemnej skórzanej kurtce grzebie w obrazach na stole roboczym: Leo.
+X0201M_WORKSHOP_LEO_PC_X02MMARKUSINT_HEARTATTACK=Carl łapie się za pierś i osuwa się na wózku. Markus pochyla się nad nim; światło na jego skroni jest czerwone, po twarzy płyną mu łzy.
+X0201M_WORKSHOP_LEO_PC_X02MLEO_SHOT=Dwóch policjantów stoi między regałami z książkami Carla i mierzy z pistoletów do Markusa. Leo odwraca się do nich.
+[02M]
+THOUGHTS_0201M_BREAKPART01=Leo powalił Markusa na podłogę. Obraz w oczach Markusa szarzeje, a między nim a Leo stoi czerwona ściana z pasów ostrzegawczych, po której przebiega migoczący rozkaz, by się nie bronić. Każdy krok naprzód to napór na tę ścianę.
+[]
+# 03K Zbiegowie (zaobserwowano w shots/capture/03K, 2026-11-28)
+@03K=Zbiegowie. Noc i deszcz nad Detroit. Kara i Alice dojechały autobusem do końca linii.
+X0301K_BUS_INTRO_PC_X03KCONTROLLER_INTROCONT=W nocnym autobusie. Alice śpi oparta o ramię Kary. Kierowca w ciemnej kurtce i czapce idzie do nich przejściem.
+X0302K_LAVOMATIC_INTRO_FA_X03KKARA_INTRO=Pralnia samoobsługowa: rzędy pralek i niebieskie plastikowe siedzenia. Młody mężczyzna w kurtce z kapturem siedzi i czyta coś na tablecie, z koszem na pranie u stóp.
+X0301K_BUS_INTRO_PC_X03KKARA_WAKEUP=Zbliżenie na twarz Kary, z pierścieniem na skroni świecącym na niebiesko, gdy pochyla się nad Alice, która śpi wtulona w nią.
+X0301K_BUS_SHELTER_PC_X03KKARA_BUSSHELTER02=Pusta ulica nocą między ciemnymi blokami, z ziemi unosi się para. Kara stoi tam w szarym uniformie androida; niebieski trójkąt na jej piersi świeci.
+X0302K_LAVOMATIC_CLOTH_PC_X03KALICE_NOTOURS=Kara otwiera pralkę i wyjmuje cudze ubrania. Młody mężczyzna w czerwonej czapce nie podnosi głowy; Alice patrzy na Karę przestraszona.
+[03K]
+THOUGHTS_0301K_FINDSHELTER=Mokry róg ulicy nocą, pod estakadą na filarach: neon kawiarni z ekologiczną kawą, pralnia, zamknięte witryny sklepów. Kara stoi w uniformie androida, a obok niej Alice.
+THOUGHTS_0301K_DISCREET=Mężczyzna jest pochłonięty tabletem. Jego ubrania leżą na siedzeniu obok, w zasięgu ręki Kary.
+THOUGHTS_0301K_LAVOBRING=Zaplecze pralni: turkusowe plastikowe siedzenia pod bladozieloną ścianą i metalowy stół. Alice siedzi tam i czeka.
+THOUGHTS_0301K_LAVOSUCCESS=Kara się przebrała: ciemna kurtka z kapturem i ciemna czapka zasłaniają teraz jej uniform androida.
+[]
+# 03C Czekając na Hanka (zaobserwowano w shots/capture/03C, 2026-11-28)
+@03C=Czekając na Hanka. Komenda główna policji Detroit: otwarte biuro pełne biurek, ekranów i szklanych ścian, z godłem wydziału wpuszczonym w posadzkę. Connor w szarej kurtce androida czeka na porucznika Hanka Andersona.
+X0302C_HANK_CONNORBACK_PC_X03CCONNOR_CONNORALIVE=Hank stoi przed Connorem: znoszona brązowa skórzana kurtka na krzykliwej wzorzystej koszuli, siwe włosy i broda w nieładzie.
+X0302C_HANK_PARTNER_PC_X03CHANK_DESK=Wolne biurko stoi naprzeciwko biurka Hanka: krzesło, lampa i terminal. Odtąd to biurko Connora.
+X0302C_HANK_PARTNER2_PC_X03CHANK_FILE=Hank, zgarbiony nad ekranem za pudełkiem pączków O'Mansley, nie podnosi wzroku.
+[03C]
+THOUGHTS_031C_BRIEFING=Przez szklaną ścianę gabinetu kapitana Fowlera: Fowler siedzi za biurkiem przed ekranem ściennym z mapami i zdjęciami; Hank pochyla się nad biurkiem i pokazuje coś palcem.
+THOUGHTS_0301C_JOINHANK=Hank siedzi rozwalony przy zagraconym biurku, z założonymi rękami, odwrócony od Connora.
+[]
+# 04K Wielka ucieczka (zaobserwowano w shots/capture/04K, 2026-11-28)
+@04K=Wielka ucieczka. Pokój 28 w motelu: ściany wyłożone boazerią, mały telewizor, lampa z czerwoną podstawą. Kara w szarej wzorzystej koszuli czuwa nad budzącą się Alice.
+X0401K_MOTEL_WAKEUP_PC_X04KKARA_SORRY=Zbliżenie na twarz Kary, z niebieskim pierścieniem na skroni. Alice siada na łóżku.
+X0401K_MOTEL_COMPLIMENT_PC_X04KALICE_COMPLIMENT=Kara ma teraz krótko obcięte włosy, a świecący pierścień wycięła sobie ze skroni ostrzem: nic już nie zdradza, że jest androidem.
+[04K]
+THOUGHTS_0401K_HAIRCOLOR=W lustrze w łazience odbicie Kary z krótko obciętymi włosami. Każdy kolor, który wybiera, pojawia się na jej włosach w lustrze.
+[]
+# Sekwencje filmowe (SEQ:<sekwencja>[/<klip>], game/sequences.h): odtwarzane razem z samą sekwencją, bez potrzeby dialogu.
+# 04K motel, Connor (zaobserwowano w shots/capture/04K, 2026-11-28)
+SEQ:0401K_sMWhereAreYouGoing/WAITME01=Noc, przed recepcją motelu, pod daszkiem nad chodnikiem. Hank odwraca się do Connora przed oświetlonym oknem; za nimi świecą neony.
+SEQ:0401K_sMHankGoToRoom/mGoToRoom=Hank odchodzi w stronę pokojów. Connor zostaje sam na mokrym chodniku przy recepcji; na parkingu stoją radiowozy.
+SEQ:0401K_sMConnorOpenRoom/mOpen=Connor pcha drzwi pokoju 28.
+SEQ:0401K_sSCStartAtMotel/mMotelExit=Kara w zielonej kurtce z kapturem wyprowadza Alice z motelu. Alice ogląda się za siebie, przestraszona.
+SEQ:0401K_sSCHideMotel/mGETOUT=Ulica nocą w ulewnym deszczu. Kara i Alice idą za rękę wzdłuż witryn; przed nimi policjant obserwuje przechodniów.
+SEQ:0401K_sSCCaughtCrosswalk01Motel/Movie=Na przejściu dla pieszych policjant je rozpoznaje i krzyczy, a radio na jego ramieniu trzeszczy.
+SEQ:0401K_sCHIntro/START MOTEL PARKING=Connor rusza za nimi biegiem mokrą ulicą, między ludźmi z parasolami.
+SEQ:0401K_sCHGameOver/LOST_3=Connor zatrzymuje się w deszczu: trop zgubiony. Hank go dogania.
+SEQ:0401K_sSCPeopleMover/mPeopleMover_NEW=W automatycznym pociągu, w czerwono-białym wagonie. Kara trzyma się drążka; Alice nie odstępuje jej na krok.
+SEQ:0401K_sSCPeopleMover/mPeopleMover_finish=Alice w czarnej puchowej kurtce i szaliku, z wilgotnymi oczami, opiera się o Karę.
+# 05M Jerycho (zaobserwowano w shots/capture/05M, 2026-11-28)
+@05M=Jerycho. Stacja metra nocą, peron obrzeżony żółtymi światłami, ekrany i tabliczki z napisem "Przedział dla androidów". Markus w ciemnym płaszczu jedzie w przedziale dla androidów, trzymając się drążka.
+@05M:continueTrail=Za ogrodzeniem: złomowisko i parking pod nocnym niebem, spalone wraki samochodów rdzewieją pod ciemnym ceglanym murem.
+VID:1920x1080_197f_b9384e4d=Przez zakłócenia przebłyskuje wspomnienie: twarz uszkodzonego androida w ciemności.
+SEQ:0501M_sTrainIntro/WatchHand=Na peronie Markus patrzy na małą czerwoną kartkę na otwartej dłoni.
+SEQ:0501M_sTrainIntro/SOUND_Start_Watch=Symbol wypełnia pole widzenia Markusa: czerwony mural z postacią, a w jego środku czerwone koło z dwiema strzałkami, jedną skierowaną w górę, drugą w dół.
+SEQ:0501M_sTrainLeaveStation/Start=Pociąg odjeżdża. Markus stoi na peronie pod tabliczką "Zakaz wstępu dla androidów". Dalej widać halę stacji: białe kafelki, duży mural na ścianie i bezdomnego w żółtej kurtce i czerwonej czapce, który siedzi na podłodze przy ławce.
+SEQ:0501M_sPushDumpster2/Pull01_4=Na złomowisku, pod jesiennym drzewem, Markus chwyta niebieski kontener na śmieci; dalej, pod ceglanym murem, stoją zardzewiałe czerwone beczki i wrak samochodu.
+SEQ:0501M_sClimParkingCarRoof/Climb_2=Kontener stoi teraz pod wysokim murem z czerwonej cegły, poniżej budynku pokrytego czarno-białym graffiti. Markus wspina się w stronę dachu.
+SEQ:0501M_sPreconstruct2/N01SUCCESSN1=Podgląd: przezroczysty Markus narysowany świecącymi liniami wspina się po ceglanym murze w stronę gzymsu.
+SEQ:0501M_sPreconstruct2/N02SUCCESSN2=Podgląd: świecąca postać dociera do krawędzi dachu po drugiej stronie.
+SEQ:0501M_sPreconstruct2/Climb=Markus pokonuje zaplanowaną trasę naprawdę: w górę muru, dłoń na krawędzi dachu i nad przerwą na drugą stronę.
+SEQ:0501M_sPreconstruct3/mStart=Markus patrzy w górę na wysoki, opuszczony ceglany budynek: wybite okna, metalowe schody przeciwpożarowe i wyblakła malowana reklama warsztatu naprawczego. Drogę na górę trzeba zaplanować.
+SEQ:0501M_sPreconstruct3/N01_Fail=Podgląd: świecąca postać wspina się na zardzewiałą markizę.
+SEQ:0501M_sPreconstruct3/N01_Succ=Podgląd: świecąca postać wspina się na metalowy kontener pod ścianą.
+SEQ:0501M_sPreconstruct3/N02_Fail=Podgląd: postać skacze do luźnej rury na ścianie.
+SEQ:0501M_sPreconstruct3/N02_Succ=Podgląd: postać biegnie po gzymsie i przeskakuje na drugą stronę.
+SEQ:0501M_sPreconstruct3/N03_Succ=Podgląd: postać dociera do drabiny z koszem ochronnym na schodach przeciwpożarowych.
+SEQ:0501M_sPreconstruct3/Parkour_Ending=Markus pokonuje trasę naprawdę, z kontenera na gzyms i na drabinę, i wychodzi na dach pod wieczornym niebem.
+SEQ:0501M_sJerichoBoat/DiscoverBoat=Zardzewiałe litery na ciemnym kadłubie układają się w napis JERICHO. Markus wychodzi spomiędzy chwastów w wieczorne światło: po drugiej stronie wody stoi ogromny, opuszczony statek towarowy, do którego prowadzi zardzewiała kratownicowa kładka.
+SEQ:0501M_sGeorgeRousseFindOut/Start=Markus szarpie luźne deski przybite w poprzek dziury w murze.
+SEQ:0501M_sTryOnCatWalk/Start_2=Markus dociera do zardzewiałej kładki prowadzącej w stronę statku.
+SEQ:0501M_sFoundWayOnCrane/Start=Z końca ramienia dźwigu Markus patrzy prosto w dół, na otwarty luk w pokładzie statku daleko w dole.
+SEQ:0501M_sBoatFallingEnterV2/Intro_ARM=Markus opuszcza się w ciemność wnętrza statku.
+SEQ:0501M_sStrangeShape/sStrangeShape=W snopie światła latarki jakaś postać umyka ciemnym korytarzem.
+SEQ:0501M_sBoatEndCollapsing/CamSys_Collapse=Zardzewiały pomost zapada się pod Markusem.
+SEQ:0501M_sBoatEnd/New Fall=Markus spada do ładowni; jego latarka toczy się po mokrej podłodze.
+SEQ:0501M_sBoatEnd/Welcome=W ciemności androidy w znoszonych uniformach otaczają Markusa. Jasnowłosy android występuje naprzód i staje przed nim.
+
+# 05C Gniazdo (zaobserwowano w shots/c05_open.png i shots/capture/05C, 2026-11-28; sekwencje silnika to 0301C_*)
+@05C=Gniazdo. Deszczowa noc w Detroit. Ciemny samochód stoi zaparkowany przy krawężniku przed jasno oświetlonym narożnym barem z jedzeniem, gdzie przy ladzie stoi kilka osób.
+SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/IntroCarEND=W zaparkowanym samochodzie Connor siedzi za bocznym oknem zalanym strugami deszczu i patrzy na zewnątrz.
+SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/MPAR_OutOfCar=Na zewnątrz deszcz spływa po ciemnym samochodzie. Za nim dwóch mężczyzn w ciemnych kurtkach stoi przy oświetlonej ladzie budki z jedzeniem.

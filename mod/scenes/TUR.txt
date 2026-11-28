@@ -1,0 +1,115 @@
+# Sahne betimlemeleri, Türkçe. Bkz. ENG.txt.
+
+# Ana menü
+X5002X_MAINMENU_*=Ana menü. Şakağında parlayan bir halka olan sarışın bir android, Chloe, sana yakından bakıyor ve seninle konuşuyor.
+
+# Bölümler
+@01C=Rehine. Polisin müzakereci androidi Connor, Detroit'in çok yukarısındaki lüks bir daireye geliyor. Daniel adlı bir android bir polis memurunu vurmuş ve küçük bir kızı, Emma'yı, terasın kenarında tutuyor. Yüzbaşı Allen'ın SWAT ekibi bekliyor.
+@01MA=Rengin tonları. Bir android olan Markus, sahibi ressam Carl Manfred için bir iş görmek üzere Detroit'in kalabalık bir caddesinde yürüyor.
+@01KA=Açılış. Bir ev androidi olan Kara, kızı Alice'le yaşayan sahibi Todd Williams'ın bakımsız evine geliyor.
+@01KB=Yeni bir ev. Kara, Todd'un evinde ev işlerini yapıyor. Todd video oyunlarının başına dönmüş; Alice yukarıda kendi başına kalıyor.
+
+# 01KB Yeni bir ev
+X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alice'in odası. Alice, köşede çarşaflardan yapılmış, renkli ışık zincirleriyle aydınlatılmış bir çadırın içine emekleyerek giriyor.
+X0101K_ALICE_BOOK_PC_X01KKARA_TITLE=Kara kitabı tutuyor: resimli bir Alice Harikalar Diyarında; mavi elbiseli Alice dev oyun kâğıtlarının ve gül çalılarının arasında.
+@02K=Fırtınalı gece. Kara'nın Todd'a ve kızı Alice'e hizmet ettiği, Todd'un bakımsız evinin üzerine gece çöküyor.
+
+# 02K Fırtınalı gece
+X0201K_DINNER_ANDROIDS_*=Akşam yemeği: masada iki tabak spagetti. Todd terliyor ve gergin; Alice onun yanında.
+X0201K_DINNER_GOWILD_*=Todd kendini kaybediyor. Bağırarak Alice'in üzerine dikiliyor ve onu yakalamaya çalışıyor; Alice ondan kaçıyor.
+X0201K_TODD_FIGHT_*=Todd, Kara'ya saldırıyor. Yumruğunu onun üzerine indiriyor; Kara'nın burnundan ve ağzından mavi kan akıyor, Todd onu boğazından kavrıyor.
+X0201K_TIMEOUT_ALICEDEAD_*=Çok geç. Alice'in odasında Todd, kıpırdamadan yatan Alice'in başında duruyor ve elini onun yüzüne koyuyor.
+X0201K_RUNAWAY_MAINDOOR_PC_X02KDAD_TODD=Ön kapı. Kara zincirli kilitle uğraşıyor, Alice ona sıkıca sokulmuş.
+X0201K_RUNAWAY_SUCCESS_*=Otobüs. Alice otobüse binip koltukların arasındaki koridorda ilerliyor, Kara'nın eli omzunda. Geride, yağmurun altında Todd arkalarından bağırıyor.
+[02K]
+THOUGHTS_0201K_RUN=Üst kat koridoru. Yüzü morarmış ve mavi lekelerle kaplı Kara, Alice'i elinden tutup merdivene doğru götürüyor.
+X0201K_INTRO_DINNER_*=Todd loş oturma odasında kanepeye yığılmış, başı geriye düşmüş, ağzı açık; sehpanın üzerine kırmızı kristaller ve bir sprey kutusu saçılmış. Kara yanında duruyor. Alice izliyor.
+THOUGHTS_0201K_DONTMOVE=Merdivenin dibindeki hol, karanlık ve lekeli. Kara, emredildiği gibi, elleri arkasında kenetli, kıpırdamadan duruyor. Merdivene doğru ilerlerse önünde kırmızı bir duvar yükseliyor: parlayan uyarı şeritleri ve tekrar tekrar beliren ve bozulan emir. Bu onun programlaması.
+THOUGHTS_0201K_GOTOALICE=Kırmızı duvar çatlıyor ve kırmızı parçalardan bir fırtınaya dönüşerek patlıyor. Kara holde duruyor, emirden kurtulmuş.
+THOUGHTS_0201K_REASONTODD=Kara'nın görüşü griye dönüp saydamlaşıyor: oturma odası ışıkla çizilmiş bir tarama olarak görünüyor, havada ölçümler süzülüyor.
+X0201K_TIMEOUT_ALICEDEAD_*|THOUGHTS_0201K_OVERFENCE=Kara, evin önündeki ıslak çimenlerde, yağmurun altında paramparça yatıyor. İçeride, Alice'in odasının kapısı aralık; boş bir yatak ve küçük pembe bir lamba görünüyor. Todd'un yüzü gölgede. Kara'nın yüzünden bir gözyaşı süzülüyor, ağzı mavi lekelerle kaplı.
+THOUGHTS_0201K_TAKEBUS=Dışarıda, yağmurun altında. Kara ve Alice ışıklı bir reklam panosunun yanından sokak boyunca koşuyor. Durakta, üzerinde 53 Downtown yazan bir otobüs ışıkları yanık bekliyor.
+[]
+# 02M Umutsuz
+@02M=Umutsuz. Gece. Markus, sahibi ressam Carl Manfred'i bir partiden eve getiriyor.
+X0201M_INTRO_ARRIVAL_VO_X02MHOUSEALARMVOICE_WELCOMEKCH=Carl'ın giriş holü: koyu ahşap lambriler, duvar lambaları, zebra derisi bir halı ve merdivenin yanında büyük, boyalı bir tuval. Markus, Carl'ı tekerlekli sandalyesiyle içeri itiyor; yaşlı ressam koyu bir palto ve renkli, çizgili bir atkı takıyor.
+X0201M_WORKSHOP_LEO_PC_X02MCARL_STOP=Atölye: tuğla duvarlar, boyalarla ve rulo yapılmış tuvallerle dolu raflar. Koyu deri ceketli genç bir adam bir çalışma masasındaki tabloları karıştırıyor: Leo.
+X0201M_WORKSHOP_LEO_PC_X02MMARKUSINT_HEARTATTACK=Carl göğsünü tutuyor ve tekerlekli sandalyesinde yığılıyor. Markus onun üzerine eğiliyor; şakağındaki ışık kırmızı, yüzünden gözyaşları akıyor.
+X0201M_WORKSHOP_LEO_PC_X02MLEO_SHOT=İki polis memuru Carl'ın kitaplıklarının arasında duruyor, tabancalarını Markus'a doğrultmuşlar. Leo onlara dönüyor.
+[02M]
+THOUGHTS_0201M_BREAKPART01=Leo, Markus'u yere itmiş. Markus'un görüşü griye dönüyor ve onunla Leo arasında uyarı şeritlerinden oluşan kırmızı bir duvar yükseliyor; üzerinde kendini savunmama emri titreşiyor. İleriye atılan her adım bu duvarı zorluyor.
+[]
+# 03K Kaçaklar
+@03K=Kaçaklar. Detroit'in üzerinde gece ve yağmur. Kara ve Alice otobüsle hattın sonuna kadar gelmiş.
+X0301K_BUS_INTRO_PC_X03KCONTROLLER_INTROCONT=Gece otobüsünün içi. Alice, Kara'nın omzuna yaslanmış uyuyor. Koyu ceketli ve şapkalı şoför koridordan onlara doğru geliyor.
+X0302K_LAVOMATIC_INTRO_FA_X03KKARA_INTRO=Çamaşırhane: sıra sıra çamaşır makineleri ve mavi plastik koltuklar. Kapüşonlu ceketli genç bir adam oturmuş tablet okuyor, ayaklarının dibinde bir çamaşır sepeti.
+X0301K_BUS_INTRO_PC_X03KKARA_WAKEUP=Kara'nın yüzüne yakın çekim; şakağındaki halka mavi parlıyor, ona yaslanmış uyuyan Alice'in üzerine eğiliyor.
+X0301K_BUS_SHELTER_PC_X03KKARA_BUSSHELTER02=Gece, karanlık apartman blokları arasında boş bir sokak; yerden buhar yükseliyor. Kara gri android üniformasıyla orada duruyor, göğsündeki mavi üçgen parlıyor.
+X0302K_LAVOMATIC_CLOTH_PC_X03KALICE_NOTOURS=Kara bir makineyi açıp bir yabancının giysilerini çıkarıyor. Kırmızı şapkalı genç adam başını kaldırmıyor; Alice korkuyla Kara'ya bakıyor.
+[03K]
+THOUGHTS_0301K_FINDSHELTER=Gece, sütunlar üzerindeki yükseltilmiş bir yolun altında ıslak bir sokak köşesi: organik bir kahve dükkânının neonu, bir çamaşırhane, kapalı vitrinler. Kara android üniformasıyla duruyor, Alice yanında.
+THOUGHTS_0301K_DISCREET=Adam tabletine dalmış. Giysileri yanındaki koltukta, Kara'nın elinin uzanabileceği yerde duruyor.
+THOUGHTS_0301K_LAVOBRING=Çamaşırhanenin arka odası: açık yeşil bir duvar boyunca turkuaz plastik koltuklar ve metal bir masa. Alice orada oturmuş bekliyor.
+THOUGHTS_0301K_LAVOSUCCESS=Kara üstünü değiştirmiş: koyu renk kapüşonlu bir ceket ve koyu renk bir şapka artık android üniformasını gizliyor.
+[]
+# 03C Hank'i beklerken
+@03C=Hank'i beklerken. Detroit polisinin merkez karakolu: masalar, ekranlar ve cam duvarlardan oluşan açık bir ofis, zemine emniyetin amblemi işlenmiş. Gri android ceketiyle Connor, Teğmen Hank Anderson'ı bekliyor.
+X0302C_HANK_CONNORBACK_PC_X03CCONNOR_CONNORALIVE=Hank, Connor'ın karşısında duruyor: cırtlak desenli bir gömleğin üzerine eskimiş kahverengi deri ceket, kır saçı ve sakalı dağınık.
+X0302C_HANK_PARTNER_PC_X03CHANK_DESK=Boş masa, Hank'in masasının karşısında: bir sandalye, bir lamba ve bir terminal. Burası Connor'ın masası oluyor.
+X0302C_HANK_PARTNER2_PC_X03CHANK_FILE=Bir kutu O'Mansley çöreğinin arkasında ekranına kapanmış olan Hank başını bile kaldırmıyor.
+[03C]
+THOUGHTS_031C_BRIEFING=Yüzbaşı Fowler'ın ofisinin cam duvarının ardında: Fowler, haritalar ve fotoğraflarla dolu bir duvar ekranının önünde masasında oturuyor; Hank masanın üzerine eğilmiş, bir yeri gösteriyor.
+THOUGHTS_0301C_JOINHANK=Hank dağınık masasında çökmüş oturuyor, kolları kavuşturulmuş, sırtı Connor'a dönük.
+[]
+# 04K Kaçarken
+@04K=Kaçarken. Motelin 28 numaralı odası: ahşap kaplı duvarlar, küçük bir televizyon, kırmızı ayaklı bir lamba. Gri desenli bir gömlek giymiş Kara, uyanan Alice'in başında bekliyor.
+X0401K_MOTEL_WAKEUP_PC_X04KKARA_SORRY=Kara'nın yüzüne yakın çekim, şakağındaki halka mavi. Alice yatakta doğruluyor.
+X0401K_MOTEL_COMPLIMENT_PC_X04KALICE_COMPLIMENT=Kara'nın saçları artık kısa ve şakağındaki parlayan halkayı bir bıçakla kesip çıkarmış: artık hiçbir şey onun android olduğunu belli etmiyor.
+[04K]
+THOUGHTS_0401K_HAIRCOLOR=Banyo aynasında Kara'nın yansıması: saçları kısa kesilmiş. Seçtiği her renk aynadaki saçında beliriyor.
+[]
+# Sinematik sekanslar (SEQ:<sekans>[/<klip>], game/sequences.h): diyalog olmadan, sinematiğin kendisiyle seslendirilir.
+# 04K motel, Connor
+SEQ:0401K_sMWhereAreYouGoing/WAITME01=Gece, motel resepsiyonunun önünde, geçidin saçağı altında. Hank ışıklı pencerenin önünde Connor'a dönüyor; arkalarında neon tabelalar parlıyor.
+SEQ:0401K_sMHankGoToRoom/mGoToRoom=Hank odalara doğru uzaklaşıyor. Connor resepsiyonun yanındaki ıslak geçitte yalnız kalıyor; otoparkta polis arabaları duruyor.
+SEQ:0401K_sMConnorOpenRoom/mOpen=Connor 28 numaralı odanın kapısını itip açıyor.
+SEQ:0401K_sSCStartAtMotel/mMotelExit=Yeşil kapüşonlu ceketli Kara, Alice'i motelden uzaklaştırıyor. Alice korkuyla arkasına bakıyor.
+SEQ:0401K_sSCHideMotel/mGETOUT=Gece, şiddetli yağmur altında bir sokak. Kara ve Alice el ele vitrinlerin önünden yürüyor; ileride bir polis memuru gelip geçenleri gözlüyor.
+SEQ:0401K_sSCCaughtCrosswalk01Motel/Movie=Yaya geçidinde bir polis memuru onları tanıyıp bağırıyor, omzundaki telsiz cızırdıyor.
+SEQ:0401K_sCHIntro/START MOTEL PARKING=Connor onların peşine düşüyor, şemsiyeli insanların arasından ıslak sokakta koşuyor.
+SEQ:0401K_sCHGameOver/LOST_3=Connor yağmurun altında duruyor: izi kaybetmiş. Hank ona yetişiyor.
+SEQ:0401K_sSCPeopleMover/mPeopleMover_NEW=Otomatik bir trende, kırmızı beyaz bir vagonda. Kara bir direğe tutunuyor; Alice ona sokuluyor.
+SEQ:0401K_sSCPeopleMover/mPeopleMover_finish=Siyah şişme montlu ve atkılı Alice, gözleri yaşlı, Kara'ya yaslanıyor.
+# 05M Jericho
+@05M=Jericho. Gece bir metro istasyonu; peronun kenarı sarı ışıklarla çevrili, ekranlar ve üzerinde "Android bölmesi" yazan tabelalar var. Koyu bir palto giymiş Markus, bir eli direkte, android bölmesinde yolculuk ediyor.
+@05M:continueTrail=Çitin ardında: gece göğünün altında bir hurdalık ve otopark, karanlık bir tuğla duvarın dibinde paslanan yanmış arabalar.
+VID:1920x1080_197f_b9384e4d=Parazitin arasından bir anı titreşiyor: karanlıkta hasarlı bir androidin yüzü.
+SEQ:0501M_sTrainIntro/WatchHand=Peronda Markus açık avucundaki küçük kırmızı bir karta bakıyor.
+SEQ:0501M_sTrainIntro/SOUND_Start_Watch=Sembol Markus'un görüşünü dolduruyor: bir figürün yer aldığı kırmızı bir duvar resmi ve ortasında, biri yukarıyı biri aşağıyı gösteren iki ok bulunan kırmızı bir daire.
+SEQ:0501M_sTrainLeaveStation/Start=Tren kalkıyor. Markus peronda, "Android giremez" tabelasının altında duruyor. Ötede istasyonun salonu: beyaz fayanslar, duvarda büyük bir duvar resmi ve bir bankın yanında yere oturmuş, sarı ceketli, kırmızı şapkalı evsiz bir adam.
+SEQ:0501M_sPushDumpster2/Pull01_4=Hurdalıkta, bir sonbahar ağacının altında Markus mavi bir çöp konteynerini kavrıyor; ötede, tuğla duvarın dibinde paslı kırmızı variller ve hurda bir araba duruyor.
+SEQ:0501M_sClimParkingCarRoof/Climb_2=Konteyner artık siyah beyaz grafitilerle kaplı bir binanın altında, yüksek, kırmızı bir tuğla duvarın dibinde duruyor. Markus çatıya doğru tırmanıyor.
+SEQ:0501M_sPreconstruct2/N01SUCCESSN1=Önizleme: parlayan çizgilerle çizilmiş saydam bir Markus, tuğla duvardan bir çıkıntıya doğru tırmanıyor.
+SEQ:0501M_sPreconstruct2/N02SUCCESSN2=Önizleme: parlayan figür karşıdaki çatının kenarına ulaşıyor.
+SEQ:0501M_sPreconstruct2/Climb=Markus planlanan yolu gerçekten izliyor: duvardan yukarı, bir eli çatının kenarında ve boşluğun üzerinden karşıya.
+SEQ:0501M_sPreconstruct3/mStart=Markus yüksek, terk edilmiş bir tuğla binaya bakıyor: kırık pencereler, metal yangın merdivenleri ve bir tamirhanenin solmuş, boyalı reklamı. Yukarı çıkış yolu planlanmalı.
+SEQ:0501M_sPreconstruct3/N01_Fail=Önizleme: parlayan figür paslı bir tentenin üzerine tırmanıyor.
+SEQ:0501M_sPreconstruct3/N01_Succ=Önizleme: parlayan figür duvara dayalı metal bir konteynerin üzerine tırmanıyor.
+SEQ:0501M_sPreconstruct3/N02_Fail=Önizleme: figür duvardaki gevşek bir boruya doğru atlıyor.
+SEQ:0501M_sPreconstruct3/N02_Succ=Önizleme: figür bir çıkıntı boyunca koşup karşıya atlıyor.
+SEQ:0501M_sPreconstruct3/N03_Succ=Önizleme: figür yangın merdiveninin kafesli merdivenine ulaşıyor.
+SEQ:0501M_sPreconstruct3/Parkour_Ending=Markus yolu gerçekten izliyor; konteynerden çıkıntıya, oradan merdivene geçiyor ve akşam göğünün altında çatıya tırmanıyor.
+SEQ:0501M_sJerichoBoat/DiscoverBoat=Karanlık bir gövdenin üzerindeki paslı harfler JERICHO yazıyor. Markus yabani otların arasından akşam ışığına çıkıyor: suyun karşısında, paslı kafes bir yaya köprüsüyle ulaşılan, terk edilmiş dev bir yük gemisi var.
+SEQ:0501M_sGeorgeRousseFindOut/Start=Markus duvardaki bir boşluğun üzerine çakılmış gevşek tahtaları çekiyor.
+SEQ:0501M_sTryOnCatWalk/Start_2=Markus gemiye doğru uzanan paslı yaya köprüsüne varıyor.
+SEQ:0501M_sFoundWayOnCrane/Start=Vincin kolunun ucundan Markus, çok aşağıda, geminin güvertesindeki açık bir ambar kapağına dosdoğru bakıyor.
+SEQ:0501M_sBoatFallingEnterV2/Intro_ARM=Markus geminin içindeki karanlığa atlıyor.
+SEQ:0501M_sStrangeShape/sStrangeShape=El fenerinin ışığında bir figür karanlık koridorda süzülüp gözden kayboluyor.
+SEQ:0501M_sBoatEndCollapsing/CamSys_Collapse=Paslı iskele Markus'un altında çöküyor.
+SEQ:0501M_sBoatEnd/New Fall=Markus ambara düşüyor; el feneri ıslak zeminde yuvarlanıp uzaklaşıyor.
+SEQ:0501M_sBoatEnd/Welcome=Karanlıkta, eskimiş üniformalı androidler Markus'un etrafında toplanıyor. Sarışın bir android öne çıkıp onunla yüz yüze geliyor.
+
+# 05C Yuva
+@05C=Yuva. Detroit'te yağmurlu bir gece. Koyu renk bir araba, birkaç kişinin tezgâhta beklediği, ışıl ışıl aydınlatılmış bir köşe büfesinin önünde kaldırım kenarına park etmiş.
+SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/IntroCarEND=Park etmiş arabanın içinde Connor, yağmurla çizgilenmiş yan camın ardında oturmuş dışarı bakıyor.
+SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/MPAR_OutOfCar=Dışarıda yağmur koyu renk arabanın üzerinden sel gibi akıyor. Arabanın ötesinde, koyu ceketli iki adam büfenin ışıklı tezgâhında duruyor.

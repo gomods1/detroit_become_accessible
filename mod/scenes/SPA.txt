@@ -83,6 +83,8 @@ VID:1920x1080_197f_b9384e4d=Un recuerdo parpadea entre interferencias: la cara d
 SEQ:0501M_sTrainIntro/WatchHand=En el andén, Markus mira una pequeña tarjeta roja en la palma de la mano.
 SEQ:0501M_sTrainIntro/SOUND_Start_Watch=El símbolo llena la vista de Markus: un mural rojo con una figura y, en el centro, un círculo rojo con dos flechas, una hacia arriba y otra hacia abajo.
 SEQ:0501M_sTrainLeaveStation/Start=El tren se aleja. Markus está en el andén, bajo un cartel de "Prohibido androides". Más allá, el vestíbulo de la estación: azulejos blancos, un gran mural en la pared y un hombre sin hogar, con chaqueta amarilla y gorra roja, sentado en el suelo junto a un banco.
+SEQ:0501M_sPushDumpster2/Pull01_4=En el desguace, bajo un árbol otoñal, Markus agarra un contenedor de basura azul; al fondo, contra el muro de ladrillo, hay barriles rojos oxidados y un coche destrozado.
+SEQ:0501M_sClimParkingCarRoof/Climb_2=El contenedor ya está pegado a un muro alto de ladrillo rojo, bajo un edificio cubierto de grafitis en blanco y negro. Markus trepa hacia el tejado.
 SEQ:0501M_sPreconstruct2/N01SUCCESSN1=Previsualización: un Markus transparente, dibujado con líneas luminosas, trepa por el muro de ladrillo hacia una cornisa.
 SEQ:0501M_sPreconstruct2/N02SUCCESSN2=Previsualización: la figura luminosa llega al borde del tejado de enfrente.
 SEQ:0501M_sPreconstruct2/Climb=Markus hace la ruta de verdad: sube por el muro, se agarra al borde del tejado y cruza el hueco.
@@ -103,5 +105,11 @@ SEQ:0501M_sBoatEndCollapsing/CamSys_Collapse=La pasarela oxidada cede bajo los p
 SEQ:0501M_sBoatEnd/New Fall=Markus cae a la bodega; la linterna rueda por el suelo mojado.
 SEQ:0501M_sBoatEnd/Welcome=En la oscuridad, unos androides con uniformes gastados rodean a Markus. Un androide rubio da un paso al frente y se planta ante él.
 
-# 05C El nido (observado en shots/c05_open.png, 2026-11-28)
+# 05C El nido (observado en shots/c05_open.png y shots/capture/05C, 2026-11-28; las secuencias del motor son 0301C_*)
 @05C=El nido. Una noche de lluvia en Detroit. Un coche oscuro está aparcado junto a la acera, frente a un puesto de comida de esquina muy iluminado, donde unas cuantas personas esperan en el mostrador.
+SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/IntroCarEND=Dentro del coche aparcado, Connor está sentado tras la ventanilla llena de gotas de lluvia, mirando hacia fuera.
+SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/MPAR_OutOfCar=Fuera, la lluvia corre por el coche oscuro. Más allá, dos hombres con chaquetas oscuras esperan en el mostrador iluminado del puesto de comida.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=Hank se da la vuelta y se encuentra a Connor justo detrás de él, bajo la lluvia, con la cara mojada.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=Connor se une a Hank en una mesa alta y redonda junto al puesto de comida. Hank, con su chaqueta de cuero gastada, bebe de un vaso de papel, con la caja de la hamburguesa abierta delante.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=Un destello de memoria, en una neblina blanca y pálida: la cara de Connor, de cerca, en la terraza de la escena del rehén.
+SEQ:0501C_sShelterIntro/INTRO=Un viejo edificio de apartamentos. Connor está inmóvil en un ascensor de reja, con la cara inexpresiva y el LED de la sien brillando en azul.

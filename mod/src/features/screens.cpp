@@ -976,8 +976,7 @@ void OnFlowNode(void*, const gfx::Value* a, unsigned n) {
             }
             if (!said) return;
             nodes.resize(said);
-            std::string line = text::Format(nodes.size() == 1 ? "flow_unlocked_one" : "flow_unlocked", list,
-                                            std::to_string(nodes.size()));
+            std::string line = text::Plural("flow_unlocked", int(nodes.size()), list);
             history::Add(history::kEvents, line);
             speech::SayEvent(line);
             return;

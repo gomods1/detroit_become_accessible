@@ -119,10 +119,46 @@ std::string Format(const char* key, const std::string& a1, const std::string& a2
     return s;
 }
 
-std::string Plural(const char* key, int n) {
+// CLDR plural category of n in the current language, for the variants "<key>_one/_two/_few/_many" (only the
+// languages whose numerals need them: Slavic, Arabic). "" = the base key.
+static const char* PluralCategory(int n) {
+    const std::string& l = g_lang;
+    int m10 = n % 10, m100 = n % 100;
+    if (l == "RUS" || l == "CRO") {
+        if (m10 == 1 && m100 != 11) return "one";
+        if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return "few";
+        return l == "RUS" ? "many" : "";
+    }
+    if (l == "POL") {
+        if (n == 1) return "one";
+        if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return "few";
+        return "many";
+    }
+    if (l == "CZE") {
+        if (n == 1) return "one";
+        if (n >= 2 && n <= 4) return "few";
+        return "";
+    }
+    if (l == "ARA") {
+        if (n == 0) return "zero";
+        if (n == 1) return "one";
+        if (n == 2) return "two";
+        if (m100 >= 3 && m100 <= 10) return "few";
+        if (m100 >= 11) return "many";
+        return "";
+    }
+    return "";
+}
+
+std::string Plural(const char* key, int n, const std::string& a2) {
     std::string one = std::string(key) + "_1";
-    bool has = g_table.count(one) || kEnglish.count(one);
-    return Format(n == 1 && has ? one.c_str() : key, std::to_string(n));
+    if (n == 1 && (g_table.count(one) || kEnglish.count(one))) return Format(one.c_str(), std::to_string(n), a2);
+    const char* cat = PluralCategory(n);
+    if (*cat) {
+        std::string k = std::string(key) + "_" + cat;
+        if (g_table.count(k)) return Format(k.c_str(), std::to_string(n), a2);
+    }
+    return Format(key, std::to_string(n), a2);
 }
 
 std::string NofM(int i, int n) { return Format("n_of_m", std::to_string(i), std::to_string(n)); }

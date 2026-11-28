@@ -92,6 +92,8 @@ VID:1920x1080_197f_b9384e4d=A memory flickers through static: a damaged android'
 SEQ:0501M_sTrainIntro/WatchHand=On the platform, Markus looks at a small red card in his open hand.
 SEQ:0501M_sTrainIntro/SOUND_Start_Watch=The symbol fills Markus's view: a red mural of a figure and, at its centre, a red circle holding two arrows, one pointing up, one down.
 SEQ:0501M_sTrainLeaveStation/Start=The train pulls away. Markus stands on the platform under a "No androids" sign. Beyond lies the station hall: white tiles, a large mural on the wall, and a homeless man in a yellow jacket and a red cap sitting on the floor by a bench.
+SEQ:0501M_sPushDumpster2/Pull01_4=In the junkyard, under an autumn tree, Markus takes hold of a blue dumpster; rusty red barrels and a wrecked car stand against the brick wall beyond.
+SEQ:0501M_sClimParkingCarRoof/Climb_2=The dumpster now stands against a high red brick wall, below a building covered in black and white graffiti. Markus climbs up toward the roof.
 SEQ:0501M_sPreconstruct2/N01SUCCESSN1=Preview: a see-through Markus drawn in glowing lines climbs the brick wall toward a ledge.
 SEQ:0501M_sPreconstruct2/N02SUCCESSN2=Preview: the glowing figure reaches the edge of the far roof.
 SEQ:0501M_sPreconstruct2/Climb=Markus runs the planned route for real: up the wall, a hand on the roof edge, and across the gap.
@@ -112,5 +114,11 @@ SEQ:0501M_sBoatEndCollapsing/CamSys_Collapse=The rusted catwalk gives way under 
 SEQ:0501M_sBoatEnd/New Fall=Markus falls into the hold; his flashlight rolls away across the wet floor.
 SEQ:0501M_sBoatEnd/Welcome=In the dark, androids in worn uniforms gather around Markus. A blond android steps forward and faces him.
 
-# 05C The Nest (observed in shots/c05_open.png, 2026-11-28)
+# 05C The Nest (observed in shots/c05_open.png and shots/capture/05C, 2026-11-28; engine sequences are 0301C_*)
 @05C=The Nest. A rainy night in Detroit. A dark car is parked at the kerb in front of a brightly lit corner food shop, where a few people stand at the counter.
+SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/IntroCarEND=Inside the parked car, Connor sits behind the rain-streaked side window, looking out.
+SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/MPAR_OutOfCar=Outside, rain streams down the dark car. Beyond it, two men in dark jackets stand at the lit counter of the food stand.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=Hank turns round and finds Connor standing right behind him in the rain, his face wet.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=Connor joins Hank at a round standing table outside the food truck. Hank, in his worn leather jacket, drinks from a paper cup, his burger box open in front of him.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=A flash of memory in a pale white haze: Connor's face, close up, on the terrace of the hostage scene.
+SEQ:0501C_sShelterIntro/INTRO=An old apartment building. Connor stands motionless in a cage lift, his face blank, the LED at his temple glowing blue.

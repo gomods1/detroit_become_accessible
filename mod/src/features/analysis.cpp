@@ -707,7 +707,7 @@ void GoToFound(int idx, int job) {
 }
 
 std::string CountText(size_t n) {
-    return n == 1 ? text::Mod("marker_count_one") : text::Format("marker_count", std::to_string(n));
+    return text::Plural("marker_count", n);
 }
 
 // Rows of yaw steps from the corner, until every marker shown has offered its move. Each row starts from the corner

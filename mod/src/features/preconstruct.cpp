@@ -286,7 +286,7 @@ void Tick() {
             LOG("preconstruct: section %d route '%s' %s (%.2f, %.2f, %.2f) %.1f m", number, r.name.c_str(),
                 r.hasPos ? "at" : "(no position)", r.pos.x, r.pos.y, r.pos.z, r.dist);
         g_sectionAt = GetTickCount();
-        std::string count = n == 1 ? text::Mod("prec_routes_1") : text::Format("prec_routes", std::to_string(n));
+        std::string count = text::Plural("prec_routes", n);
         speech::SayEvent(text::Format(first ? "prec_view" : "prec_section", std::to_string(number), count, key));
     }
 }
