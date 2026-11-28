@@ -48,8 +48,14 @@ objetivo: Qr Code 02, 45 metros, a la izquierda, abajo. B: ir." (verified).
 **BLOCKED**: B walks to the top of the down escalators ((9.6,-55.7) / (7.4,-56.4)) and stops "no progress"; W with
 the camera on the "Escalator Down" zone does not move Markus forward either, A/S/D do. Shift hint ("SIGUIENTE
 GRAFITI", 8 s hold) only shows the next graffiti's picture in Markus' hand; it did not unblock. Next: find what
-lets Markus onto the escalators (a script zone / gate, the "Exit Station" zone, or another stair), e.g. Lua of the
-level around zEscalatorDown / zExitStation (tools/luadis.py), or ask the user how a sighted player leaves the hall.
+lets Markus onto the escalators. Facts found: script zones zBlockStationEscalator01 (5.4, 7.16, -55.42) and
+zBlockStationEscalator02 (7.65, 7.07, -55.76) sit exactly where he stops; zExitEscalator (5.25, 0.38, -39.9) at the
+bottom plays the exit sequence (extract/lua/0015b_2: GM_fPlaySequence). Walkthrough order (gamerguides, Jericho):
+graffiti 1 on the wall left of the train (done) -> magazine on the bench -> "talk to the android on the left" ->
+"straight ahead is the next wall of clues" -> "go down the escalator at the right end of the station, and use the
+human exit" -> outside, scan the wall straight ahead (graffiti 3), android at the bus stop. So the blockers likely
+lift after the android talk and/or the second station clue; the objective hint "qr code" jumped to Qr Code 02
+(outside, too early). Next: find the android (no talk action was in range at the escalators) and the second wall.
 
 **Session 10 verified in game**
 - 05M symbol search (selection view assist): see story position. Shift clue hints released after 3 s (Shift stayed
