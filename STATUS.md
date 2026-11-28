@@ -1,14 +1,34 @@
 # STATUS
 
-## SESSION 12 (2026-11-28) - 05M: both preconstructions played blind, to the office door
+## SESSION 12 (2026-11-28) - 05M "Jericho" COMPLETED blind (75%); 05C "El nido" started
 
-**Story position**: 05M "Jericho", at the door of the office building after the second preconstruction (graffiti
-Qr Code 08 done; the helper names Qr Code 09). The game's CONTINUAR checkpoint is still the parking entrance
-(flowchart state continueTrail): replay with tools/playtest/route_05m_prec.sh [--relaunch] (player keys only, ~15
-min: Qr Code 05, dumpster, roof symbol, preconstruction 1, drop into the yard, Qr Code 08, preconstruction 2;
---stop-after qr5|prec1|qr8). Next (walkthrough): office - line up a pillar with the wall so the symbol reads as an
-X (THOUGHTS_0501M_ROUSSESCAN "find a good spot to observe"; level Lua only flags ACTIVE_/VALIDATED_ROUSSE*, the
-puzzle is engine-side: explore in game), hole in the wall, bridge collapses, crane, ship.
+**Story position**: 05C "El nido" (Connor), its first seconds: Hank at a street food stand in the rain, first prompt
+"ABRIR, mueve hacia derecha" (objective RECONCÍLIATE CON EL TTE. ANDERSON). CONTINUAR should now load 05C (not
+checked). 05M was played to its end with player keys (rest of the chapter after the session-11 checkpoint):
+Qr Code 05 + dumpster + roof, preconstruction 1, roof drop, Qr Code 08, preconstruction 2, office graffiti Qr Code 09
+(the anamorphic one: B to the zone "QRCode 09Industry" = the viewing spot, EXAMINAR, 1 symbol), "Out George Room"
+(MOVER down arrow, mash S, hold Shift + mouse up), boat reveal, "Try On Cat Walk" (look hint Q), "Walk On Crane"
+(SALTAR up arrow, S), crane ladder (Enter search -> SUBIR), "Walk On Crane Jog Search", "Way On Crane" (SALTAR
+left arrow), into the ship (AGARRAR up, S), flashlight (door composite, EXAMINAR up, RECOGER down, mash D), "Boat
+Jump Hole" (INCLINARSE Q + hold A), machinery door, "Boat Fall Into Android QG" -> catwalk collapse, LEVANTARSE,
+COGER right -> meeting the people of Jericho -> chapter end flowchart (read), Enter -> 05C.
+Replay up to the office door: tools/playtest/route_05m_prec.sh [--relaunch] [--from 1..7] [--stop-after ...]
+(player keys only; checkpoint at the parking entrance). Steps 1-4 and 7 verified by the script this session.
+
+**Open (session 12)**
+1. Built, NOT verified in game: no-path steer stops at a way across ("DEJARSE CAER: un paso en el camino"); door
+   detour skips "Locked" doors; after a rewind that hides the routes, a forward step with the preview key; Enter right
+   after Tab waits for the aim (preconstruct); restoring the player's selection after an auto-performed composite.
+   Run route_05m_prec.sh --relaunch (it checks the drop at step 5) and a preconstruction with a failed route.
+2. Objective helper chose "Discover Jericho Boat" (main objective FINDJERICHO, 24 m) on an objective review while the
+   sub-objective (next graffiti) was current: sub-objectives should win.
+3. Scanner: "Magazine GPSubway" and "Marla" listed under Personajes on the ship; "Change Wind Parameter" listed as a
+   place. 05M magazine (Magazine Boat) not reached: no path, door detour circled closed / locked cabin doors.
+4. Prompt names from the nearest locator are sometimes wrong ("LEVANTARSE (Flash Light)").
+5. Chapter-end flowchart: say that Enter continues.
+6. Descriptions still missing in 05M: sPushDumpster2, sClimParkingCarRoof (no frames captured), and all of 05C (only
+   @05C written). tools/playtest/capture.py was running from the crane on: shots/capture/05M + 05C.
+7. Only ENG and SPA lang/scene files (release blocker, rule 19).
 
 **Preconstruction (features/preconstruct.cpp, verified twice in game)**: MP_TIMELINE_PRECONSTRUCT traces
 (addChunk / highlightChunk / setProgress / onShow / onHide) + the selection view's route locators (slPrec2_N01_Fail

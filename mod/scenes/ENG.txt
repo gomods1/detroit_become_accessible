@@ -103,3 +103,14 @@ SEQ:0501M_sPreconstruct3/N02_Succ=Preview: the figure runs along a ledge and jum
 SEQ:0501M_sPreconstruct3/N03_Succ=Preview: the figure reaches the caged ladder of the fire escape.
 SEQ:0501M_sPreconstruct3/Parkour_Ending=Markus runs the route for real, from container to ledge to ladder, and climbs out onto the roof under the evening sky.
 SEQ:0501M_sJerichoBoat/DiscoverBoat=Rusty letters on a dark hull spell JERICHO. Markus steps out through the weeds into the evening light: across the water lies a huge derelict cargo ship, reached by a rusted lattice footbridge.
+SEQ:0501M_sGeorgeRousseFindOut/Start=Markus pulls at loose planks nailed across a gap in the wall.
+SEQ:0501M_sTryOnCatWalk/Start_2=Markus reaches the rusted footbridge that leads out toward the ship.
+SEQ:0501M_sFoundWayOnCrane/Start=From the end of the crane arm, Markus looks straight down at an open hatch in the ship's deck far below.
+SEQ:0501M_sBoatFallingEnterV2/Intro_ARM=Markus drops into the darkness inside the ship.
+SEQ:0501M_sStrangeShape/sStrangeShape=In the flashlight beam, a figure slips away down the dark corridor.
+SEQ:0501M_sBoatEndCollapsing/CamSys_Collapse=The rusted catwalk gives way under Markus.
+SEQ:0501M_sBoatEnd/New Fall=Markus falls into the hold; his flashlight rolls away across the wet floor.
+SEQ:0501M_sBoatEnd/Welcome=In the dark, androids in worn uniforms gather around Markus. A blond android steps forward and faces him.
+
+# 05C The Nest (observed in shots/c05_open.png, 2026-11-28)
+@05C=The Nest. A rainy night in Detroit. A dark car is parked at the kerb in front of a brightly lit corner food shop, where a few people stand at the counter.

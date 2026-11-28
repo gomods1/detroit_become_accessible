@@ -94,3 +94,14 @@ SEQ:0501M_sPreconstruct3/N02_Succ=Previsualización: la figura corre por una cor
 SEQ:0501M_sPreconstruct3/N03_Succ=Previsualización: la figura llega a la escalera con jaula de la escalera de incendios.
 SEQ:0501M_sPreconstruct3/Parkour_Ending=Markus hace la ruta de verdad, del contenedor a la cornisa y a la escalera, y sale al tejado bajo el cielo del atardecer.
 SEQ:0501M_sJerichoBoat/DiscoverBoat=Unas letras oxidadas sobre un casco oscuro forman la palabra JERICHO. Markus sale entre la maleza a la luz del atardecer: al otro lado del agua hay un enorme carguero abandonado, al que se llega por una pasarela de celosía oxidada.
+SEQ:0501M_sGeorgeRousseFindOut/Start=Markus tira de unas tablas sueltas clavadas sobre un hueco del muro.
+SEQ:0501M_sTryOnCatWalk/Start_2=Markus llega a la pasarela oxidada que lleva hacia el barco.
+SEQ:0501M_sFoundWayOnCrane/Start=Desde el extremo del brazo de la grúa, Markus mira hacia abajo, a una escotilla abierta en la cubierta del barco, muy abajo.
+SEQ:0501M_sBoatFallingEnterV2/Intro_ARM=Markus se deja caer a la oscuridad del interior del barco.
+SEQ:0501M_sStrangeShape/sStrangeShape=En el haz de la linterna, una figura se escabulle por el pasillo oscuro.
+SEQ:0501M_sBoatEndCollapsing/CamSys_Collapse=La pasarela oxidada cede bajo los pies de Markus.
+SEQ:0501M_sBoatEnd/New Fall=Markus cae a la bodega; la linterna rueda por el suelo mojado.
+SEQ:0501M_sBoatEnd/Welcome=En la oscuridad, unos androides con uniformes gastados rodean a Markus. Un androide rubio da un paso al frente y se planta ante él.
+
+# 05C El nido (observado en shots/c05_open.png, 2026-11-28)
+@05C=El nido. Una noche de lluvia en Detroit. Un coche oscuro está aparcado junto a la acera, frente a un puesto de comida de esquina muy iluminado, donde unas cuantas personas esperan en el mostrador.
