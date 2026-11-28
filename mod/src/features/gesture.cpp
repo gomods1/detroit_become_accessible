@@ -198,7 +198,8 @@ void Run(int job, Spec s) {
                 int id = s.key == "LMB" ? kLmb : s.key == "RMB" ? kRmb : kMmb;
                 if (s.behavior == kHold) {
                     Press(id);
-                    for (int k = 0; k < 600 && alive() && !Done(s); ++k) Sleep(50);
+                    for (DWORD t0 = GetTickCount(); GetTickCount() - t0 < DWORD(s.maxHoldMs) && alive() && !Done(s);)
+                        Sleep(50);
                     Release(id);
                 } else {
                     int n = s.behavior == kMash ? 190 : 1;
@@ -231,7 +232,9 @@ void Run(int job, Spec s) {
                 }
             } else if (s.behavior == kHold) {
                 Press(sc);
-                for (int i = 0; i < 600 && alive() && !Done(s); ++i) Sleep(50);  // until the prompt ends, max 30 s
+                // until the prompt ends, max s.maxHoldMs
+                for (DWORD t0 = GetTickCount(); GetTickCount() - t0 < DWORD(s.maxHoldMs) && alive() && !Done(s);)
+                    Sleep(50);
                 Release(sc);
             } else {
                 Tap(sc, 80);

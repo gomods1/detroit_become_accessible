@@ -15,6 +15,9 @@ void ScanAndAnalyze();
 bool MarkerMode();
 // A screen-selection view is up (an analysis reticle with registered locators): a hold that opened it is kept.
 bool SelectionView();
+// Backspace in a selection view: the hold that keeps it open lets go (the view closes).
+void RequestLeave();
+bool LeaveRequested(unsigned long since);  // a leave was requested after `since` (GetTickCount)
 bool InMarkerView();  // Kara's quick-thinking view is up (prompts drawn now are planned moves)
 void NextMarker(int delta);
 

@@ -64,6 +64,7 @@ uintptr_t g_req = 0, g_loco = 0;
 DWORD g_started = 0;
 std::atomic<bool> g_active{false};
 world::Vec3 g_last;
+world::Vec3 g_startPos;  // where the current walk began
 DWORD g_lastMove = 0;
 float g_speed = 1.0f;
 world::Vec3 g_walkTarget;  // main thread copy
@@ -247,7 +248,7 @@ void Frame(void*) {
         g_alt = 0;
         g_active = true;
         world::Pose p;
-        if (world::PlayerPose(p)) g_last = p.pos;
+        if (world::PlayerPose(p)) g_last = g_startPos = p.pos;
         speech::Say(text::Format("walk_to", name));
         return;
     }
@@ -343,6 +344,17 @@ void Frame(void*) {
     // leads away from a target right above), where only standing still counts.
     else if (now - g_lastMove > 4000 || (now - g_bestAt > 10000 && tdist < 100.0f)) {
         Stop("no progress", nullptr);
+        // Another storey and the walk never got going: the engine's path leads onto something it cannot take (05M,
+        // 2026-11-28: from the top of the up escalator toward "Escalator Down" Markus stood still through every
+        // retry, while W along the down escalator took him down). Steer at the target instead.
+        bool otherStorey = std::fabs(g_walkTarget.y - p.pos.y) > 2.2f;
+        if (otherStorey && std::hypot(p.pos.x - g_startPos.x, p.pos.z - g_startPos.z) < 1.0f && hdist < 25.0f) {
+            LOG("autowalk: stuck at the start toward another storey; steering");
+            if (FollowTrail(p.pos)) return;
+            speech::Say(text::Mod("walk_steer"));
+            facing::SteerTo(g_walkTarget);
+            return;
+        }
         if (RetryStorey(g_walkTarget.y - p.pos.y)) return;
         speech::SayEvent(ShortText(hdist, g_walkTarget.y - p.pos.y));
         if (!prompts::AnyVisible()) facing::Face(g_walkTarget);  // turning would clear it

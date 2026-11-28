@@ -1496,10 +1496,13 @@ void PerformCurrent() {
     DWORD started = GetTickCount();
     const bool rmbHold = g.kind == gesture::kKey && g.key == "RMB" && g.behavior == gesture::kHold;
     auto doneAt = std::make_shared<DWORD>(0);
+    // A view held open by the right button stays as long as the player searches in it (05M Qr Code 02, 2026-11-28:
+    // the 30 s cap let go while the assist was aiming at the second symbol); Backspace leaves it.
+    if (rmbHold) g.maxHoldMs = 300000;
     g.finished = [movie, started, rmbHold, doneAt] {
         // A hold of the right button that opened a screen-selection view (05M EXAMINAR on the graffiti: the symbol
         // search lasts only while it is held) is kept while the view is up; the analysis assist works inside it.
-        if (rmbHold && analysis::SelectionView()) return false;
+        if (rmbHold && analysis::SelectionView()) return analysis::LeaveRequested(started);
         // Its prompt ends the moment the view opens, a frame before the view's scan runs (2026-11-28: released after
         // 0.2 s, the view closed): after the prompt ends, wait 1.5 s for a view before letting go.
         if (rmbHold && *doneAt && GetTickCount() - *doneAt < 1500) return false;

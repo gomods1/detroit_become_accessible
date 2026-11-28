@@ -136,6 +136,8 @@ void Tick() {
     }
     if (!shift && input::Pressed('M')) scanner::FaceSelected();
     if (input::Pressed(VK_F1)) speech::Say(text::Mod("help_keys"));
+    // Backspace leaves a search view the mod holds open with the right button (05M graffiti symbols).
+    if (input::Pressed(VK_BACK) && analysis::SelectionView()) analysis::RequestLeave();
     // Virtual keyboard: Enter performs the chosen / current prompt's gesture (drag, rotation, hold, mash, key).
     if (input::Pressed(VK_RETURN)) {
         if (analysis::Active()) analysis::AnalyzeNext();

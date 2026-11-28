@@ -392,6 +392,24 @@ bool SelFind(selection::Snapshot& s, const std::string& want, selection::Target&
     return false;
 }
 
+// Reads the target until its screen position stops changing: the view's camera eases after each mouse move (05M Qr Code
+// 02, 2026-11-28: a gain read 150 ms after the edge steps came out 4x too small on x and with the wrong sign on y).
+bool Settle(selection::Snapshot& s, const std::string& want, selection::Target& t) {
+    float px = 9, py = 9;
+    int calm = 0;
+    for (DWORD t0 = GetTickCount(); GetTickCount() - t0 < 1000; Sleep(50)) {
+        if (!SelFind(s, want, t)) return false;
+        if (std::fabs(t.x - px) < 0.004f && std::fabs(t.y - py) < 0.004f) {
+            if (++calm >= 2) break;
+        } else {
+            calm = 0;
+        }
+        px = t.x;
+        py = t.y;
+    }
+    return true;
+}
+
 void WaitAndPerform(const std::string& name, DWORD waitMs) {
     for (DWORD t0 = GetTickCount(); GetTickCount() - t0 < waitMs; Sleep(50))
         if (prompts::AnyVisible()) {
@@ -457,54 +475,74 @@ bool AimSelection(int job) {
     // moved down; the error does not respond, so no gain can be measured). Step the camera along each pinned axis,
     // one way and then the other, until the value leaves the edge.
     auto pinned = [](float v) { return std::fabs(v) >= 0.995f; };
-    for (int axis = 0; axis < 2 && g_job == job; ++axis) {
-        auto val = [&] { return axis == 0 ? t.x : t.y; };
-        if (!pinned(val())) continue;
-        bool freed = false;
-        for (int dir : {1, -1}) {
-            for (int k = 0; k < (dir == 1 ? 8 : 16) && !freed && g_job == job; ++k) {
-                Mouse(axis == 0 ? dir * 120 : 0, axis == 1 ? dir * 120 : 0);
-                Sleep(90);
-                if (!SelFind(s, want, t)) return true;
-                freed = !pinned(val());
+    auto lost = [&] { return !t.onScreen || pinned(t.x) || pinned(t.y); };
+    // false: the view closed or the target cannot be brought off the edge.
+    auto freeEdges = [&]() -> bool {
+        for (int axis = 0; axis < 2 && g_job == job; ++axis) {
+            auto val = [&] { return axis == 0 ? t.x : t.y; };
+            if (!pinned(val())) continue;
+            bool freed = false;
+            for (int dir : {1, -1}) {
+                for (int k = 0; k < (dir == 1 ? 8 : 16) && !freed && g_job == job; ++k) {
+                    Mouse(axis == 0 ? dir * 120 : 0, axis == 1 ? dir * 120 : 0);
+                    Sleep(90);
+                    if (!SelFind(s, want, t)) return false;
+                    freed = !pinned(val());
+                }
+                if (freed) break;
             }
-            if (freed) break;
+            LOG("selection: axis %d %s the edge (now %.3f,%.3f)", axis, freed ? "left" : "stuck at", t.x, t.y);
+            if (!freed) return false;
         }
-        LOG("selection: axis %d %s the edge (now %.3f,%.3f)", axis, freed ? "left" : "stuck at", t.x, t.y);
-        if (!freed) {
-            speech::Say(text::Mod("analysis_unreachable"));
-            return true;
+        return Settle(s, want, t);
+    };
+    // 2. Measure how the error responds to the mouse, one axis at a time (units and signs are the view's own; moving
+    // both at once near an edge mixed the axes up), from settled readings only.
+    const int kProbe = 40;
+    float kx = 0, ky = 0;
+    auto measure = [&]() -> bool {
+        for (int axis = 0; axis < 2; ++axis) {
+            float& k = axis == 0 ? kx : ky;
+            k = 0;
+            for (int dir : {1, -1}) {
+                if (!Settle(s, want, t)) return false;
+                if (lost() && !freeEdges()) return false;
+                float before = axis == 0 ? t.x : t.y;
+                Mouse(axis == 0 ? dir * kProbe : 0, axis == 1 ? dir * kProbe : 0);
+                Sleep(60);
+                if (!Settle(s, want, t)) return false;
+                if (lost()) continue;  // pushed it over an edge: the other way
+                k = ((axis == 0 ? t.x : t.y) - before) / (dir * kProbe);
+                break;
+            }
         }
-    }
-    // 2. Measure how the error responds to the mouse (units and signs are the view's own), then close the loop.
-    float ex = t.x - s.rx, ey = t.y - s.ry;
-    const int kProbe = 30;
-    Mouse(kProbe, kProbe);
-    Sleep(150);
-    if (!SelFind(s, want, t) || !t.onScreen) return true;
-    float kx = ((t.x - s.rx) - ex) / kProbe, ky = ((t.y - s.ry) - ey) / kProbe;
-    LOG("selection: gain %.5f, %.5f per count (error %.3f,%.3f)", kx, ky, ex, ey);
-    if (std::fabs(kx) < 1e-6f || std::fabs(ky) < 1e-6f) {
-        LOG("selection: the mouse does not move the error");
-        speech::Say(text::Mod("analysis_unreachable"));
-        return true;
-    }
+        LOG("selection: gain %.5f, %.5f per count (at %.3f,%.3f)", kx, ky, t.x, t.y);
+        return std::fabs(kx) >= 1e-5f && std::fabs(ky) >= 1e-5f;
+    };
     bool centred = false;
-    for (int i = 0; i < 80 && g_job == job; ++i) {
-        if (!SelFind(s, want, t)) return true;
-        if (!t.onScreen) continue;
-        ex = t.x - s.rx;
-        ey = t.y - s.ry;
+    int recoveries = 0;
+    if (!Settle(s, want, t)) return true;
+    bool ok = (!lost() || freeEdges()) && measure();
+    for (int i = 0; ok && i < 40 && g_job == job; ++i) {
+        if (!Settle(s, want, t)) return true;
+        if (lost()) {
+            // Overshot off the screen: free it again and re-measure (the gain changes across the view).
+            LOG("selection: lost '%s' at %.3f,%.3f; recovering", want.c_str(), t.x, t.y);
+            ok = ++recoveries <= 3 && freeEdges() && measure();
+            continue;
+        }
+        float ex = t.x - s.rx, ey = t.y - s.ry;
         if (t.dist < s.radius * 0.5f) {
             centred = true;
             break;
         }
-        int dx = int(std::lround(std::clamp(-ex / kx * 0.7f, -150.0f, 150.0f)));
-        int dy = int(std::lround(std::clamp(-ey / ky * 0.7f, -150.0f, 150.0f)));
+        int dx = int(std::lround(std::clamp(-ex / kx * 0.6f, -120.0f, 120.0f)));
+        int dy = int(std::lround(std::clamp(-ey / ky * 0.6f, -120.0f, 120.0f)));
         if (!dx && !dy) dx = ex * kx < 0 ? 1 : -1;
         Mouse(dx, dy);
         Sleep(70);
     }
+    if (!SelFind(s, want, t)) return true;  // the view closed
     LOG("selection: '%s' %s (dist %.3g)", want.c_str(), centred ? "centred" : "not centred", t.dist);
     if (!centred) {
         speech::Say(text::Mod("analysis_unreachable"));
@@ -657,6 +695,17 @@ bool SelectionView() {
     // Not gated on the reticle movie's updates: they start a few frames after the engine's scan (2026-11-28).
     selection::Snapshot s;
     return selection::Get(s) && !s.targets.empty();
+}
+
+std::atomic<DWORD> g_leaveAt{0};
+void RequestLeave() {
+    g_leaveAt = GetTickCount();
+    ++g_job;  // stops an aim in progress
+    LOG("selection: leave requested");
+}
+bool LeaveRequested(unsigned long since) {
+    DWORD at = g_leaveAt;
+    return at && LONG(at - DWORD(since)) >= 0;
 }
 
 void Tick() {
