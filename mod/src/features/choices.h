@@ -1,0 +1,10 @@
+#pragma once
+
+// Dialogue and action choices (MP_TEXTBLOCK_01): spoken together, sorted by their key, with the timer and the
+// default choice; the picked one is announced.
+namespace dbha::choices {
+
+void Init();
+bool SpeakCurrent();  // any thread; false when no choice is shown
+
+}  // namespace dbha::choices

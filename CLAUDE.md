@@ -1,0 +1,79 @@
+# Detroit: Become Human — screen reader accessibility mod
+
+Goal: a blind player can play Detroit: Become Human (DBH) from launch to the credits, with every screen, choice,
+QTE and exploration section reachable and understandable through speech (NVDA/JAWS/SAPI via Prism).
+
+Playbook: `C:\Users\Nitropc\code\mods\starting_points\template_generic.md` (rules 0–21 are binding; reread section 0
+at the start of a session). Read `STATUS.md` first, every session. Plan is in `ROADMAP.md`.
+
+## Player / user
+
+- The user builds accessibility mods with Claude (many shipped: gta_sa, sims2, bg3, …); Claude writes all code and
+  drives testing. Blind players are the audience. Be concise and technical.
+- The mod must ship localized in **every language the game supports** (user requirement, 2026-11-24; template rule 19).
+
+## Game facts (recon, 2026-11-24; all verified from files unless marked HYPOTHESIS)
+
+- Install: `S:\steam\steamapps\common\Detroit Become Human` (Steam app 1222140).
+- `DetroitBecomeHuman.exe`: PE32+ x64, timestamp 1692212211, sha256
+  `ecf52321921387e683904e089082d76b973326fc093af14e524056715519c1cf`, 57,986,328 bytes. **Build gate uses this hash.**
+- SteamStub wrapper: entry point in `.bind` section (RVA 0x388e310). `.text` is **not** encrypted on disk (prologue
+  counts normal), so static analysis of the file works.
+- No game RTTI (only Havok / PlayFab / jsoncpp classes). Engine is Quantic Dream's proprietary engine.
+- Graphics: Vulkan (`vulkan-1.dll`). Video: Bink 2. UI: **Scaleform GFx (AS3)** — many `flash.*` / `scaleform.gfx.*`
+  strings. Scripting: **Lua 5.1** (bytecode `\x1bLuaQ` in BigFile class 0x3f, `FP_LUA_LISTENER`, `FP_LUALOG`).
+- Frame phases enum string at .rdata 0x1da2340 (file offset) lists `FP_UI_UPDATE`, `FP_DIALOGDISPLAY`,
+  `FP_USERACTIONDISPLAY`, `FP_USERACTION_ICONICLOOP`, `FP_SCRIPTTEXT`, `FP_INPUT`, `FP_PRESENT`, … (subsystem map).
+- Other interesting .rdata strings: `EnableSubtitle`, `Subtitle`, `SubtitleLocKey`, `SelectMenuEntry`, `ShowCursor`.
+- Input imports: `DINPUT8!DirectInput8Create`, `libpad.dll`/`libScePad.dll` (DualShock/DualSense), USER32 window
+  messages, `GetKeyState`, `GetCursorPos`. HYPOTHESIS: keyboard read via DirectInput8.
+- Injection route: **`dinput8.dll` proxy** (game imports only `DirectInput8Create`; dinput8 is not a KnownDLL).
+  Alternatives: `WINMM.dll` (3 imports).
+- `runtime.ini`: voice languages ENG JPN POL RUS FRE ITA GER SPA POR ARA BRA MEX; text languages ENG JPN POL RUS FRE
+  ITA GER DUT DAN FIN NOR SWE SPA POR ARA GRE CZE HUN TUR CRO BRA MEX CHI KOR (24). Loc tables also contain `SCH`
+  (simplified Chinese) and a stray `JAP` — so the mod's table targets these 25 codes.
+
+## Data files — see `FORMATS.md`
+
+`tools/bigfile.py` reads the archives; `tools/loc.py` extracts every localization table to `extract/loc/<LANG>.json`
+(gitignored, copyrighted — never ship). Subtitles, objectives ("THOUGHTS_*"), flowchart, observation (Connor's scan
+labels) and menu strings are all there.
+
+## Toolchain
+
+- MSVC 2022 Community (`vcvars64.bat`) + CMake + Ninja (same as `..\gta_sa\build.ps1`). MinGW gcc also present.
+- Python 3.14 (+frida 17.18, pymem). Run tools with `python -I`.
+- Ghidra 12.1.3 (scoop, headless: tools/ghidra/), FFDec 26.3 (scoop), capstone (pip). Not installed: x64dbg, cdb, DIE, rizin.
+- ProcDump (scoop sysinternals) is installed but **cannot be used**: the game exits when a debugger attaches, even
+  after the main menu (SteamStub). Crash dumps would need WER LocalDumps (HKLM, admin: ask the user first).
+- Prism: `C:\Users\Nitropc\code\libs\prism` (x64 dll fine — game is x64).
+- Reusable native code: `..\gta_sa\core\src` (speech/Prism wrapper, log, buffers, input, loc, settings, help, hook).
+
+## Pitfalls met
+
+- The game installs **no** Scaleform ExternalInterface handler (MovieImpl+0x248 null); the mod installs its own.
+- AS3 ExternalInterface.call thunk is 0xf5d0b0; 0xef96d0 is the AS2 one (never called).
+- Removing only Options.qdsav → Win32 'Failed to read' error box; move the whole Options folder to reset first launch.
+- PrintWindow returns black for the windowed Vulkan surface; shot.py grabs the screen area instead.
+- Python tools that import frida must run without `-I` (frida is in user site-packages).
+
+- BigFile index and payload headers are **big-endian**, but `segs` chunk headers and `LOCALIZ_` tables are
+  **little-endian**.
+- `segs` chunk data base is 16-byte aligned after the chunk table (not directly after it).
+- LOCALIZ_ voice-link records have a 1-byte "has link" flag; text-only languages (DUT, …) have 0 and no payload.
+- Folder `extract/` and `re/` hold copyrighted extracted material: never commit or ship.
+- Scene descriptions anchor on cinematic sequences (SEQ:) and videos (VID:), not on subtitles: blind players hear the voices; every cinematic needs a description (user, 2026-11-28).
+- TaskStop on a background shell loop does not kill its children: playtest loops kept relaunching the game over each
+  other. After stopping one, kill leftover `sh tools/playtest/...` processes (ps -ef | grep playtest).
+- NVDA add-on update dialogs can take the foreground (keys.py: "game not in front"); close them with WM_COMMAND on
+  their No/Cerrar button (ids 5104 / 5001), nothing else.
+- deploy.ps1 fails while the game runs (dinput8.dll in use): stop the game first, or the old build stays.
+- **Movie affinity (rule for all AS3 code)**: touch a Scaleform movie's objects only while that movie runs on this
+  thread (uiframe::Current: its Advance, its ExternalInterface calls, its destructor). The game runs movies' AS3 on
+  two threads (render thread Advance, main thread QDF_* calls); cross-movie access from a frame callback raced the
+  game and caused the load crash. Frame callbacks get the advancing movie: handle only its objects. Hand held values
+  back with gfx::Drop, never reset() them from another movie's context.
+- AS3 GC load crash (exe+0x10543a0, while MENU_SURVEY_TADIDAS / MENU_OPTIONS are destroyed at a level load): caused
+  by cross-movie access from frame callbacks (see movie affinity above), fixed session 10 (30/30 clean loads).
+  Re-measure after any AS3-touching change: tools/playtest/crashloop_vanilla.sh 10 (CONTINUAR) and crashloop.sh. Never edit a .sh script while it runs
+  (sh reads it as it goes): restart the loop instead.

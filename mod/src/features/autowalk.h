@@ -1,0 +1,26 @@
+#pragma once
+#include <string>
+
+#include "game/world.h"
+
+// Makes the player character walk to a point with the engine's own navmesh go-to (the request the game builds
+// when the player walks up to an interaction, FUN_140871e60; re/NAV_RE.md). Requests are queued from any thread
+// and issued on the game's main thread (the Scaleform Advance thread is the main thread, verified 2026-11-25).
+namespace dbha::autowalk {
+
+void Init();
+// onFloor: the target stands on the floor (a person): approach points keep its height instead of looking for the
+// floor below it (which, for someone upstairs, is the storey below).
+void WalkTo(const world::Vec3& target, const std::string& name, float arrive = 2.5f, bool onFloor = false);  // any thread
+void Cancel(bool quiet = false);  // any thread; quiet: no "walk cancelled" (the mod's own stop)
+// Restarts the walk cancelled within the last `withinMs` (a choice stopped it but turned out optional). Any thread.
+bool ResumeRecent(unsigned long withinMs);
+bool Active();
+// The engine found no path since `tick` (GetTickCount): a closed door or an unreachable spot.
+bool PathFailedSince(unsigned long tick);
+// Called on the main thread when the engine finds no path to a walk's target (a closed door on the way). Returning
+// true means the handler took over (it opens a door, then walks again); false falls back to straight-line steering.
+using PathErrorHandler = bool (*)(const world::Vec3& target, const std::string& name, float arrive);
+void SetPathErrorHandler(PathErrorHandler h);
+
+}  // namespace dbha::autowalk

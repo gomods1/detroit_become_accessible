@@ -1,0 +1,1591 @@
+// Interaction / QTE prompts: Scaleform movie GLOBAL_ACTION_01, one movie instance per prompt. The engine calls
+// (verified in the prologue, 2026-11-25):
+//   QDF_initInteraction({txt='$GUI_ACTION_KNEELDOWN', iDeviceType, iDeviceId, iBehavior, iActionType,
+//                        moveVectorAngle, angleStickRotation, iGameplayType, type, labelSide})
+//   QDF_onShowInteraction -> visible;  QDF_update({fDistance, fPosX, fPosY}) every frame while visible;
+//   QDF_onStart (player began), QDF_KE_onWin / QDF_KE_onLose, QDF_KE_onHide, QDF_OnRelease.
+// Constants: extract/as3/GLOBAL_ACTION_01/.../InteractData.as.
+#include "features/prompts.h"
+
+#include <windows.h>
+
+#include <algorithm>
+#include <atomic>
+#include <thread>
+#include <cstring>
+#include <deque>
+#include <cmath>
+#include <map>
+#include <memory>
+#include <mutex>
+#include <string>
+#include <vector>
+
+#include "core/log.h"
+#include "core/speech.h"
+#include "core/text.h"
+#include "game/as3bridge.h"
+#include "game/gfx.h"
+#include "game/loc.h"
+#include "game/uiframe.h"
+#include "game/world.h"
+#include "features/analysis.h"
+#include "features/autowalk.h"
+#include "features/gesture.h"
+#include "features/facing.h"
+#include "features/scanner.h"
+#include "features/screens.h"
+
+namespace dbha::prompts {
+namespace {
+
+enum { kTypeNormal = 0, kTypeFight = 1, kTypeTuto = 2 };
+enum { kBehClassic = 0, kBehMash = 1, kBehHold = 2, kBehOverdrive = 3 };
+enum { kDevButton = 0, kDevStick = 1, kDevGyro = 2, kDevTouchpad = 3, kDevKeyboard = 4, kDevXboxButton = 5 };
+enum { kActVector = 0, kActRotation = 1 };
+enum { kGameplayHokami = 1, kGameplayStickWiggle = 3 };
+
+struct Prompt {
+    std::string key;    // txt, e.g. "$GUI_ACTION_KNEELDOWN"
+    int type = 0, behavior = 0, device = 0, deviceId = 0, action = 0, gameplay = 0;
+    double angle = 0, rotation = 0, start = 0;
+    bool visible = false;
+    double distance = -1, posX = 0, posY = 0;
+    std::string spoken;  // what was said for it (label + input)
+    std::string keyLabel;  // drawn key name for key prompts ("E", "1")
+    std::string label;     // the drawn action label ("" for bare "mantén E")
+    bool chained = false;  // its label was inherited from the action just completed
+    int keyCode = 0;       // the player's binding for a pad button (QDKeyCode: 1.. mouse, 2001.. keyboard), 0 unknown
+    DWORD shownAt = 0;
+    double progress = 0, timer = 0;
+    bool done = false;     // won, lost or hidden since the gesture started
+    bool ended = false;    // won or lost
+    DWORD hiddenAt = 0;    // last hide (the game hides and re-shows prompts; a short hide is not an end)
+};
+
+std::mutex g_mu;  // g_prompts is read by the mod thread (hotkeys) too
+std::map<void*, Prompt> g_prompts;
+// A pure look-at hint ("hold Q to look", Hokami gameplay without an action label). Hokami prompts that carry an
+// action ("ANALIZAR, hold Q" on a clue close-up, 2026-11-27) are real actions: their progress fills at once and they
+// must be held until they win.
+bool IsLookHint(const Prompt& p) { return p.gameplay == kGameplayHokami && (p.key.empty() || p.key == "$"); }
+void* g_selected = nullptr;  // prompt chosen with F4 (Enter performs it while it is visible)
+DWORD g_selectedAt = 0;
+// The last prompt announced (not a look hint) and when: Enter right after hearing it performs it, even when an older
+// walk target is still pending (03C: "LEER (Magazine)" announced at Fowler's door; Enter searched the door again).
+void* g_announced = nullptr;
+DWORD g_announcedAt = 0;
+constexpr DWORD kAnnouncedMs = 8000;
+// The chosen action itself: the game recycles prompt movies and re-shows an action in another slot (a prompt hides
+// when a neighbour appears and comes back), so the selection follows the label + target, not the slot.
+std::string g_selectedSpoken, g_selectedKey;
+
+// Learned label texts (key without '$' -> drawn text) and the scanner focus.
+std::mutex g_labelMu;
+std::map<std::string, std::string> g_labels;
+bool g_labelsLoaded = false;
+std::string g_focusKey, g_focusName;
+world::Vec3 g_focusPos;
+bool g_focusIsPlace = true;  // the focus is a point of interest (else an object or a person)
+DWORD g_focusAt = 0;
+
+std::wstring LabelsPath() { return log::Dir() + L"labels_" + log::Wide(text::Language()) + L".txt"; }
+
+void LoadLabels() {  // g_labelMu held
+    if (g_labelsLoaded) return;
+    g_labelsLoaded = true;
+    FILE* f = _wfopen(LabelsPath().c_str(), L"rb");
+    if (!f) return;
+    char line[512];
+    while (fgets(line, sizeof line, f)) {
+        std::string l = line;
+        while (!l.empty() && (l.back() == '\n' || l.back() == '\r')) l.pop_back();
+        size_t eq = l.find('=');
+        if (eq != std::string::npos) g_labels[l.substr(0, eq)] = l.substr(eq + 1);
+    }
+    fclose(f);
+}
+
+void LearnLabel(const std::string& rawKey, const std::string& label) {
+    std::string key = rawKey.size() > 1 && rawKey[0] == '$' ? rawKey.substr(1) : rawKey;
+    if (key.empty() || label.empty() || label.find('=') != std::string::npos) return;
+    std::lock_guard lk(g_labelMu);
+    LoadLabels();
+    auto it = g_labels.find(key);
+    if (it != g_labels.end() && it->second == label) return;
+    g_labels[key] = label;
+    FILE* f = _wfopen(LabelsPath().c_str(), L"wb");
+    if (!f) return;
+    for (auto& [k, v] : g_labels) fprintf(f, "%s=%s\n", k.c_str(), v.c_str());
+    fclose(f);
+}
+
+// Prompts waiting one frame after QDF_onShowInteraction, so the label text is drawn (and translated).
+struct PendingShow {
+    std::unique_ptr<gfx::Value> obj;
+    void* movie = nullptr;
+    DWORD since = 0;
+    int reads = 0;
+    std::string lastLabel;
+    uint32_t gen = 0;
+    PendingShow() = default;
+    PendingShow(PendingShow&&) = default;
+    PendingShow& operator=(PendingShow&& o) {
+        Drop();
+        obj = std::move(o.obj);
+        movie = o.movie;
+        since = o.since;
+        reads = o.reads;
+        lastLabel = std::move(o.lastLabel);
+        gen = o.gen;
+        return *this;
+    }
+    bool Stale() const { return obj && uiframe::Generation(movie) != gen; }
+    void Drop() {
+        if (Stale()) gfx::Bury(std::move(obj));
+        gfx::Drop(std::move(obj));  // movie affinity: released in its own movie's context
+    }
+    ~PendingShow() { Drop(); }
+};
+std::vector<PendingShow> g_pending;
+constexpr int kSearchSides = 4;
+struct Search {
+    bool active = false;
+    int attempt = 0;     // -1 = turn only, 0 = straight to the target, 1..kSearchSides = around it
+    int phase = 0;       // 0 walking, 1 facing, 2 settling
+    DWORD since = 0;
+    world::Vec3 from;    // where the player stood when the search began (sides are relative to it)
+    bool door = false;   // the current focus is a door opened on the way to `resume`
+} g_search;
+// The walk or search a door interrupted: walked / searched again once the door is open.
+struct Resume {
+    std::string key, name;
+    world::Vec3 pos;
+    DWORD at = 0;          // when to resume (0 = nothing to resume)
+    bool walkOnly = false; // a plain walk (B): walk on to walkPos, do not perform anything there
+    float arrive = 2.5f;
+    world::Vec3 walkPos;
+    std::string walkName;
+} g_resume;
+// Doors already opened on the way to the current destination (a route can need several; none is tried twice).
+struct Route {
+    world::Vec3 target;
+    DWORD at = 0;
+    std::vector<world::Vec3> doors;
+} g_route;
+constexpr size_t kMaxRouteDoors = 3;
+// Prompts drawn recently, with their engine action's position: the Actions view lists them while they are off
+// screen (the game draws a prompt only while its thing is in view; the look-around sweep fills this list).
+struct Seen {
+    std::string key, label, name;
+    world::Vec3 pos;
+    DWORD at = 0;
+};
+std::vector<Seen> g_seen;
+std::atomic<bool> g_sweeping{false};
+void Sweep();
+double g_angleOverride = -1;  // arrow keys: the direction the player chose (degrees), -1 = the prompt's
+std::deque<void*> g_autoPerform;  // prompts to perform at the next Ticks (composite actions, leaving views)
+// Prompts whose hold gesture is running (never performed twice at once), with its start; holds last <= 30 s.
+std::map<void*, DWORD> g_holdingAt;
+bool Holding(void* m) {
+    auto it = g_holdingAt.find(m);
+    return it != g_holdingAt.end() && GetTickCount() - it->second < 32000;
+}
+
+int GetInt(const gfx::Value& o, const char* name, int dflt = 0) { return int(gfx::GetNumber(o, name, dflt)); }
+
+std::string DirName(double angleDeg) {
+    // 0 = up, clockwise (Flash rotation). HYPOTHESIS: 180 = down verified ("kneel down" prompt, 2026-11-25).
+    int idx = int(std::lround(std::fmod(std::fmod(angleDeg, 360.0) + 360.0, 360.0) / 45.0)) % 8;
+    char k[8];
+    snprintf(k, sizeof k, "dir_%d", idx);
+    return text::Mod(k);
+}
+
+std::string InputText(const Prompt& p, const std::string& keyLabel) {
+    // Keyboard + mouse layout (the game's PC tutorials: "interact using the mouse", gyro = both buttons + mouse).
+    std::string base;
+    switch (p.device) {
+        case kDevStick:
+            if (p.gameplay == kGameplayHokami)
+                base = text::Format("in_look", DirName(p.angle));
+            else if (p.gameplay == kGameplayStickWiggle)
+                base = text::Mod(p.deviceId == 1 ? "in_wiggle_mouse" : "in_wiggle_keys");
+            else if (p.action == kActRotation)
+                base = text::Mod(p.rotation >= 0 ? "in_mouse_rotate_cw" : "in_mouse_rotate_ccw");
+            else
+                base = text::Format(p.deviceId == 1 ? "in_mouse_dir" : "in_keys_dir", DirName(p.angle));
+            break;
+        case kDevGyro: base = text::Format("in_gyro", DirName(p.angle)); break;
+        case kDevButton:
+        case kDevKeyboard:
+        case kDevXboxButton:
+            base = keyLabel.empty() ? text::Mod("in_unknown")
+                   : keyLabel == "LMB" ? text::Mod("in_lmb")
+                   : keyLabel == "RMB" ? text::Mod("in_rmb")
+                   : keyLabel == "MMB" ? text::Mod("in_mmb") : keyLabel;
+            break;
+        default: base = text::Mod("in_unknown"); break;
+    }
+    // Said as an instruction (the player's request, 2026-11-28): "pulsa D", "mueve hacia abajo", "mantén Q".
+    bool mouseMove = p.device == kDevStick && p.deviceId == 1 && p.action != kActRotation &&
+                     p.gameplay != kGameplayHokami && p.gameplay != kGameplayStickWiggle;
+    if (p.gameplay == kGameplayHokami && p.device != kDevStick) return text::Format("in_look_hold", base);
+    if (p.behavior == kBehHold) return mouseMove ? text::Format("in_hold_mouse", DirName(p.angle))
+                                                 : text::Format("in_hold", base);
+    if (p.behavior == kBehMash) return text::Format("in_mash", base);
+    if (mouseMove) return text::Format("in_move_mouse", DirName(p.angle));
+    if (p.device == kDevButton || p.device == kDevKeyboard || p.device == kDevXboxButton ||
+        (p.device == kDevStick && p.deviceId != 1 && p.action != kActRotation && p.gameplay != kGameplayHokami &&
+         p.gameplay != kGameplayStickWiggle))
+        return text::Format("in_press", base);
+    return base;
+}
+
+// On PC a pad-button prompt (iDeviceType 0) is drawn with the key the player bound to that button: the movie asks
+// QD_UI_DATA.getKeyBinding(id) = QDF_GetVariable(VARTYPE_INT, "iKeyBinding_<button>") (extract/as3 GLOBAL_ACTION_01,
+// QD_UI_DATA.as). Special keys (Shift, Space…) are drawn as textures, so the code is the only reliable source.
+int BindingFor(const gfx::Value& self, int deviceId) {
+    static const char* kNames[] = {nullptr, "Cross", "Circle", "Triangle", "Square", "L1", "L2", "R1", "R2"};
+    if (deviceId < 1 || deviceId > 8 || !gfx::IsObject(self)) return 0;
+    std::string var = std::string("iKeyBinding_") + kNames[deviceId];
+    gfx::Value args[2];
+    args[0].type = gfx::kInt;
+    args[0].i = 2;  // VARTYPE_INT
+    args[1].type = gfx::kString;
+    args[1].s = var.c_str();
+    gfx::Value r;
+    if (!gfx::Invoke(self, "QDF_GetVariable", &r, args, 2)) return 0;
+    int code = int(gfx::ToNumber(r, 0));
+    args[1].type = 0;  // unmanaged: nothing to release
+    args[1].s = nullptr;
+    return code;
+}
+
+// QDKeyCode keyboard codes 2001..2083 are DirectInput scan codes + 2000; later ones are listed in QDKeyCode order.
+struct KeyInfo {
+    int scan;          // scan code, 0x100 = extended (E0 prefix)
+    const char* name;  // mod string key, or null: the key's character
+};
+KeyInfo KeyFor(int code) {
+    if (code > 2000 && code <= 2083) {
+        int sc = code - 2000;
+        switch (sc) {
+            case 0x01: return {sc, "key_esc"};
+            case 0x0e: return {sc, "key_backspace"};
+            case 0x0f: return {sc, "key_tab"};
+            case 0x1c: return {sc, "key_enter"};
+            case 0x1d: return {sc, "key_ctrl"};
+            case 0x2a: case 0x36: return {sc, "key_shift"};
+            case 0x38: return {sc, "key_alt"};
+            case 0x39: return {sc, "key_space"};
+            case 0x3a: return {sc, "key_capslock"};
+            default: return {sc, nullptr};
+        }
+    }
+    switch (code - 2000) {
+        case 106: return {0x11c, "key_enter"};
+        case 107: return {0x11d, "key_ctrl"};
+        case 118: return {0x138, "key_alt"};
+        case 120: return {0x147, "key_home"};
+        case 121: return {0x148, "key_up"};
+        case 122: return {0x149, "key_pageup"};
+        case 123: return {0x14b, "key_left"};
+        case 124: return {0x14d, "key_right"};
+        case 125: return {0x14f, "key_end"};
+        case 126: return {0x150, "key_down"};
+        case 127: return {0x151, "key_pagedown"};
+        case 128: return {0x152, "key_insert"};
+        case 129: return {0x153, "key_delete"};
+    }
+    return {0, nullptr};
+}
+
+// "LMB" / "RMB" for mouse buttons (QDKeyCode M_BUTTON_0 = 4, M_BUTTON_1 = 5), the key's name, or "".
+std::string KeyLabelFor(int code) {
+    if (code == 4) return "LMB";
+    if (code == 5) return "RMB";
+    if (code == 6) return "MMB";  // QDKeyCode M_BUTTON_2 (02K: "mash the middle button")
+    KeyInfo k = KeyFor(code);
+    if (!k.scan) return {};
+    if (k.name) return text::Mod(k.name);
+    UINT vk = MapVirtualKeyW(UINT(k.scan & 0xff), MAPVK_VSC_TO_VK);
+    wchar_t ch = wchar_t(MapVirtualKeyW(vk, MAPVK_VK_TO_CHAR) & 0xffff);
+    if (!ch) return {};
+    char buf[8] = {};
+    WideCharToMultiByte(CP_UTF8, 0, &ch, 1, buf, sizeof buf - 1, nullptr, nullptr);
+    std::string out = buf;
+    for (auto& c : out) c = char(toupper((unsigned char)c));
+    return out;
+}
+
+void OnInit(void* movie, const gfx::Value* a, unsigned n) {
+    if (n < 2 || !gfx::IsObject(a[1])) return;
+    const gfx::Value& d = a[1];
+    LOG("iinit %p: %s", movie, gfx::Describe(d).c_str());
+    Prompt p;
+    p.key = gfx::GetString(d, "txt");
+    p.type = GetInt(d, "type");
+    p.behavior = GetInt(d, "iBehavior");
+    p.device = GetInt(d, "iDeviceType");
+    p.deviceId = GetInt(d, "iDeviceId");
+    p.action = GetInt(d, "iActionType");
+    p.gameplay = GetInt(d, "iGameplayType");
+    p.angle = gfx::GetNumber(d, "moveVectorAngle", 0);
+    p.rotation = gfx::GetNumber(d, "angleStickRotation", 0);
+    p.start = gfx::GetNumber(d, "startStickRotation", 0);
+    // A keyboard-type prompt below 2000 is a mouse input (InteractFactory: QDKeyCode 4/5/6 = left/right/middle).
+    if (p.device == kDevKeyboard && p.deviceId >= 4 && p.deviceId <= 6) p.keyCode = p.deviceId;
+    if (p.device == kDevButton) {
+        p.keyCode = BindingFor(a[0], p.deviceId);
+        LOG("iinit %p: button %d bound to %d", movie, p.deviceId, p.keyCode);
+    }
+    // A timed prompt binds keys the steering may be holding (W A S D): a held S chose "run to the garden" for the
+    // player within 130 ms (02K front door, 2026-11-28). Let go at once.
+    if (p.type == kTypeFight && facing::Steering()) {
+        LOG("iinit %p: timed prompt; stopping the steering", movie);
+        facing::CancelSteer();
+    }
+    std::lock_guard lk(g_mu);
+    g_prompts[movie] = std::move(p);
+}
+
+void OnShow(void* movie, const gfx::Value* a, unsigned n) {
+    if (n < 1 || !gfx::IsObject(a[0])) return;
+    {
+        std::lock_guard lk(g_mu);
+        auto it = g_prompts.find(movie);
+        if (it == g_prompts.end()) return;
+        it->second.visible = true;
+        it->second.shownAt = GetTickCount();
+        it->second.done = false;
+        it->second.ended = false;
+    }
+    PendingShow ps;
+    ps.obj = std::make_unique<gfx::Value>();
+    ps.movie = movie;
+    ps.since = GetTickCount();
+    ps.gen = uiframe::Generation(movie);
+    ps.obj->CopyFrom(a[0]);
+    g_pending.push_back(std::move(ps));
+}
+
+void OnUpdate(void* movie, const gfx::Value* a, unsigned n) {
+    if (n < 2 || !gfx::IsObject(a[1])) return;
+    std::lock_guard lk(g_mu);
+    auto it = g_prompts.find(movie);
+    if (it == g_prompts.end()) return;
+    it->second.distance = gfx::GetNumber(a[1], "fDistance", -1);
+    it->second.posX = gfx::GetNumber(a[1], "fPosX", 0);
+    it->second.posY = gfx::GetNumber(a[1], "fPosY", 0);
+}
+
+// Progress of the player's input on a prompt (0..1) and the QTE timer.
+void OnProgress(void* movie, const gfx::Value* a, unsigned n) {
+    if (n < 2 || !gfx::IsObject(a[1])) return;
+    double v = gfx::GetNumber(a[1], "fValue", 0), t = gfx::GetNumber(a[1], "fTime", 0);
+    std::lock_guard lk(g_mu);
+    auto it = g_prompts.find(movie);
+    if (it == g_prompts.end()) return;
+    if (std::fabs(v - it->second.progress) > 0.05 || std::fabs(t - it->second.timer) > 0.1) {
+        LOG("progress %p: value %.2f timer %.2f", movie, v, t);
+        it->second.progress = v;
+        it->second.timer = t;
+    }
+}
+
+void DropPending(void* movie) {
+    for (size_t i = 0; i < g_pending.size();) {
+        if (g_pending[i].movie == movie) g_pending.erase(g_pending.begin() + i);
+        else ++i;
+    }
+}
+
+bool ActionFor(const std::string& key, world::Interaction& out);
+
+std::atomic<DWORD> g_lastWin{0};
+// An action done in several steps shows its label on the first step only (03M: "REPTAR, mantén Q", then bare
+// "mantén E" / "mantén Q" for each pull). A bare prompt right after a labelled win continues that action. (g_mu)
+std::string g_chainLabel;
+DWORD g_chainAt = 0;
+constexpr DWORD kChainMs = 10000;  // the next step can take seconds to show (03M eye: 6.5 s)
+std::map<std::string, std::string> g_spokenByKey;  // g_mu: last spoken line of each action key
+
+void OnEvent(const char* what, void* movie, const gfx::Value*, unsigned) {
+    LOG("%s %p", what, movie);
+    if (!strcmp(what, "iwin")) g_lastWin = GetTickCount();
+    std::lock_guard lk(g_mu);
+    auto it = g_prompts.find(movie);
+    if (it == g_prompts.end()) return;
+    Prompt& p = it->second;
+    if (strcmp(what, "istart")) p.done = true;
+    if (!strcmp(what, "iwin") || !strcmp(what, "ilose")) p.ended = true;
+    if (!strcmp(what, "iwin") && p.type != kTypeFight && !IsLookHint(p)) {
+        if (!p.label.empty()) g_chainLabel = p.label;
+        if (!p.label.empty() || p.chained) g_chainAt = GetTickCount();
+    }
+    if (!strcmp(what, "iwin") && p.key.size() > 1) {  // done: no longer offered from the remembered list
+        std::string k = p.key[0] == '$' ? p.key.substr(1) : p.key;
+        world::Interaction act;
+        bool havePos = ActionFor(p.key, act);
+        g_seen.erase(std::remove_if(g_seen.begin(), g_seen.end(),
+                                    [&](const Seen& sn) {
+                                        return sn.key == k && (!havePos || std::hypot(sn.pos.x - act.pos.x,
+                                                                                       sn.pos.z - act.pos.z) < 1.0f);
+                                    }),
+                     g_seen.end());
+    }
+    if (!strcmp(what, "ihide") || !strcmp(what, "iclear")) p.hiddenAt = GetTickCount();
+    if (!strcmp(what, "ihide") || !strcmp(what, "iclear")) {
+        p.visible = false;
+        DropPending(movie);
+    } else if (!strcmp(what, "ilose")) {
+        if (p.type == kTypeFight || p.visible) speech::SayEvent(text::Mod("prompt_failed"));
+    }
+}
+
+void OnRelease(void* movie) {
+    DropPending(movie);
+    std::lock_guard lk(g_mu);
+    g_prompts.erase(movie);
+}
+
+// "Use" alone does not say what: find the engine action carrying this label (an activation config is attached
+// while it is usable), then the nearest named thing at its anchor: a point of interest ("slRDCTrashBin" ->
+// "RDCTrash Bin") or a script object. Names are developer names (English).
+std::string PrettyName(const std::string& n) { return text::DevName(n); }
+
+// The engine action behind a prompt (same label key, visible, nearest to the player).
+bool ActionFor(const std::string& key, world::Interaction& out) {
+    std::string want = key.size() > 1 && key[0] == '$' ? key.substr(1) : key;
+    world::Pose me;
+    if (want.empty() || !world::PlayerPose(me)) return false;
+    float bestD = 1e9f;
+    bool found = false;
+    for (auto& a : world::Interactions()) {
+        if (a.label != want || !a.visible) continue;
+        float d = std::hypot(a.pos.x - me.pos.x, a.pos.z - me.pos.z);
+        if (d < bestD) {
+            bestD = d;
+            out = a;
+            found = true;
+        }
+    }
+    return found;
+}
+
+// The name of what an engine action at `at` acts on: its own point of interest ("sl…"), else the nearest point of
+// interest within 2 m, else the nearest script object within 1.5 m.
+bool HandleName(const std::string& n) {  // camera / UI anchors, effects: not things the prompt acts on
+    for (const char* k : {"Handle", "Fx", "Camera", "CAMERA", "Locator", "Shader", "GM ", "Fake", "Mocap"})
+        if (n.find(k) != std::string::npos) return true;
+    return false;
+}
+
+std::string NameAt(const world::Interaction& act, const std::vector<world::Interaction>& acts) {
+    if (act.name.rfind("sl", 0) == 0) return HandleName(act.name) ? std::string() : PrettyName(act.name);
+    std::string name;
+    float nd = 2.0f;
+    for (auto& a : acts) {
+        if (a.name.rfind("sl", 0) != 0 || HandleName(a.name)) continue;
+        float d = std::hypot(a.pos.x - act.pos.x, a.pos.z - act.pos.z);
+        if (d < nd && std::fabs(a.pos.y - act.pos.y) < 2.0f) {
+            nd = d;
+            name = PrettyName(a.name);
+        }
+    }
+    if (!name.empty()) return name;
+    nd = 1.5f;
+    for (auto& e : world::Instances(world::kScriptObject)) {
+        float d = std::hypot(e.pos.x - act.pos.x, e.pos.z - act.pos.z);
+        if (d < nd && std::fabs(e.pos.y - act.pos.y) < 1.5f && !HandleName(e.name)) {
+            nd = d;
+            name = PrettyName(e.name);
+        }
+    }
+    return name;
+}
+
+// Action keys whose label only names the input ("PULSA REPETIDAMENTE"): the spoken instruction says it already, and
+// they act on placeholder objects ("Fake Object", 02K fight).
+bool GenericKey(const std::string& key) { return key == "$GUI_ACTION_MASH"; }
+
+std::string TargetName(const std::string& key) {
+    if (GenericKey(key)) return {};
+    world::Interaction act;
+    if (!ActionFor(key, act)) return {};
+    return NameAt(act, world::Interactions());
+}
+
+// The prompt is drawn: its texts are the translated label and, for keys, the key's name.
+void Announce(const PendingShow& ps) {
+    auto texts = gfx::CollectTexts(*ps.obj);
+    static int dumps = 0;
+    if (dumps++ < 3) gfx::DumpTree(*ps.obj, 14);
+    std::lock_guard lk(g_mu);
+    auto it = g_prompts.find(ps.movie);
+    if (it == g_prompts.end()) return;
+    Prompt& p = it->second;
+    // The label is typed out letter by letter: the longest text is the label; a short one (≤ 3 bytes) is a key.
+    std::string label, keyLabel;
+    for (auto& t : texts) {
+        std::string c = text::Clean(t);
+        if (c.size() > label.size()) label = c;
+    }
+    for (auto& t : texts) {
+        std::string c = text::Clean(t);
+        if (!c.empty() && c.size() <= 3 && c != label) keyLabel = c;
+    }
+    // Buttons drawn as a mouse icon have no key text: Triangle = left mouse button ("hold left click to analyze"),
+    // R2 = right mouse button (mind palace / GPS), from the game's PC tutorial texts.
+    if (keyLabel.empty() && (p.device == kDevButton || p.device == kDevKeyboard) && label.size() > 3) {
+        if (p.deviceId == 3) keyLabel = "LMB";
+        else if (p.deviceId == 8) keyLabel = "RMB";
+    }
+    // The player's binding names the key exactly (special keys are drawn as pictures without text).
+    if (p.keyCode) {
+        std::string bound = KeyLabelFor(p.keyCode);
+        if (!bound.empty()) {
+            if (label == keyLabel || (label.size() <= 3 && keyLabel.empty())) label.clear();
+            keyLabel = bound;
+        }
+    }
+    if (GenericKey(p.key) && !InputText(p, keyLabel).empty()) label.clear();
+    // A key prompt without a label draws only the key ("Q").
+    if (keyLabel.empty() && !label.empty() && label.size() <= 3) {
+        keyLabel = label;
+        label.clear();
+    }
+    // Kara's planned moves (marker view) act on people; the nearest named point is furniture ("Alice Lamp Floor").
+    // Timed (fight) prompts are scripted choices: the nearest named point is unrelated ("Downstairs Window 01").
+    std::string target = analysis::InMarkerView() || p.type == kTypeFight ? std::string() : TargetName(p.key);
+    std::string line = label;
+    if (!target.empty() && !line.empty()) line += " (" + target + ")";
+    std::string input = InputText(p, keyLabel);
+    p.label = label;
+    p.chained = false;
+    if (label.empty() && !input.empty() && p.type != kTypeFight && !IsLookHint(p) && !g_chainLabel.empty() &&
+        GetTickCount() - g_chainAt < kChainMs) {
+        line = g_chainLabel;
+        p.chained = true;
+    }
+    if (!input.empty()) line += line.empty() ? input : ", " + input;
+    LOG("prompt %p: '%s' (key %s, dist %.1f)", ps.movie, line.c_str(), p.key.c_str(), p.distance);
+    if (!label.empty()) LearnLabel(p.key, label);
+    if (line.empty()) return;
+    if (!label.empty() && p.gameplay != kGameplayHokami && p.type != kTypeFight) {
+        world::Interaction act;
+        if (ActionFor(p.key, act)) {
+            std::string k = p.key.size() > 1 && p.key[0] == '$' ? p.key.substr(1) : p.key;
+            Seen sn{k, label, target, act.pos, GetTickCount()};
+            bool found = false;
+            for (auto& o : g_seen)
+                if (o.key == k && std::hypot(o.pos.x - act.pos.x, o.pos.z - act.pos.z) < 0.7f) o = sn, found = true;
+            if (!found) g_seen.push_back(sn);
+            if (g_seen.size() > 64) g_seen.erase(g_seen.begin());
+        }
+    }
+    p.spoken = line;
+    p.keyLabel = keyLabel;
+    if (p.key.size() > 1) g_spokenByKey[p.key] = line;
+    // The game hides and re-shows prompts as the player moves (one per spot, neighbours take turns): say the same
+    // prompt again only after a while. QTE / fight prompts are always said.
+    static std::map<std::string, DWORD> said;
+    DWORD now = GetTickCount();
+    auto it2 = said.find(line);
+    // A step after a won one is new even when its line is the same (crawling: "mantén E", "mantén Q", "mantén E").
+    DWORD win = g_lastWin;
+    bool wonSince = it2 != said.end() && win && win - it2->second < 0x80000000u;
+    bool repeat = it2 != said.end() && now - it2->second < 15000 && !wonSince;
+    said[line] = now;
+    // Composite action: a prompt that appears while the player (the mod) holds another one belongs to it ("hold
+    // Shift" then "hold the mouse up" to open a window, verified 2026-11-27): perform it too.
+    if (gesture::HoldActive() && !IsLookHint(p) && !Holding(ps.movie)) {
+        g_autoPerform.push_back(ps.movie);
+        LOG("prompt %p: follows a held prompt, performing it", ps.movie);
+    }
+    if (repeat && p.type != kTypeFight) return;
+    if (!IsLookHint(p) && p.type != kTypeFight) {
+        g_announced = ps.movie;
+        g_announcedAt = now;
+    }
+    speech::SayEvent(line);
+}
+
+std::string LongestText(const gfx::Value& v) {
+    std::string label;
+    for (auto& t : gfx::CollectTexts(v)) {
+        std::string c = text::Clean(t);
+        if (c.size() > label.size()) label = c;
+    }
+    return label;
+}
+
+// Labels are typed out letter by letter: read every 200 ms from 300 ms and announce once two reads agree
+// (at most 2.5 s).
+void Frame(void* cur) {
+    if (g_pending.empty()) return;
+    DWORD now = GetTickCount();
+    for (size_t i = 0; i < g_pending.size();) {
+        PendingShow& ps = g_pending[i];
+        if (ps.Stale()) {
+            g_pending.erase(g_pending.begin() + i);
+            continue;
+        }
+        if (ps.movie != cur) {  // movie affinity (uiframe::Current): read in its own movie's frame
+            ++i;
+            continue;
+        }
+        DWORD age = now - ps.since;
+        // Fight / QTE prompts last about a second (02K, 2026-11-27: the key was said at timer 0.48 of 1.0): say them
+        // on their first frame when the input is known without reading the label (bound key, mouse direction).
+        // A fight prompt with a label (two at once: "open the door, D" or "run to the garden, S", 02K) needs it: read
+        // it quickly instead (from 120 ms, every 100 ms).
+        bool fast = false, fight = false;
+        {
+            std::lock_guard lk(g_mu);
+            auto it = g_prompts.find(ps.movie);
+            fight = it != g_prompts.end() && it->second.type == kTypeFight;
+            fast = fight && (it->second.key.size() <= 1 || GenericKey(it->second.key)) &&
+                   (it->second.keyCode != 0 || it->second.device == kDevStick || it->second.device == kDevGyro);
+        }
+        if (fast && ps.reads == 0) {
+            Announce(ps);
+            g_pending.erase(g_pending.begin() + i);
+            continue;
+        }
+        if (age < (fight ? 120u + DWORD(ps.reads) * 100u : 300u + DWORD(ps.reads) * 200u)) {
+            ++i;
+            continue;
+        }
+        std::string label = LongestText(*ps.obj);
+        bool settled = ps.reads > 0 && label == ps.lastLabel && !label.empty();
+        ps.lastLabel = label;
+        ++ps.reads;
+        if (!settled && age < 2500) {
+            ++i;
+            continue;
+        }
+        Announce(ps);
+        g_pending.erase(g_pending.begin() + i);
+    }
+}
+
+void OnTrace(void* movie, const gfx::Value* a, unsigned n) {
+    if (n < 2) return;
+    std::string tag = gfx::ToString(a[1]);
+    if (tag == "QD_UI_DATA.QDF_OnRelease" || tag == "GLOBAL_ACTION_01.QDF_OnRelease" || tag == "QD_UI_DATA.QDF_Kill")
+        OnRelease(movie);
+    // Discovery log, rate-limited per method.
+    static std::map<std::string, int> counts;
+    int c = ++counts[tag];
+    if (c > 8 && c % 500) return;
+    std::string arg = n >= 3 ? gfx::Describe(a[2]) : "";
+    if (arg.size() > 600) arg.resize(600);
+    LOG("trace %s #%d %p %s", tag.c_str(), c, movie, arg.c_str());
+}
+
+std::string SideText(double x) {
+    // fPosX: screen position, negative = left (observed -0.43 for a prompt on the left, 2026-11-25).
+    if (x < -0.5) return text::Mod("side_left");
+    if (x < -0.15) return text::Mod("side_slight_left");
+    if (x > 0.5) return text::Mod("side_right");
+    if (x > 0.15) return text::Mod("side_slight_right");
+    return text::Mod("side_ahead");
+}
+
+}  // namespace
+
+// The Actions view: prompts drawn now, then actions in reach whose prompt is not drawn (off screen, or another
+// spot's prompt shown): the game attached their activation, so they can be used from about here. Choosing one of
+// those makes it the focus; Enter then turns / walks to it until its prompt is drawn, and performs it.
+struct ActEntry {
+    void* movie = nullptr;  // drawn prompt, or null
+    std::string text, key, name;
+    world::Vec3 pos;
+    float dist = 0;
+};
+std::string g_selEntry;  // text of the chosen entry (the list is rebuilt on every step)
+
+std::vector<ActEntry> ActionEntriesLocked() {
+    std::vector<ActEntry> v;
+    std::vector<std::string> drawnKeys;
+    for (auto& [m, p] : g_prompts)
+        if (p.visible && !p.spoken.empty()) {
+            ActEntry e;
+            e.movie = m;
+            e.text = p.spoken + ", " + SideText(p.posX);
+            e.dist = p.distance < 0 ? 0 : float(p.distance);
+            e.key = p.key;
+            v.push_back(e);
+            drawnKeys.push_back(p.key.size() > 1 && p.key[0] == '$' ? p.key.substr(1) : p.key);
+        }
+    std::sort(v.begin(), v.end(), [](auto& a, auto& b) { return a.dist < b.dist; });
+    world::Pose me;
+    if (!world::PlayerPose(me)) return v;
+    auto acts = world::Interactions();
+    std::vector<ActEntry> more;
+    for (auto& a : acts) {
+        if (a.label.empty()) continue;
+        if (a.visible && std::find(drawnKeys.begin(), drawnKeys.end(), a.label) != drawnKeys.end()) continue;
+        float dx = a.pos.x - me.pos.x, dz = a.pos.z - me.pos.z;
+        float d = std::sqrt(dx * dx + dz * dz);
+        if (d > 8 || std::fabs(a.pos.y - me.pos.y) > 2.2f) continue;
+        ActEntry e;
+        e.key = a.label;
+        e.name = NameAt(a, acts);
+        e.pos = a.pos;
+        e.dist = d;
+        float fwd = dx * me.fx + dz * me.fz, right = dx * -me.fz + dz * me.fx;
+        float deg = std::atan2(right, fwd) * 57.29578f;
+        char rel[8];
+        snprintf(rel, sizeof rel, "rel_%d", int(std::lround((deg < 0 ? deg + 360 : deg) / 45.0f)) % 8);
+        e.text = LabelFor(a.label) + (e.name.empty() ? "" : " (" + e.name + ")") + ", " +
+                 text::Plural("distance_m", int(std::lround(d))) + ", " + text::Mod(rel);
+        bool dup = false;
+        for (auto& o : more) dup |= o.text == e.text;
+        if (!dup) more.push_back(e);
+    }
+    DWORD now = GetTickCount();
+    for (auto& sn : g_seen) {
+        if (now - sn.at > 180000) continue;
+        float dx = sn.pos.x - me.pos.x, dz = sn.pos.z - me.pos.z;
+        float d = std::sqrt(dx * dx + dz * dz);
+        if (d > 10 || std::fabs(sn.pos.y - me.pos.y) > 2.2f) continue;
+        bool drawn = false;  // drawn now: listed above
+        for (auto& [m, p] : g_prompts)
+            if (p.visible && (p.key == sn.key || p.key == "$" + sn.key)) {
+                world::Interaction act;
+                if (ActionFor(p.key, act) && std::hypot(act.pos.x - sn.pos.x, act.pos.z - sn.pos.z) < 0.7f) drawn = true;
+            }
+        if (drawn) continue;
+        ActEntry e;
+        e.key = sn.key;
+        e.name = sn.name;
+        e.pos = sn.pos;
+        e.dist = d;
+        float fwd = dx * me.fx + dz * me.fz, right = dx * -me.fz + dz * me.fx;
+        float deg = std::atan2(right, fwd) * 57.29578f;
+        char rel[8];
+        snprintf(rel, sizeof rel, "rel_%d", int(std::lround((deg < 0 ? deg + 360 : deg) / 45.0f)) % 8);
+        e.text = sn.label + (e.name.empty() ? "" : " (" + e.name + ")") + ", " +
+                 text::Plural("distance_m", int(std::lround(d))) + ", " + text::Mod(rel);
+        bool dup = false;
+        for (auto& o : more) dup |= o.text == e.text;
+        if (!dup) more.push_back(e);
+    }
+    std::sort(more.begin(), more.end(), [](auto& a, auto& b) { return a.dist < b.dist; });
+    v.insert(v.end(), more.begin(), more.end());
+    return v;
+}
+
+void SelectStep(int delta) {
+    std::lock_guard lk(g_mu);
+    auto v = ActionEntriesLocked();
+    if (v.empty()) {
+        speech::Say(delta == 0 ? text::Mod("cat_actions") + ". " + text::Mod("no_prompts") : text::Mod("no_prompts"));
+        return;
+    }
+    int n = int(v.size()), i = 0;
+    if (delta != 0) {
+        for (; i < n; ++i)
+            if (v[i].text == g_selEntry || (v[i].movie && v[i].movie == g_selected)) break;
+        if (i == n) i = delta > 0 ? 0 : n - 1;  // nothing chosen yet: start at an end
+        else i = ((i + delta) % n + n) % n;
+    }
+    const ActEntry& e = v[i];
+    g_selEntry = e.text;
+    g_selectedAt = GetTickCount();
+    if (e.movie) {
+        g_selected = e.movie;
+        g_selectedSpoken = g_prompts[e.movie].spoken;
+        g_selectedKey = e.key;
+        g_focusAt = 0;  // an explicit choice replaces the place walked to
+    } else {
+        g_selected = nullptr;
+        g_focusKey = e.key;
+        g_focusPos = e.pos;
+        g_focusName = e.name;
+        g_focusAt = GetTickCount();
+        g_search = {};
+    }
+    std::string out = e.text;
+    if (delta == 0) out = text::Mod("cat_actions") + ", " + std::to_string(n) + ". " + out;
+    else out += ". " + text::NofM(i + 1, n);
+    speech::Say(out);
+}
+
+bool AnyVisibleLocked() {
+    for (auto& [m, p] : g_prompts)
+        if (p.visible && !IsLookHint(p)) return true;
+    return false;
+}
+
+bool AnyVisible() {
+    std::lock_guard lk(g_mu);
+    for (auto& [m, p] : g_prompts)
+        if (p.visible) return true;
+    return false;
+}
+
+// A locator name without its copy number: "Take Eye (2)" / "Take Eye 01" -> "Take Eye".
+std::string BaseName(std::string s) {
+    auto trim = [&] { while (!s.empty() && s.back() == ' ') s.pop_back(); };
+    trim();
+    if (!s.empty() && s.back() == ')') {
+        size_t open = s.rfind(" (");
+        if (open != std::string::npos && s.find_first_not_of("0123456789", open + 2) == s.size() - 1) s.erase(open);
+    }
+    trim();
+    size_t d = s.size();
+    while (d > 0 && isdigit((unsigned char)s[d - 1])) --d;
+    if (d < s.size() && d > 0 && s[d - 1] == ' ') s.erase(d - 1);
+    return s;
+}
+
+void ListVisible() {
+    std::vector<const Prompt*> v;
+    std::lock_guard lk(g_mu);
+    for (auto& [m, p] : g_prompts)
+        if (p.visible && !p.spoken.empty()) v.push_back(&p);
+    if (v.empty()) {
+        speech::Say(text::Mod("no_prompts"));
+        return;
+    }
+    std::sort(v.begin(), v.end(), [](const Prompt* a, const Prompt* b) { return a->distance < b->distance; });
+    std::string out;
+    for (const Prompt* p : v) {
+        if (!out.empty()) out += ". ";
+        out += p->spoken;
+        if (p->distance >= 0) out += ", " + text::Plural("distance_m", int(std::lround(p->distance)));
+        out += ", " + SideText(p->posX);
+    }
+    speech::Say(out);
+}
+
+namespace {
+// ---- Focus search: the action the player walked to is not drawn. The game draws a prompt only within its
+// activation radius, angle range and screen zone (re/NAV_RE.md 6.2), so the mod walks to the target, then to points
+// around it, turning the camera to it each time, until the prompt appears; then performs it.
+
+// The drawn prompt of the focused place's engine action, or null. g_mu held.
+// Two locator names share a word of 5 letters or more, ignoring case ("Sit At Computer", "Computer Connor").
+bool SharesWord(const std::string& a, const std::string& b) {
+    auto words = [](const std::string& s) {
+        std::vector<std::string> w;
+        std::string cur;
+        for (char c : s + " ") {
+            if (isalpha((unsigned char)c)) cur += char(tolower((unsigned char)c));
+            else {
+                if (cur.size() >= 5) w.push_back(cur);
+                cur.clear();
+            }
+        }
+        return w;
+    };
+    auto wb = words(b);
+    for (auto& x : words(a))
+        if (std::find(wb.begin(), wb.end(), x) != wb.end()) return true;
+    return false;
+}
+
+const Prompt* FocusPromptLocked(void*& movie) {
+    auto acts = world::Interactions();
+    float bestD = 1.5f;
+    const Prompt* best = nullptr;
+    for (auto& [m, p] : g_prompts) {
+        if (!p.visible || p.key.size() < 2) continue;
+        std::string want = p.key[0] == '$' ? p.key.substr(1) : p.key;
+        // A door is opened by "ABRIR" or "ENTRAR" (02K: Alice's door offers ENTRAR; the detour waited for ABRIR).
+        auto isDoorKey = [](const std::string& k) {
+            return k == "GUI_ACTION_OPEN" || k == "GUI_ACTION_ENTER" || k == "GUI_ACTION_LEAVE" || k == "GUI_ACTION_EXIT";
+        };
+        if (!g_focusKey.empty() && want != g_focusKey && !(isDoorKey(want) && isDoorKey(g_focusKey))) continue;
+        // A prompt naming the focused place itself ("HACER (1FTodd Bed)") beats a neighbour's at the same spot.
+        // Scanner names and prompt targets name the same locator with different copy numbers ("Take Eye (2)" vs
+        // "(Take Eye 01)", "Motel Room Door Ext (2)" vs "(Motel Room Door Ext)"): compare without them.
+        bool named = false, related = false;
+        if (!g_focusName.empty()) {
+            size_t open = p.spoken.rfind(" (");
+            size_t close = open == std::string::npos ? std::string::npos : p.spoken.find(')', open);
+            if (close != std::string::npos) {
+                std::string pt = BaseName(p.spoken.substr(open + 2, close - open - 2));
+                std::string fb = BaseName(g_focusName);
+                // The scanner strips storey prefixes ("1FTodd Bed" -> "Todd Bed"): a suffix match is enough.
+                named = !fb.empty() && pt.size() >= fb.size() && pt.compare(pt.size() - fb.size(), fb.size(), fb) == 0;
+                // An object's prompt often names a spot beside it by another locator sharing a word ("Computer
+                // Connor" -> "SENTARSE (Sit At Computer)", 03C; its anchor is the chair, ~2 m away).
+                related = !named && SharesWord(pt, fb);
+            }
+        }
+        for (auto& a : acts) {
+            if (a.label != want) continue;
+            float raw = std::hypot(a.pos.x - g_focusPos.x, a.pos.z - g_focusPos.z);
+            // Without the action's key, a neighbour's prompt must not stand in for it: accept only a prompt naming
+            // the focused thing, or one whose action sits on it.
+            // A place (point of interest) has its own prompt: one naming another place is a neighbour's. An object or a
+            // person is often named differently by its prompt (object "Todd Room Guitar", prompt "(Guitare)").
+            bool other = !named && p.spoken.find(" (") != std::string::npos;
+            if (g_focusKey.empty() && !named && !(related && raw <= 2.5f) &&
+                (g_focusIsPlace ? (raw > 0.6f || other) : raw > 1.2f))
+                continue;
+            float d = raw - (named ? 1.0f : 0.0f);
+            if (d < bestD && std::fabs(a.pos.y - g_focusPos.y) < 1.5f) {
+                bestD = d;
+                best = &p;
+                movie = m;
+            }
+        }
+    }
+    return best;
+}
+
+bool ExitVisibleLocked(void*& movie) {
+    for (auto& [m, p] : g_prompts)
+        if (p.visible && p.key == "$GUI_ACTION_EXITGUI") {
+            movie = m;
+            return true;
+        }
+    return false;
+}
+
+void SearchStepLocked() {  // walk to the next search point; g_mu held
+    world::Vec3 t = g_focusPos;
+    world::Vec3 pt = t;
+    float arrive = 0.8f;
+    if (g_search.attempt > 0) {
+        // Sides relative to the first approach: the near side, left, right, far side, 1.1 m from the target.
+        static const float kAngle[] = {0, 0, 90, -90, 180};
+        float dx = g_search.from.x - t.x, dz = g_search.from.z - t.z, len = std::hypot(dx, dz);
+        if (len < 0.01f) dx = 1, dz = 0, len = 1;
+        float r = kAngle[g_search.attempt] * 0.0174533f, c = std::cos(r), sn = std::sin(r);
+        float ux = (dx * c - dz * sn) / len, uz = (dx * sn + dz * c) / len;
+        pt = {t.x + ux * 1.1f, t.y, t.z + uz * 1.1f};
+        arrive = 0.35f;
+    }
+    void* exitMovie = nullptr;
+    if (ExitVisibleLocked(exitMovie)) {  // a close-up / reading view: walking is impossible until it is left
+        LOG("search: leaving a view first");
+        g_autoPerform.push_back(exitMovie);
+        g_search.phase = 0;
+        g_search.since = GetTickCount() + 1500;  // wait for the view to close
+        g_search.attempt -= 1;                   // this step is retried
+        return;
+    }
+    LOG("search: attempt %d to (%.2f, %.2f)", g_search.attempt, pt.x, pt.z);
+    facing::CancelSteer();  // a straight-line steer left from an earlier walk would cancel this one
+    g_search.phase = 0;
+    g_search.since = GetTickCount();
+    autowalk::WalkTo(pt, g_focusName, arrive);
+}
+
+void StartSearchLocked() {
+    world::Pose me;
+    if (!world::PlayerPose(me)) return;
+    float d = std::hypot(g_focusPos.x - me.pos.x, g_focusPos.z - me.pos.z);
+    if (!g_search.active) {
+        g_search = {};
+        g_search.active = true;
+        g_search.from = me.pos;
+        g_search.attempt = d > 1.3f ? 0 : 1;  // already next to it: go round
+        speech::Say(text::Mod("prompt_searching"));
+        if (d <= 4.0f) {  // in reach: first only turn the camera to it
+            g_search.attempt -= 1;
+            g_search.phase = 1;
+            g_search.since = GetTickCount();
+            LOG("search: facing it first (%.1f m)", d);
+            facing::Face(g_focusPos);
+            return;
+        }
+    }
+    SearchStepLocked();
+}
+
+// A door on the way to `target` not yet opened on this route; true when a door search started (g_mu held).
+bool OpenDoorLocked(const world::Vec3& target, const Resume& resume) {
+    world::Pose me;
+    if (!world::PlayerPose(me)) return false;
+    DWORD now0 = GetTickCount();
+    if (std::hypot(g_route.target.x - target.x, g_route.target.z - target.z) > 1.5f || now0 - g_route.at > 180000)
+        g_route = {target, now0, {}};
+    if (g_route.doors.size() >= kMaxRouteDoors) return false;
+    auto tried = [](const world::Vec3& p) {
+        for (auto& d : g_route.doors)
+            if (std::hypot(d.x - p.x, d.z - p.z) < 1.0f && std::fabs(d.y - p.y) < 2.0f) return true;
+        return false;
+    };
+    // Candidates: doors that prompted "open" lately, points of interest and scene objects named "...Door...". The
+    // blocking door is the one nearest the destination (the room's own door), not the nearest to the player (02K,
+    // 2026-11-27: walking to Alice opened Todd's door next to the player instead of Alice's).
+    DWORD now = GetTickCount();
+    Seen cand;
+    const Seen* best = nullptr;
+    float bestScore = 1e9f;
+    float meToTarget = std::hypot(me.pos.x - target.x, me.pos.z - target.z);
+    // Doors are named after their room ("Alice Room Door", "Corridor Door Alice"): a door sharing a word with the
+    // destination's name ("Alice") is its door (02K: the toilet door next to Alice's room was taken by distance).
+    auto words = [](const std::string& n) {
+        std::vector<std::string> out;
+        std::string w;
+        for (char c : n + " ") {
+            if (isalnum((unsigned char)c)) w += char(tolower((unsigned char)c));
+            else {
+                if (w.size() >= 3 && w != "door" && w != "room" && w != "the") out.push_back(w);
+                w.clear();
+            }
+        }
+        return out;
+    };
+    auto destWords = words(resume.walkOnly ? resume.walkName : resume.name);
+    auto consider = [&](const world::Vec3& pos, const std::string& name, const std::string& label,
+                        const char* key = "GUI_ACTION_OPEN", bool exit = false) {
+        // The blocking door is on the destination's storey (02K: the front door downstairs was picked for Alice).
+        // An exit / the nearest door around may be on the player's storey: the way out to stairs (04K: Connor in the
+        // motel reception, room 28 upstairs; the reception door was never tried).
+        bool storeyOk = std::fabs(pos.y - target.y) <= 2.2f || (exit && std::fabs(pos.y - me.pos.y) <= 2.2f);
+        if (tried(pos) || !storeyOk) return;
+        // Doors of furniture and machines are not ways through ("Washing Machine Door", 03K).
+        std::string ln = name;
+        for (auto& c : ln) c = char(tolower((unsigned char)c));
+        for (const char* f : {"machine", "washing", "fridge", "oven", "cupboard", "cabinet", "wardrobe",
+                              "locker", "closet", "drawer", "car ", "truck", "dryer"})
+            if (ln.find(f) != std::string::npos) return;
+        float d = std::hypot(pos.x - me.pos.x, pos.z - me.pos.z);
+        float toTarget = std::hypot(pos.x - target.x, pos.z - target.z);
+        // A door is on the way: not farther from the target than me. A building's exit ("MARCHARSE" at the
+        // laundromat's door, 03K) may lie the other way: the nearest one, after any door on the way.
+        if (exit ? d > 15.0f : (d > 12.0f || toTarget > meToTarget + 1.5f)) return;
+        float score = exit ? 50.0f + d : toTarget + 0.5f * d;
+        for (auto& w : words(name))
+            if (std::find(destWords.begin(), destWords.end(), w) != destWords.end()) score -= 5.0f;
+        if (score >= bestScore) return;
+        bestScore = score;
+        cand = {key, label, name, pos, now};
+        best = &cand;
+    };
+    for (auto& sn : g_seen)
+        if (sn.key == "GUI_ACTION_OPEN" && now - sn.at <= 300000) consider(sn.pos, sn.name, sn.label);
+    for (auto& a : world::Interactions())
+        if (a.name.rfind("sl", 0) == 0 && a.name.find("Door") != std::string::npos)
+            consider(a.pos, PrettyName(a.name), LabelFor("GUI_ACTION_OPEN"));
+    for (auto& o : world::Instances(world::kScriptObject))
+        if (o.name.find("Door") != std::string::npos || o.name.find("door") != std::string::npos)
+            consider(o.pos, PrettyName(o.name), LabelFor("GUI_ACTION_OPEN"));
+    for (auto& a : world::Interactions())
+        if (a.visible && (a.label == "GUI_ACTION_LEAVE" || a.label == "GUI_ACTION_EXIT"))
+            consider(a.pos, PrettyName(a.name), LabelFor(a.label), a.label == "GUI_ACTION_LEAVE" ? "GUI_ACTION_LEAVE"
+                                                                                                 : "GUI_ACTION_EXIT",
+                     true);
+    // No door on the way: the nearest door around, whichever side (inside a building its exit may lie away from the
+    // target; the laundromat's "leave" action only shows next to the door, 03K). Its prompt may be "open", "enter"
+    // or "leave" (all door keys).
+    if (!best) {
+        for (auto& a : world::Interactions())
+            if (a.name.rfind("sl", 0) == 0 && a.name.find("Door") != std::string::npos)
+                consider(a.pos, PrettyName(a.name), LabelFor("GUI_ACTION_OPEN"), "GUI_ACTION_OPEN", true);
+        for (auto& o : world::Instances(world::kScriptObject))
+            if (o.name.find("Door") != std::string::npos || o.name.find("door") != std::string::npos)
+                consider(o.pos, PrettyName(o.name), LabelFor("GUI_ACTION_OPEN"), "GUI_ACTION_OPEN", true);
+        if (best) LOG("route: no door on the way; trying the nearest door around");
+    }
+    if (!best) return false;
+    LOG("route: no path to (%.1f, %.1f); opening '%s' first (door %zu)", target.x, target.z, best->name.c_str(),
+        g_route.doors.size() + 1);
+    g_route.doors.push_back(best->pos);
+    g_resume = resume;
+    g_resume.at = 0;
+    g_focusKey = best->key;
+    g_focusName = best->name;
+    g_focusPos = best->pos;
+    g_focusAt = now;
+    g_search = {};
+    g_search.active = true;
+    g_search.door = true;
+    g_search.attempt = -1;  // turn to it first
+    g_search.phase = 1;
+    g_search.since = now;
+    g_search.from = me.pos;
+    speech::Say(text::Format("door_first", best->label + (best->name.empty() ? "" : " (" + best->name + ")")));
+    facing::Face(best->pos);
+    return true;
+}
+
+// autowalk: the engine found no path (main thread). A door on the way is opened first, then the same walk or
+// search goes on.
+bool OnPathError(const world::Vec3& target, const std::string& name, float arrive) {
+    std::lock_guard lk(g_mu);
+    if (g_search.active && g_search.door) return false;  // the door itself is out of reach
+    Resume r{g_focusKey, g_focusName, g_focusPos, 0, !g_search.active, arrive, target, name};
+    return OpenDoorLocked(g_search.active ? g_focusPos : target, r);
+}
+
+}  // namespace
+
+void Tick() {
+    std::unique_lock lk(g_mu);
+    while (!g_autoPerform.empty()) {
+        void* m = g_autoPerform.front();
+        g_autoPerform.pop_front();
+        auto it = g_prompts.find(m);
+        if (it != g_prompts.end() && it->second.visible && !Holding(m)) {
+            g_selected = m;
+            g_selectedSpoken = it->second.spoken;
+            g_selectedAt = GetTickCount();
+            lk.unlock();
+            PerformCurrent();
+            return;
+        }
+    }
+    DWORD now = GetTickCount();
+    if (!g_search.active && g_resume.at && now >= g_resume.at) {
+        Resume r = g_resume;
+        g_resume = {};
+        g_search = {};
+        LOG("route: door handled; resuming %s '%s'", r.walkOnly ? "walk to" : "search for",
+            (r.walkOnly ? r.walkName : r.name).c_str());
+        g_focusKey = r.key;  // the destination is the focus again (Enter performs its action there)
+        g_focusName = r.name;
+        g_focusPos = r.pos;
+        g_focusAt = now;
+        if (r.walkOnly) {
+            lk.unlock();
+            autowalk::WalkTo(r.walkPos, r.walkName, r.arrive);
+            return;
+        }
+        StartSearchLocked();
+        return;
+    }
+    if (!g_search.active) return;
+    if (g_search.phase == 0) {  // walking
+        bool moving = autowalk::Active() || facing::Steering();
+        // The prompt appeared on the way and the game would take it now: stop walking and perform it.
+        if (moving && now - g_search.since > 600) {
+            void* m = nullptr;
+            const Prompt* fp = FocusPromptLocked(m);
+            world::Interaction act;
+            if (fp && fp->visible && !fp->spoken.empty() && (!ActionFor(fp->key, act) || act.interactive)) {
+                LOG("search: prompt drawn while walking (attempt %d)", g_search.attempt);
+                autowalk::Cancel(true);
+                facing::CancelSteer();
+                g_search.active = false;
+                if (g_search.door) g_resume.at = now + 3000;
+                lk.unlock();
+                PerformCurrent();
+                return;
+            }
+        }
+        if ((moving && now - g_search.since < 45000) || now - g_search.since < 600) return;
+        if (moving) {  // a walk that never ends: stop it and go on
+            autowalk::Cancel();
+            facing::CancelSteer();
+        }
+        // (No path: autowalk's path-error handler, OnPathError, has already turned this into a door search.)
+        g_search.phase = 1;
+        g_search.since = now;
+        facing::Face(g_focusPos);
+        return;
+    }
+    if (g_search.phase == 1) {  // facing (a turn that cannot settle is given 4 s)
+        if ((facing::Busy() && now - g_search.since < 4000) || now - g_search.since < 300) return;
+        g_search.phase = 2;
+        g_search.since = now;
+        return;
+    }
+    if (now - g_search.since < 1200) return;  // settling: prompts appear after a moment
+    void* movie = nullptr;
+    if (FocusPromptLocked(movie)) {
+        LOG("search: prompt drawn after attempt %d", g_search.attempt);
+        g_search.active = false;
+        if (g_search.door) g_resume.at = now + 3000;  // let the door open, then go on to the place
+        lk.unlock();
+        PerformCurrent();
+        return;
+    }
+    if (++g_search.attempt > kSearchSides) {
+        LOG("search: gave up");
+        g_search.active = false;
+        g_focusAt = 0;
+        lk.unlock();
+        speech::Say(text::Mod("prompt_not_found"));
+        // Then look around and list whatever can be done from here.
+        if (!g_sweeping.exchange(true)) std::thread(Sweep).detach();
+        return;
+    }
+    SearchStepLocked();
+}
+
+bool LeaveView() {
+    std::lock_guard lk(g_mu);
+    for (auto& [m, p] : g_prompts)
+        if (p.visible && p.key == "$GUI_ACTION_EXITGUI") {
+            LOG("prompts: leaving a view ('%s') before walking", p.spoken.c_str());
+            g_autoPerform.push_back(m);
+            speech::Say(text::Mod("leave_view"));
+            return true;
+        }
+    return false;
+}
+
+bool Searching() {
+    std::lock_guard lk(g_mu);
+    return g_search.active || g_resume.at;
+}
+
+void CancelSearch() {
+    g_sweeping = false;
+    std::lock_guard lk(g_mu);
+    g_search.active = false;
+    g_resume = {};
+}
+
+namespace {
+}  // namespace
+
+// Look around: turn the camera through 8 headings (45 degrees apart, from the current one) and let the prompts of
+// whatever comes into view be drawn and recorded (g_seen); then read the Actions view.
+namespace {
+void Sweep() {
+    speech::Say(text::Mod("sweep_start"));
+    world::Pose me;
+    if (world::CameraPose(me) || world::PlayerPose(me)) {
+        world::Pose pl;
+        world::Vec3 c = world::PlayerPose(pl) ? pl.pos : me.pos;
+        float base = std::atan2(me.fx, me.fz);
+        if (world::CameraPose(me)) base = std::atan2(-me.fx, -me.fz);  // camera locator: view = -Z
+        for (int k = 1; k <= 8 && g_sweeping && !screens::MenuOpen(); ++k) {
+            float a = base + k * 0.785398f;
+            world::Vec3 t{c.x + std::sin(a) * 4, c.y + 0.8f, c.z + std::cos(a) * 4};
+            facing::Face(t);
+            for (int w = 0; w < 40 && facing::Busy() && g_sweeping; ++w) Sleep(50);
+            Sleep(700);  // prompts are drawn a moment after their thing comes into view
+        }
+    }
+    bool done = g_sweeping && !screens::MenuOpen();  // a menu (chapter end) opened meanwhile: stay silent
+    g_sweeping = false;
+    if (done) SelectStep(0);
+}
+}  // namespace
+
+bool PerformDirection(double angle) {
+    {
+        std::lock_guard lk(g_mu);
+        void* pick = nullptr;
+        const Prompt* best = nullptr;
+        // Several direction prompts can be drawn at once (a magazine: NEXT right, PAGE 1 down): the one whose
+        // direction is the arrow pressed, else the newest.
+        auto matches = [angle](const Prompt& p) {
+            double d = std::fmod(std::fabs(p.angle - angle), 360.0);
+            return std::min(d, 360.0 - d) <= 30.0;
+        };
+        for (auto& [m, p] : g_prompts)
+            if (p.visible && !p.ended && p.device == kDevStick && p.action != kActRotation &&
+                p.gameplay != kGameplayHokami && p.gameplay != kGameplayStickWiggle &&
+                (!best || (matches(p) && !matches(*best)) ||
+                 (matches(p) == matches(*best) && p.shownAt > best->shownAt)))
+                best = &p, pick = m;
+        if (!best) return false;
+        g_selected = pick;
+        g_selectedSpoken = best->spoken;
+        g_selectedKey = best->key;
+        g_selectedAt = GetTickCount();
+        g_angleOverride = angle;
+        LOG("perform: direction %.0f for '%s' (prompt wants %.0f)", angle, best->spoken.c_str(), best->angle);
+    }
+    PerformCurrent();
+    return true;
+}
+
+unsigned long LastWinTick() { return g_lastWin; }
+
+std::string SpokenFor(const std::string& key) {
+    std::lock_guard lk(g_mu);
+    auto it = g_spokenByKey.find(key);
+    return it == g_spokenByKey.end() ? std::string() : it->second;
+}
+
+std::vector<std::pair<std::string, std::string>> VisibleActions() {
+    std::vector<std::pair<std::string, std::string>> out;
+    std::lock_guard lk(g_mu);
+    for (auto& [m, p] : g_prompts)
+        if (p.visible && !p.ended && !IsLookHint(p) && p.key.size() > 1) out.emplace_back(p.key, p.spoken);
+    return out;
+}
+
+void PerformCurrent() {
+    // An arrow's direction applies to this press only (an early return must not leave it for a later Enter).
+    const double angleOverride = g_angleOverride;
+    g_angleOverride = -1;
+    gesture::Spec g;
+    void* movie = nullptr;
+    {
+        std::lock_guard lk(g_mu);
+        const Prompt* best = nullptr;
+        auto sel = g_prompts.find(g_selected);
+        if (g_selected && !(sel != g_prompts.end() && sel->second.visible && sel->second.spoken == g_selectedSpoken)) {
+            // Same action shown again in another slot?
+            for (auto it = g_prompts.begin(); it != g_prompts.end(); ++it)
+                if (it->second.visible && it->second.spoken == g_selectedSpoken) {
+                    g_selected = it->first;
+                    sel = it;
+                    break;
+                }
+        }
+        if (sel != g_prompts.end() && sel->second.visible) {
+            best = &sel->second;
+            movie = g_selected;
+        } else if (g_selected && GetTickCount() - g_selectedAt < 15000) {
+            // The chosen prompt is hidden. If the engine still offers that action, walk to it (the game shows one
+            // prompt per spot and hides the others); else never perform another action in its place.
+            world::Interaction act;
+            if (!g_selectedKey.empty() && ActionFor(g_selectedKey, act)) {
+                LOG("perform: chosen '%s' hidden, walking to its anchor", g_selectedSpoken.c_str());
+                g_selectedAt = GetTickCount();
+                speech::Say(text::Mod("prompt_approach"));
+                autowalk::WalkTo(act.pos, g_selectedSpoken, 0.8f);
+                return;
+            }
+            g_selected = nullptr;
+            speech::Say(text::Mod("prompt_gone"));
+            return;
+        }
+        // Else the action the player walked to (scanner + F8): the drawn prompt whose engine action lies at that
+        // place; if none is drawn, walk closer (prompts are drawn only on screen and one per spot).
+        // A scripted prompt that appeared after that walk (no engine action behind it: the programming wall's "hold
+        // Q", QTE prompts) is what the scene wants now: it wins over the old walk target (02K, 2026-11-27: Enter
+        // searched the stairs again instead of pushing the wall).
+        if (!best && g_announced && GetTickCount() - g_announcedAt < kAnnouncedMs) {
+            auto an = g_prompts.find(g_announced);
+            if (an != g_prompts.end() && an->second.visible && !an->second.ended) {
+                best = &an->second;
+                movie = g_announced;
+                sel = an;
+                if (g_focusAt) LOG("perform: '%s' just announced; dropping focus '%s'", best->spoken.c_str(),
+                                   g_focusName.c_str());
+                g_focusAt = 0;
+                g_search.active = false;
+            }
+        }
+        if (!best && g_focusAt) {
+            for (auto& [m, p] : g_prompts) {
+                world::Interaction act;
+                // ...or one whose engine action sits at the place walked to: the scene's next step there (03C
+                // reception: "CONECTAR, hold A" after the talk; Enter searched the desk instead).
+                bool scripted = p.key.empty() || !ActionFor(p.key, act);
+                bool atFocus = !scripted && std::hypot(act.pos.x - g_focusPos.x, act.pos.z - g_focusPos.z) < 3.0f;
+                if (p.visible && !p.ended && !IsLookHint(p) && int(p.shownAt - g_focusAt) > 0 && (scripted || atFocus) &&
+                    (!best || p.shownAt > best->shownAt)) {
+                    best = &p;
+                    movie = m;
+                }
+            }
+            // Only a look-at hint drawn there: looking is what the place offers first (03C Hank's nameplate, 03K
+            // pliers and washing machine show their action only after a look).
+            if (!best && !AnyVisibleLocked())
+                for (auto& [m, p] : g_prompts)
+                    if (p.visible && !p.ended && IsLookHint(p) && int(p.shownAt - g_focusAt) > 0 &&
+                        (!best || p.shownAt > best->shownAt)) {
+                        best = &p;
+                        movie = m;
+                    }
+            if (best) {
+                LOG("perform: scripted prompt '%s' after the walk; dropping focus '%s'", best->spoken.c_str(),
+                    g_focusName.c_str());
+                sel = g_prompts.find(movie);
+                g_focusAt = 0;
+                g_search.active = false;
+            }
+        }
+        if (!best && g_focusAt && GetTickCount() - g_focusAt < 120000) {
+            best = FocusPromptLocked(movie);
+            if (best) {
+                sel = g_prompts.find(movie);  // performed below like a chosen prompt
+                g_focusAt = 0;                // done with that place: the next Enter takes what is drawn
+                g_search.active = false;
+            } else if (!g_focusIsPlace && AnyVisibleLocked()) {
+                // A person or object walked to that offers nothing while other prompts are drawn (Hank at the crime
+                // scene, the knife's EXAMINAR on screen, 2026-11-27): Enter performs what is on screen.
+                LOG("perform: focus '%s' offers nothing; taking the drawn prompt", g_focusName.c_str());
+                g_focusAt = 0;
+            } else if (g_search.attempt <= kSearchSides) {
+                // Not drawn: prompts show only from some sides / with the thing on screen. Search around it; the
+                // search performs the action itself once its prompt appears.
+                StartSearchLocked();
+                return;
+            } else {
+                LOG("perform: focus not drawn after searching, dropping it");
+                g_focusAt = 0;  // the game offers nothing there now: fall back to what is drawn
+            }
+        }
+        // Else the most recent visible prompt, but real actions before look-at hints ("Hokami": hold Q to look).
+        auto rank = [](const Prompt& p) { return IsLookHint(p) ? 0 : 1; };
+        for (auto& [m, p] : g_prompts)
+            if (!(sel != g_prompts.end() && sel->second.visible) && p.visible &&
+                (!best || rank(p) > rank(*best) || (rank(p) == rank(*best) && p.shownAt > best->shownAt))) {
+                best = &p;
+                movie = m;
+            }
+        if (!best) {  // Enter is also the menus' key: stay silent there
+            if (!screens::MenuOpen() && scanner::InActionsView() && !g_sweeping) {
+                g_sweeping = true;
+                std::thread(Sweep).detach();
+            }
+            return;
+        }
+        const Prompt& p = *best;
+        g.behavior = p.behavior == kBehHold ? gesture::kHold : p.behavior == kBehMash ? gesture::kMash : gesture::kTap;
+        if (p.device == kDevStick) {
+            g.kind = p.action == kActRotation ? gesture::kRotate : gesture::kDrag;
+            if (p.gameplay == kGameplayStickWiggle) g.kind = gesture::kWiggle;
+            if (p.gameplay == kGameplayHokami) g.kind = gesture::kLook;
+        } else if (p.device == kDevGyro) {
+            g.kind = gesture::kGyro;
+        } else {
+            g.kind = gesture::kKey;
+            g.key = p.keyLabel;
+            if (p.keyCode == 4) g.key = "LMB";
+            else if (p.keyCode == 5) g.key = "RMB";
+            else if (p.keyCode == 6) g.key = "MMB";
+            else g.scan = KeyFor(p.keyCode).scan;
+        }
+        // Several prompts can be drawn, but only the engine's best action is interactive: if the chosen one is not,
+        // walk to it first (the player presses Enter again on arrival).
+        world::Interaction act;
+        if (ActionFor(p.key, act) && !act.interactive) {
+            LOG("perform: '%s' not interactive, walking to its anchor", p.spoken.c_str());
+            speech::Say(text::Mod("prompt_approach"));
+            autowalk::WalkTo(act.pos, p.spoken, 0.8f);
+            return;
+        }
+        // Connor's scan ("ESCANEAR, hold the right button"): the scan view lasts only while the button is held and
+        // its targets are analysed with the left button: the analysis assist does the whole sequence.
+        if (p.key == "$GUI_ACTION_SCAN" && g.kind == gesture::kKey && g.key == "RMB") {
+            LOG("perform: '%s' -> scan and analyse", p.spoken.c_str());
+            analysis::ScanAndAnalyze();
+            return;
+        }
+        g.angle = angleOverride >= 0 ? angleOverride : p.angle;
+        g.rotation = p.rotation;
+        g.start = p.start;
+        LOG("perform: '%s' kind %d behavior %d angle %.0f rot %.0f key '%s'", p.spoken.c_str(), g.kind, g.behavior,
+            g.angle, p.rotation, g.key.c_str());
+        // Holds shown together are one composite action (Markus carrying Carl: hold Q and hold the mouse up at the
+        // same time, 2026-11-27): hold every other one too.
+        if (g.behavior == gesture::kHold) {
+            g_holdingAt[movie] = GetTickCount();
+            for (auto& [m, q] : g_prompts)
+                // Not the clue hint ($GUI_ACTION_CLUE, "SIGUIENTE GRAFITI, mantén Mayúsculas" in 05M): it stays on
+                // screen beside every action and is never part of one (it was held with EXAMINAR, 2026-11-28).
+                if (m != movie && q.visible && !q.ended && q.behavior == kBehHold && !IsLookHint(q) &&
+                    q.key != "$GUI_ACTION_CLUE" &&
+                    !Holding(m) && std::find(g_autoPerform.begin(), g_autoPerform.end(), m) ==
+                                               g_autoPerform.end()) {
+                    LOG("perform: also holding '%s'", q.spoken.c_str());
+                    g_autoPerform.push_back(m);
+                }
+        }
+    }
+    g.screenPos = [movie](float& x, float& y) {
+        std::lock_guard lk(g_mu);
+        auto it = g_prompts.find(movie);
+        if (it == g_prompts.end() || !it->second.visible) return false;
+        x = float(it->second.posX);
+        y = float(it->second.posY);
+        return true;
+    };
+    DWORD started = GetTickCount();
+    const bool rmbHold = g.kind == gesture::kKey && g.key == "RMB" && g.behavior == gesture::kHold;
+    g.finished = [movie, started, rmbHold] {
+        // A hold of the right button that opened a screen-selection view (05M EXAMINAR on the graffiti: the symbol
+        // search lasts only while it is held) is kept while the view is up; the analysis assist works inside it.
+        if (rmbHold && analysis::SelectionView()) return false;
+        std::lock_guard lk(g_mu);
+        bool done = [&] {
+        auto it = g_prompts.find(movie);
+        if (it == g_prompts.end() || it->second.ended) return true;
+        if (!it->second.visible) {
+            // The game re-shows an action in another slot while neighbouring prompts take turns: the action ends
+            // when a slot showing it wins or loses, or when none shows it for more than a second.
+            const std::string& line = it->second.spoken;
+            DWORD hidden = std::max(it->second.hiddenAt, started);  // an old hide does not count (slot flicker)
+            for (auto& [m, q] : g_prompts) {
+                if (m == movie || q.spoken != line || line.empty()) continue;
+                if (q.ended && q.shownAt >= started) return true;
+                if (q.visible) return false;
+                hidden = std::max(hidden, q.hiddenAt);
+            }
+            if (GetTickCount() - hidden > 1000) return true;
+        }
+        // Look-at hints never "win": the progress fills at once, then the timer runs to 1 while Q stays held and the
+        // thought shows (03K pliers, 03C nameplate: ~2 s). Stop at the timer's end or after 4 s (Q blocks walking).
+        if (IsLookHint(it->second)) return it->second.timer >= 0.95 || GetTickCount() - started > 4000;
+        return false;
+        }();
+        if (done) g_holdingAt.erase(movie);
+        return done;
+    };
+    // A look-around sweep still turning the camera would spoil the gesture's mouse motion: stop it first.
+    if (g_sweeping.exchange(false)) LOG("perform: stopped the look-around sweep");
+    gesture::Perform(std::move(g));
+}
+
+std::string PadButtonKeyName(const gfx::Value& self, int button) {
+    std::string k = KeyLabelFor(BindingFor(self, button));
+    if (k == "LMB") return text::Mod("in_lmb");
+    if (k == "RMB") return text::Mod("in_rmb");
+    return k;
+}
+
+std::string LabelFor(const std::string& rawKey) {
+    std::string key = rawKey.size() > 1 && rawKey[0] == '$' ? rawKey.substr(1) : rawKey;
+    {
+        std::lock_guard lk(g_labelMu);
+        LoadLabels();
+        auto it = g_labels.find(key);
+        if (it != g_labels.end()) return it->second;
+    }
+    std::string t = loc::Translate(key);  // the game's own label, in its language
+    if (!t.empty()) return t;
+    // Not resolved yet: "GUI_ACTION_TAKE_OBJECT" -> "take object"
+    std::string k = key;
+    for (const char* pre : {"GUI_ACTION_", "GUI_"})
+        if (k.rfind(pre, 0) == 0) {
+            k = k.substr(strlen(pre));
+            break;
+        }
+    for (auto& c : k) c = c == '_' ? ' ' : char(tolower((unsigned char)c));
+    return k;
+}
+
+void SetFocus(const std::string& key, const world::Vec3& pos, const std::string& name, bool place) {
+    std::lock_guard lk(g_mu);
+    g_focusIsPlace = place;
+    g_focusName = name;
+    g_focusKey = key.size() > 1 && key[0] == '$' ? key.substr(1) : key;
+    g_focusPos = pos;
+    g_focusAt = GetTickCount();
+    g_selected = nullptr;  // a new destination replaces an earlier F4 choice
+    g_search = {};
+    g_resume = {};
+}
+
+unsigned long FocusTick() {
+    std::lock_guard lk(g_mu);
+    return g_focusAt;
+}
+
+void Init() {
+    as3::On("DBHA_iinit", OnInit);
+    as3::On("DBHA_ishow", OnShow);
+    as3::On("DBHA_iupdate", OnUpdate);
+    as3::On("DBHA_iprogress", OnProgress);
+    as3::On("DBHA_trace", OnTrace);
+    for (const char* e : {"istart", "iwin", "ilose", "ihide", "iclear"}) {
+        std::string cb = std::string("DBHA_") + e;
+        as3::On(cb, [e](void* m, const gfx::Value* a, unsigned n) { OnEvent(e, m, a, n); });
+    }
+    uiframe::On(Frame);
+    autowalk::SetPathErrorHandler(OnPathError);
+}
+
+}  // namespace dbha::prompts

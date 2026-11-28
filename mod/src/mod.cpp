@@ -1,0 +1,200 @@
+#include "mod.h"
+
+#include <windows.h>
+
+#include "core/hooks.h"
+#include "core/audio.h"
+#include "core/input.h"
+#include "core/log.h"
+#include "core/difilter.h"
+#include <cmath>
+#include <cstdio>
+#include "core/speech.h"
+#include "core/text.h"
+#include "features/autowalk.h"
+#include "features/trail.h"
+#include "features/facing.h"
+#include "features/analysis.h"
+#include "features/choices.h"
+#include "features/subtitles.h"
+#include "core/history.h"
+#include <thread>
+
+#include "features/prompts.h"
+#include "features/scanner.h"
+#include "features/screens.h"
+#include "features/scenes.h"
+#include "game/as3bridge.h"
+#include "game/gcwatch.h"
+#include "game/gfx.h"
+#include "game/uiframe.h"
+#include "game/world.h"
+#include "game/loc.h"
+#include "game/objectives.h"
+#include "game/sequences.h"
+#include "game/selection.h"
+
+namespace dbha::mod {
+
+void Init() {
+    gfx::InstallCrashReport();
+    gcwatch::Install();
+    as3::Install();
+    uiframe::Install();
+    objectives::Init();
+    sequences::Init();
+    selection::Init();
+    loc::Init();
+    screens::Init();
+    prompts::Init();
+    autowalk::Init();
+    trail::Init();
+    choices::Init();
+    subtitles::Init();
+    analysis::Init();
+    scenes::Init();
+    difilter::SetGate([] { return !screens::MenuOpen(); });
+}
+
+// Keys follow the shared grammar of the access mods (starting_points/template_generic.md, section 12):
+// Ctrl+arrows review buffers; PageUp/PageDown scanner category, Tab/Shift+Tab its items; Enter performs the action;
+// letters for actions (B walk, M face, as in the GTA mod); F1 help. The game itself uses W A S D, Q, E, F, 1-4 and
+// the mouse; "/" is the game's own camera key, not the mod's.
+// Development command channel: tools write dbh_access\dev_cmd.txt ("select <name part>", "dump"); the mod runs
+// it once and deletes the file. Lets test scripts reach scanner items without cycling through every category.
+void DevCommands() {
+    static DWORD last = 0;
+    DWORD now = GetTickCount();
+    if (now - last < 300) return;
+    last = now;
+    std::wstring path = log::Dir() + L"dev_cmd.txt";
+    FILE* f = _wfopen(path.c_str(), L"rb");
+    if (!f) return;
+    char buf[512] = {};
+    fread(buf, 1, sizeof buf - 1, f);
+    fclose(f);
+    _wremove(path.c_str());
+    std::string cmd = buf;
+    while (!cmd.empty() && (unsigned char)cmd.back() <= 32) cmd.pop_back();
+    LOG("dev: %s", cmd.c_str());
+    if (cmd.rfind("select ", 0) == 0) scanner::SelectMatching(cmd.substr(7));
+    else if (cmd == "dump") scanner::DumpAll();
+    else if (cmd == "acts") {  // every ACTION3D interaction point / action the engine holds now
+        world::Pose me;
+        world::PlayerPose(me);
+        for (auto& a : world::Interactions())
+            LOG("act: '%s' label '%s' (%.2f, %.2f, %.2f) %.1f m vis %d inter %d", a.name.c_str(), a.label.c_str(), a.pos.x,
+                a.pos.y, a.pos.z, std::hypot(a.pos.x - me.pos.x, a.pos.z - me.pos.z), a.visible, a.interactive);
+    }
+    else if (cmd.rfind("walk ", 0) == 0) {  // walk x y z: autowalk to a world point
+        world::Vec3 t;
+        if (sscanf_s(cmd.c_str() + 5, "%f %f %f", &t.x, &t.y, &t.z) == 3) autowalk::WalkTo(t, "dev point", 1.0f);
+    }
+    else if (cmd.rfind("face ", 0) == 0) {  // face x y z: turn the camera at a world point
+        world::Vec3 t;
+        if (sscanf_s(cmd.c_str() + 5, "%f %f %f", &t.x, &t.y, &t.z) == 3) facing::Face(t);
+    }
+    else if (cmd.rfind("tr ", 0) == 0) {  // tr KEY: the game's translation (async: repeat the command)
+        std::string t = loc::Translate(cmd.substr(3));
+        LOG("dev: tr %s -> '%s'", cmd.substr(3).c_str(), t.c_str());
+    }
+}
+
+void Tick() {
+    static bool audioUp = (audio::Init(), true);  // mod thread, not under the loader lock
+    (void)audioUp;
+    DevCommands();
+    prompts::Tick();
+    analysis::Tick();
+    scanner::Tick();
+    if (!input::GameInFront()) return;
+    const bool ctrl = input::Ctrl(), alt = input::Alt(), shift = input::Shift();
+    if (ctrl && !alt) {
+        if (input::Pressed(VK_UP)) history::Move(-1);
+        if (input::Pressed(VK_DOWN)) history::Move(1);
+        if (input::Pressed(VK_LEFT)) history::NextBuffer(-1);
+        if (input::Pressed(VK_RIGHT)) history::NextBuffer(1);
+        // Development key: Ctrl+Shift+F12 says the speech backend.
+        if (shift && input::Pressed(VK_F12))
+            speech::Say("Detroit Access. " + speech::BackendName() + ". " + text::Language());
+        return;
+    }
+    if (alt || difilter::Injecting()) return;
+    if (input::Pressed(VK_F1) && screens::MenuOpen()) speech::Say(text::Mod("help_keys"));
+    if (screens::MenuOpen()) return;  // menus: the game owns the keys (Tab = statistics on the flowchart)
+    if (input::Pressed(VK_NEXT)) scanner::NextCategory(1);
+    if (input::Pressed(VK_PRIOR)) scanner::NextCategory(-1);
+    // Kara's quick-thinking view: Tab moves the reticle between the planned moves (the markers).
+    if (input::Pressed(VK_TAB)) {
+        if (analysis::MarkerMode()) analysis::NextMarker(shift ? -1 : 1);
+        else scanner::Select(shift ? -1 : 1);
+    }
+    if (!shift && input::Pressed('B')) {
+        if (autowalk::Active()) autowalk::Cancel();
+        else if (facing::Steering()) facing::CancelSteer();
+        else scanner::WalkToSelected();
+    }
+    if (!shift && input::Pressed('M')) scanner::FaceSelected();
+    if (input::Pressed(VK_F1)) speech::Say(text::Mod("help_keys"));
+    // Virtual keyboard: Enter performs the chosen / current prompt's gesture (drag, rotation, hold, mash, key).
+    if (input::Pressed(VK_RETURN)) {
+        if (analysis::Active()) analysis::AnalyzeNext();
+        else if (analysis::MarkerMode() && prompts::VisibleActions().empty()) analysis::NextMarker(1);
+        // A choice on screen and no prompt: the scene waits for a number key; Enter repeats the choices instead of
+        // searching around (03C reception: the search walked Connor away from "1: HABLAR").
+        else if (!prompts::AnyVisible() && choices::SpeakCurrent()) LOG("enter: choices shown, repeated them");
+        else {
+            // A place / person / object chosen after the last walk target: Enter acts on it (walks, then performs
+            // or searches its action). 03C: Tab to "Computer Connor", Enter searched around Hank, the B target.
+            if (scanner::ChosenSince(prompts::FocusTick())) {
+                scanner::FocusSelected();
+                // A magazine / close-up is open: leave it first (its exit prompt), then go (as B does).
+                if (prompts::LeaveView()) {
+                    std::thread([] {
+                        Sleep(2000);
+                        prompts::PerformCurrent();
+                    }).detach();
+                    return;
+                }
+            }
+            prompts::PerformCurrent();
+        }
+    }
+    // Arrow keys do a mouse-direction prompt ("mueve hacia abajo") in the direction pressed: the player makes the
+    // move, a wrong arrow is a wrong move. Two arrows pressed together (within 80 ms) make a diagonal.
+    {
+        static DWORD arrowAt = 0;
+        static int mask = 0;
+        static const int kArrows[4] = {VK_UP, VK_RIGHT, VK_DOWN, VK_LEFT};
+        for (int i = 0; i < 4; ++i)
+            if (input::PressedEdge(kArrows[i])) {
+                if (!arrowAt) arrowAt = GetTickCount();
+                mask |= 1 << i;
+            }
+        if (arrowAt && GetTickCount() - arrowAt >= 80) {
+            for (int i = 0; i < 4; ++i)
+                if (input::Down(kArrows[i])) mask |= 1 << i;
+            double x = ((mask & 2) ? 1 : 0) - ((mask & 8) ? 1 : 0), y = ((mask & 1) ? 1 : 0) - ((mask & 4) ? 1 : 0);
+            arrowAt = 0;
+            mask = 0;
+            if (x != 0 || y != 0) {
+                double deg = std::atan2(x, y) * 57.29577951308232;  // 0 = up, clockwise
+                if (deg < 0) deg += 360;
+                prompts::PerformDirection(deg);
+            }
+        }
+    }
+    // Moving by hand cancels an autowalk.
+    // (Edges only, and not while the mod itself holds W to steer.)
+    auto moved = [] {
+        for (int k : {'W', 'A', 'S', 'D'})
+            if (input::PressedEdge(k)) return true;
+        return false;
+    };
+    if ((autowalk::Active() || prompts::Searching()) && !facing::Steering() && moved()) {
+        autowalk::Cancel();
+        prompts::CancelSearch();
+    }
+}
+
+}  // namespace dbha::mod

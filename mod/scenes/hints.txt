@@ -1,0 +1,6 @@
+# Objective hints for the scanner's objective helper: KEY=part of the scanner name to select when that
+# objective appears (for objectives whose id does not name the place). Found in playthroughs; keep sorted.
+THOUGHTS_0301C_FILES=computer connor
+THOUGHTS_031C_BRIEFING=fowler office
+THOUGHTS_0401K_BREAKFAST=find food
+THOUGHTS_0401K_INVESTIGATE=hank open room

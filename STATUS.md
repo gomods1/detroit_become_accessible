@@ -1,0 +1,705 @@
+# STATUS
+
+## SESSION 10 (2026-11-28) - load crash FIXED (movie affinity), verified 30/30 loads
+
+**Load crash (AS3 GC, exe+0x10543a0): fixed by movie affinity, verified 30 clean loads in a row (20 CONTINUAR with
+crashloop_vanilla.sh, 10 chapter select -> A LA FUGA checkpoint with crashloop.sh), 0 "refused" accesses logged.
+Before the fix the same routes crashed 5 of 18 loads.** History of the hunt below. Session 9's gcwatch did not fix it: 2 of 2 CONTINUAR loads
+crashed at the start of session 10, and after widening the guard (every root push during a collection that is not
+the collector's own call is skipped) crashloop.sh still gave 4 loaded / 2 crashed. Facts:
+- The movie being destroyed at the crash (activity ring: "movie destroyed" without "movie gone") was
+  MENU_SURVEY_TADIDAS in 4 crashes and MENU_OPTIONS in 2 (the 05M CONTINUAR crash and crashloop run 3).
+- Kill-list shapes differ between crashes: (a) node at collector+0x4c0 with flags b07ffff0 (refcount 0x3ffff0 =
+  pinned 0x3fffff minus 15) reached through a node whose "vtable" is unaligned .rdata (exe+0x19fa81e); (b) the list
+  head already points at freed / reused memory. Both read as use-after-free / over-release, not a single bad push.
+- Advance runs on one thread (render/UI), movie destructors on the main thread; the mod's dtor hook holds its lock.
+- Bisect plan (tools/playtest/crashloop_vanilla.sh N label: CONTINUAR route, works with and without the mod):
+  1. vanilla (dinput8.dll moved to dinput8.dll.vanilla-test-off), 2. dev flag no_abc, 3. noop_handlers (injections
+  run, mod handlers return at once), 4. skip_<callback> flags (as3bridge Injections), 5. full mod. Accept: 30+ clean
+  loads in a row, CONTINUAR and chapter-select routes.
+- New dev flags: noop_handlers, skip_<callback> (e.g. skip_DBHA_trace), rcwatch (refcount probes).
+- Bisect results (CONTINUAR route, crashloop_vanilla.sh): vanilla 10/10 clean; mod with no_abc 10/10 clean; full
+  mod 9/10 (1 crash). Earlier today full mod: 2/2 CONTINUAR crashes, chapter route 2/6.
+- rcwatch measured: the thunk's conversions, the mod's AddRef/Release and string refcounts are all balanced (no
+  over-release anywhere the mod counts). No value held at destruction, no calls during destructors in crashed runs.
+- **Root cause (strong hypothesis, fix under test)**: thread race, not refcount arithmetic. Movies advance on the
+  render thread, but the game also runs a movie's AS3 on the main thread (crash run 4: six QDF_* calls on the survey
+  from thread 36228 right before its destruction). The mod's frame callbacks ran on *every* movie's Advance and
+  read / released objects of *other* movies (screens::Frame checked every queued focus report with IsShown - the
+  hidden survey and options menus queue ~20 at startup; prompts / choices read all their movies in one frame). So
+  mod code touched a movie's AS3 heap from the render thread while the game ran that movie's AS3 on the main thread.
+  The mod's own lock serializes mod vs mod, never mod vs game.
+- **Fix: movie affinity** (uiframe::Current): the movie running on this thread (its Advance, its ExternalInterface
+  calls, its destructor). gfx refuses (logs "refused") GetMember / Invoke / VisitMembers / AddRef on another
+  movie's objects; held values are handed back with gfx::Drop (released in their own movie's next frame or by its
+  destructor). screens / prompts / choices frame callbacks handle each held object only in its own movie's frame
+  (choices: one option per frame, the line spoken once all are read). Menus verified to still speak (main menu,
+  options with values and descriptions, keep-changes popup), 0 refusals logged.
+- Options screen (MENU_OPTIONS_PC) shows through QDF_onShow / QDF_onHide, not QDF_show: it now counts as an open
+  menu (Enter in its category list had started a gameplay sweep "Mirando alrededor"; verified gone) and is read as a
+  shown screen ("OPCIONES", "VÍDEO" on opening, verified).
+- OPEN: moving in the options category list (Down) speaks nothing - no focus event arrives and no game trace either;
+  not known whether the key reached the list (menu buttons do not show in screenshots). Investigate next session.
+
+**Session 10 other work (built, not verified in game)**
+- 05M symbol search: the view is the engine's SCREEN_SELECTION_CONTROLLER (class 0xfe4; same controller under
+  GM_fAnalyse, GM_fFacialScanner, GM_fPreconstructScan, GM_fBBloodScanner, fQrCodesAnalyseV2 - every analysis
+  view). game/selection.cpp hooks its scan (FUN_140b44fc0) and reads each registered locator's screen position and
+  reticle distance (PATCH_TARGETS.md). analysis: Enter in such a view brings the nearest pending locator on screen
+  (spiral), centres it (closed loop, measured gain), waits SelectionDelay for the prompt and performs it; an RMB
+  hold prompt (EXAMINAR) stays held while the view is up; "Vista de búsqueda: N objetivos" on entry.
+- core/audio.cpp: gta_sa's miniaudio cue engine ported (rule 21). First use: the selection view's beacon (target
+  position relative to the reticle, faster when closer, bell within the radius). Screen-y sign is a HYPOTHESIS.
+- tools/luadis.py: Lua 5.1 chunk lister (constants, opcodes) for extract/lua.
+
+## WHERE WE ARE (session 9, 2026-11-28)
+
+**Story position**: 05M "Jericho" (Markus), station hall after the train intro. CONTINUAR loads the 05M start (the
+04K reloads of the crash hunt saved progress, but CONTINUAR still goes to 05M). Reached blind: check symbol (Enter
+holds Shift), Tab to "Qr Code 01" (the graffiti, Places), B, Enter -> EXAMINAR (hold RMB) opens the symbol search
+view. **Blocked there**: see Open 1.
+
+**Session 9 changes**
+- **Load crash fixed (AS3 GC, exe+0x10543a0)** - game/gcwatch.cpp. Cause, from a reproduced crash with new
+  diagnostics: during a movie's final collection a release (FUN_140e695f0, the only root push outside the collector)
+  pushed a node that was still linked in the collector's kill list onto root list 0 (next = null); the kill loop
+  freed it and read null. The hook leaves such a node in place (its prev node points back at it, the collector is
+  collecting) and logs "gcwatch: BLOCKED ..." with the releaser's stack; every other release runs unchanged.
+  Pushes of unlinked nodes during collections are normal (a pinned object, vt exe+0x19f90e0, at every movie
+  destruction: "gcwatch: normal ..."). Verified: before 1 crash in 5 loads of 04K from the flowchart (and ~1 in 15
+  in session 8); with the guard 10 of 10 clean (the BLOCKED case did not recur in those 10, so the guard itself has
+  not fired yet: if "gcwatch: BLOCKED" appears in a log, check that the load went on).
+  Ruled out on the way: off-thread AS3 calls by the mod (none: gfx checks every call, "outside the game's UI
+  callbacks"), ObjectInterface shared between movies (no), ExternalInterface calls inside the destructor (none seen;
+  such calls now run without a handler anyway).
+- Crash forensics kept: the three previous logs are kept (DetroitAccess.1.log .. .3.log); an AV in the collector
+  logs its lists (root lists, kill list both ways) and adds their memory to the minidump; a ring of the mod's recent
+  AS3 activity is logged (gfx::Note); movie destructions log the movie name; tools/re/sym.py (mod dll offset ->
+  function:line with the archived pdb), tools/re/gclist.py (walk a GC list in a dump).
+- dev flags (dbh_access/dev_flags.txt, core/devflags): `no_abc` loads the AS3 unpatched (bisecting). Dev command
+  `face x y z`.
+- tools/playtest/crashloop.sh (N relaunch + flowchart load, CRASH / BLOCKED count), crashloop_blind.sh (no_abc:
+  fixed key counts; menu buttons are invisible in screenshots until a key is pressed), menucycle.sh (leaving a
+  flowchart does NOT destroy its movie: only level loads do), rmbsweep.py / rmbshots.py (hold RMB + mouse grid /
+  screenshots), capture.py: 1280x720 frames, story cinematics (chapter-prefixed SEQ) get 3 frames over 3.5 s,
+  ambient loops (CARL_..., JERICHO_...) none.
+- re/story_sequences.txt: every chapter's sequence names from BigFile class 0x10c0 SCRIPT names (DETROIT_<ch>_
+  <place>_<seq>): the checklist for SEQ descriptions (includes interactions and ambient loops; describe the
+  cinematics). Chapter codes there are the engine's (0101K, 0201C ...).
+- 05M descriptions (ENG+SPA, all verified firing): VID:1920x1080_197f_b9384e4d (the "find Jericho" memory),
+  SEQ:0501M_sTrainIntro/WatchHand, .../SOUND_Start_Watch (the symbol while Shift is held), SEQ:0501M_sShowL2Tuto/
+  Movie_2 (station hall).
+- Composite holds skip the clue hint ($GUI_ACTION_CLUE, "SIGUIENTE GRAFITI, mantén Mayúsculas"): EXAMINAR on the
+  graffiti held Shift too (verified fixed).
+
+**Open (session 9)**
+1. 05M graffiti symbol search: holding RMB on "Qr Code 01" opens MP_ANALYZEHUD_2D ("0 de 1 SÍMBOLOS QUE HAY QUE
+   BUSCAR") + MP_ANALYSE_RETICLE; the mouse moves both the reticle and the camera over a dark mural. When the reticle
+   is on the hidden symbol the game shows "PULSA EL BOTÓN IZQUIERDO DEL RATÓN PARA ANALIZAR EL SÍMBOLO"
+   (THOUGHTS_0501M_TRIANGLE_TO_ANALYZE_PC). No data found yet: targetCount 0, reticleX/Y/state constant in
+   QDF_update, no new interaction points (acts) during the view; facing::Face toward slQrCode01 (33.6, 8.2, -56.0)
+   ends at once (the view camera is not the gameplay camera it reads); grid sweeps (120 px x 9x7, 60 px x 15x11,
+   100 px x 11x9) found nothing. Next: find the symbol test (Lua script of 0501M around "QrCode", or the camera the
+   view uses), then an assist that guides the reticle by sound / Enter. The prompt's hold is released by the mod
+   when its progress fills, which closes the view: the assist must keep RMB held.
+2. Descriptions for the cinematics of 01C .. 04K (only subtitle-anchored ones exist before 04K): replay each chapter
+   with capture.py (story SEQ bursts) and write SEQ entries; checklist re/story_sequences.txt.
+3. Session 8 open items 0b-7 remain.
+
+## Session 8 (2026-11-28)
+
+**Story position**: 03C "Esperando a Hank" COMPLETED blind (52%: Fowler's briefing, Hank's desk talk 2/2/2, Connor's
+desk, deviancy files terminal read + "scan all" held, Hank storms out). 04K "A la fuga" (Kara, motel) in progress:
+woke Alice, bath, hair cut + black dye + LED removed in the bathroom mirror, bath stopped, window opened, TV remote
+taken: flipping channels (S, the only prompt) reaches the news with Todd's interview, then the talk with Alice
+(choices), "CONSIGUE ALGO DE DESAYUNAR PARA ALICE", the motel door ("Find Food", ABRIR) -> Connor and Hank arrive.
+Now playing Connor in the motel reception ("REGISTRA LA HABITACIÓN 28 DEL MOTEL"): the room ("Hank Open Room",
+26 m, upstairs) has no path; the door detour now tries "Reception Door" but the game draws no open prompt there.
+Next: find how Connor leaves the reception (talk to the receptionist? "Debrief Hank"? look hint?).
+
+**Session 8 changes (verified in game unless marked built)**
+- **Cinematic descriptions without dialogue (user requirement 2026-11-28: descriptions first, never depend on
+  subtitles)**: game/sequences.cpp hooks FUN_140715ce0 (sequence events, fed on every StartMovie whether Twitch is on
+  or not) -> "SEQ:<chapter>_<sequence>/<clip>" keys ("SEQ:0401K_sMHankGoToRoom/mGoToRoom" fired its description,
+  verified), "SEQ:<prefix>*" patterns. Every distinct sequence/clip is logged once per load ("scenes: sequence …")
+  and tools/playtest/capture.py takes a screenshot at each (and now follows the log across game restarts): that is
+  the authoring checklist. Ambient loops (…Cyc, Homeless, Umbrella…) start at load: do not describe them there.
+- Videos: BinkOpen / BinkNextFrame / BinkClose hooked; videos come from memory (no file name) and are identified by a
+  header fingerprint "<w>x<h>_<frames>f_<hash>"; "VID:<fingerprint>" fires when a video starts advancing (TV
+  channels preload at level load and only advance while watched). Built; TV channel ids not yet recorded.
+- 04K finished (23%: Connor reached room 28 via "Chamber", Kara spotted at the crossing, Connor's chase lost them,
+  people mover). 04K descriptions: 8 SEQ entries (room 28 opened, leaving the motel, rainy street, spotted, chase,
+  lost, people mover x2) + 2 earlier. 05M "Jericho" started (@05M written): graffiti trail, "SIGUIENTE GRAFITI
+  (Cam Rousse Puzzle), mantén Mayúsculas" shows the next graffiti - navigation to it not solved yet.
+- Load crash in the AS3 GC (exe+0x10543a0, MENU_CHAPTERS_01 destroyed) happened once in ~15 loads this session.
+- CyberLife survey (MENU_SURVEY_TADIDAS, Extras > ENCUESTA; also the launch / end-credits survey): every question
+  read with "N de 10" (SurveyPopup.show injection), the selected answer with its position ("NO, 2 de 3": the list
+  marks it only by colour; getSelectedIndex()), results page per question: "1 de 10. <question>. TU RESPUESTA: X.
+  RESPUESTAS DEL MUNDO: SÍ 52 %, NO 27 %, NO LO SÉ 21 %" (left/right), Escape back to Extras. The survey was
+  answered once on the dev save (neutral answers where offered) to reach the results page.
+- Counters "1/10" spoken "1 de 10" (screens Counter, scanner "N de M"); singulars "1 metro", "Detenido a 1 metro",
+  "1 pista" (text::Plural with "<key>_1"), text::NofM.
+- Police terminal (POLICEWORKS_INTERFACE_01, 03C deviancy files): each file read in order "ARCHIVO 2 de 6.
+  SOSPECHOSO. REFERENCIA…, VÍCTIMA…, ESTADO…, ASIGNADO A…, AGENTE…, IMPLICA A UN ANDROIDE…, details, agency/dates"
+  after its typewriter (W/S page); after 4 files "TODOS LOS ARCHIVOS. ESCANEAR ARCHIVOS, mantén A" (holding A scans).
+- Magazines: Enter right after hearing a prompt performs that prompt ("just announced" rule, 8 s), even with an
+  older walk target pending (03C LEER at Fowler's door). Arrow keys pick the prompt whose direction matches (built;
+  the game already followed the drag direction).
+- Enter on a place / person / object chosen with Tab (newer than the last walk target) walks there and performs or
+  searches its action, no B needed (Computer Connor, Running Bath, Window verified). A choice is used once.
+- Scanner keeps the chosen item across rescans (a second objective rescanned and B walked to Fowler instead of Hank).
+- Facing: an axis that stops responding (camera pitch clamp, 03C: -8° short at a desk) counts as done after 6 pushes
+  without progress ("pitch err -8.2 at limit"): M / search facing no longer spin for 6 s.
+- Search: a prompt naming a related locator (shared word of 5+ letters, within 2.5 m) counts as the destination's
+  ("Computer Connor" -> "SENTARSE (Sit At Computer)") - built, not verified.
+- Choice labels drop the developer hint after "/info/" ("¿BAÑO?/info/HOW ABOUT A BATH?", 299 strings) - built.
+- Dev names: "ob", "o", "z" prefixes dropped ("ob Hank Phone" -> "Hank Phone") - built. Motel 04K names carry an
+  "M" prefix ("MRunning Bath", "MTV") - not handled yet.
+- Objective hook (game/objectives.cpp, FUN_14091d120 SetTaskText): objectives set while the list is hidden are said
+  at once ("CONSIGUE ALGO DE DESAYUNAR PARA ALICE" the moment it was set, verified); shared "heard" set (normalised
+  hash) with MP_TASK_LIST. Objectives created with a new task (e.g. "REGISTRA LA HABITACIÓN 28") still come only
+  through the HUD when the game shows them.
+- Objective hints (dbh_access/scenes/hints.txt, "KEY=name part"): objectives whose id does not name the place
+  (BREAKFAST -> "Find Food", INVESTIGATE -> "Hank Open Room", FILES -> "Computer Connor", BRIEFING -> "Fowler
+  Office") - built; add a line per such objective while playing.
+- Scanner: script controls "SC…" filtered (04K reception places 27 -> 10, verified); motel "M" prefix dropped
+  ("Debrief Hank", verified).
+- Enter on a chosen item while a magazine is open leaves it first (built); door detour may use a door on the
+  player's storey when the target is on another one (Connor in the reception, verified it tries the door).
+- Scene descriptions: 03K +5 (wake-up, bus shelter, stolen clothes, laundromat back room, new outfit), 03C +7 (intro,
+  Hank, free desk, donuts, Fowler's office briefing, Hank slumped) ENG+SPA.
+- Tools: tools/callers.py (direct callers of a VA), tools/bytescan.py (byte pattern -> function),
+  tools/frida/tasks.js, tools/playtest/to_survey.sh, tools/playtest/route_03c_files.sh.
+
+**Open (session 8)**
+0. Descriptions first: replay every chapter with capture.py running and write SEQ descriptions for each story
+   cinematic (01C … 03M were described only from subtitle lines; wordless cinematics there are still silent).
+   Record TV channel / screen video fingerprints (VID:) with what they show.
+0b. 05M: reach the next graffiti (the Shift hint only moves the camera).
+1. 04K: Connor out of the motel reception to room 28, then the chase (Kara and Alice across the highway: QTEs).
+2. Objectives created with a new task are not caught by the hook (only text changes of existing tasks).
+3. TV channels have no subtitles (descriptions need another anchor: the remote's prompt / channel index).
+4b. Stale prompts: after leaving a magazine, its PÁGINA 1 prompt stayed in the actions list as visible.
+4. The 03C checkpoint varies (briefing sometimes passes by itself); "ENTRA Y ESCUCHA" has no clear target (the
+   helper finds nothing for THOUGHTS_031C_BRIEFING; walking to "Fowler Office (2)" and waiting worked).
+5. Searches are slow (40 s around "Computer Connor" with "Detenido a 2 metros" stops) - see the related-name match.
+6. "0%" spoken while loading (loading bar).
+7. Session 7 open items 1, 3, 4(partly done), 5, 7, 8 remain.
+
+## Session 7 (2026-11-28)
+
+**Story position**: 03K "Fugitives" COMPLETED blind (31%: cashier talk, Alice as diversion, cash register, motel
+room 28, Alice's clothes on the radiator, promise, lights off, bed). 03M "From the Dead" COMPLETED blind (68%:
+diagnosis, crawl, both legs, eye / audio processor / pump regulator swaps, climb out). 03C "Waiting for Hank"
+(Connor, police station) in progress: Amanda, reception, Hank's desk found (look at the officer at the next desk
+with Q -> "ESPERA AL TTE. ANDERSON"), sat at the desk ("EXPLORA LA COMISARÍA"). Hank has not arrived after ~10 min:
+the trigger is probably exploring (THOUGHTS_0301C_*: files on divergence, the deviant in the cell, Fowler's
+meeting, Hank's desk items). Checkpoint reloads the lobby (reception must be redone: B "Android Reception 01", 1,
+Enter).
+
+**Session 7 changes (verified in game unless marked built)**
+- Choices: labels come from the option's own loc key (QDF_setText sText -> loc::Translate), locked options say
+  "bloqueada" (iLockStyle). 03K shelter choice had read "[. 3: [ VE AL MOTEL ]" (verified on 03C choices).
+- Walk resume after a one-option offer only when the destination is >= 6 m away ("offer near 'Amanda'; not
+  resuming", verified; 03K cashier "1: HABLAR" had been walked past again and again).
+- Prompt/focus name match ignores copy numbers ("Take Eye (2)" vs "(Take Eye 01)", "Motel Room Door Ext (2)"):
+  B + Enter on "Take Eye (2)" performed EXAMINAR at once (verified).
+- Label chaining: a bare prompt within 10 s of a labelled win continues that action ("INSERTAR, pulsa S",
+  "SUBIR, mantén Q", "COGER, pulsa S", verified). A step after a win is re-announced even if its line repeats.
+- Analysis assist (Markus' diagnosis): off-screen targets get big camera steps; a target is marked done only when
+  centred (all 4 parts with Enter, verified). Marker mode (Kara's quick-thinking) is off for live analysis views
+  and for a destroyed reticle movie (Enter during the 03M crawl had started marker sweeps; verified fixed).
+- Screens: button hints (ATRÁS / SELECCIONAR + key glyph) dropped from show texts; a screen + its popup say the
+  message once (survey popup, verified). Flowchart node labels join their line breaks with spaces (built).
+- Relationship notices: direction from GLOBAL_GAUGE_BENDING iState (AS3 BendingState: 0 up, 1 down, 2 unlocked,
+  3 locked, 4/5 up/down a level): "AMANDA. baja" (built; "AMANDA" alone was read before).
+- Built, not verified: Enter with a choice on screen and no prompt repeats the choices instead of searching; a
+  prompt that appears after a B walk with its engine action within 3 m of the destination is performed by Enter
+  (03C "CONECTAR" was ignored for a search); objective helper accepts a place whose name contains the objective
+  word itself (RECEPTION -> "Android Reception 01").
+- Verified later: Enter with a choice on screen repeats it ("enter: choices shown"); Enter performs the scene's
+  next prompt at the walk's destination ("CONECTAR" at reception). Enter at a destination whose only drawn prompt
+  is a look hint holds Q (built after the nameplate; first try ended too early: look hints now stop when their
+  timer reaches 1, not when the progress fills - built).
+- tools/playtest/to_game.sh answers the launch survey popup with NO.
+- Chapter-end flowchart readout verified (03K "30 desbloqueados", 03M "14 desbloqueados").
+
+**Open (session 7)**
+1. 03M junkyard: the navmesh go-to fails beyond the current section until the story unlocks it; the scanner lists
+   many corpses ("Body Only (4)", "Head Cut") - noise for a blind player. "Grid Obj 000" appears as a prompt target.
+2. Long silent waits: objectives that change while the list is hidden are not announced (03K "CONSUELA A ALICE",
+   03K "APAGA LA LUZ" only after the 4-min tutorial reminder).
+3. Kara stuck in the motel bathroom ("no progress"); a dev walk out of it worked.
+4. Plurals: "1 metros", "1 pistas".
+5. Unverified from session 6: marker finder, pause-menu title (should now drop hints).
+6. facing::Face never converges in the 03C police station ("facing: gave up after 60 steps", logged now): M and the
+   search's "facing it first" do nothing there. Measure the camera yaw response in that level.
+7. Look hints show only within a range / facing and hide again within seconds (03C cell door); the search and the
+   sweep miss them. Remember a look hint's anchor (gesture screenPos) like g_seen does for actions.
+8. Objective helper: "FINDHANK" skips "Nameplate Hank" because several names share "hank" (sharing heuristic).
+
+ 6 (2026-11-28)
+
+**Story position**: 02K finished with the good ending (Kara and Alice took the bus, 38%), 02M "Broken" finished
+(AGUANTAR, Carl's heart attack, police; 68%). 03K "Fugitives" in progress: CONTINUAR reloads its first checkpoint
+(the bus stop). Reached so far: laundromat (clothes stolen, tools/playtest/route_03k_laundry.sh), the abandoned
+house ("the fence can be cut with a wire cutter"), inside the supermarket at the pliers ("Pliers Super Market":
+looking at them with Q shows "tool for the fence?", no take prompt appeared yet - next: find how to take them;
+the cashier may have to look away).
+
+**Session 6 changes (verified in game unless marked built)**
+- Fight mash prompts ($GUI_ACTION_MASH) spoken on their first frame as "pulsa D repetidamente" (no generic label,
+  no "Fake Object" name); timed / marker-view prompts carry no object names ("Downstairs Window 01" is noise).
+- Load crash fix: gfx keeps a registry of held (AddRef'd) values; the movie destructor hook releases the mod's
+  values of that movie first (gfx::ReleaseForMovie), Release never clears a still-linked node (the old timeout path
+  zeroed nodes in the movie's list -> null data in the AS3 GC). About 5 loads since, 0 crashes (1 crash before the fix).
+- trail.cpp: breadcrumbs of where the player walked; when the navmesh go-to fails (Kara leading Alice: every path
+  to the ground floor fails), autowalk follows the walked trail ("Sin ruta; sigo el camino ya recorrido") - B to
+  "Main Door" took Kara and Alice down the stairs (verified 3x).
+- Steering is key-based now: W/A/S/D chosen relative to the camera direction learned from the player's motion
+  (02K's escape has a fixed camera the mouse cannot turn). It lets go of the keys the moment a timed prompt is
+  initialised (a held S had chosen "run to the garden" for the player) and when choices appear.
+- Objective helper: objectives.txt (hashes of every THOUGHTS_* text in all languages -> key; tools/scenes.py
+  anchors). A new objective of the current chapter makes the scanner select the nearby thing its id names and say
+  "Para el objetivo: Bus, 24 metros, delante. B: ir." (TAKEBUS -> Bus: the bus was caught; SERVEWHISKY -> Whisky
+  Bottle; MAKELEOLEAVE -> Leo; GOTOALICE -> Alice). Rules: the word ends the id, or the thing's whole name is that
+  word; verbs never match; another chapter's id with the same text is ignored; lists of objectives are not goals.
+- Objective list (MP_TASK_LIST): only new lines are read, the full list while the right button is held.
+- Scene descriptions: "KEY|AFTER=text" variants (used when AFTER's text appeared earlier since the load); scoped
+  objectives may be short ("ESCAPA"). 02K escape/bus/ending descriptions, 02M chapter descriptions (ENG+SPA).
+- Arrow keys answered direction prompts in 02K and 02M's wall sequence (wins).
+- Built, not yet verified (no chapter end since): chapter-end flowchart reads the newly lit nodes ("N desbloqueados: …", hook on
+  FlowchartManager._updateNodeStateDuringAnim, labels via getLabel() + loc). First try read empty labels (text
+  fields hidden) -> now uses getLabel keys. Marker finder (corner-referenced sweep) not reached again (fights went
+  straight to the escape).
+- Tools: qte.py sends keys in-process (mash ~12/s in a thread, one choice of two labelled prompts),
+  route_02k_escape.sh, sheet.py (contact sheets for authoring), log line "build yyyymmdd-hhmmss".
+
+- Later in session 6 (03K):
+  - Door detour: when no door lies on the way, the nearest door around is tried (exits may lie away from the
+    target), furniture/machine doors excluded, "MARCHARSE"/"SALIR" prompts count as doors: B to the crashed car from
+    inside the laundromat -> "primero abro ... (Lavomatic Door Inside)" -> MARCHARSE performed -> walk resumed
+    (verified). Steering reads the live camera when the mouse turns it, learns it only for fixed cameras; reached the
+    car outside by steering (verified).
+  - A one-option untimed choice ("1: HABLAR" passing Alice) no longer cancels the walk: autowalk::ResumeRecent
+    (verified). Timed / multi-option choices still stop walks.
+  - HUD: titles animating letter by letter ("SAL DEL AUTOBÚS. A. L. D. E…") drop the one-letter pieces (built).
+    Subtitles: a line shown in the last 5 s is not repeated (alternating duplicates "A, B, A, B", built).
+  - Scanner: script switches ("Activate…Part", "Traffic Launcher", "UTurn…", "Restart…", "Incomming…") are noise
+    for entities and zones (verified: bus stop list 25 -> 18 items). Objective helper skips words that many nearby
+    names share ("Lavo…" = the place, not a target).
+  - Composite holds in the laundromat (hold E -> rotate; hold Space -> hold E -> mouse up) performed with Enter
+    (verified). Look hints ("mantén Q para mirar") are the player's Q: the washing machine and the pliers only
+    offer their action after Kara looks at them.
+  - 03K descriptions (chapter, bus, street, laundromat, the man's clothes) ENG+SPA.
+
+**Open (session 6)**
+1. "Detenido a N metros" when the engine takes over a walk for an interaction (02M whisky trolley) is misleading.
+2. The B walk off the 03K bus went up the aisle and was put back by the game; W walked off.
+3. Unlabelled hold prompts ("mantén E", "mantén Espacio") still say nothing about what they do.
+4. 03K exploration is long for a blind player: objectives name places by dev names (Lavomatic Door Ext, Squat Fence
+   From Street); the pliers puzzle is unsolved (see story position).
+5. Pause menu title reads the button hints ("PAUSA. ATRÁS. SELECCIONAR").
+
+## Session 5 (2026-11-27/28)
+
+**Story position**: 02K "Stormy Night" played several times from its checkpoints; every run ended in the time-out
+branch ("KARA TARDA DEMASIADO -> TODD MATA A ALICE", flowchart 11%) because the mod's navigation was too slow for
+the scene's scripted time limit (see open issues). Chapter select -> 02K -> "TODD SE ENFADA" reloads the wall section
+(tools/playtest/load_checkpoint.sh "NOCHE DE TORMENTA" "TODD SE ENFADA"). The save now holds 02K at 11%.
+
+**Session 5 changes**
+- Verified in game:
+  - Scene descriptions: prefix patterns ("X5002X_MAINMENU_*" = every Chloe line -> main menu description fired);
+    chapter-scoped entries ("[02K]" section in mod/scenes/*.txt: objectives shared with other chapters, e.g.
+    "NO TE MUEVAS", become anchors while that chapter is loaded) - THOUGHTS_0201K_DONTMOVE / GOTOALICE / REASONTODD,
+    X0201K_DINNER_GOWILD_*, X0201K_TIMEOUT_ALICEDEAD_* all fired at the right moments. 02K descriptions authored
+    from shots/capture/02K (ENG + SPA). tools/scenes.py: "PREFIX*" keys, "[CHAPTER]" scopes, anchors.txt has an
+    optional third column (scope).
+  - Programming wall (02K): hold Q, then the composite "mash left button" is performed automatically (verified twice).
+    Glitched HUD copies ("NO TE MZEVAS. NO T& MUEVAS") are dropped (screens.cpp NearSame: <= 2 edits from a line in
+    the same read, the previous snapshot or any HUD line of the last 20 s).
+  - Enter prefers a scripted prompt that appeared after a B walk (no engine action behind it) over searching the
+    old walk target ("perform: scripted prompt 'mantén Q' after the walk", verified).
+  - Flowchart checkpoints are read: injection CheckpointComponent.select -> DBHA_focus ("LA CENA ESTÁ LISTA,
+    CARGAR PUNTO DE CONTROL"); Enter loads, the save popup is read. Arrows pan a cursor; Enter only works while a
+    checkpoint is selected.
+  - Tutorials drawn with a mouse on keyboard (iPadButton 3/8/11/19) no longer add a wrong "Key: Space".
+  - Choices stop any mod walk/search ("choices: stopping the walk / search", then "1: CALMADA. 2: DECIDIDA.
+    3: COMPRENSIVA" read and picked; before, the search walked Kara out of range and the game withdrew them in 0.8 s).
+  - Door detour candidates include scene objects named "...Door..." and prefer the door nearest the destination:
+    B to Alice -> "Sin camino; primero abro ABRIR (Alice Room Door)" (before: Todd's door, next to the player).
+  - 02K timing measured: after Todd starts beating Alice upstairs (~"Vamos, ven aquí" line) the time-out ending
+    plays about 140 s later at this checkpoint; my test runs lost it to tool latency, a player must head up at once.
+- Built, not verified in game:
+  - Fight / QTE prompts (type 1) are announced on their first frame from the key binding (before: ~0.45 s late, at
+    timer 0.48 of a ~1.1 s window - every fight QTE failed by ear).
+  - Kara's quick-thinking view (MP_ANALYSE_RETICLE without target data + GLOBAL_MARKER_01 markers; a planned move,
+    e.g. "PROTEGER, D", shows only while the reticle is on its marker): "marker_view" announcement; Enter (nothing
+    drawn) / Tab sweep the camera once, remember each move's mouse offset, then Tab cycles them; Enter picks.
+    (Manually verified that centring the reticle on a marker reveals the move and its key.)
+  - Menu close grace: gameplay keys stay off 0.7 s after the last menu closes (Enter on the pause menu's OPCIONES
+    started a look-around sweep). The sweep stops / stays silent when a menu opens.
+  - Chapter intro (@code) is not fired while the flowchart menu is open (it fired while browsing chapter select).
+  - gfx::Bury: forgotten Values are kept alive 60 s (movie-destructor race hypothesis) - did NOT stop the GC crash.
+- Engine facts (2026-11-27): GAME_CONFIG inst +0x7a8/+0x7ac/+0x7b0 = per-difficulty factors written by
+  SetDifficulty*TimerFactor_0..2 (live 1.0 / 0.8 / 0.8; handler 0x1407a6990 writes +0x7a8); semantics not yet
+  measured. SetTimescaleActionDifficultyFactor writes the game manager +0x4c4 (FUN_1407cb090). Options hold
+  bEasyMPress (easy button mashing). Possible QTE assists - decide with the user.
+- The game was rendering 2560x1600 on a 1920x1080 display: set to 1920x1080 (options) and WindowInfo.JSON
+  DISPLAY_MODE 1 (borderless; backup in saves/backup_20261127). Screenshots are still a 2x zoomed crop - cause
+  unknown (not DPI, not magnifier).
+
+**Session 5b (2026-11-28, after the user's QTE decision)**
+- User decision: **never auto-perform QTEs**; check whether difficulty gives enough time; prompts must say what to
+  do ("press down").
+- Measured: GAME_CONFIG +0x7a8/+0x7ac/+0x7b0 (difficulty timer factors) set to 3.0 do NOT lengthen fight prompts
+  (still ~1.1-1.4 s, timer +0.11 per update as before). The game is on Casual (iDifficultySet=0). Next lever:
+  SetTimescaleActionDifficultyFactor (slow motion during actions; game-manager object +0x4c4, clamp 0.001..10) -
+  its target object is not found yet (tools/gcfactor.py is the experiment tool).
+- Verified: unlabelled fight prompts are spoken at timer 0.0 ("pulsa D"); answering 0.5 s after the speech won the
+  whole fight (18 wins) and 02K went on to the escape ("HUIR") for the first time.
+- Prompts are instructions now: "pulsa D", "mueve hacia abajo", "mantén el ratón hacia arriba", "pulsa S
+  repetidamente" (verified spoken). Arrow keys perform a mouse-direction prompt in the pressed direction (two arrows
+  = diagonal; a wrong arrow is a wrong move) - built, the arrow path logged once (Todd's door), not yet verified as a
+  win. Enter still performs any prompt.
+- Labelled fight prompts (two at once: open the front door "D" / run to the garden "S") are read quickly with their
+  label (first read 120 ms) - built after seeing them spoken without labels.
+- Mouse prompts of keyboard type below 2000 (QDKeyCode 4/5/6 = left/right/middle button): middle button supported
+  (was "entrada desconocida") - built.
+- Kara's marker view: on a marker the game hides the reticle and markers and shows the move's prompt; leaving it
+  re-inits them. The finder now treats hides/inits as part of the view and waits on a marker for its prompt - built,
+  not verified (the previous version aborted on the first hit).
+- Navigation fixes verified in 02K: walks to another storey retry 3x ("target on another storey; retry 1" then
+  arrived); door detour picks the door named after the destination on its storey ("Alice Room Door") and performs
+  "ENTRAR" as well as "ABRIR" (her door opened by itself). People keep their height for approach points (Alice's
+  lowered point had led Kara downstairs).
+- Load crash: the movie destructor now holds the mod lock for its whole run; main-thread mod code try-locks
+  (skips) meanwhile. 5 loads from the chapter menu since, 0 crashes (before: 3 of ~9). Keep watching.
+- tools/playtest: load_checkpoint.sh (menu -> chapter -> checkpoint), route_02k_fight.sh (wall -> corridor -> Alice's
+  door), qte.py --keys (answers like a player: named key / arrows). 02K description added: THOUGHTS_0201K_RUN.
+
+**Open issues (next session first)**
+1. **Time-limited scenes** (02K after the wall: about 60-90 s to reach Alice's room): B walks + 4-side searches
+   (~5 s per attempt), path errors and door detours are too slow. Make searches faster, announce urgency, and make
+   "B to Alice" reliably go through her door. Re-test the fast QTE announcements and the marker finder: reach the
+   fight (run 1 path: wall -> B "Todd In Corridor" -> "DNCorridor Door Alice" Enter -> fight -> marker view).
+2. (Probably fixed, see 5b) **Load-time crash** in the AS3 GC (exe+0x10543a0, null list head at [obj+0x68]) while menu movies are destroyed
+   (MENU_CHAPTERS_01 / MENU_GALLERY_LIST); 3 of ~9 loads from the menu this session. Not the freed-Value race (the
+   graveyard did not help). Next: test without the onPadUp/onPadDown/select injections in those movies, or hold
+   uiframe::Lock() through the destructor (deadlock risk, watchdog logs stalls).
+3. Unlabelled hold prompts ("mantén Q") say nothing about what they do; one took Kara back downstairs (02K).
+4. Flowchart: only checkpoints are read; outcome nodes, locks and percentages need a list view (M3).
+5. Silent game exit at 6.6 s during one startup (no crash log); the next launch was fine.
+6. Popups announced twice (MENU_SURVEY_TADIDAS + SurveyPopup); pause menu title reads the button hints.
+
+## Session 4 (2026-11-27)
+
+**Story position**: 01MB "The Painter" COMPLETED blind (flowchart "EL PINTOR. 43%"); 02C "Partners" COMPLETED blind
+at 34% (bar, face scan, Hank talk, crime scene: knife analysed + sampled, inscriptions; the chapter ended before the
+attic). Checkpoint now: 02K "Stormy Night" (Kara) start, objective "SIRVE LA COMIDA" (loads fine, 2026-11-27).
+
+**Session 4 changes (all verified in game unless noted)**
+- 01MB walkthrough facts: the package goes on the entrance table ("DEJAR (Before Package Entrance)"), not the
+  studio; the entrance hall is cut off from the house until then (closed door: every go-to failed with err 1).
+  Route script: tools/playtest/route_01mb_carl.sh (wake Carl -> curtains -> injection -> carry, all verified).
+  Carl -> dining table = push the wheelchair into zone zPreparePlaceCarl; studio = zone zStudioPlaceCarl.
+- **Approach points (autowalk)**: a target off the walkable floor (Carl in bed, syringe on a bed table, a tray
+  spot) makes the engine fail with a path error; autowalk now retries toward the floor below it (y - 1.3), then 16
+  points around it (1.0 / 1.8 m), 350 ms each, before trying doors. Arrival for such walks within 3 m (the engine
+  otherwise paces beside the bed for 30 s). Verified: Carl upstairs, syringe.
+- **Door detour for every walk** (autowalk path-error handler -> prompts::OnPathError): B walks and searches both
+  open a door on the way, then resume (walk resumes as a walk, search as a search); up to 3 doors per destination,
+  none tried twice. Built; not yet exercised by a real closed door this session.
+- **Composite holds**: keys / mouse buttons held by gestures are reference-counted (gesture.cpp Press/Release); one
+  gesture ending no longer releases another's hold. Enter on a hold prompt also holds every other visible hold
+  prompt (Markus carrying Carl: "mantén Q" + "mantén ratón hacia arriba"). Verified, both phases won.
+- Search performs as soon as its prompt is drawn while walking (label must be read first); quiet cancel.
+- **Script zones** (world::Zones, re/NAV_RE.md section 7): entity+0x958 list of shapes; shape node position read.
+  Zones = the scripts' trigger volumes; Places view lists them (filtered: sound/block/camera/react/dialog/...).
+  Script locators ("sl...") were tried as places and dropped (mostly markers in Connor's bar).
+- Scene anchors: tools/scenes.py keeps only text segments unique to their loc key (Kara's "Claro." fired the
+  Alice-book description in 01MB). 141 anchors.
+- Dev: dev_cmd "walk x y z"; tools/playtest/go.sh (select + B + Enter), wait.sh (wait for a log pattern),
+  zoneprobe.py (zone geometry, read-only).
+- **02C "Partners" (Connor)**: bar done blind: face scan of Hank worked (profile "TTE. ANDERSON, HANK… COINCIDE"
+  read by the HUD watcher), conversation choices, car exit, cordon (steering), house; investigation started
+  (knife: EXAMINAR -> MUESTRA close-up done). Next: the other clues (coke, Carlos' blood, door blood, chair,
+  magazines, closet, ladder trace, bat, shower curtain, missing knife) and the reconstruction.
+- **Face scan / analysis assist** (analysis.cpp): the game's own controls are "hold the right button to scan, hold
+  left click to analyse" (THOUGHTS_0201C_TUTOFACESCAN / _ANALYZEHOLD_PC). While the player holds the right button the
+  mod announces the targets; Enter (or Enter on an "ESCANEAR" prompt, which also holds the right button) picks the
+  scanner-selected person (targets named by matching camera distances to the engine's ScanTarget<Name> points),
+  else the nearest to the reticle; turns the camera at the 3D scan point (facing.cpp), fine-tunes on the reticle,
+  holds left click until the result. targetState: 1 on screen, -1 off screen, 0 under the reticle / face hidden.
+  The game rejects faces seen from behind (THOUGHTS_0201C_NOFACE02, read): the player must stand beside the person.
+- Tutorials name pad-button keys (iPadButton 1..8 -> the player's binding, "Tecla: X") - built, not verified.
+- Enter on a person/object walked to that offers no prompt performs the drawn prompt instead of searching.
+- Places: interaction points (clues) are listed before trigger zones; zones name rooms in Ortiz's house ("Living",
+  "Corridor").
+- **Load-time crash** (exe+0x10543a0, AV in Scaleform's AS3 garbage collector FUN_141053f00) reproduced twice in a
+  row loading 02C with the mod, not without it (1 try). Mitigation built: uiframe::Lock() (recursive) held by all
+  Advance callbacks, AS3 handlers and gfx AddRef/Release, and by the movie-destructor hook while it bumps the
+  generation. Not reproduced in 4 loads since. crash.cpp now logs + dumps a first-chance AV inside that GC function
+  (DetroitAccess_crash.dmp) - if it happens again, read the dump's stacks.
+- Crime scene facts (02C): the right button is the mind palace there (objectives + yellow clue markers); clue
+  close-ups offer sub-actions (MUESTRA drag down, ANALIZAR = hold Q with Hokami gameplay but a real action: its
+  progress fills in 0.2 s and it must be held until it wins - fixed, prompts::IsLookHint). Results are read
+  ("SANGRE SECA. Análisis de ADN: ORTIZ, Carlos…", "NO HAY HUELLAS DACTILARES…"). Several clues (coke, Carlos'
+  blood) offered no prompt when approached: order-dependent or need the mind palace view (open).
+- Enter stops a running look-around sweep before performing (the sweep's camera turn spoiled a drag).
+- tools/playtest/clue.sh: walk to a clue and press Enter on each new prompt.
+- Still open: the walk to Carl stays "active" through the wake-up scene (scene moves Markus); "Detenido a N metros"
+  spoken during scenes; painting choice prompts ("PINTAR ESTATUA, A" / "PINTAR MESA, D") are separate prompts
+  (Actions view + Tab to choose; autoplay took the latest).
+
+## Session 3 (2026-11-27)
+
+**MUST (user, 2026-11-27): scene descriptions for scenes, cinematics, cutscenes, rooms - see ROADMAP M4b.** Also:
+build resilient generic systems rather than per-case patches; test scripts must focus the game before sending keys.
+
+**Story position**: ch3 "A New Home" (01KB), upstairs. Checkpoint on disk: bathroom done; Todd's room: bed + bed table
+done in the last run, window/guitar/furniture pending; then pills, toilets, Alice's room, Alice talk, box.
+
+**Session 3 changes (all built; verified in game unless noted)**
+- Key grammar in use (PageUp/PageDown views Acciones/Lugares/Personajes/Objetos, Tab/Shift+Tab, Enter, B, M,
+  Ctrl+arrows, F1) - verified. First PageDown now goes to Lugares (view starts at Acciones).
+- **Pad-button prompts name and press the player's real binding**: QDF_GetVariable(2, "iKeyBinding_<button>") on the
+  prompt's `this` (QDKeyCode: 2001+ = DIK scan code, 4/5 = LMB/RMB); special keys are textures without text (e.g.
+  L2 = Shift "VENTILAR, mantén Mayúsculas" verified). Key names in lang files (key_*).
+- **game/loc.cpp: the game's own translations at runtime** via any movie's public QDF_Translate("KEY") (form
+  without '$', verified: GUI_MENU_CHAPTERS_01KB -> "UN NUEVO HOGAR", GUI_ACTION_VENTILATE -> "Ventilar"). Async:
+  held movie `this` + generation, resolved in that movie's Advance callback. Used for action labels.
+- **features/scenes.cpp + tools/scenes.py + mod/scenes/**: scene descriptions (see ROADMAP M4b). Chapter detection
+  from MAIN_MENU_FLOWCHART.QDF_initAllStates (latest prefix with reached states) + GLOBAL_LOADING_BARPMU.QDF_hide;
+  "@01KB" intro verified. Descriptions buffer (Ctrl+Left/Right). Subtitle anchors built, not yet seen firing.
+- **Focus search** (prompts::Tick): Enter on a place whose prompt is not drawn walks to it, then around it (4 sides,
+  1.1 m, facing it each time) until the prompt draws, then performs it. Verified: Todd's bed (found on side 2), bed
+  table. Gives up with "No aparece ninguna acción aquí".
+- Prompt announcements de-duplicated (same line within 15 s; fight prompts always) - built, not verified.
+- Hold/mash gestures end on win/lose or when no slot shows the action for > 1 s (prompt slots flicker) - built,
+  not verified (Shift-hold ventilate was cut short by the flicker before).
+- Scanner: storey prefixes "RDC"/"1F" stripped; Hokami spots read "Para mirar: X"; dev command channel
+  (dbh_access/dev_cmd.txt: "select <name>", "dump", "tr <KEY>") used by tools/playtest/select_item.sh / dev.sh.
+- tools/playtest/keys.py: forces + verifies game focus before every key (AttachThreadInput), refuses otherwise.
+  The game only advances while in front. capture.py grabs scene screenshots + index for description authoring.
+- **Acciones view** = drawn prompts + prompts seen in the last 3 min that are off screen now (g_seen: label, target,
+  engine position; "RECOGER (Guitare), 2 metros, detrás a la izquierda"). Choosing an off-screen one makes it the
+  focus; Enter searches (turn first if <= 4 m, then walk, then 4 sides) and performs it. Verified (guitar, bed table).
+- **Look-around sweep**: Enter in Acciones with nothing chosen/drawn, or after a failed search, turns the camera
+  through 8 headings and lists what was drawn. Mechanically verified; prompts only draw within ~1-2 m, so it helps
+  mostly next to things.
+- **Composite actions**: a prompt that appears while a hold gesture runs is performed too (ventilate = hold Shift,
+  then hold mouse up). Verified.
+- **DirectInput filter (core/difilter.cpp)**: the game reads the keyboard with IDirectInputDevice8::GetDeviceState
+  (verified); the mod hides its reserved keys (Tab, PgUp, PgDn, B, M, F1) from the game (the game uses Tab to leave a
+  magazine). Gestures that must press one lift the filter around the press; the mod ignores its own injected key.
+  Verified: SALIR (Tab) left the magazine. Built, not verified: self-injection ignore.
+- screens::MenuOpen() (MENU_* shown and not hidden) gates the sweep.
+- Crash hunting: three silent game exits right after "show: GLOBAL_LOADING_BARPMU '0%'" (no WER event, no dump).
+  The mod now hooks SetUnhandledExceptionFilter to keep its filter first (the game never called it in 3 runs).
+  loc.cpp no longer holds movie Values except the persistent subtitles movie. Not reproduced since (5+ loads).
+- Magazines: reading works (articles' text read by the HUD watcher; PÁGINA / SIGUIENTE / SALIR prompts).
+- Checkpoints: "Continuar" restores the last section start (01KB: "bathroom done"), so every relaunch replays
+  Todd's room. tools/playtest/route_01kb_todd.sh replays it (all 6 chores verified in one run, 2026-11-27).
+  Remaining in 01KB: "LIMPIA EL DESORDEN" still open after bed/window/guitar/furniture/bed table/pills (zones say the
+  set is TV, guitar, furniture01, pills, prospectus, window: prospectus not found yet), Alice's room, toilet
+  (behind a door: no navmesh path), talk to Alice.
+- Flowchart states (MAIN_MENU_FLOWCHART.QDF_initAllStates at load) are the authoritative chapter progress.
+- **Door detour** (search): on a navmesh path failure, the nearest door on the way (seen "ABRIR" prompt, or a
+  point of interest named "...Door...") is opened first, then the original target is searched again. Verified:
+  "Corridor Door Alice" opened, then Alice's bed made.
+- **Leaving views**: B and the search first perform a drawn GUI_ACTION_EXITGUI prompt (magazine "SALIR, Tab").
+- Focus rules: a place's action is only one on the spot (0.6 m; a neighbour's magazine was taken for the
+  furniture); a prompt naming another place never stands in for a place; objects/people accept a prompt within
+  1.2 m (their prompt often names the locator: object "Todd Room Guitar", prompt "(Guitare)").
+- The mod ignored its own injected keys badly: the straight-line steer holds W and the mod's "W cancels autowalk"
+  fired on key-repeat, cancelling searches. Now: edges only, and not while the mod steers.
+- **Chapter 01KB "A New Home" COMPLETED blind (2026-11-27)**: Todd's room (incl. the last clutter item, an unnamed
+  "COGER (Grid Obj 000)" paper found only by the look-around sweep from the window), Alice's room (door detour,
+  bed, window, fallen book, shelves via steering), talk to Alice (choices read, relationship notices read),
+  ask Todd -> end flowchart read ("UN NUEVO HOGAR. 50%. FINALIZADO…"). Enter on the flowchart continued.
+- Chapter 01MB "The Painter" (Markus) started: detected without a loading bar (new chapter id from the flowchart
+  states, announced 6 s later). Objective "DEPOSITA EL PAQUETE": Markus carries the package, the engine go-to has
+  no path while carrying, and the straight-line steer (now with 60/100/140-degree detours) did not move him at all
+  once the camera was jammed against a wall. OPEN: walking while carrying (RE the go-to failure, or reset the camera
+  behind the character before steering).
+- Menus own the keys: while a MENU_* screen is open (screens::MenuOpen) the DI filter lets Tab/PgUp/PgDn/B/M/F1
+  through (end-of-chapter flowchart: Tab = ESTADÍSTICAS) and the mod's scanner keys stand down (F1 still helps).
+  The open-menu set is cleared at chapter starts / level loads. Built, not yet verified in a menu.
+- Crash diagnostics: hooks on ExitProcess / TerminateProcess / RtlExitUserProcess log a backtrace ("EXIT:"); the
+  VEH logs fatal first-chance codes (heap corruption, stack overrun, stack overflow) + DetroitAccess_fatal.dmp.
+  The silent load-time exit (right after "show: GLOBAL_LOADING_BARPMU '0%'") happened again once since; the game
+  does call SetUnhandledExceptionFilter (logged at 0.33 s, chained). Not reproduced with the exit hooks yet.
+- **01KB progress (2026-11-27, one run)**: tools/playtest/route_01kb_todd.sh completes Todd's room (window,
+  guitar, furniture, bed, bed table, pills + close-up) blind in one pass; Alice's room: bed, window, fallen book
+  done. Left: Alice shelves/box, toilet ("Corridor Toilets", door), talk to Alice, chapter end.
+- Labels of engine actions exist only near the spot (activation attached in range), so places cannot say "usable
+  now" from afar.
+
+## Current state (session 2, 2026-11-25)
+
+- Game build: Steam, exe sha256 `ecf52321921387e683904e089082d76b973326fc093af14e524056715519c1cf`. Game runs in
+  **Spanish** on this machine (SPA). NVDA is the speech backend.
+- **Mod installed in the game folder**: `dinput8.dll` (proxy + whole mod) and `dbh_access\` (prism.dll, lang\, log
+  `DetroitAccess.log`, `DetroitAccess_events.txt`). Remove both to uninstall. Deploy + relaunch:
+  `tools/playtest/restart.ps1` (prints log tail).
+- Verified in game (session 2):
+  - Scaleform Value API works (game/gfx.cpp: GetMember / Invoke / AddRef / Release, display-list walk).
+  - UI-thread frame hook on MovieImpl::Advance (game/uiframe.cpp).
+  - features/screens.cpp speaks: focused menu component as "label, value" (structural read: label = TextField at
+    depth 2, value = deeper texts at alpha ≥ 0.9; decorations/neighbours filtered); value changes (choice list,
+    checkbox, slider via onPadUp/onPadDown) as the new value; screen open (QDF_show) texts; popups (QDPopup.show);
+    and after each focus/value change any **new** non-component screen text (descriptions), diffed per movie.
+  - Privacy screen: "BY PLAYING THIS GAME…" (read in English at show time on first launch — the text is localized
+    later; HYPOTHESIS first-boot only), buttons "VER POLÍTICA DE PRIVACIDAD" / "ACEPTAR Y CONTINUAR".
+  - First boot: voice language, text language, subtitles, subtitle size, brightness slider (+ hint), difficulty with
+    its description on change. Enter = continue (KEY_UP). After first boot the game goes **straight into the
+    prologue** (scene card "FECHA. 15 DE AGOSTO, 2038" spoken via QDF_show of GLOBAL_SCENE_LOCATION).
+- Keys from tools/playtest/keys.py register only intermittently in menus (game's QDPadDirections repeat guard);
+  send one key, wait ≥1.5 s.
+- Screenshots: the game currently displays a 2× zoomed top-left quarter of its UI (also without the mod, also via
+  DXGI capture) since the Options folder was reset. Not a mod issue; the log is the reliable "ears".
+- Verified in game later in session 2 (2026-11-25):
+  - Main menu (CONTINUAR / NUEVA HISTORIA / OPCIONES / EXTRAS / VOLVER AL ESCRITORIO; CAPÍTULOS is disabled until
+    the prologue is done), quit and new-story popups, pause menu (focused item found when the screen shows),
+    options: every category and every VÍDEO setting with value + description.
+  - HUD watcher (screens.cpp): any QDF_* call on a non-menu movie re-reads its text (stable-text filter against
+    typing animations, second look at 1.8 s): tutorials ("TUTORIAL. MUÉVETE CON LAS SIGUIENTES TECLAS"), mind-palace
+    objectives ("ENCUENTRA AL CAPITÁN ALLEN", "HABLA CON EL CAPITÁN ALLEN"), scene cards.
+  - Interaction prompts (prompts.cpp, GLOBAL_ACTION_01): label + input ("ARRODILLARSE, ratón hacia abajo"), F5 lists
+    visible prompts with distance and screen side.
+  - **Scanner + autowalk** (scanner.cpp, autowalk.cpp, game/world.cpp; offsets re/NAV_RE.md): F6 nearest entities
+    with distance and direction relative to the character, F7 / Shift+F7 select, F8 walk there / cancel; W/A/S/D
+    cancel. The engine's navmesh go-to (FUN_140c616e0) walks Connor around obstacles; verified 14 m walk.
+    The game's main logic runs on the Scaleform Advance thread, so uiframe is the right place to call it.
+  - Known gaps: entity names are developer names (English, "Dead Cop 01"); many noise entities; characters of a
+    later scene section (Captain Allen, SWAT) are not in the CHARACTER table (only as SOUND_COMPONENT / SCRIPT_ZONE /
+    SEQUENCE records); prompt key names for keyboard buttons; tutorial key glyphs; subtitles not spoken.
+- Verified in game, end of session 2 (2026-11-25), Hostage chapter:
+  - **Choices** (features/choices.cpp, MP_TEXTBLOCK_01): batch spoken sorted by drawn key, e.g. "1: NOMBRE DEL
+    DIVERGENTE. 2: … Con tiempo límite; por defecto: …", "Elegido: …" when one is picked (by key or timer). PC choice
+    keys are the number keys 1–4; the drawn key is NOT iButtonID. F5 repeats the current choices.
+  - **Virtual keyboard** (features/gesture.cpp, prompts::PerformCurrent): **Enter performs the most recent visible
+    prompt** with the mod's own input. Mouse-motion actions = **hold LEFT button + drag** (verified: COGER = drag up,
+    DEJAR = drag right, both istart+iwin; no-button drags only move the camera; right button = mind palace). Gyro =
+    both buttons (tutorial text). Rotation / wiggle / hold / mash / key prompts implemented but NOT yet verified.
+  - Autowalk arrival within 1.2 m, progress-based stuck detection ("Detenido a N metros"), then **auto-facing**
+    (features/facing.cpp: closed-loop mouse yaw toward the target using the CAMERA_DIRECTOR locator, view = −Z, about
+    24 mouse counts per degree) so the object's prompt comes into view. F9 faces the selected scanner item.
+  - HUD watcher waits until two reads 400 ms apart are identical and non-empty (analysis panels type out slowly):
+    the photo analysis is read in full.
+  - Engine facts: GAME_CONFIG inst +0x7bc mouse-action sensitivity (1.0), +0x7c0 hold-button type (3); config
+    commands SetDifficultyScriptTimerFactor_* / SetDifficultyParTimerFactor_* exist (possible QTE-time assist).
+- Verified later in session 2 (2026-11-25):
+  - **Hostage chapter played to its end** with mod controls only (scripted in tools/playtest/hostage_route.sh +
+    autoplay.sh): captain talk, all negotiation choice batches, "hold Q" prompts, "MISIÓN FALLIDA", flowchart.
+  - Points of interest from ACTION3D (world::Interactions, "sl…" locators: Terrace Door, Examine Dead Cop…) are the
+    scanner's first source; GPS objective locators ("slGPS…") are listed at any distance as "Destino GPS …".
+  - Autowalk: arrival at 2.5 m (closer and the prompt disappears); no auto-facing while a prompt is visible;
+    119 m walk across the city to "Pinturas Bellini" incl. a crosswalk wait (Markus chapter).
+  - Gestures verified: drag (take / put back / analyze / go out), **rotation = virtual stick: drag from centre to
+    startStickRotation, then an arc of angleStickRotation** (open door, progress 0→1). Prompt progress is logged
+    (QDF_setProgressValue hook). Hokami "look" prompts (Kara opening tutorial) show no progress for any input:
+    treated as passive hints for now.
+  - Analysis mode (MP_ANALYSE_RETICLE targets): assist written (Enter aims + holds LMB), not yet verified.
+  - Review buffers: F2 / F3 previous / next, Shift+F2 switch (messages / subtitles); subtitles recorded, not spoken.
+  - The game's bindings (options → CONTROLES → ATAJOS): W/A/S/D, Q, E, 1–4 dialogue, F contextual, "/" camera. The
+    mod's F2, F3, F5–F9 and Enter do not collide.
+  - Known gaps: Kara "boot" screen partly read; flowchart disclaimer popup (fixed by the show queue, untested);
+    player handle can point at an unspawned character during intros ("Posición del jugador desconocida").
+- Chapter 2 ("Matices de color", Markus) **completed blind** (tools/playtest/goto_item.sh, gps_step.sh,
+  autoplay.sh): 119 m GPS walk, shop door rotation, connect, pay (hold F), take (counter-clockwise rotation), exit,
+  protest scene (hold Q **while** mashing E — gestures now run concurrently), wait for bus (hold F), enter bus.
+  GPS destinations already reached (≤ 5 m) are dropped from the scanner; the remaining ones are listed first.
+- Chapter 3 (Kara, Todd's house) in progress: walk to Todd; **hold RMB (Kara's scan) first, it unlocks the chores**
+  (tasks are then read: "TAREAS URGENTES… RECOGE LA BASURA"); garbage piles (scanner "RDCGarbage …"), bin, then
+  "SACA LA BASURA" (outside) — continue from there. Mouse-button prompts without key text: Triangle (3) = left mouse
+  button, R2 (8) = right mouse button (implemented, "ESCANEAR, mantén botón izquierdo" not yet seen again).
+- **Crash fix (2026-11-25)**: a load-time crash (AV in the engine heap, exe+0x5a51cf) traced to held GFx Values
+  of movies destroyed without QDF_OnRelease. Movies are destroyed on ANOTHER thread (not the Advance/main thread):
+  the MovieImpl deleting dtor (vtable slot 0, exe+0x10b23d0) is hooked and only bumps a per-movie generation;
+  every holder (screens Pending, prompts PendingShow, choices roots) records it and Forget()s (no release) stale
+  Values. Not yet re-verified over many loads.
+- Scanner categories: Shift+F6 cycles Lugares (interaction points + GPS) / Personajes / Objetos; F6 reads the
+  current one. Objects can be ~100 entries in a house (too many to cycle comfortably: needs a better filter).
+- Facing also aims the camera pitch (floor objects fell below the prompt screen zone).
+- Game text language detected from the main menu labels (core/langdetect.inc, generated from the loc tables:
+  5 short labels per language) and the mod's table switches to it.
+- Prompt work (2026-11-25, verified in Kara's kitchen): prompts name their target ("USAR (RDCDishwasher)",
+  "LIMPIAR (RDCGarbage Kitchen No Bin)") from the engine action with the same label + nearest point of interest or
+  object; **F4 cycles the visible prompts** (nearest first) and Enter performs the chosen one; if that action is not
+  interactive (only the engine's best action is), Enter first walks to 0.8 m ("Fuera de alcance; acercándose"); a
+  chosen prompt that vanished is never replaced by another ("Esa acción ya no se muestra"). Look-at hints
+  ("mantén Q para mirar", Hokami) rank last and release after 4 s (holding Q blocks walking). Gestures wait for a
+  running camera turn. Mind-palace objectives are re-read in full on every open.
+- Kara "A New Home" trash chore, game order: clean the kitchen pile ("LIMPIAR") → "METE LA BASURA EN UN CUBO" →
+  take the kitchen can ("COGER (RDCTrash Bin)", object "Kitchen Trash Bin") → collect the bar ("RECOGER") and TV
+  ("LIMPIAR") piles → "SACA LA BASURA". Where the trash goes out is not yet found (front door shows no prompt;
+  outdoor targets are unreachable until a door is open). Optional: dishwasher (USAR + ESCANEAR → missing part).
+- Autowalk: status 3 also means "path not computed yet" (grace 1.5 s); when the go-to cannot path (outdoors behind a
+  closed door) it falls back to straight-line steering (facing + W), which walls stop.
+- **Freeze bug found and fixed (2026-11-25)**: the old stop wrote req+0xdd = 1, which only PAUSES the engine go-to:
+  Kara froze mid-step, kept ignoring W/RMB, and scripted scenes stalled (the "stuck at the front door" reports).
+  Autowalk now stops with the engine's own function 0xc61e00(loco, 0) (re/NAV_RE.md). People are approached to
+  1.3 m (Todd's meeting starts only on the porch), places/objects to 2.5 m. Arrival always turns the camera to the
+  target (its prompt is drawn only on screen).
+- **Enter after F8**: walking to a scanner place sets a focus; Enter then performs the drawn prompt whose engine action
+  is at that place (not the nearest/most recent prompt), and if none is drawn walks to 0.8 m first ("Fuera de
+  alcance; acercándose…"). F4-chosen prompts follow the action when the game re-shows it in another slot. Action
+  labels learned from drawn prompts are kept in dbh_access/labels_<LANG>.txt (prefix "LIMPIAR: …" on places once
+  known; labels attach to engine actions only near the player).
+- **Crash diagnostics**: a BEX64 at an autowalk arrival was abort() inside the mod (faulting module DINPUT8.dll,
+  offset 0x15b501 = ucrt abort). crash.cpp now logs a backtrace on SIGABRT / pure-call, writes
+  dbh_access/DetroitAccess_abort.dmp, and logs every C++ exception thrown inside the mod with its type and stack
+  (resolve offsets with the PDB). Not reproduced since. ProcDump cannot be used (game exits).
+- Scripted replays (tools/playtest/kara_route.sh, use_item.sh, select_item.sh) are slow (~12 min) and flaky on
+  prompt timing; prefer step-by-step driving.
+- Known issues: Enter can fire before a prompt's label is read (gesture still right, speech empty); checkpoints reload
+  to the chapter start, so test routes replay from there (tools/playtest/*.sh).
+- Mod keys (gameplay): F2/F3 history (Shift+F2 buffer), F5 choices or visible prompts, F6 scan nearby, F7 / Shift+F7
+  next / previous item, F8 walk to it (again = cancel; W/A/S/D cancel), F9 face it, Enter perform current prompt or
+  analyse next clue.
+- Test driving: `tools/playtest/to_game.sh [--nodeploy]` (relaunch → Continue → level loaded), keys.py also does
+  `mouse:dx,dy`, `lmb`, `rmb:ms`. Menu keys are ignored right after the main menu appears and after the quit popup;
+  retry. `python tools/entprobe.py` lists entities live.
+
+## Game state on disk (important)
+
+- Saves/options: `C:\Users\Nitropc\Saved Games\Quantic Dream\Detroit Become Human\S\76561198983806636\R\INTER_3\Default-cv1-sv7\Options\Options.qdsav`.
+  The privacy-policy acceptance and first-boot language choice live there.
+- **To replay the first-launch screens (privacy, then language/subtitles setup): move the whole `Options` folder
+  away.** Removing only the .qdsav makes the game show a Win32 "Failed to read" error box instead.
+- Save library in `saves\` (copy its Game/Meta/Options folders into the profile folder above):
+  `00_options_after_firstboot` (session 1), `options_moved_aside` (session 1 Options),
+  `01_firstboot_done_casual` (2026-11-25: privacy accepted, first boot done, Casual, prologue just started).
+- `WindowInfo.JSON` in the game folder: DISPLAY_MODE 0 fullscreen / 1 borderless / 2 windowed. Currently 0 at
+  2560x1600 (windowed 1600x1000 showed the same zoom problem, see above).
+  Screenshots: `python tools/playtest/shot.py name` (brings the window to front, grabs the screen area).
+
+## Screens seen so far (all Scaleform, all use QD_LIB_COMPONENTS)
+
+1. Privacy policy (GLOBAL_PRIVACYPOLICY_01): text `GUI_PRIVACY_POLICY_SCREEN_CONTENT`, buttons READ / ACCEPT. **Must
+   be accessible (user request).**
+2. Shader compilation progress + android advert text (CyberLife store screen) — announce the % and text.
+3. First boot (MENU_FIRST_BOOT): voice language, text language, subtitles, subtitle size, Continue. Enter did not
+   continue in my test; find the right key.
+
+## Next steps (in order)
+
+0. Session 5 open issues (top of this file): time-limited 02K navigation + fight/marker verification, load-time GC
+   crash, unlabelled prompts, flowchart list view. Keep authoring descriptions per chapter from captures
+   (tools/playtest/capture.py running while playing without skipping cutscenes).
+1. Play 02K "Stormy Night" (first timed fights / QTEs: verify fight prompts, timers, hold/mash). Replay 02C later for the full investigation
+   (attic, reconstruction) - how do coke / blood clues become examinable? Verify: tutorial key names ("Tecla: X"),
+   door detour on a real closed door, load-crash fix over many loads (crash dump if it recurs). Author descriptions for 01KA/01KB/01MB from
+   shots/capture/ (index.tsv + images; anchor on subtitle keys via tools/scenes.py find).
+   Verify: menu key gate (pause menu, flowchart Tab), EXIT logging.
+2. Stormy Night (02K) and Partners (02C): first timed fights/QTEs and Connor investigation - verify prompts with
+   timers, fight prompts (type 1), and the analysis assist; decide QTE assists (Casual difficulty first).
+3. Room descriptions: RE SCRIPT_ZONE geometry (zone names are room names: "Todd's room", "Laundry", "Back yard")
+   or author per-level room boxes; cutscenes without dialogue need a sequence-start hook.
+4. Robustness: close-up views other than EXITGUI (book, pills: they end with a put-back drag); speaker names for
+   subtitles (character hash -> name); scanner names from localized sources where the game has them.
+5. Mod settings in the options UI; strings for all 25 languages (+ scene descriptions); README; remove discovery
+   logging.

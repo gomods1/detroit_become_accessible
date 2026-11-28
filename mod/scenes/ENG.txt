@@ -1,0 +1,93 @@
+# Scene descriptions, English (fallback for every language). KEY=text. KEY: a loc key (subtitle line X…, objective
+# THOUGHTS_…) spoken when that text appears, or @<chapter code> spoken after the chapter loads (codes:
+# GUI_MENU_CHAPTERS_<code> in the loc tables). Run "python -I tools/scenes.py anchors" after adding loc keys.
+# SEQ:<chapter>_<sequence>[/<clip>] fires when that cinematic plays (no dialogue needed; "scenes: sequence" log lines list them),
+# VID:<w>x<h>_<frames>f_<hash> when a video starts playing ("scenes: video"). Prefer SEQ anchors for cinematics.
+# Write only what was observed in the game (screenshots, logs) - template rule 13. Keep entries short.
+
+# Main menu
+X5002X_MAINMENU_*=Main menu. Chloe, a blond android with a glowing ring on her temple, faces you in close-up and talks to you.
+
+# Chapters
+@01C=The Hostage. Connor, a police negotiator android, arrives at a luxury apartment high above Detroit. An android called Daniel has shot a police officer and holds a little girl, Emma, at the edge of the terrace. Captain Allen's SWAT team waits.
+@01MA=Shades of Color. Markus, an android, walks through a busy Detroit street on an errand for his owner, the painter Carl Manfred.
+@01KA=Opening. Kara, a household android, arrives at the run-down house of her owner Todd Williams, who lives with his daughter Alice.
+@01KB=A New Home. Kara does the housework in Todd's house. Todd has gone back to his video games; Alice keeps to herself upstairs.
+
+# 01KB A New Home (observed in shots/capture/01KB, 2026-11-27)
+X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alice's room. Alice crawls into a tent of sheets in the corner, lit by strings of coloured lights.
+X0101K_ALICE_BOOK_PC_X01KKARA_TITLE=Kara holds the book: an illustrated Alice in Wonderland, Alice in a blue dress among giant playing cards and rose bushes.
+@02K=Stormy Night. Night falls on Todd's run-down house, where Kara serves Todd and his daughter Alice.
+
+# 02K Stormy Night (observed in shots/capture/02K, 2026-11-27)
+X0201K_DINNER_ANDROIDS_*=Dinner: two plates of spaghetti on the table. Todd is sweating and agitated; Alice is next to him.
+X0201K_DINNER_GOWILD_*=Todd loses control. He stands over Alice, shouting, and grabs at her; she pulls away from him.
+X0201K_TODD_FIGHT_*=Todd turns on Kara. His fist comes down on her; blue blood runs from her nose and mouth, and he grips her by the throat.
+X0201K_TIMEOUT_ALICEDEAD_*=Too late. In Alice's room, Todd stands over Alice, who lies motionless, and lays his hand on her face.
+X0201K_RUNAWAY_MAINDOOR_PC_X02KDAD_TODD=The front door. Kara fumbles with the chain lock, Alice pressed close against her.
+X0201K_RUNAWAY_SUCCESS_*=The bus. Alice climbs aboard and walks down the aisle between the seats, Kara's hand on her shoulder. Left behind in the rain, Todd shouts after them.
+[02K]
+THOUGHTS_0201K_RUN=The upstairs corridor. Kara, her face bruised and streaked with blue, leads Alice by the hand toward the stairs.
+X0201K_INTRO_DINNER_*=Todd lies slumped on the sofa in the dim living room, head thrown back, mouth open; red crystals and an aerosol can litter the coffee table. Kara stands beside him. Alice watches.
+THOUGHTS_0201K_DONTMOVE=The hallway at the foot of the stairs, dark and stained. Kara stands still, hands clasped behind her back, as ordered. If she moves toward the stairs, a red wall rises in front of her: glowing warning stripes and the order, repeated and glitching. It is her programming.
+THOUGHTS_0201K_GOTOALICE=The red wall cracks and bursts into a storm of red shards. Kara stands in the hallway, free of the order.
+THOUGHTS_0201K_REASONTODD=Kara's vision turns grey and transparent: the living room appears as a scan outlined in light, with measurements floating in the air.
+X0201K_TIMEOUT_ALICEDEAD_*|THOUGHTS_0201K_OVERFENCE=Kara lies broken on the wet lawn in front of the house, in the rain. Inside, the door of Alice's room stands ajar on an empty bed and a small pink lamp. Todd's face, in shadow. A tear runs down Kara's face, her mouth streaked with blue.
+THOUGHTS_0201K_TAKEBUS=Outside, in the rain. Kara and Alice run along the street past a lit billboard. A bus marked 53 Downtown stands at the stop, its lights on.
+[]
+# 02M Broken (observed in shots/capture/02M, 2026-11-28)
+@02M=Broken. Night. Markus brings his owner, the painter Carl Manfred, home from a party.
+X0201M_INTRO_ARRIVAL_VO_X02MHOUSEALARMVOICE_WELCOMEKCH=Carl's front hall: dark wood panelling, wall lamps, a zebra-skin rug and a large painted canvas by the stairs. Markus wheels Carl in, the old painter in a dark coat and a colourful striped scarf.
+X0201M_WORKSHOP_LEO_PC_X02MCARL_STOP=The studio: brick walls, shelves crowded with paint and rolled canvases. A young man in a dark leather jacket rummages through the paintings on a work table: Leo.
+X0201M_WORKSHOP_LEO_PC_X02MMARKUSINT_HEARTATTACK=Carl clutches at his chest and sinks in his wheelchair. Markus bends over him, the light on his temple red, tears running down his face.
+X0201M_WORKSHOP_LEO_PC_X02MLEO_SHOT=Two police officers stand among Carl's bookshelves, pistols aimed at Markus. Leo turns to them.
+[02M]
+THOUGHTS_0201M_BREAKPART01=Leo has shoved Markus to the floor. Markus's vision turns grey, and between him and Leo stands a red wall of warning stripes, the order not to defend himself glitching across it. Each step forward strains against it.
+[]
+# 03K Fugitives (observed in shots/capture/03K, 2026-11-28)
+@03K=Fugitives. Night and rain over Detroit. Kara and Alice have ridden the bus to the end of the line.
+X0301K_BUS_INTRO_PC_X03KCONTROLLER_INTROCONT=Inside the night bus. Alice sleeps against Kara's shoulder. The driver, in a dark jacket and cap, comes down the aisle to them.
+X0302K_LAVOMATIC_INTRO_FA_X03KKARA_INTRO=The laundromat: rows of washing machines and blue plastic seats. A young man in a hooded jacket sits reading a tablet, a laundry basket at his feet.
+X0301K_BUS_INTRO_PC_X03KKARA_WAKEUP=Close on Kara's face, the ring on her temple glowing blue, as she bends over Alice, asleep against her.
+X0301K_BUS_SHELTER_PC_X03KKARA_BUSSHELTER02=An empty street at night between dark tower blocks, steam drifting up from the ground. Kara stands there in her grey android uniform, the blue triangle on her chest glowing.
+X0302K_LAVOMATIC_CLOTH_PC_X03KALICE_NOTOURS=Kara opens a machine and pulls out a stranger's clothes. The young man in the red cap keeps his head down; Alice stares at Kara, frightened.
+[03K]
+THOUGHTS_0301K_FINDSHELTER=A wet street corner at night under a raised road on pillars: the neon of an organic coffee shop, a laundromat, closed shopfronts. Kara stands in her android uniform with Alice beside her.
+THOUGHTS_0301K_DISCREET=The man is absorbed in his tablet. His clothes lie on the seat beside him, within Kara's reach.
+THOUGHTS_0301K_LAVOBRING=The back room of the laundromat: turquoise plastic seats along a pale green wall and a metal table. Alice sits there waiting.
+THOUGHTS_0301K_LAVOSUCCESS=Kara has changed: a dark hooded jacket and a dark cap now hide her android uniform.
+[]
+# 03C Waiting for Hank (observed in shots/capture/03C, 2026-11-28)
+@03C=Waiting for Hank. The Detroit police central station: an open-plan office of desks, screens and glass walls, the department's seal set into the floor. Connor, in his grey android jacket, waits for Lieutenant Hank Anderson.
+X0302C_HANK_CONNORBACK_PC_X03CCONNOR_CONNORALIVE=Hank stands before Connor: worn brown leather jacket over a loud patterned shirt, grey hair and beard unkempt.
+X0302C_HANK_PARTNER_PC_X03CHANK_DESK=The free desk faces Hank's: a chair, a lamp and a terminal. It becomes Connor's.
+X0302C_HANK_PARTNER2_PC_X03CHANK_FILE=Hank, hunched over his screen behind a box of O'Mansley donuts, does not look up.
+[03C]
+THOUGHTS_031C_BRIEFING=Through the glass wall of Captain Fowler's office: Fowler sits at his desk in front of a wall screen of maps and photos; Hank leans over the desk, pointing at it.
+THOUGHTS_0301C_JOINHANK=Hank sits slumped at his cluttered desk, arms crossed, turned away from Connor.
+[]
+# 04K On the Run (observed in shots/capture/04K, 2026-11-28)
+@04K=On the Run. Room 28 of the motel: wood-panelled walls, a small television, a lamp with a red base. Kara, in a grey patterned shirt, watches over Alice as she wakes.
+X0401K_MOTEL_WAKEUP_PC_X04KKARA_SORRY=Close on Kara's face, the ring on her temple blue. Alice sits up in the bed.
+X0401K_MOTEL_COMPLIMENT_PC_X04KALICE_COMPLIMENT=Kara's hair is cut short now, and she has cut the glowing ring out of her temple with a blade: nothing marks her as an android any more.
+[04K]
+THOUGHTS_0401K_HAIRCOLOR=In the bathroom mirror, Kara's reflection: her hair cut short. Each colour she picks appears on her hair in the mirror.
+[]
+# Cinematic sequences (SEQ:<sequence>[/<clip>], game/sequences.h): fire on the cinematic itself, no dialogue needed.
+# 04K motel, Connor (observed in shots/capture/04K, 2026-11-28)
+SEQ:0401K_sMWhereAreYouGoing/WAITME01=Night, outside the motel reception, under the walkway roof. Hank turns to face Connor in front of the lit window, neon signs glowing behind them.
+SEQ:0401K_sMHankGoToRoom/mGoToRoom=Hank walks off toward the rooms. Connor stays alone on the wet walkway by the reception; police cars are parked in the lot.
+SEQ:0401K_sMConnorOpenRoom/mOpen=Connor pushes open the door of room 28.
+SEQ:0401K_sSCStartAtMotel/mMotelExit=Kara, in a green hooded jacket, leads Alice away from the motel. Alice looks back, frightened.
+SEQ:0401K_sSCHideMotel/mGETOUT=A street at night in heavy rain. Kara and Alice walk hand in hand along the shopfronts; ahead, a police officer watches the passers-by.
+SEQ:0401K_sSCCaughtCrosswalk01Motel/Movie=At the crossing, a police officer recognises them and shouts, the radio on his shoulder crackling.
+SEQ:0401K_sCHIntro/START MOTEL PARKING=Connor sets off after them, running down the wet street between people with umbrellas.
+SEQ:0401K_sCHGameOver/LOST_3=Connor stops in the rain: the trail is lost. Hank catches up with him.
+SEQ:0401K_sSCPeopleMover/mPeopleMover_NEW=Aboard an automated train, a carriage in red and white. Kara holds on to a pole; Alice stays close to her.
+SEQ:0401K_sSCPeopleMover/mPeopleMover_finish=Alice, in a black padded jacket and a scarf, her eyes wet, leans against Kara.
+# 05M Jericho (observed in shots/capture/05M, 2026-11-28)
+@05M=Jericho. A metro station at night, the platform edged with yellow lights, screens and signs reading "Android compartment". Markus, in a dark coat, rides in the android compartment, one hand on a pole.
+VID:1920x1080_197f_b9384e4d=A memory flickers through static: a damaged android's face in the dark.
+SEQ:0501M_sTrainIntro/WatchHand=On the platform, Markus looks at a small red card in his open hand.
+SEQ:0501M_sTrainIntro/SOUND_Start_Watch=The symbol fills Markus's view: a red mural of a figure and, at its centre, a red circle holding two arrows, one pointing up, one down.
+SEQ:0501M_sShowL2Tuto/Movie_2=The station hall: white tiles and a large mural on the wall. A homeless man in a yellow jacket and a red cap sits on the floor beside a bench.

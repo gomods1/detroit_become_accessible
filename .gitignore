@@ -1,0 +1,17 @@
+# Copyrighted game material (CLAUDE.md: never commit or ship)
+/extract/
+/re/*
+!/re/NAV_RE.md
+/saves/
+
+# Large / generated / local
+/dumps/
+/shots/
+/mod/build/
+__pycache__/
+*.pyc
+
+# mod/test: only the test source and its build script; the rest are binaries and patched game movies
+/mod/test/*
+!/mod/test/abctest.cpp
+!/mod/test/build_test.bat
