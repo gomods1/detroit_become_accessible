@@ -1,5 +1,50 @@
 # STATUS
 
+## SESSION 11 (2026-11-28) - 05M: escalator passed, graffiti 2-4 solved blind
+
+**Story position**: 05M "Jericho", behind the street fence, Qr Code 04 done ("PISTA ACTUALIZADA"); the helper names
+"Qr Code 05" (26 m, behind right, up: zQRCode05RoofFromParking (-54.51, 0.49, 44.93), junkyard / parking). The
+05M checkpoint is now at the bottom of the station escalator (CONTINUAR). Replay: tools/playtest/route_05m_qr4.sh
+--relaunch (~8 min: Qr Code 02, 03, 04 with player keys only; route_05m_qr2/qr3.sh are its first parts).
+Walkthrough (gamerguides chapter-13-jericho, powerpyx jericho-walkthrough-100, gamepressure z2aee7), next steps:
+junkyard (optional dead android in front of a white car, left of the entrance), graffiti 5 (head-shaped: scan the
+first clue), pull the blue dumpster to the wall and climb to the roof, scan 2 symbols from the roof, preconstruct
+(R2 equivalent) a path across the gap + wall jump, yard (red spark-plug painting), graffiti 6 (advert on the tall
+building), preconstruct again (left wall, ladder) to the door, office: line up a pillar with the wall so the symbol
+reads as an X (last graffiti), hole in the wall, bridge collapses (backtrack), crane (railing left, stairs, ladder,
+jump into the water), ship: ladder, door, flashlight in a wall case, corridor, yellow door left, catwalk collapses.
+
+**Escalator blocker (session 10) solved**: the blocker zones were gone; B failed because the engine path from the top
+of the UP escalator never moved Markus. W along the left (down) escalator works. Autowalk now steers at a target on
+another storey when the walk never got going (built, NOT verified: the checkpoint starts below the escalator now).
+
+**Session 11 verified in game**
+- Aim assist in search views: settled readings, per-axis gain, recovery when the target slips off-screen; the RMB
+  hold that keeps a view open lasts while the view is up (5 min cap; was cut at 30 s mid-aim).
+- Views forget analysed symbols when they open (Qr Code 03 reuses Qr Code 02's locator names).
+- Hidden symbols: the view's counter (MP_ANALYZEHUD_2D iTotalClue / iNumberFind traces) says one remains with no
+  locator: "queda un símbolo oculto... Intro mira alrededor"; Enter sweeps a 11x7 grid until a thought shows
+  ("SÍMBOLO OCULTO", which unlocks the fence crawl) and lets go.
+- Objective helper: hinted objectives re-queue every time they show (PISTA ACTUALIZADA = THOUGHTS_0501M_DATA_
+  DOWNLOADED names the next "qr code"), unhinted thoughts keep the hinted far places listed, retries reset.
+- Walks: stop where the destination's prompt is drawn ("walk: ... drawn on the way"); end under/over a target on
+  another storey (was pacing 100 s under a wall graffiti); no path -> the locator's script-zone spots after the ring
+  points (Qr Code 04 street side); B also stops a search and its steer.
+- Prompt matching: an action anchored on the player (graffiti EXAMINE, always 0.3 m from Markus) counts for a
+  destination within 8 m if shown after it was chosen. Clue hints (SIGUIENTE GRAFITI) do not take Enter from an
+  action announced just before.
+
+**Built, not verified**: Backspace leaves a search view; RMB hold the game did not take (no progress) released after
+3 s; autowalk::LookOnArrival (unused).
+
+**Open (session 11)**
+1. Continue 05M from Qr Code 05 (walkthrough above). Preconstruction (route preview: L2/R2 on pad) is new UI.
+2. The view's counter changes ("1 de 3") are not spoken (only at view open); "TUTORIAL" alone is spoken once.
+3. Search for a high target (Qr Code 03) still tries spots behind the wall (~30 s) before the prompt shows.
+4. Hint keys added: THOUGHTS_0501M_LOOK_FOR_GRAFFITI / DATA_DOWNLOADED = qr code (mod/scenes/hints.txt).
+5. Scanner names the player-anchored EXAMINE after the nearest object ("EXAMINAR: Street Fence").
+6. Only ENG and SPA lang files exist: every other game language still missing (release blocker, rule 19).
+
 ## SESSION 10 (2026-11-28) - load crash FIXED (movie affinity), verified 30/30 loads
 
 **Load crash (AS3 GC, exe+0x10543a0): fixed by movie affinity, verified 30 clean loads in a row (20 CONTINUAR with
