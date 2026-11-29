@@ -184,7 +184,9 @@ void OnTrace(void* movie, const gfx::Value* a, unsigned n) {
             LOG("analysis: reticle %.2f,%.2f%s", g_rx, g_ry, s.c_str());
         }
         if (fresh) g_announced = false;
-        if (!g_announced && !t.empty()) {
+        // Markus' decision view (06MB "spare or kill the guard", 2026-11-29) sends an update without targets, shows
+        // GLOBAL_MARKER_01 markers and runs a 25 s timer: it was never announced.
+        if (!g_announced && (!t.empty() || (fresh && g_reticleShown))) {
             g_announced = true;
             // Connor's analysis updates every frame; Kara's quick-thinking view sends one update at its start and
             // shows markers instead (02K): tell them apart a moment later.
@@ -198,14 +200,14 @@ void OnTrace(void* movie, const gfx::Value* a, unsigned n) {
                     markers = !g_markers.empty();
                 }
                 if (preconstruct::Active()) return;  // routes: features/preconstruct says the view
-                if (live) speech::SayEvent(text::Plural("analysis_start", count));
-                else if (markers && g_reticleShown && !g_markerBusy) {
+                if (live && count) speech::SayEvent(text::Plural("analysis_start", count));
+                else if (!live && markers && g_reticleShown && !g_markerBusy) {
                     {
                         std::lock_guard lk(g_mu);
                         if (g_viewSaid) return;
                         g_viewSaid = true;
                     }
-                    speech::SayEvent(text::Mod("marker_view"));
+                    speech::SayEvent(text::Mod(count ? "marker_view" : "marker_choice"));
                 }
             }).detach();
         }
