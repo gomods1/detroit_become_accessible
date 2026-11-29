@@ -585,7 +585,9 @@ bool PropName(const std::string& pretty) {
                                    // 06C Hank's house: "Hank Shirt (3)", "Hank Shirt Ball (3)", "Umbrella 01"
                                    "shirt", "umbrella", "ball",
                                    // 06MB docks: "Bag Simon", "Bag Josh", "Crane Dock Normal 01"
-                                   "bag", "crane"};
+                                   "bag", "crane",
+                                   // 06CB Eden Club: "Victim Wallet", "Customer Traci Out Path (4)" (route markers)
+                                   "wallet", "path"};
     std::string lower = pretty;
     for (auto& ch : lower) ch = char(std::tolower(static_cast<unsigned char>(ch)));
     if (lower.rfind("empty character", 0) == 0) return true;

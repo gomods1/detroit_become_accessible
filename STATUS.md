@@ -63,6 +63,24 @@ relaunch (game waits at the main menu: "game not in front"). Its buttons all hav
   name: Climb / Down / Jump). dev "select" said "Nada cerca" for Marla / Simon while they were listed (investigate).
 
 
+**Even later in session 17**
+- **06MB Spare Parts finished (36 %)**, saves/session17_06MB_end: parkour verified with "Subir / Bajar / Saltar, pulsa
+  Espacio" (the game's own GUI_ACTION_CLIMB / GETDOWN / JUMP words, from the nearest zParkour* point; gameplay type 4)
+  and walking the numbered points in order ([41]..[54], Special Jump Trucks, [72] [73] [74], [81]); preconstruction
+  verified (3 sections, failures said, CALCULAR, route executed). Missed: the guard decision (a marker view with no
+  reticle targets: now announced as marker_choice, built + 25 languages, NOT verified), the big-crate choice (timed out
+  while I was away: John left behind -> alarm) and the 14 s "ESCAPA" to the fence (failed; North rescues Markus).
+  06MB descriptions (37 + @06MB) written; translations running/landed (check validate_lang).
+- Tutorials THOUGHTS_0801M_TUTOPREC01_PC / 03_PC now teach Enter / Backspace (25 languages, NOT verified).
+- **06CB Eden Club in progress** (checkpoint attendBriefing, in the crime-scene room): victim analysis 3/3 verified;
+  then "RECONSTRUIR. F" (hold F) opens a RECONSTRUCTION view (MP_TIMELINE_01, A / D scrub time, "0 de 1 sucesos
+  analizados", the camera moves with the mouse; a hold-LMB prompt shows only at one moment of the timeline and hides
+  while scrubbing). The mod has no reconstruction assist: NEXT build one (scrub until a prompt is drawn, stop, aim at it
+  like the analysis view, hold; say the time "03:299" as seconds). The tutorials THOUGHTS_01C_TUTO_RECONSTRUCTMOVE_PC /
+  RECONSTRUCTCAMERA_PC still name A / D and the mouse.
+- Built (175242), not verified: analysis Enter falls through to selection clue spots once every scan target is done;
+  props wallet / path. Hint INVESTIGATE=victim.
+
 **Next (in order)**
 1. Redeploy (game stopped), CONTINUAR -> 0601C Russian Roulette with capture.py running; play it with player keys;
    describe its cinematics (0 descriptions so far).

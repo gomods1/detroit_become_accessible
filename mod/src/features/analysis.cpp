@@ -325,6 +325,9 @@ void Run(int job, bool holdScan) {
         }
     }
     if (pick < 0) {
+        // Every scan target done, but the view goes on with clue spots on the body (06CB victim, 2026-11-29: face,
+        // heart and neck locators after the three scans; Enter said "no clue left" while "hold to analyse" was drawn).
+        if (AimSelection(job)) return;
         speech::Say(text::Mod("analysis_none"));
         return;
     }
