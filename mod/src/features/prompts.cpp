@@ -76,6 +76,11 @@ DWORD g_selectedAt = 0;
 void* g_announced = nullptr;
 DWORD g_announcedAt = 0;
 constexpr DWORD kAnnouncedMs = 8000;
+// When Enter last performed a look-at hint. 05K (2026-11-29): "hold Q to look" is redrawn wherever Kara stops; Enter
+// took it instead of the plate / tray she had walked to, again and again. A look done lately is not taken again in
+// place of the chosen target, and looking keeps that target for the next Enter.
+DWORD g_lookDoneAt = 0;
+constexpr DWORD kLookAgainMs = 60000;
 // The chosen action itself: the game recycles prompt movies and re-shows an action in another slot (a prompt hides
 // when a neighbour appears and comes back), so the selection follows the label + target, not the slot.
 std::string g_selectedSpoken, g_selectedKey;
@@ -406,7 +411,7 @@ void DropPending(void* movie) {
     }
 }
 
-bool ActionFor(const std::string& key, world::Interaction& out);
+bool ActionFor(const std::string& key, world::Interaction& out, bool hiddenToo = false);
 
 std::atomic<DWORD> g_lastWin{0};
 // An action done in several steps shows its label on the first step only (03M: "REPTAR, mantén Q", then bare
@@ -461,14 +466,14 @@ void OnRelease(void* movie) {
 std::string PrettyName(const std::string& n) { return text::DevName(n); }
 
 // The engine action behind a prompt (same label key, visible, nearest to the player).
-bool ActionFor(const std::string& key, world::Interaction& out) {
+bool ActionFor(const std::string& key, world::Interaction& out, bool hiddenToo) {
     std::string want = key.size() > 1 && key[0] == '$' ? key.substr(1) : key;
     world::Pose me;
     if (want.empty() || !world::PlayerPose(me)) return false;
     float bestD = 1e9f;
     bool found = false;
     for (auto& a : world::Interactions()) {
-        if (a.label != want || !a.visible) continue;
+        if (a.label != want || (!a.visible && !hiddenToo)) continue;
         float d = std::hypot(a.pos.x - me.pos.x, a.pos.z - me.pos.z);
         if (d < bestD) {
             bestD = d;
@@ -913,6 +918,24 @@ bool SharesWord(const std::string& a, const std::string& b) {
     return false;
 }
 
+// The engine point a prompt names ("DEJAR (Reset Workshop Tray), ..." -> slResetWorkshopTray), found by name: a
+// hidden prompt's action has no label to find it by.
+bool AnchorNamed(const std::string& spoken, world::Interaction& out) {
+    size_t open = spoken.find(" (");
+    size_t close = open == std::string::npos ? std::string::npos : spoken.find(')', open);
+    if (close == std::string::npos) return false;
+    std::string want = BaseName(spoken.substr(open + 2, close - open - 2));
+    world::Pose me;
+    if (want.empty() || !world::PlayerPose(me)) return false;
+    float bestD = 1e9f;
+    for (auto& a : world::Interactions()) {
+        if (BaseName(PrettyName(a.name)) != want) continue;
+        float d = std::hypot(a.pos.x - me.pos.x, a.pos.z - me.pos.z);
+        if (d < bestD) bestD = d, out = a;
+    }
+    return bestD < 1e8f;
+}
+
 const Prompt* FocusPromptLocked(void*& movie) {
     auto acts = world::Interactions();
     world::Pose me;
@@ -1170,11 +1193,65 @@ bool OpenDoorLocked(const world::Vec3& target, const Resume& resume) {
     return true;
 }
 
+// A door-like prompt key: "ABRIR", "ENTRAR", "MARCHARSE", "SALIR" and the room ones ("AL PASILLO" =
+// GUI_ACTION_TOCORRIDOR, "AL TALLER" = GUI_ACTION_TOWORKSHOP: 05K).
+bool DoorKey(const std::string& k) {
+    std::string w = k.size() > 1 && k[0] == '$' ? k.substr(1) : k;
+    return w == "GUI_ACTION_OPEN" || w == "GUI_ACTION_ENTER" || w == "GUI_ACTION_LEAVE" || w == "GUI_ACTION_EXIT" ||
+           w.rfind("GUI_ACTION_TO", 0) == 0;
+}
+
+// The door being searched for is out of reach: a closed door right next to the player comes first (05K, 2026-11-29:
+// from a storeroom to the big room the detour chose the big room's door; the storeroom's own "AL PASILLO" door was
+// never tried). The final destination (g_resume) stays; the far door may be tried again after. g_mu held.
+bool NearDoorLocked() {
+    world::Pose me;
+    if (!world::PlayerPose(me)) return false;
+    const world::Vec3 farDoor = g_focusPos;
+    auto tried = [&](const world::Vec3& p) {
+        for (auto& d : g_route.doors)
+            if (std::hypot(d.x - p.x, d.z - p.z) < 1.0f && std::fabs(d.y - p.y) < 2.0f) return true;
+        return false;
+    };
+    DWORD now = GetTickCount();
+    const Seen* best = nullptr;
+    float bestD = 6.0f;
+    for (auto& sn : g_seen) {
+        if (!DoorKey(sn.key) || now - sn.at > 300000 || tried(sn.pos)) continue;
+        if (std::fabs(sn.pos.y - me.pos.y) > 2.2f) continue;
+        float d = std::hypot(sn.pos.x - me.pos.x, sn.pos.z - me.pos.z);
+        if (d < bestD) bestD = d, best = &sn;
+    }
+    if (!best) return false;
+    // The far door was not opened: it may be tried again once this one is.
+    std::erase_if(g_route.doors, [&](const world::Vec3& d) {
+        return std::hypot(d.x - farDoor.x, d.z - farDoor.z) < 1.0f && std::fabs(d.y - farDoor.y) < 2.0f;
+    });
+    Seen door = *best;
+    LOG("route: door '%s' out of reach; opening '%s' next to the player first", g_focusName.c_str(),
+        door.name.c_str());
+    g_route.doors.push_back(door.pos);
+    g_focusKey = door.key.size() > 1 && door.key[0] == '$' ? door.key.substr(1) : door.key;
+    g_focusName = door.name;
+    g_focusPos = door.pos;
+    g_focusAt = now;
+    g_search = {};
+    g_search.active = true;
+    g_search.door = true;
+    g_search.attempt = -1;  // turn to it first
+    g_search.phase = 1;
+    g_search.since = now;
+    g_search.from = me.pos;
+    speech::Say(text::Format("door_first", door.label + (door.name.empty() ? "" : " (" + door.name + ")")));
+    facing::Face(door.pos);
+    return true;
+}
+
 // autowalk: the engine found no path (main thread). A door on the way is opened first, then the same walk or
 // search goes on.
 bool OnPathError(const world::Vec3& target, const std::string& name, float arrive) {
     std::lock_guard lk(g_mu);
-    if (g_search.active && g_search.door) return false;  // the door itself is out of reach
+    if (g_search.active && g_search.door) return NearDoorLocked();  // the door itself is out of reach
     // The destination is a door: it is what to reach, not something to open on the way (05K, 2026-11-28: "Intro
     // Door" of Zlatko's house detoured to "Door Hall Main Entrance" behind it and never took its LLAMAR).
     const std::string& dest = g_search.active ? g_focusName : name;
@@ -1502,6 +1579,22 @@ void PerformCurrent() {
                                    g_focusName.c_str());
                 g_focusAt = 0;
                 g_search.active = false;
+            } else if (an != g_prompts.end() && !an->second.ended && !IsLookHint(an->second) &&
+                       GetTickCount() - g_announcedAt < kAnnouncedMs) {
+                // Announced, then hidden as the player turned (05K, 2026-11-29: "COGER (Reset Plate)" shown on the
+                // way to Luther, gone once Kara faced him; Enter searched around Luther). Search for that action.
+                world::Interaction act;
+                if (ActionFor(an->second.key, act, true) || AnchorNamed(an->second.spoken, act)) {
+                    LOG("perform: '%s' just announced but hidden; searching for it", an->second.spoken.c_str());
+                    std::string k = an->second.key;
+                    g_focusKey = k.size() > 1 && k[0] == '$' ? k.substr(1) : k;
+                    g_focusName = act.name.empty() ? an->second.spoken : PrettyName(act.name);
+                    g_focusPos = act.pos;
+                    g_focusAt = GetTickCount();
+                    g_search = {};
+                    StartSearchLocked();
+                    return;
+                }
             }
         }
         if (!best && g_focusAt) {
@@ -1522,14 +1615,20 @@ void PerformCurrent() {
             }
             // Only a look-at hint drawn there: looking is what the place offers first (03C Hank's nameplate, 03K
             // pliers and washing machine show their action only after a look).
-            if (!best && !AnyVisibleLocked())
+            if (!best && !AnyVisibleLocked() && GetTickCount() - g_lookDoneAt > kLookAgainMs)
                 for (auto& [m, p] : g_prompts)
                     if (p.visible && !p.ended && IsLookHint(p) && int(p.shownAt - g_focusAt) > 0 &&
                         (!best || p.shownAt > best->shownAt)) {
                         best = &p;
                         movie = m;
                     }
-            if (best) {
+            if (best && IsLookHint(*best)) {
+                LOG("perform: look hint '%s' after the walk; keeping focus '%s'", best->spoken.c_str(),
+                    g_focusName.c_str());
+                sel = g_prompts.find(movie);
+                g_lookDoneAt = GetTickCount();
+                g_search.active = false;
+            } else if (best) {
                 LOG("perform: scripted prompt '%s' after the walk; dropping focus '%s'", best->spoken.c_str(),
                     g_focusName.c_str());
                 sel = g_prompts.find(movie);

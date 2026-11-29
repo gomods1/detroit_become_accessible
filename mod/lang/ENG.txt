@@ -143,3 +143,7 @@ prec_rewound=Rewound.
 prec_none=No routes in sight. Backspace rewinds.
 walk_way_found={1}: a way on. Enter does it.
 glitch_text=Distorted text, {1}% legible
+minutes={1} minutes
+minutes_1={1} minute
+seconds={1} seconds
+seconds_1={1} second

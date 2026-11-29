@@ -232,13 +232,37 @@ void SpeakNewTexts(const gfx::Value& root, void* movie, const char* why, bool ev
         return;
     }
     // The breakout timer's flip-clock digits are separate texts ("-0", "0:", ".", "9:" ...; 05K, 2026-11-29) whose
-    // joined order is not the clock's: only its label is read.
-    if (ClassName(root) == "GLOBAL_BREAKOUT_TIMER")
+    // joined order is not the clock's: only its label is read, followed by the clock from the movie's whole-time
+    // fields ("-00:10:00" (the previous second) and "-00:09:59", partly hidden; the smaller is now).
+    const bool timer = ClassName(root) == "GLOBAL_BREAKOUT_TIMER";
+    std::string clock;
+    if (timer) {
         std::erase_if(now, [](const std::string& t) {
             for (unsigned char c : t)
                 if (isalpha(c) || c >= 0x80) return false;
             return true;
         });
+        gfx::WalkOptions all;
+        all.ignoreRootVisibility = true;
+        all.includeHidden = true;
+        all.minAlpha = 0;
+        all.maxDepth = 16;
+        int best = -1;
+        for (auto& t : gfx::CollectTexts(root, all)) {
+            int h = 0, m = 0, sec = 0;
+            const char* c = t.c_str();
+            if (*c == '-') ++c;
+            if (strlen(c) == 8 && sscanf_s(c, "%2d:%2d:%2d", &h, &m, &sec) == 3 && c[2] == ':' && c[5] == ':') {
+                int v = h * 3600 + m * 60 + sec;
+                if (best < 0 || v < best) best = v;
+            }
+        }
+        if (best >= 0) {
+            int m = best / 60, sec = best % 60;
+            if (m) clock = text::Plural("minutes", m);
+            if (sec || !m) clock += (clock.empty() ? "" : " ") + text::Plural("seconds", sec);
+        }
+    }
     auto& prev = g_snap[movie];
     auto has = [](const std::vector<std::string>& v, const std::string& t) {
         return std::find(v.begin(), v.end(), t) != v.end();
@@ -302,6 +326,8 @@ void SpeakNewTexts(const gfx::Value& root, void* movie, const char* why, bool ev
     if (!silent)
         for (auto& t : added) g_recentHud.emplace_back(tick, t);
     for (auto& t : added) t = Glitched(t);
+    if (timer && !clock.empty())
+        for (auto& t : added) t += ": " + clock;
     std::string line = JoinClean(added, ". ");
     if (line.empty() || silent) return;
     LOG("%s: '%s'", why, line.c_str());
@@ -472,7 +498,8 @@ void ProcessWatch(void* cur) {
                 continue;
             }
             static int dumps = 0;
-            if (g_movieClass[m] == "GLOBAL_TUTORIAL_01" && dumps++ < 3) gfx::DumpTree(root, 14);
+            if ((g_movieClass[m] == "GLOBAL_TUTORIAL_01" || g_movieClass[m] == "GLOBAL_BREAKOUT_TIMER") && dumps++ < 6)
+                gfx::DumpTree(root, 14);  // discovery: the timer's digit fields (05K countdown, 2026-11-29)
             SpeakNewTexts(root, m, "hud", true);
         }
         g_watchStage.erase(m);
