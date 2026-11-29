@@ -1359,6 +1359,10 @@ void PerformFound(std::unique_lock<std::mutex>& lk, void* m) {
         g_selectedKey = prevKey;
         g_selectedAt = prevAt;
     }
+    // Done with that place, as when Enter performs the focus prompt itself: the next Enter takes what is drawn (05K,
+    // 2026-11-29: a minute after the search opened Alice's cupboard, Enter with nothing drawn searched the cupboard
+    // again and walked Kara out of her hiding spot). A door search keeps it: the walk resumes after the door.
+    if (!g_search.door) g_focusAt = 0;
     lk.unlock();
 }
 

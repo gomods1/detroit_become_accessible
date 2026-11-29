@@ -250,7 +250,38 @@ void Steer(int job, std::vector<world::Vec3> via, world::Vec3 t) {
     }
 }
 
+// Holds the move keys toward `target` for `ms` (camera-relative, read from the live camera each step), then lets go.
+// Silent: the walk that asked for it goes on afterwards.
+void NudgeBody(int job, world::Vec3 target, DWORD ms) {
+    g_steering = true;
+    int held = 0;
+    DWORD start = GetTickCount();
+    while (g_steer == job && GetTickCount() - start < ms && input::GameInFront()) {
+        world::Pose me, cam;
+        if (!world::PlayerPose(me) || !world::CameraPose(cam)) break;
+        float dx = target.x - me.pos.x, dz = target.z - me.pos.z;
+        if (dx * dx + dz * dz < 0.09f) break;
+        float rel = Wrap(std::atan2(cam.fx, cam.fz) - std::atan2(dx, dz));
+        int k = int(std::lround(rel / (kPi / 4)));
+        k = (k % 8 + 8) % 8;
+        static const int kKeys[8] = {1, 1 | 2, 2, 2 | 4, 4, 4 | 8, 8, 8 | 1};
+        SetKeys(held, kKeys[k]);
+        Sleep(50);
+    }
+    SetKeys(held, 0);
+    g_steering = false;
+    world::Pose me;
+    if (world::PlayerPose(me))
+        LOG("facing: nudge ended %.2f m from (%.2f, %.2f) after %lu ms", std::hypot(target.x - me.pos.x, target.z - me.pos.z),
+            target.x, target.z, GetTickCount() - start);
+}
+
 }  // namespace
+
+void Nudge(const world::Vec3& target, unsigned long ms) {
+    int job = ++g_steer;
+    std::thread(NudgeBody, job, target, DWORD(ms)).detach();
+}
 
 void SteerTo(const world::Vec3& target) { SteerVia({}, target); }
 

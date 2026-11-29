@@ -15,6 +15,9 @@ bool Busy();  // a facing turn is moving the mouse (gestures must wait: mixed mo
 void SteerTo(const world::Vec3& target);
 // The same along walked waypoints first (trail::Route): stairs and corridors the navmesh go-to refuses.
 void SteerVia(const std::vector<world::Vec3>& via, const world::Vec3& target);
+// Holds the move keys toward a point for `ms` (or until within 0.3 m), silently: a short step out of a spot where
+// the go-to cannot move the character (wedged in a door frame). Replaces a running steer.
+void Nudge(const world::Vec3& target, unsigned long ms);
 void CancelSteer();
 bool Steering();
 

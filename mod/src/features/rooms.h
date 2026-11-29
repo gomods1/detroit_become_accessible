@@ -32,6 +32,10 @@ std::string Family(const std::string& devName);
 // Where a walk to another storey goes on this storey: the target itself when on the same storey, else the nearest
 // stairs trigger zone shape on the player's storey.
 world::Vec3 GoalOnStorey(const world::Vec3& me, const world::Vec3& target);
+// The player stands in a doorway (within 1.2 m of a door's middle): `out` is 1.2 m out of it on the player's side,
+// along the door's axis (05K, 2026-11-29: Kara wedged in the big room's door frame; the go-to "walked" without
+// moving her and every steer detour stayed blocked).
+bool StepOut(const world::Vec3& p, world::Vec3& out);
 // Dev: logs every door point with the rooms it joins.
 void DumpGraph();
 

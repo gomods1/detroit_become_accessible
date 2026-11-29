@@ -179,6 +179,8 @@ int g_storeyRetries = 0;
 DWORD g_retryAt = 0;
 bool g_retrying = false;
 constexpr int kStoreyRetries = 3;
+// The walk was retried after a step out of a doorway (once per destination).
+bool g_steppedOut = false;
 
 // true when the walk is retried later instead of ending.
 bool RetryStorey(float dy) {
@@ -590,8 +592,12 @@ void Frame(void*) {
             g_inVia = Resubmit(v, now);
         }
     }
-    // After a stairs route the target's own spot is fine; the gap is on the way (ProbeTick).
-    else if (err && g_alt + 1 < kAlts + int(g_extra.size()) && g_via.empty() &&
+    // After a stairs route the target's own spot is usually fine; the gap is on the way (ProbeTick). Unless the
+    // target is shut away (05K, 2026-11-29: Alice in a closed cupboard; from the stair head the walk steered at her
+    // and stuck for 30 s of the countdown, while an approach point beside the cupboard was reachable): approach
+    // points are tried first once on the target's storey (failures cost 350 ms each).
+    else if (err && g_alt + 1 < kAlts + int(g_extra.size()) &&
+             (g_via.empty() || (havePose && std::fabs(g_walkTarget.y - p.pos.y) <= 2.2f)) &&
              now - g_started > (g_alt ? 350u : 1500u)) {
         // Next approach point (the old request is left to the engine: it may still reference it).
         world::Vec3 a = AltPoint(g_walkTarget, ++g_alt);
@@ -655,6 +661,18 @@ void Frame(void*) {
     // leads away from a target right above), where only standing still counts.
     else if (now - g_lastMove > 4000 || (now - g_bestAt > 10000 && tdist < 100.0f)) {
         Stop("no progress", nullptr);
+        // Never moved, in a doorway: the character is wedged in the door frame (05K big room, 2026-11-29: the go-to
+        // reported walking for 4 s without moving Kara, then every trail-steer detour stayed blocked, "Atascado").
+        // Step 1.2 m out of the doorway on her side, then walk again.
+        world::Vec3 out;
+        if (!g_steppedOut && std::hypot(p.pos.x - g_startPos.x, p.pos.z - g_startPos.z) < 0.5f &&
+            rooms::StepOut(p.pos, out)) {
+            g_steppedOut = true;
+            LOG("autowalk: did not move from a doorway; stepping out and walking again");
+            facing::Nudge(out, 900);
+            g_retryAt = now + 1400;  // a retry (g_retrying) keeps g_steppedOut
+            return;
+        }
         // Another storey and the walk never got going: the engine's path leads onto something it cannot take (05M,
         // 2026-11-28: from the top of the up escalator toward "Escalator Down" Markus stood still through every
         // retry, while W along the down escalator took him down). Steer at the target instead.
@@ -687,7 +705,7 @@ void WalkTo(const world::Vec3& target, const std::string& name, float arrive, bo
     g_hasLookNext = false;
     g_quietNext = false;
     g_extraNext.clear();
-    if (!g_retrying) g_storeyRetries = 0;  // a new destination
+    if (!g_retrying) g_storeyRetries = 0, g_steppedOut = false;  // a new destination
     g_retryAt = 0;
     g_arriveNext = arrive;
     g_pendingStart = true;

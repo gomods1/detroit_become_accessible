@@ -13,4 +13,4 @@
 05M done session 12: completed blind 75% (shots/capture/05M)
 05C partial session 13: branch Rupert not found; chase / rooftop / attic never reached (shots/capture/05C)
 06MA done session 13: completed blind 70% (shots/capture/06MA)
-05K partial session 13: reset branch, blocked in the basement (shots/capture/05K)
+05K done session 17: reset branch to its end from the ALICE search checkpoint: cupboard, chase, Luther kills Zlatko and joins, 39% (shots/capture/05K)

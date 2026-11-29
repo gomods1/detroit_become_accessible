@@ -225,6 +225,44 @@ std::string Bare(const std::string& n) { return n.rfind("sl", 0) == 0 ? n.substr
 
 std::string RoomOf(const world::Vec3& p) { return RoomAt(Build(), p); }
 
+bool StepOut(const world::Vec3& p, world::Vec3& out) {
+    float bd = 1.2f;
+    bool found = false;
+    for (auto& d : DoorPoints()) {  // lone points too: the gates of the graph drop doors that join no rooms
+        if (std::fabs(d.pos.y - p.y) > 1.6f) continue;
+        float dist = Flat(d.pos, p);
+        if (dist >= bd) continue;
+        bd = dist;
+        found = true;
+        // Paired door: along its axis, on the player's side; a lone point: straight away from it.
+        bool paired = false;
+        const std::string& n = d.name;
+        if (!n.empty() && (n.back() == 'A' || n.back() == 'B')) {
+            std::string other = n.substr(0, n.size() - 1) + (n.back() == 'A' ? 'B' : 'A');
+            for (auto& o : DoorPoints())
+                if (o.name == other && Flat(o.pos, d.pos) < 1.5f && Flat(o.pos, d.pos) > 0.05f) {
+                    float mx = (o.pos.x + d.pos.x) / 2, mz = (o.pos.z + d.pos.z) / 2;
+                    float nx = d.pos.x - o.pos.x, nz = d.pos.z - o.pos.z, len = std::hypot(nx, nz);
+                    nx /= len, nz /= len;
+                    float side = (p.x - mx) * nx + (p.z - mz) * nz >= 0 ? 1.0f : -1.0f;
+                    out = {mx + nx * side * 1.2f, p.y, mz + nz * side * 1.2f};
+                    paired = true;
+                    break;
+                }
+        }
+        if (!paired) {
+            float ax = p.x - d.pos.x, az = p.z - d.pos.z, len = std::hypot(ax, az);
+            if (len < 0.05f) {
+                found = false;  // on the point itself: no side to step to
+                continue;
+            }
+            out = {d.pos.x + ax / len * 1.2f, p.y, d.pos.z + az / len * 1.2f};
+        }
+    }
+    if (found) LOG("rooms: step out of the doorway at (%.2f, %.2f) to (%.2f, %.2f)", p.x, p.z, out.x, out.z);
+    return found;
+}
+
 std::string Family(const std::string& devName) {
     std::string n = Bare(devName);
     // Known phase prefixes first, else the first capitalised word.

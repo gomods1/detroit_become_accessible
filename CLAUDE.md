@@ -76,6 +76,8 @@ checked by `python -I tools/validate_lang.py` (all 25 languages present since se
   other. After stopping one, kill leftover `sh tools/playtest/...` processes (ps -ef | grep playtest).
 - NVDA add-on update dialogs can take the foreground (keys.py: "game not in front"); close them with WM_COMMAND on
   their No button (id 5104) only: 5001 opened the add-on store on 2026-11-29 (see below).
+  The "Actualizaciones de complementos disponibles" variant (2026-11-29, session 17) has three buttons all with id 5001
+  (Store / Update all / Close), no 5104, and ignores WM_CLOSE: ask the user to close it.
 - deploy.ps1 fails while the game runs (dinput8.dll in use): stop the game first, or the old build stays.
 - **Movie affinity (rule for all AS3 code)**: touch a Scaleform movie's objects only while that movie runs on this
   thread (uiframe::Current: its Advance, its ExternalInterface calls, its destructor). The game runs movies' AS3 on

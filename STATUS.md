@@ -1,5 +1,53 @@
 # STATUS
 
+## SESSION 17 (2026-11-29) - 05K played to its end (Luther joins); chase described in 25 languages; door-frame unstick built
+
+**Story position**: 05K "Zlatko" FINISHED (39 %, flowchart: Kara and Alice run to the yard -> Zlatko closes on them ->
+Luther kills Zlatko -> Luther joins Kara and Alice). Next chapter 0601C "Russian Roulette" (Connor) is the newest chapter
+save: CONTINUAR loads it. Saves after the chapter end: saves/session17_05K_end (both folders, cp -rp). The game was
+left at the main menu (build 20261129-152105 deployed: it has the prompts fix, NOT the autowalk / door-step changes
+below - redeploy before testing them).
+
+**What happened**: CONTINUAR loaded a 05K checkpoint written at the end of session 16 (13:52), already past
+SAWENOUGHMEMORIES: Kara in the hall, objectives "ESCAPA / ¿¿RECUERDAS?? / BUSCA A ALICE", 4 min 5 s left (that
+checkpoint is now overwritten by "05K ALICE FOUND"; session 16 had reached enough memories without noting it).
+- B to Alice (objective hint): stairs route up, then path error -> steering at the stair head, "Atascado" (~30 s lost).
+  B to "Door Alice Closet Door": "Detenido a 12 metros" in the corridor; B again: approach point 3 -> arrived; Enter:
+  search attempt 1 found "ABRIR (Find Alice Cupboard Door)" and performed it -> cutscene 0501K_sFindAliceFree
+  (no description yet: not captured).
+- Stealth: "mantén Mayúsculas" (hold Shift to hide from Luther, 15 s, iBehavior 2 keyboard) - my Enter came after it
+  hid; Enter with nothing drawn then re-searched the cupboard (already opened) and walked Kara out of hiding
+  ("ESCÓNDETE: 14 segundos"), Luther spotted them -> chase (0501K_sChase). Fixed (below).
+- Chase: QTEs "pulsa D / S", "pulsa S repetidamente", choices ("AL PASILLO, pulsa D / AL DORMITORIO, pulsa S",
+  "PUERTA TRASERA, pulsa D / ABRIR PUERTA PRINCIPAL, pulsa S") answered by tools/playtest/qte.py --keys (dev
+  stand-in for a player reacting to speech): all won after it started -> garden -> LUTHERHELPS -> LUTHERJOINS ->
+  flowchart read ("ZLATKO. 39%. FINALIZADO...", 30 unlocked).
+
+**Done this session**
+- 25 scene descriptions for the chase and the garden ending (SEQ:0501K_sChase/*, SEQ:0501K_sFinalRunForrest/*,
+  from shots/capture/05K 151624-152000), translated into all 24 languages by translator agents (validator: 24/24).
+- prompts: after a search performs the place's action, the place is dropped (g_focusAt = 0, as when Enter performs
+  the focus prompt itself); a door search keeps it. Built and deployed, NOT verified.
+- autowalk: a walk that never moved, standing in a doorway (rooms::StepOut: within 1.2 m of a door point; paired
+  doors give the axis), steps 1.2 m out on the player's side (facing::Nudge, 0.9 s of WASD) and walks again, once per
+  destination. Built, NOT deployed / verified (the session-16 "Atascado in the big room door frame" case).
+- autowalk: after a stairs route, once on the target's storey, a path error tries the approach points before steering
+  (Alice in the closed cupboard). Built, NOT deployed / verified.
+- tools/played.txt: 05K done.
+
+**Blocked at the end**: NVDA's "Actualizaciones de complementos disponibles" dialog took the foreground after the
+relaunch (game waits at the main menu: "game not in front"). Its buttons all have id 5001 in this NVDA version (no
+5104); WM_CLOSE did nothing. Close it by hand.
+
+**Next (in order)**
+1. Redeploy (game stopped), CONTINUAR -> 0601C Russian Roulette with capture.py running; play it with player keys;
+   describe its cinematics (0 descriptions so far).
+2. Verify the three built items (search drops the place; doorway step-out; approach points after stairs).
+3. 05K leftovers: describe 0501K_sFindAliceFree, 0501K_sChase start (mSPOTTEDBYLUTHER, mGOTODOOR*, Movie, mRUNCORRIDOR*,
+   mCORRIDORTOBATHROOM*, mBATHROOM) and the hide (sNotSeen*) - needs a replay from saves/session14_after_tests
+   (long) or the 05K chapter select; also the memory -> SAWENOUGHMEMORIES transition was never seen by a session log.
+4. TV channel switch prompts (05K m_IF_HoldUp_*), objectives tutorial movement block (session 16 items 4-5).
+
 ## SESSION 16 (2026-11-29) - room/door planner rebuilt and verified; Enter/door fixes; 05K memory phase mapped
 
 **Story position**: unchanged, 05K "Zlatko" reset branch, memory phase. Live saves still the 05K "obey your new
