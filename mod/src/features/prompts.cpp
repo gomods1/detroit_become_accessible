@@ -33,6 +33,7 @@
 #include "features/autowalk.h"
 #include "features/gesture.h"
 #include "features/facing.h"
+#include "features/rooms.h"
 #include "features/scanner.h"
 #include "features/screens.h"
 
@@ -943,6 +944,8 @@ bool AnchorNamed(const std::string& spoken, world::Interaction& out) {
     return bestD < 1e8f;
 }
 
+bool DoorKey(const std::string& k);
+
 const Prompt* FocusPromptLocked(void*& movie) {
     auto acts = world::Interactions();
     world::Pose me;
@@ -953,9 +956,7 @@ const Prompt* FocusPromptLocked(void*& movie) {
         if (!p.visible || p.key.size() < 2) continue;
         std::string want = p.key[0] == '$' ? p.key.substr(1) : p.key;
         // A door is opened by "ABRIR" or "ENTRAR" (02K: Alice's door offers ENTRAR; the detour waited for ABRIR).
-        auto isDoorKey = [](const std::string& k) {
-            return k == "GUI_ACTION_OPEN" || k == "GUI_ACTION_ENTER" || k == "GUI_ACTION_LEAVE" || k == "GUI_ACTION_EXIT";
-        };
+        auto isDoorKey = [](const std::string& k) { return DoorKey(k); };
         if (!g_focusKey.empty() && want != g_focusKey && !(isDoorKey(want) && isDoorKey(g_focusKey))) continue;
         // A prompt naming the focused place itself ("HACER (1FTodd Bed)") beats a neighbour's at the same spot.
         // Scanner names and prompt targets name the same locator with different copy numbers ("Take Eye (2)" vs
@@ -1153,6 +1154,40 @@ bool OpenDoorLocked(const world::Vec3& target, const Resume& resume) {
         cand = {key, label, name, pos, now};
         best = &cand;
     };
+    // The room plan first (features/rooms): the first door not yet opened on the route through the rooms. A target
+    // on another storey: the route to the nearest stairs on this storey.
+    {
+        world::Vec3 goal = target;
+        if (std::fabs(target.y - me.pos.y) > 2.2f) {
+            float bd = 1e9f;
+            for (auto& z : world::Zones()) {
+                std::string l = z.name;
+                for (auto& c : l) c = char(tolower((unsigned char)c));
+                if (l.find("stair") == std::string::npos || z.shapes.size() > 3) continue;
+                for (auto& s : z.shapes) {
+                    float d = std::hypot(s.x - me.pos.x, s.z - me.pos.z);
+                    if (std::fabs(s.y - me.pos.y) < 1.6f && d < bd) bd = d, goal = s;
+                }
+            }
+        }
+        // Door families the game offered lately (their prompts were drawn): the current phase's doors.
+        std::vector<std::string> prefer;
+        for (auto it = g_seen.rbegin(); it != g_seen.rend(); ++it) {
+            if (!DoorKey(it->key) || now - it->at > 600000) continue;
+            for (auto& a : world::Interactions())
+                if (a.name.rfind("sl", 0) == 0 && std::hypot(a.pos.x - it->pos.x, a.pos.z - it->pos.z) < 0.5f &&
+                    std::find(prefer.begin(), prefer.end(), rooms::Family(a.name)) == prefer.end())
+                    prefer.push_back(rooms::Family(a.name));
+        }
+        for (auto& d : rooms::Plan(me.pos, goal, prefer)) {
+            if (tried(d.pos)) continue;
+            cand = {"GUI_ACTION_OPEN", LabelFor("GUI_ACTION_OPEN"), PrettyName(d.name), d.pos, now};
+            best = &cand;
+            bestScore = -1e9f;  // the plan's door wins over the heuristics below
+            LOG("route: room plan: door '%s' next", d.name.c_str());
+            break;
+        }
+    }
     for (auto& sn : g_seen)
         if (sn.key == "GUI_ACTION_OPEN" && now - sn.at <= 300000) consider(sn.pos, sn.name, sn.label);
     for (auto& a : world::Interactions())

@@ -22,6 +22,7 @@
 #include <thread>
 
 #include "features/prompts.h"
+#include "features/rooms.h"
 #include "features/scanner.h"
 #include "features/screens.h"
 #include "features/scenes.h"
@@ -92,6 +93,14 @@ void DevCommands() {
     else if (cmd.rfind("walk ", 0) == 0) {  // walk x y z: autowalk to a world point
         world::Vec3 t;
         if (sscanf_s(cmd.c_str() + 5, "%f %f %f", &t.x, &t.y, &t.z) == 3) autowalk::WalkTo(t, "dev point", 1.0f);
+    }
+    else if (cmd.rfind("plan ", 0) == 0) {  // plan x y z: the room / door route from the player (features/rooms)
+        world::Vec3 t;
+        world::Pose me;
+        if (sscanf_s(cmd.c_str() + 5, "%f %f %f", &t.x, &t.y, &t.z) == 3 && world::PlayerPose(me)) {
+            LOG("dev: player room '%s', target room '%s'", rooms::RoomOf(me.pos).c_str(), rooms::RoomOf(t).c_str());
+            rooms::Plan(me.pos, t);
+        }
     }
     else if (cmd.rfind("face ", 0) == 0) {  // face x y z: turn the camera at a world point
         world::Vec3 t;
