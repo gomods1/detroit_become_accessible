@@ -29,6 +29,7 @@ Items are ticked `[x]` only when verified in the running game (template rule 14/
 - [~] Interaction prompts in exploration (label + mouse direction, F5 list) — keyboard key names TODO
 - [x] Objectives / mind palace text spoken via HUD watcher (2026-11-25); objective changes while the list is hidden (hook, 2026-11-28)
 - [ ] Tutorials, chapter titles, notifications ("Relationship ↑", "Software instability", trophies)
+- [x] Breakout countdown (GLOBAL_BREAKOUT_TIMER) spoken as minutes and seconds, also on RMB review (2026-11-29)
 
 ## M3 — Menus (Scaleform)
 - [x] Privacy policy screen (first launch) — message + both buttons spoken (2026-11-25)
@@ -46,6 +47,8 @@ Items are ticked `[x]` only when verified in the running game (template rule 14/
 ## M4 — Exploration
 - [~] Scanner of characters/objects nearest first (name, distance, direction) — works with dev names (2026-11-25); zones, interactables, localized names TODO
 - [x] Autowalk to the selected thing using the game's own locomotion/navmesh (2026-11-25, 14 m walk around obstacles)
+- [x] Autowalk across storeys through stairs zones and past navmesh blockers (path probes while steering; 05K
+  basement -> living room, 3 runs, 2026-11-29)
 - [ ] Positional audio cues (rule 21) for interactables and walls
 - [~] Connor: face scan verified (02C bar, 2026-11-27); clue close-ups (sample / analyse) verified; evidence list, reconstruction (scrub timeline), probability readouts TODO
 - [~] Kara/Markus specific modes (preconstruction, plan routes) - Kara's quick-thinking marker view: finder built, not verified;
@@ -93,7 +96,8 @@ authored from tools/playtest/capture.py screenshots + subtitle logs (observed, n
 - [x] Jericho (05M) completed blind (75%) (2026-11-28)
 - [x] The Nest (05C) played to its end with mod controls (Rupert-not-found branch, 25%) (2026-11-28)
 - [x] Time to Decide (06MA) completed blind (70%) (2026-11-29)
-- [~] Zlatko (05K): to the reset machine with follow mode; reset branch blocked in the basement (session 13)
+- [~] Zlatko (05K): reset branch played to its end with mod controls (timer ran out: "Kara remains reset", 21%;
+  2026-11-29); the memory search before the countdown and the escape branch still to play
 - [ ] Sighted pass + blindfold pass per chapter, prologue to epilogue (PLAYTEST.md)
 
 ## M8 — Release

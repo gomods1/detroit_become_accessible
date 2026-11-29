@@ -100,5 +100,12 @@ checked by `python -I tools/validate_lang.py` (all 25 languages present since se
   mod/build is configured for MSVC 14.44; VS 18's vcvars gives STL1001 errors. Then cmake --build mod/build.
 - NVDA "Actualizaciones de complementos disponibles": WM_COMMAND 5001 opened the add-on STORE (2026-11-29), which
   ignores WM_CLOSE / IDCANCEL / Escape from outside: ask the user to close NVDA windows.
+- Steam Cloud re-adds a chapter save that a restore removed (0601C came back at launch, CONTINUAR loaded it):
+  after restoring saves, `touch -d` every chapter file newer than the one to resume (2026-11-29).
+- `far` / `near` are macros from the Windows headers: never use them as identifiers (C2513).
+- Navmesh blockers the designers left (05K "zblocker Stairs (DET-88808)", reset-branch "zReset*Blocker",
+  "zBlock_CapsuleChanged") block the engine planner, not the character: autowalk routes through stairs zones and
+  path-probes while steering. A go-to toward a point off the floor can push the player through a wall (fell off
+  the level in 05K): never project a target onto another storey's floor.
 - Chapter select only lists finished chapters: an unfinished chapter's earlier checkpoints cannot be reloaded;
   CONTINUAR resumes at the last flowchart state.

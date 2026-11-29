@@ -1,5 +1,66 @@
 # STATUS
 
+## SESSION 15 (2026-11-29) - 05K basement blocker solved (stairs routing), countdown spoken, reset branch played out
+
+**Story position**: 05K "Zlatko", reset branch. Played to its end once: the 10-minute memory countdown ran out ->
+"Kara remains reset" (flowchart LOSETOOMUCHTIMERECOVER, KARAREMAINSRESET, 21%), next chapter 0601C "Russian
+Roulette" unlocked. That save is in saves/session15_05K_remains_reset. The live saves were then RESTORED to the
+05K "obey your new master" state (saves/session14_after_tests + session14_checkpoints_folder, chapter file times
+rebuilt, Zlatko newest) and replayed twice more to the memory phase; the game was stopped mid-countdown (no
+checkpoint is written in this branch before the chapter ends). **Steam Cloud re-adds chapter saves that a restore
+removed** (0601C came back at launch and CONTINUAR loaded Connor): after a restore, also make any newer chapter file
+older than the one to resume (touch -d), see CLAUDE.md.
+
+**Verified in game (SPA)**
+- **Basement -> living room with one B** (3 runs): no engine path from the basement to Luther. Cause: navmesh
+  blockers left by the designers ("zblocker Stairs (DET-88808)" on the landing, a gap at the stair head) - Kara can
+  walk through, the planner cannot. autowalk now (1) on no path to another storey walks the level's "...Stairs..."
+  zone shapes in height order, then the target storey's zone point at the stair head; (2) when steering is the
+  fallback, retries a go-to every 1.5 m walked (path probe) and hands back to it as soon as one finds a path; (3)
+  steers through the stair head and then a zone point on the target storey 1.5-6 m on the way (StepPoint). Logs:
+  "stairs waypoint i/n", "steering by", "path probe", "path found after steering".
+- **Fall off the level (fixed)**: a door search for an upstairs door ("Reset Back Door") from the basement walked
+  to a point on the basement floor below it; the go-to pushed Kara through the wall and she fell (y -10000). Doors
+  never use the "high target" search projection now; autowalk stops if the player drops 3 m below both start and
+  destination ("player falling").
+- **Door detour with the torso**: one B to "Reset Storeroom Bust" -> "Sin camino; primero abro ABRIR (Reset Door
+  Bust)" -> door opened -> resumed -> arrived. (A stale stairs route from an earlier walk had disabled the door
+  search: g_via is now cleared per walk.)
+- **Countdown**: GLOBAL_BREAKOUT_TIMER is read from its whole-time fields ("-00:09:59"; the flip-clock digit texts
+  are dropped): "TIEMPO RESTANTE: 9 minutos 59 segundos" when it appears and on RMB objective review ("9 minutos 19
+  segundos"). New strings minutes / seconds (plural).
+- **Distorted text**: Kara's name coming back ("M# #@m3*5 &a@.r+", THOUGHTS_0501K_MYNAMEISKARA01..10) is said
+  "Texto distorsionado, legible al 30 %" (+ the letters once 60 % legible). New string glitch_text.
+- **Objective hints**: BRINGTRAY -> Reset Plate, DISMEMBEREDANDROID -> Workshop Bust, MPMEAL -> workshop tray,
+  THOUGHTS_0501K_MYNAMEISKARA* -> no target (new hint syntax KEY_PREFIX*=-). The reset blockers open once Kara holds
+  the plate (the walk upstairs then works first time).
+- Dev: "dump" logs item positions.
+
+**Built, NOT verified** (deployed at the end; test next session in 05K): a look hint ("mantén Q para mirar")
+performed by Enter after a walk keeps the walk target, and is not taken again in its place for 60 s (it hijacked
+Enter at the plate and the tray every time); Enter on a just-announced prompt that has since hidden (Kara turned)
+searches for it (by its engine action, else by the target it names: AnchorNamed); a door detour whose door is out
+of reach opens a closed door next to the player first (storeroom -> corridor -> big room: NearDoorLocked; door keys
+include GUI_ACTION_TO* "AL PASILLO", "AL TALLER"); prompt-search word matching ignores "memory", "reset"...
+
+**05K reset branch, how it plays** (for the next run): Luther's talk (look hint near him, or automatic) gives the
+plate; an RMB tutorial ("MANTÉN PULSADO EL BOTÓN DERECHO...") can wait for the player to hold RMB; plate -> Zlatko's
+workshop upstairs ("DEJAR (Reset Workshop Tray)" shows only while walking toward Zlatko); torso "Workshop Bust" ->
+"Reset Door Bust" door -> "Reset Storeroom Bust" table; then the countdown (10 min) and the memory search: "No
+Memory ..." places give OBSERVAR prompts (Pipe recovered a memory; RA9 only showed the scrawl); "No Memory Bedroom"
+disappeared after use; Alice is behind "Door Alice Closet Door" (-4.79, 7.6, -6.61), "No Memory Alice Closet Door"
+had no prompt without memories. Walkthrough: recover memories (coat rack, mirror, Alice's book, fireplace, TV, door
+peephole, pipe, RA9...) before the timer, then find Alice, escape.
+
+**Open (session 15)**
+1. Verify the built-not-verified items above (05K replay: restore saves as described).
+2. Actions view entry "COGER (Reset Plate)" made the search walk to "Reset Hokami Window Front" (wrong anchor).
+3. The Enter / look-hint / search interplay in 05K is still confusing for a player (several Enters needed);
+   "Detenido a 5 metros" at the plate before Luther's talk (blocked by the scene, not said why).
+4. Descriptions: 05K reset-branch sequences (agent draft from shots/capture/05K, 07:44-08:3x frames) and their 24
+   translations; new strings glitch_text, minutes, seconds translated by an agent (check validator).
+5. Timer: only spoken when the game shows it; consider a periodic reminder (each minute) while a countdown runs.
+
 ## SESSION 14 (2026-11-29) - descriptions of every capture, 25 languages; coverage tracking
 
 **Descriptions written from all captures** (shots/capture, ~13,000 frames): ENG.txt went from 96 to 212 entries.
