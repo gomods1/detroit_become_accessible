@@ -94,8 +94,8 @@ checked by `python -I tools/validate_lang.py` (all 25 languages present since se
 - Story coverage (what was played / described / never seen): `python -I tools/coverage.py` -> COVERAGE.md;
   update tools/played.txt when a chapter is played.
 - Saves are TWO folders under ...\R\INTER_3: Default-cv1-sv7 (chapters, flowchart, Options) and Checkpoints-cv1-sv7
-  (Checkpoint.qdsav = CONTINUAR). Back up both, with the game closed (a copy taken while it runs restored to
-  CONTINUAR -> 01C). Steam Cloud syncs them (userdata\1023540908\1222140\remotecache.vdf).
+  (Checkpoint.qdsav). CONTINUAR picks the chapter save with the newest FILE TIME: back up and restore with
+  `cp -rp` (keep times); a plain copy made CONTINUAR load 01C (2026-11-29). Steam Cloud syncs both folders.
 - Build with VS 2022 vcvars (C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat):
   mod/build is configured for MSVC 14.44; VS 18's vcvars gives STL1001 errors. Then cmake --build mod/build.
 - NVDA "Actualizaciones de complementos disponibles": WM_COMMAND 5001 opened the add-on STORE (2026-11-29), which

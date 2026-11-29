@@ -48,12 +48,11 @@ startInSquat, so its motel text is now "@04K:startInMotel" (title + description,
 title only. Also: chapter titles are cut at "。" too (CJK resumes spoke the whole opening).
 
 **Open (session 14)**
-1. SAVE: CONTINUAR loaded 01C (pissOffDaniel) after I restored Default-cv1-sv7 from a copy taken while the game
-   ran. The checkpoint saves live in a SECOND folder, Checkpoints-cv1-sv7 (Checkpoint.qdsav last written 01:12,
-   before the tests: untouched). Chapter saves were identical before / after the tests; only Options.qdsav
-   differs. Now in place: the Options the game wrote after the tests (saves/session14_after_tests); the CONTINUAR
-   check with it was blocked by NVDA's add-on store window holding the foreground. Copies: saves/
-   session14_before_test_05K_reset, session14_after_tests, session14_checkpoints_folder, session14_options_variants.
+1. SAVE (RESOLVED): CONTINUAR loaded 01C after I restored Default-cv1-sv7 with a plain copy: CONTINUAR follows the
+   newest chapter save by FILE MODIFICATION TIME (Game/Chapters/*.qdsav); the copy gave all of them the same
+   time, so "0101 Hostage" won. Rebuilt the times (Zlatko newest, 01:12 like Checkpoint.qdsav): CONTINUAR ->
+   05K obeyYourNewMaster again (verified). Replaying chapters with GUARDAR changed no save file. Checkpoint.qdsav
+   (Checkpoints-cv1-sv7) is zlib after a 4-6 byte header and names its level ("nodes._0501K_ZLATKO").
 2. SEQ:sMWhereAreYouGoing/WAITME01 (04K Connor at the reception) not heard yet (needs 04K played to Connor).
 3. Unverified 04K SEQ keys (above); 05M StrangeShape (no second figure in the 2 s samples).
 
