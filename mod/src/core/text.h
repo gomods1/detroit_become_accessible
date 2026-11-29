@@ -13,6 +13,7 @@ std::string Clean(const std::string& utf8);
 void LoadLanguage(const std::string& gameCode);
 const std::string& Language();
 std::string Mod(const char* key);
+bool Has(const std::string& key);  // the key exists in the current language or in English
 // Mod(key) with "{1}", "{2}" … replaced by the arguments.
 std::string Format(const char* key, const std::string& a1, const std::string& a2 = {}, const std::string& a3 = {});
 

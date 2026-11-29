@@ -275,3 +275,36 @@ SEQ:0501K_sFindAliceCellDark/RUNAWAY_2=Kara se od nich odvrátí ke dveřím cel
 SEQ:0501K_sFlashbackCell/mTerrorFlasback_2=Záblesk vzpomínky, zrnitý a roztříštěný: Alice v pruhovaném svetru vedle Kary.
 SEQ:0501K_sNoMemoryFirstFlashGen/mGen=Detail Karina prázdného obličeje; přes její vidění kmitají zpřeházené symboly.
 SEQ:0501K_sFindAliceDarkCellUturn/Movie=Kara stojí u dveří cely s rukou opřenou o ně a ohlíží se na polonahou androidku, která stojí ve tmě.
+# 05K větev po resetu (pozorováno v shots/capture/05K, 2026-11-29)
+# Obývací pokoj
+SEQ:0501K_sResetLutherOrders/mLutherTalk=Obývací pokoj ve svitu ohně: Luther dřepí u krbu vedle ošoupané červené pohovky; na odkládacím stolku stojí dřevěná krabice a vysoká sklenice.
+SEQ:0501K_sResetPlate/mtakePlate=Kara jde ke krbu, u kterého stojí Luther s pohrabáčem v ruce. Na nízkém stolku leží tác s pochutinami, krabička na doutníky a žlutý popelník.
+SEQ:0501K_sHokamiTriptych/mHokami=U stěny obložené dřevem stojí příborník s tmavou bustou, malými lebkami, dvěma lampami a malovaným skládacím triptychem s náboženskými ikonami.
+SEQ:0501K_sResetHokamiWindowFront/mHokami=Luther klečí na jednom koleni před plápolajícím krbem a stará se o oheň, zatímco Kara prochází za ním.
+SEQ:0501K_sNoMemoryWhiskyGlass/mHokami=Luther klečí u ohně. Na nízkém stolku před červenou pohovkou: tác s pochutinami, krabička na doutníky, žlutý popelník a malý kovový hrnek.
+SEQ:0501K_sNoMemoryWhiskyGlass/Cam_ICO=Detail krabičky na doutníky a malého kovového hrnku na kraji stolku.
+SEQ:0501K_sNoMemoryWhiskyGlass/mFlashback_2=Pruhy šumu proráží vzpomínka: vousatý Zlatko sedí na pohovce s rukama rozpaženýma po opěradle.
+# Tác pro Zlatka
+SEQ:0501K_sHokamiOstrich/mHokami=S tácem v rukou stoupá Kara po velkém schodišti: červený vzorovaný koberec, kroucený dřevěný sloupek zábradlí, vitráže nad odpočívadlem.
+SEQ:0501K_sResetZlatkoAtWork/mPutDown=S tácem vchází Kara do Zlatkovy dílny: červené kovové vozíky, kabely visící ze stropu, jasné pracovní lampy. Zlatko ve své tmavě červené košili pracuje u ponku.
+SEQ:0501K_sHokamiWorkshopTable/mHokami=Zlatko vzhlédne od ponku. Opodál leží na stole androidka pod zavěšenými vaky s modrou tekutinou a android s otevřeným tělem stojí u okna zatlučeného prkny.
+SEQ:0501K_sHokamiWorkshopTable/Cam_ICO=Detail androidky na stole: dlouhé hnědé vlasy, zavřené oči, kabel zapojený do krku, kroužek na spánku svítí modře. Vedle ní leží kufřík s nářadím.
+SEQ:0501K_sResetWorkshopTray/mPutTray=Kara položí tác s chipsy, sušenkami a koblihou na Zlatkův ponk, vedle zoubkovaného nože.
+SEQ:0501K_sResetWorkshopTray/mVideoFlashback=Záblesk vzpomínky, zrnitý a rozpixelovaný: někdo v šedém tričku pokládá talíř těstovin na stůl vedle sklenice; u stolu sedí menší postava v tmavě červeném tričku.
+SEQ:0501K_sResetWorkshopTray/mBackToReality=Zpátky v dílně: detail Zlatkovy vousaté tváře, jak se šklebí a naklání dopředu. Kara stojí a pozoruje ho.
+# Trup
+SEQ:0501K_sResetWorkshopBust/TakeBust=Na podlaze dílny stojí trup androidky: oholená hlava, žádné paže, kovové objímky v ramenou, useknutý v pase. Kara stojí přímo nad ním.
+SEQ:0501K_sResetMissionForLuther/ZLATKO_CALL_LUTHER=Kara trup zvedne a drží ho u sebe; jeho oholená hlava je ve výšce jejího obličeje.
+SEQ:0501K_sResetMissionForLuther/BRINGTORSO=Kara nese trup šerou dílnou ke kazetovým dveřím.
+SEQ:0501K_sStoreRoomBust/mLeaveBustReset=V šerém skladu drží Kara trup u stolu, na kterém leží useknutá paže; opodál leží další trup bez paží a šedá hlava androida.
+SEQ:0501K_sNoMemoryRA9/mStart=V šeru skladu stojí Kara před stolem, kde holohlavý trup androida bez paží leží vedle šedé hlavy androida; vzadu na stolech leží další těla androidů.
+# Pátrání po vzpomínkách v domě
+SEQ:0501K_sNoMemoryPipe/mCrystalPipe=U příborníku před oprýskaným dřevěným obložením bere Kara do ruky podomácku vyrobenou dýmku; vedle ní stojí bledý android s ovinutou hlavou. Dýmka je malá sklenička obalená alobalem, z jejíhož boku trčí kovová trubička.
+SEQ:0501K_sNoMemoryPipe/mVideo=Bílý záblesk a pak zrnitá vzpomínka: někdo shrbený ve tmě manipuluje rukama s malou lahvičkou.
+SEQ:0501K_sNoMemoryPipe/PUZZLE MEMORY VCOURTE_3=Kara otáčí dýmku v rukou a pak ji vrátí na příborník.
+SEQ:0501K_sNoMemoryHallMirror/mHallMirror=Kara prochází vstupní halou kolem silných kroucených dřevěných sloupů a kulatého stolku s lampou se skleněným stínidlem; na protější stěně visí malé zrcadlo.
+SEQ:0501K_sNoMemoryTalkLuther/mHokami=Na odpočívadle stojí Luther u dveří v chodbě obložené dřevem. Kara ho míjí podél zábradlí.
+SEQ:0501K_sNoMemoryAlice/mHokami=Na konci chodby se Kara zastaví před zavřenými dveřmi z tmavého, zvětralého dřeva a pak se odvrátí.
+# Čas vypršel
+SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=Detail Karina obličeje ve světle lampy v hale; sklopí oči a pak je zavře.
+SEQ:0501K_sNoMemoryGameOver/mStart=V dílně vchází Luther kolem červeného vozíku, po boku má Alice. Pak stojí Alice vedle Kary.

@@ -275,3 +275,36 @@ SEQ:0501K_sFindAliceCellDark/RUNAWAY_2=Kara vender sig fra dem mod celledøren m
 SEQ:0501K_sFlashbackCell/mTerrorFlasback_2=Et glimt af et minde, kornet og brudt: Alice i sin stribede trøje ved siden af Kara.
 SEQ:0501K_sNoMemoryFirstFlashGen/mGen=Nærbillede af Karas udtryksløse ansigt, mens forvrængede tegn flimrer hen over hendes syn.
 SEQ:0501K_sFindAliceDarkCellUturn/Movie=Kara står ved celledøren med en hånd mod den og ser tilbage på den halvnøgne kvindelige androide, der står i mørket.
+# 05K grenen efter nulstillingen (observeret i shots/capture/05K, 2026-11-29)
+# Stuen
+SEQ:0501K_sResetLutherOrders/mLutherTalk=Stuen i skæret fra ilden: Luther sidder på hug ved kaminen ved siden af en slidt rød sofa; på et sidebord står en trækasse og et højt glas.
+SEQ:0501K_sResetPlate/mtakePlate=Kara går hen til pejsen, hvor Luther står med en ildrager i hånden. På sofabordet ligger en bakke med snacks, en cigarkasse og et gult askebæger.
+SEQ:0501K_sHokamiTriptych/mHokami=Op ad den træpanelerede væg står en skænk med en mørk buste, små kranier, to lamper og et malet, sammenfoldeligt triptykon med religiøse ikoner.
+SEQ:0501K_sResetHokamiWindowFront/mHokami=Luther står på ét knæ foran den flammende pejs og passer ilden, mens Kara går forbi bag ham.
+SEQ:0501K_sNoMemoryWhiskyGlass/mHokami=Luther knæler ved ilden. På sofabordet foran den røde sofa: bakken med snacks, en cigarkasse, et gult askebæger og et lille metalkrus.
+SEQ:0501K_sNoMemoryWhiskyGlass/Cam_ICO=Nærbillede af cigarkassen og det lille metalkrus på kanten af bordet.
+SEQ:0501K_sNoMemoryWhiskyGlass/mFlashback_2=Et minde bryder igennem i striber af støj: Zlatko, med fuldskæg, sidder i sofaen med armene bredt ud langs ryglænet.
+# Bakken til Zlatko
+SEQ:0501K_sHokamiOstrich/mHokami=Med bakken i hænderne går Kara op ad den store trappe: rødt mønstret tæppe, en snoet trappestolpe af træ, glasmosaikvinduer over trappeafsatsen.
+SEQ:0501K_sResetZlatkoAtWork/mPutDown=Med bakken går Kara ind i Zlatkos værksted: røde metalvogne, kabler der hænger ned fra loftet, skarpe arbejdslamper. Zlatko, i sin mørkerøde skjorte, arbejder ved en arbejdsbænk.
+SEQ:0501K_sHokamiWorkshopTable/mHokami=Zlatko kigger op fra sin arbejdsbænk. Tæt ved ligger en kvindelig androide på et bord under hængende poser med blå væske, og en androide med opskåret krop står ved et tilsømmet vindue.
+SEQ:0501K_sHokamiWorkshopTable/Cam_ICO=Nærbillede af androiden på bordet: langt brunt hår, lukkede øjne, et kabel sat i halsen, ringen ved tindingen lyser blåt. Ved siden af hende ligger en værktøjskasse.
+SEQ:0501K_sResetWorkshopTray/mPutTray=Kara sætter bakken med chips, småkager og en donut på Zlatkos arbejdsbænk ved siden af en savtakket kniv.
+SEQ:0501K_sResetWorkshopTray/mVideoFlashback=Et glimt af et minde, kornet og pixeleret: en person i en grå trøje sætter en tallerken pasta på et bord ved siden af et glas; en mindre skikkelse i en mørkerød trøje sidder ved bordet.
+SEQ:0501K_sResetWorkshopTray/mBackToReality=Tilbage i værkstedet: nærbillede af Zlatkos skæggede ansigt; han griner bredt og læner sig frem. Kara står og ser på ham.
+# Torsoen
+SEQ:0501K_sResetWorkshopBust/TakeBust=På værkstedsgulvet står torsoen af en kvindelig androide: barberet hoved, ingen arme, metalfatninger ved skuldrene, skåret over ved taljen. Kara står lige ved den.
+SEQ:0501K_sResetMissionForLuther/ZLATKO_CALL_LUTHER=Kara løfter torsoen og holder den ind til sig; dens barberede hoved kommer i højde med hendes ansigt.
+SEQ:0501K_sResetMissionForLuther/BRINGTORSO=Kara bærer torsoen gennem det dunkle værksted hen mod en fyldingsdør.
+SEQ:0501K_sStoreRoomBust/mLeaveBustReset=I et dunkelt lagerrum holder Kara torsoen ved et bord, hvor en afhugget arm ligger; tæt ved ligger endnu en armløs torso og et gråt androidehoved.
+SEQ:0501K_sNoMemoryRA9/mStart=I lagerrummets halvmørke står Kara foran et bord, hvor en skaldet, armløs androidetorso ligger ved siden af et gråt androidehoved; bagved ligger flere androidekroppe på borde.
+# Huset gennemsøges for minder
+SEQ:0501K_sNoMemoryPipe/mCrystalPipe=Ved en skænk op ad afskallet træpanel tager Kara en hjemmelavet pibe op; ved siden af hende står en bleg androide med indsvøbt hoved. Piben er et lille glas viklet ind i sølvpapir med et metalrør stukket ind i siden.
+SEQ:0501K_sNoMemoryPipe/mVideo=Et hvidt glimt, så et kornet minde: en person sidder sammenkrøbet i mørket og pusler med et lille hætteglas i hænderne.
+SEQ:0501K_sNoMemoryPipe/PUZZLE MEMORY VCOURTE_3=Kara drejer piben i hænderne og lægger den så tilbage på skænken.
+SEQ:0501K_sNoMemoryHallMirror/mHallMirror=Kara går gennem entréhallen, forbi tykke, snoede træsøjler og et rundt bord med en lampe med glasskærm; et lille spejl hænger på den fjerne væg.
+SEQ:0501K_sNoMemoryTalkLuther/mHokami=På trappeafsatsen står Luther ved en døråbning i den træpanelerede gang. Kara går forbi ham langs gelænderet.
+SEQ:0501K_sNoMemoryAlice/mHokami=For enden af en gang standser Kara foran en lukket dør af mørkt, vejrbidt træ og vender sig så bort.
+# Tiden er gået
+SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=Nærbillede af Karas ansigt i lampelyset i hallen; hun slår øjnene ned og lukker dem så.
+SEQ:0501K_sNoMemoryGameOver/mStart=I værkstedet kommer Luther ind forbi en rød vogn med Alice ved sin side. Derefter står Alice ved siden af Kara.

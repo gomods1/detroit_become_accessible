@@ -2,6 +2,7 @@
 
 #include <atomic>
 #include <deque>
+#include <mutex>
 #include <string>
 #include <thread>
 
@@ -23,7 +24,18 @@ std::atomic<unsigned long> g_lastLineAt{0};
 
 // Tutorials that say "use the following keys" draw the keys as images (GLOBAL_TUTORIAL_01 iPadButton): name them
 // after the tutorial text has been read. 12 = movement keys (KeyboardDisplay.as: Forward/Backward/Left/Right).
+std::mutex g_tutoMu;
+std::string g_tutoKey;
+DWORD g_tutoAt = 0;
+
 void OnTutorial(const gfx::Value& self, const gfx::Value& d) {
+    {
+        std::string k = gfx::GetString(d, "sText");
+        if (!k.empty() && k[0] == '$') k.erase(0, 1);
+        std::lock_guard lk(g_tutoMu);
+        g_tutoKey = k;
+        g_tutoAt = GetTickCount();
+    }
     static int last = -1;
     static DWORD lastAt = 0;
     int b = int(gfx::GetNumber(d, "iPadButton", 0));
@@ -78,5 +90,11 @@ void OnTrace(void*, const gfx::Value* a, unsigned n) {
 void Init() { as3::On("DBHA_trace", OnTrace); }
 void SetSpeak(bool on) { g_speak = on; }
 unsigned long LastLineAt() { return g_lastLineAt; }
+
+std::string LastTutorial(unsigned long& at) {
+    std::lock_guard lk(g_tutoMu);
+    at = g_tutoAt;
+    return g_tutoKey;
+}
 
 }  // namespace dbha::subtitles

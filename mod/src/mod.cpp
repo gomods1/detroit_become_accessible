@@ -154,6 +154,7 @@ void Tick() {
         else scanner::WalkToSelected();
     }
     if (!shift && input::Pressed('M')) scanner::FaceSelected();
+    if (!shift && input::Pressed('O')) screens::ReviewObjectives();  // objectives + countdown (template rule 17: HUD)
     if (input::Pressed(VK_F1)) speech::Say(text::Mod("help_keys"));
     // Backspace leaves a search view the mod holds open with the right button (05M graffiti symbols).
     // In a preconstruction it rewinds the timeline instead.

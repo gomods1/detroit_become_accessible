@@ -275,3 +275,36 @@ SEQ:0501K_sFindAliceCellDark/RUNAWAY_2=Kara odwraca się od nich w stronę drzwi
 SEQ:0501K_sFlashbackCell/mTerrorFlasback_2=Błysk wspomnienia, ziarnisty i poszarpany: Alice w swetrze w paski obok Kary.
 SEQ:0501K_sNoMemoryFirstFlashGen/mGen=Zbliżenie na pustą twarz Kary; przed jej oczami migoczą pomieszane symbole.
 SEQ:0501K_sFindAliceDarkCellUturn/Movie=Kara stoi przy drzwiach celi, z dłonią opartą o nie, i ogląda się na półnagą androidkę stojącą w ciemności.
+# 05K gałąź po resecie (zaobserwowano w shots/capture/05K, 2026-11-29)
+# Salon
+SEQ:0501K_sResetLutherOrders/mLutherTalk=Salon w blasku ognia: Luther kuca przy palenisku obok wytartej czerwonej kanapy; na stoliku bocznym stoją drewniane pudełko i wysoka szklanka.
+SEQ:0501K_sResetPlate/mtakePlate=Kara podchodzi do kominka, przy którym stoi Luther z pogrzebaczem w ręku. Na niskim stoliku leżą taca z przekąskami, pudełko na cygara i żółta popielniczka.
+SEQ:0501K_sHokamiTriptych/mHokami=Pod ścianą wyłożoną boazerią stoi kredens, a na nim ciemne popiersie, małe czaszki, dwie lampy i malowany, składany tryptyk z religijnymi ikonami.
+SEQ:0501K_sResetHokamiWindowFront/mHokami=Luther klęczy na jednym kolanie przed buzującym ogniem w kominku i poprawia go, a Kara przechodzi za jego plecami.
+SEQ:0501K_sNoMemoryWhiskyGlass/mHokami=Luther klęczy przy ogniu. Na niskim stoliku przed czerwoną kanapą: taca z przekąskami, pudełko na cygara, żółta popielniczka i mały metalowy kubek.
+SEQ:0501K_sNoMemoryWhiskyGlass/Cam_ICO=Zbliżenie na pudełko na cygara i mały metalowy kubek na skraju stolika.
+SEQ:0501K_sNoMemoryWhiskyGlass/mFlashback_2=Przez pasy zakłóceń przebija się wspomnienie: brodaty Zlatko siedzi na kanapie z rękami rozłożonymi na oparciu.
+# Taca dla Zlatka
+SEQ:0501K_sHokamiOstrich/mHokami=Z tacą w rękach Kara wchodzi po okazałych schodach: czerwony wzorzysty dywan, skręcony drewniany słupek poręczy, witraże nad podestem.
+SEQ:0501K_sResetZlatkoAtWork/mPutDown=Z tacą Kara wchodzi do warsztatu Zlatka: czerwone metalowe wózki, kable zwisające z sufitu, jasne lampy robocze. Zlatko w ciemnoczerwonej koszuli pracuje przy stole warsztatowym.
+SEQ:0501K_sHokamiWorkshopTable/mHokami=Zlatko podnosi wzrok znad stołu warsztatowego. Nieopodal na stole leży androidka pod zawieszonymi workami z niebieskim płynem, a android z otwartym ciałem stoi przy zabitym deskami oknie.
+SEQ:0501K_sHokamiWorkshopTable/Cam_ICO=Zbliżenie na androidkę na stole: długie brązowe włosy, zamknięte oczy, kabel wpięty w szyję, pierścień na skroni świeci na niebiesko. Obok niej leży skrzynka z narzędziami.
+SEQ:0501K_sResetWorkshopTray/mPutTray=Kara stawia tacę z chipsami, ciastkami i donutem na stole warsztatowym Zlatka, obok ząbkowanego noża.
+SEQ:0501K_sResetWorkshopTray/mVideoFlashback=Błysk wspomnienia, ziarnisty i spikselowany: ktoś w szarej bluzce stawia talerz makaronu na stole obok szklanki; mniejsza postać w ciemnoczerwonej bluzce siedzi przy stole.
+SEQ:0501K_sResetWorkshopTray/mBackToReality=Z powrotem w warsztacie: zbliżenie na brodatą twarz Zlatka, który szczerzy zęby, pochylając się do przodu. Kara stoi i mu się przygląda.
+# Tors
+SEQ:0501K_sResetWorkshopBust/TakeBust=Na podłodze warsztatu stoi tors androidki: ogolona głowa, brak rąk, metalowe gniazda w barkach, ucięty w pasie. Kara stoi tuż nad nim.
+SEQ:0501K_sResetMissionForLuther/ZLATKO_CALL_LUTHER=Kara podnosi tors i przyciska go do siebie; jego ogolona głowa znajduje się na wysokości jej twarzy.
+SEQ:0501K_sResetMissionForLuther/BRINGTORSO=Kara niesie tors przez mroczny warsztat w stronę płycinowych drzwi.
+SEQ:0501K_sStoreRoomBust/mLeaveBustReset=W mrocznym składziku Kara trzyma tors przy stole, na którym leży odcięta ręka; obok leżą drugi tors bez rąk i szara głowa androida.
+SEQ:0501K_sNoMemoryRA9/mStart=W półmroku składziku Kara stoi przed stołem, na którym łysy tors androida bez rąk leży obok szarej głowy androida; dalej na stołach leżą kolejne ciała androidów.
+# Przeszukiwanie domu w poszukiwaniu wspomnień
+SEQ:0501K_sNoMemoryPipe/mCrystalPipe=Przy kredensie pod łuszczącą się drewnianą boazerią Kara bierze do ręki prowizoryczną fifkę; obok niej stoi blady android z owiniętą głową. Fifka to mały słoiczek owinięty folią aluminiową, z metalową rurką wetkniętą z boku.
+SEQ:0501K_sNoMemoryPipe/mVideo=Biały błysk, a potem ziarniste wspomnienie: ktoś skulony w ciemności majstruje rękami przy małej fiolce.
+SEQ:0501K_sNoMemoryPipe/PUZZLE MEMORY VCOURTE_3=Kara obraca fifkę w dłoniach, a potem odkłada ją na kredens.
+SEQ:0501K_sNoMemoryHallMirror/mHallMirror=Kara przechodzi przez hol, mijając grube, skręcone drewniane kolumny i okrągły stolik z lampą o szklanym kloszu; na przeciwległej ścianie wisi małe lusterko.
+SEQ:0501K_sNoMemoryTalkLuther/mHokami=Na podeście Luther stoi przy drzwiach w korytarzu wyłożonym boazerią. Kara mija go, idąc wzdłuż balustrady.
+SEQ:0501K_sNoMemoryAlice/mHokami=Na końcu korytarza Kara zatrzymuje się przed zamkniętymi drzwiami z ciemnego, zniszczonego przez czas drewna, a potem się odwraca.
+# Koniec czasu
+SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=Zbliżenie na twarz Kary w świetle lampy w holu; spuszcza wzrok, a potem zamyka oczy.
+SEQ:0501K_sNoMemoryGameOver/mStart=W warsztacie Luther wchodzi, mijając czerwony wózek, z Alice u boku. Potem Alice stoi obok Kary.

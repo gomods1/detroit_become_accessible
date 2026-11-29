@@ -108,6 +108,8 @@ std::string Mod(const char* key) {
     return e != kEnglish.end() ? e->second : std::string(key);
 }
 
+bool Has(const std::string& key) { return g_table.count(key) || kEnglish.count(key); }
+
 std::string Format(const char* key, const std::string& a1, const std::string& a2, const std::string& a3) {
     std::string s = Mod(key);
     auto rep = [&](const char* ph, const std::string& v) {

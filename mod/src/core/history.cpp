@@ -11,12 +11,15 @@ namespace {
 
 std::mutex g_mu;
 std::deque<std::string> g_buf[kCount];
-int g_pos[kCount] = {-1, -1, -1};  // -1 = at the newest line
+int g_pos[kCount] = {-1, -1, -1, -1};  // -1 = at the newest line
 int g_cur = kEvents;
 constexpr size_t kMax = 300;
 
 const char* NameKey(int b) {
-    return b == kSubtitles ? "buf_subtitles" : b == kDescriptions ? "buf_descriptions" : "buf_events";
+    return b == kSubtitles      ? "buf_subtitles"
+           : b == kDescriptions ? "buf_descriptions"
+           : b == kObjectives   ? "buf_objectives"
+                                : "buf_events";
 }
 
 }  // namespace

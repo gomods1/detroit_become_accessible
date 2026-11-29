@@ -275,3 +275,36 @@ SEQ:0501K_sFindAliceCellDark/RUNAWAY_2=Kara se okreće od njih prema vratima će
 SEQ:0501K_sFlashbackCell/mTerrorFlasback_2=Bljesak sjećanja, zrnat i isprekidan: Alice u prugastom džemperu pokraj Kare.
 SEQ:0501K_sNoMemoryFirstFlashGen/mGen=Krupni kadar Karina praznog lica dok joj pred očima trepere izmiješani simboli.
 SEQ:0501K_sFindAliceDarkCellUturn/Movie=Kara stoji kod vrata ćelije, s rukom na njima, i osvrće se prema polugolom ženskom androidu koji stoji u mraku.
+# 05K grana nakon resetiranja (opaženo u shots/capture/05K, 2026-11-29)
+# Dnevni boravak
+SEQ:0501K_sResetLutherOrders/mLutherTalk=Dnevni boravak obasjan vatrom: Luther čuči uz ognjište pokraj izlizanog crvenog kauča; na pomoćnom stoliću stoje drvena kutija i visoka čaša.
+SEQ:0501K_sResetPlate/mtakePlate=Kara prilazi kaminu, uz koji stoji Luther sa žaračem u ruci. Na niskom stoliću nalaze se pladanj s grickalicama, kutija za cigare i žuta pepeljara.
+SEQ:0501K_sHokamiTriptych/mHokami=Uz zid obložen drvom stoji komoda s tamnom bistom, malim lubanjama, dvjema svjetiljkama i oslikanim sklopivim triptihom s religioznim ikonama.
+SEQ:0501K_sResetHokamiWindowFront/mHokami=Luther kleči na jednom koljenu pred rasplamsanim kaminom i čarka vatru dok Kara prolazi iza njega.
+SEQ:0501K_sNoMemoryWhiskyGlass/mHokami=Luther kleči uz vatru. Na niskom stoliću ispred crvenog kauča: pladanj s grickalicama, kutija za cigare, žuta pepeljara i mala metalna šalica.
+SEQ:0501K_sNoMemoryWhiskyGlass/Cam_ICO=Krupni kadar kutije za cigare i male metalne šalice na rubu stolića.
+SEQ:0501K_sNoMemoryWhiskyGlass/mFlashback_2=Kroz pruge smetnji probija se sjećanje: bradati Zlatko sjedi na kauču, ruku raširenih po naslonu.
+# Pladanj za Zlatka
+SEQ:0501K_sHokamiOstrich/mHokami=S pladnjem u rukama Kara se penje velikim stubištem: crveni tepih s uzorkom, uvijeni drveni stup ograde, vitraji iznad odmorišta.
+SEQ:0501K_sResetZlatkoAtWork/mPutDown=S pladnjem Kara ulazi u Zlatkovu radionicu: crvena metalna kolica, kabeli koji vise sa stropa, jarke radne svjetiljke. Zlatko u svojoj tamnocrvenoj košulji radi za radnim stolom.
+SEQ:0501K_sHokamiWorkshopTable/mHokami=Zlatko podiže pogled s radnog stola. U blizini na stolu leži androidka ispod obješenih vrećica plave tekućine, a android s otvorenim tijelom stoji uz prozor zakucan daskama.
+SEQ:0501K_sHokamiWorkshopTable/Cam_ICO=Krupni kadar androidke na stolu: duga smeđa kosa, zatvorene oči, kabel uključen u vrat, prsten na sljepoočnici svijetli plavo. Pokraj nje leži kovčeg s alatom.
+SEQ:0501K_sResetWorkshopTray/mPutTray=Kara spušta pladanj s čipsom, keksima i krafnom na Zlatkov radni stol, pokraj nazubljenog noža.
+SEQ:0501K_sResetWorkshopTray/mVideoFlashback=Bljesak sjećanja, zrnat i pikseliziran: netko u sivoj majici stavlja tanjur tjestenine na stol pokraj čaše; za stolom sjedi manji lik u tamnocrvenoj majici.
+SEQ:0501K_sResetWorkshopTray/mBackToReality=Natrag u radionici: krupni kadar Zlatkova bradatog lica dok se ceri i naginje naprijed. Kara stoji i promatra ga.
+# Torzo
+SEQ:0501K_sResetWorkshopBust/TakeBust=Na podu radionice stoji torzo androidke: obrijana glava, bez ruku, metalni utori na ramenima, odsječen u struku. Kara stoji tik nad njim.
+SEQ:0501K_sResetMissionForLuther/ZLATKO_CALL_LUTHER=Kara podiže torzo i drži ga uz sebe; njegova obrijana glava dolazi u visinu njezina lica.
+SEQ:0501K_sResetMissionForLuther/BRINGTORSO=Kara nosi torzo kroz polumračnu radionicu prema vratima s kazetama.
+SEQ:0501K_sStoreRoomBust/mLeaveBustReset=U polumračnoj ostavi Kara drži torzo uz stol na kojem leži odsječena ruka; u blizini su još jedan torzo bez ruku i siva glava androida.
+SEQ:0501K_sNoMemoryRA9/mStart=U polumraku ostave Kara stoji pred stolom na kojem ćelavi torzo androida bez ruku leži pokraj sive glave androida; iza, na stolovima, leže još tijela androida.
+# Pretraživanje kuće u potrazi za sjećanjima
+SEQ:0501K_sNoMemoryPipe/mCrystalPipe=Kod komode uz oljuštenu drvenu oblogu Kara uzima improviziranu lulu; pokraj nje stoji blijed android omotane glave. Lula je mala staklenka omotana folijom, s metalnom cjevčicom zabodenom sa strane.
+SEQ:0501K_sNoMemoryPipe/mVideo=Bijeli bljesak, a zatim zrnato sjećanje: netko pogrbljen u mraku rukama petlja oko male bočice.
+SEQ:0501K_sNoMemoryPipe/PUZZLE MEMORY VCOURTE_3=Kara okreće lulu u rukama, a zatim je vraća na komodu.
+SEQ:0501K_sNoMemoryHallMirror/mHallMirror=Kara prolazi predvorjem, pokraj debelih uvijenih drvenih stupova i okruglog stola sa svjetiljkom sa staklenim sjenilom; na zidu u dnu visi malo zrcalo.
+SEQ:0501K_sNoMemoryTalkLuther/mHokami=Na odmorištu Luther stoji uz vrata u hodniku obloženom drvom. Kara prolazi pokraj njega uz ogradu.
+SEQ:0501K_sNoMemoryAlice/mHokami=Na kraju hodnika Kara zastaje pred zatvorenim vratima od tamnog, izvjetrenog drva, a zatim se okreće.
+# Isteklo vrijeme
+SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=Krupni kadar Karina lica u svjetlu svjetiljke u predvorju; spušta pogled, a zatim zatvara oči.
+SEQ:0501K_sNoMemoryGameOver/mStart=U radionicu ulazi Luther, prolazeći pokraj crvenih kolica, s Alice uz sebe. Zatim Alice stoji pokraj Kare.

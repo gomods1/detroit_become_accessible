@@ -275,3 +275,36 @@ SEQ:0501K_sFindAliceCellDark/RUNAWAY_2=卡菈轉身背對他們，走向牢房�
 SEQ:0501K_sFlashbackCell/mTerrorFlasback_2=一段記憶閃現，畫面粗糙又斷斷續續：穿著條紋毛衣的愛麗絲在卡菈身邊。
 SEQ:0501K_sNoMemoryFirstFlashGen/mGen=卡菈面無表情的臉部特寫，一串混亂的符號在她的視野中閃爍。
 SEQ:0501K_sFindAliceDarkCellUturn/Movie=卡菈站在牢房門口，一手抵著門，回頭看著站在黑暗中、半裸的女性仿生人。
+# 05K 重設後的分支（於 shots/capture/05K 觀察，2026-11-29）
+# 客廳
+SEQ:0501K_sResetLutherOrders/mLutherTalk=火光映照的客廳：盧瑟蹲在壁爐前，旁邊是一張磨舊的紅色沙發；邊桌上放著一個木盒和一個高高的玻璃杯。
+SEQ:0501K_sResetPlate/mtakePlate=卡菈走向壁爐，盧瑟手握撥火棍站在那裡。矮桌上放著一個裝著點心的餐盤、一個雪茄盒和一個黃色菸灰缸。
+SEQ:0501K_sHokamiTriptych/mHokami=靠著鑲木板的牆，一座餐具櫃上擺著一尊深色半身像、幾個小頭骨、兩盞燈，還有一幅繪有宗教聖像的折疊式三聯畫。
+SEQ:0501K_sResetHokamiWindowFront/mHokami=盧瑟單膝跪在熊熊燃燒的壁爐前照料爐火，卡菈從他身後走過。
+SEQ:0501K_sNoMemoryWhiskyGlass/mHokami=盧瑟跪在爐火旁。紅色沙發前的矮桌上：那個點心餐盤、一個雪茄盒、一個黃色菸灰缸和一個小金屬杯。
+SEQ:0501K_sNoMemoryWhiskyGlass/Cam_ICO=桌邊的雪茄盒和小金屬杯特寫。
+SEQ:0501K_sNoMemoryWhiskyGlass/mFlashback_2=一段記憶穿過一道道雜訊浮現：滿臉鬍鬚的茲拉科坐在沙發上，雙臂張開搭在椅背上。
+# 給茲拉科的餐盤
+SEQ:0501K_sHokamiOstrich/mHokami=卡菈端著餐盤走上氣派的大樓梯：紅色花紋地毯、扭紋木製樓梯柱，平台上方是彩繪玻璃窗。
+SEQ:0501K_sResetZlatkoAtWork/mPutDown=卡菈端著餐盤走進茲拉科的工作坊：紅色金屬推車、從天花板垂下的電纜、明亮的工作燈。穿著暗紅色襯衫的茲拉科正在工作台前工作。
+SEQ:0501K_sHokamiWorkshopTable/mHokami=茲拉科從工作台前抬起頭。附近，一名女性仿生人躺在桌上，上方吊著一袋袋藍色液體；另一名身體被剖開的仿生人站在一扇用木板封死的窗邊。
+SEQ:0501K_sHokamiWorkshopTable/Cam_ICO=桌上仿生人的特寫：棕色長髮，雙眼緊閉，脖子上插著一條電纜，太陽穴的圓環發出藍光。她身旁放著一個工具箱。
+SEQ:0501K_sResetWorkshopTray/mPutTray=卡菈把裝著洋芋片、餅乾和一個甜甜圈的餐盤放在茲拉科的工作台上，旁邊有一把鋸齒刀。
+SEQ:0501K_sResetWorkshopTray/mVideoFlashback=一段記憶閃現，畫面粗糙、像素破碎：一個穿灰色上衣的人把一盤義大利麵放在桌上的玻璃杯旁；一個穿暗紅色上衣、身形較小的人坐在桌前。
+SEQ:0501K_sResetWorkshopTray/mBackToReality=回到工作坊：茲拉科滿是鬍鬚的臉部特寫，他湊上前咧嘴笑著。卡菈站在一旁看著他。
+# 軀幹
+SEQ:0501K_sResetWorkshopBust/TakeBust=工作坊的地上放著一具女性仿生人的軀幹：剃光的頭，沒有手臂，肩膀處有金屬接口，從腰部截斷。卡菈就站在它跟前。
+SEQ:0501K_sResetMissionForLuther/ZLATKO_CALL_LUTHER=卡菈抱起軀幹，把它貼在身前；它剃光的頭正好和她的臉一樣高。
+SEQ:0501K_sResetMissionForLuther/BRINGTORSO=卡菈抱著軀幹穿過昏暗的工作坊，走向一扇鑲板門。
+SEQ:0501K_sStoreRoomBust/mLeaveBustReset=在昏暗的儲藏室裡，卡菈抱著軀幹站在一張桌旁，桌上放著一條被截斷的手臂；附近還有另一具沒有手臂的軀幹和一顆灰色的仿生人頭。
+SEQ:0501K_sNoMemoryRA9/mStart=在儲藏室的昏暗中，卡菈面對一張桌子，桌上一具光頭、沒有手臂的仿生人軀幹躺在一顆灰色仿生人頭旁邊；後方的桌上還躺著更多仿生人的身體。
+# 在屋裡探索，尋找記憶
+SEQ:0501K_sNoMemoryPipe/mCrystalPipe=在一面剝落的木牆板前的餐具櫃旁，卡菈拿起一支自製的吸食管；她身旁站著一名頭部被包住的蒼白仿生人。吸食管是一個用鋁箔包著的小罐子，側面插著一根金屬管。
+SEQ:0501K_sNoMemoryPipe/mVideo=一道白光閃過，接著是一段粗糙的記憶：有人在黑暗中弓著身子，雙手擺弄著一個小玻璃瓶。
+SEQ:0501K_sNoMemoryPipe/PUZZLE MEMORY VCOURTE_3=卡菈把吸食管拿在手中轉了轉，然後放回餐具櫃上。
+SEQ:0501K_sNoMemoryHallMirror/mHallMirror=卡菈穿過玄關大廳，經過幾根粗大的扭紋木柱和一張放著玻璃燈罩檯燈的圓桌；遠處的牆上掛著一面小鏡子。
+SEQ:0501K_sNoMemoryTalkLuther/mHokami=在樓梯平台上，盧瑟站在鑲木板走廊的一個門口旁。卡菈沿著欄杆從他身旁走過。
+SEQ:0501K_sNoMemoryAlice/mHokami=在走廊盡頭，卡菈在一扇飽經風霜、緊閉的深色木門前停下，接著轉身離開。
+# 時間到了
+SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=卡菈在大廳燈光下的臉部特寫；她垂下目光，接著閉上雙眼。
+SEQ:0501K_sNoMemoryGameOver/mStart=在工作坊裡，盧瑟經過一輛紅色推車走進來，愛麗絲在他身旁。接著，愛麗絲站在卡菈身邊。

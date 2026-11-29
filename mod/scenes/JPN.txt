@@ -275,3 +275,36 @@ SEQ:0501K_sFindAliceCellDark/RUNAWAY_2=カーラは彼らに背を向け、独�
 SEQ:0501K_sFlashbackCell/mTerrorFlasback_2=粗く途切れ途切れの記憶がよぎる。縞模様のセーターを着たアリスが、カーラのそばにいる。
 SEQ:0501K_sNoMemoryFirstFlashGen/mGen=うつろなカーラの顔のアップ。乱れた記号が視界にちらつく。
 SEQ:0501K_sFindAliceDarkCellUturn/Movie=カーラが独房のドアに片手をかけて立ち、暗闇に立つ半裸の女性型アンドロイドを振り返る。
+# 05K リセット後の分岐（shots/capture/05K で確認、2026-11-29）
+# リビング
+SEQ:0501K_sResetLutherOrders/mLutherTalk=暖炉の火に照らされたリビング。すり切れた赤いソファの脇で、ルーサーが炉床の前にしゃがんでいる。サイドテーブルには木箱と背の高いグラス。
+SEQ:0501K_sResetPlate/mtakePlate=カーラが暖炉へ歩いていく。そこには火かき棒を手にしたルーサーが立っている。低いテーブルには、スナックを載せたトレイ、葉巻の箱、黄色い灰皿。
+SEQ:0501K_sHokamiTriptych/mHokami=板張りの壁際のサイドボードに、黒っぽい胸像、小さな頭蓋骨、2つのランプ、宗教的なイコンを描いた折りたたみ式の三連祭壇画が並んでいる。
+SEQ:0501K_sResetHokamiWindowFront/mHokami=燃え盛る暖炉の前で、ルーサーが片膝をついて火の世話をしている。その後ろをカーラが通り過ぎる。
+SEQ:0501K_sNoMemoryWhiskyGlass/mHokami=ルーサーが火のそばにひざまずいている。赤いソファの前の低いテーブルには、スナックのトレイ、葉巻の箱、黄色い灰皿、小さな金属のカップ。
+SEQ:0501K_sNoMemoryWhiskyGlass/Cam_ICO=テーブルの端に置かれた葉巻の箱と小さな金属のカップのアップ。
+SEQ:0501K_sNoMemoryWhiskyGlass/mFlashback_2=ノイズの筋を突き破って記憶がよみがえる。ひげ面のズラトコがソファに座り、背もたれに両腕を広げている。
+# ズラトコへのトレイ
+SEQ:0501K_sHokamiOstrich/mHokami=トレイを持ったカーラが大階段を上っていく。赤い柄物のカーペット、ねじれた木の親柱、踊り場の上のステンドグラスの窓。
+SEQ:0501K_sResetZlatkoAtWork/mPutDown=トレイを手に、カーラがズラトコの作業場に入る。赤い金属のワゴン、天井から垂れ下がるケーブル、明るい作業灯。暗い赤のシャツを着たズラトコが作業台で作業している。
+SEQ:0501K_sHokamiWorkshopTable/mHokami=ズラトコが作業台から顔を上げる。近くでは、青い液体の入った吊り下げバッグの下で女性型アンドロイドが台の上に横たわり、体を切り開かれたアンドロイドが板でふさがれた窓のそばに立っている。
+SEQ:0501K_sHokamiWorkshopTable/Cam_ICO=台の上のアンドロイドのアップ。長い茶色の髪、閉じた目、首に差し込まれたケーブル、青く光るこめかみのリング。そばには工具ケースが置かれている。
+SEQ:0501K_sResetWorkshopTray/mPutTray=カーラが、ポテトチップス、クッキー、ドーナツを載せたトレイを、ズラトコの作業台のギザギザの刃のナイフの横に置く。
+SEQ:0501K_sResetWorkshopTray/mVideoFlashback=粗くピクセルの崩れた記憶がよぎる。灰色のトップスを着た誰かが、テーブルのグラスの横にパスタの皿を置く。暗い赤のトップスを着た小柄な人影がテーブルについている。
+SEQ:0501K_sResetWorkshopTray/mBackToReality=作業場に戻る。身を乗り出してにやりと笑う、ひげ面のズラトコの顔のアップ。カーラは立ったまま彼を見ている。
+# 胴体
+SEQ:0501K_sResetWorkshopBust/TakeBust=作業場の床に、女性型アンドロイドの胴体が置かれている。剃り上げた頭、腕はなく、肩には金属の接続部があり、腰で切断されている。カーラがそのすぐ前に立っている。
+SEQ:0501K_sResetMissionForLuther/ZLATKO_CALL_LUTHER=カーラが胴体を持ち上げ、胸に抱える。剃り上げた頭が、ちょうど彼女の顔の高さに来る。
+SEQ:0501K_sResetMissionForLuther/BRINGTORSO=カーラが薄暗い作業場を抜け、鏡板張りのドアへ胴体を運んでいく。
+SEQ:0501K_sStoreRoomBust/mLeaveBustReset=薄暗い物置で、カーラが胴体を抱えたまま、切断された腕が置かれた台のそばに立っている。近くには、腕のない別の胴体と灰色のアンドロイドの頭。
+SEQ:0501K_sNoMemoryRA9/mStart=物置の薄暗がりの中、カーラが台と向き合っている。台の上では、頭髪も腕もないアンドロイドの胴体が、灰色のアンドロイドの頭と並んでいる。奥の台にも、さらにアンドロイドの体が横たわっている。
+# 記憶を求めて屋敷を探索する
+SEQ:0501K_sNoMemoryPipe/mCrystalPipe=はげかけた木の板壁を背にしたサイドボードの前で、カーラが手作りのパイプを手に取る。そばには、頭を包まれた青白いアンドロイドが立っている。パイプは、アルミホイルで包んだ小さな瓶の側面に金属の管を差したものだ。
+SEQ:0501K_sNoMemoryPipe/mVideo=白い閃光、そして粗い記憶。暗がりで誰かが背を丸め、両手で小瓶をいじっている。
+SEQ:0501K_sNoMemoryPipe/PUZZLE MEMORY VCOURTE_3=カーラはパイプを両手で回して眺め、それからサイドボードに戻す。
+SEQ:0501K_sNoMemoryHallMirror/mHallMirror=カーラが玄関ホールを横切っていく。太くねじれた木の柱と、ガラスのシェードのランプが載った丸テーブルの脇を通る。奥の壁には小さな鏡が掛かっている。
+SEQ:0501K_sNoMemoryTalkLuther/mHokami=踊り場で、ルーサーが板張りの廊下の戸口のそばに立っている。カーラが手すり沿いに彼の前を通り過ぎる。
+SEQ:0501K_sNoMemoryAlice/mHokami=廊下の突き当たりで、カーラが風雨にさらされた黒っぽい木の閉ざされたドアの前で立ち止まり、それから背を向ける。
+# 時間切れ
+SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=ホールのランプの明かりに照らされたカーラの顔のアップ。彼女は目を伏せ、それから閉じる。
+SEQ:0501K_sNoMemoryGameOver/mStart=作業場に、ルーサーが赤いワゴンの脇を通って入ってくる。そばにはアリス。それから、アリスがカーラの隣に立っている。

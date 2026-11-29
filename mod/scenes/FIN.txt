@@ -275,3 +275,36 @@ SEQ:0501K_sFindAliceCellDark/RUNAWAY_2=Kara kääntyy heistä poispäin sellin o
 SEQ:0501K_sFlashbackCell/mTerrorFlasback_2=Muistonvälähdys, rakeinen ja katkonainen: Alice raidallisessa neulepuserossaan Karan vieressä.
 SEQ:0501K_sNoMemoryFirstFlashGen/mGen=Lähikuva Karan ilmeettömistä kasvoista, kun sekavia symboleja välkkyy hänen näkökentässään.
 SEQ:0501K_sFindAliceDarkCellUturn/Movie=Kara seisoo sellin ovella toinen käsi ovea vasten ja katsoo taakseen puolialastomaan naisandroidiin, joka seisoo pimeässä.
+# 05K nollauksen jälkeinen haara (havaittu: shots/capture/05K, 2026-11-29)
+# Olohuone
+SEQ:0501K_sResetLutherOrders/mLutherTalk=Olohuone tulen loisteessa: Luther kyykkii takan ääressä kuluneen punaisen sohvan vieressä; sivupöydällä on puulaatikko ja korkea lasi.
+SEQ:0501K_sResetPlate/mtakePlate=Kara kävelee takan luo, jossa Luther seisoo hiilihanko kädessään. Matalalla pöydällä on tarjotin naposteltavaa, sikarilaatikko ja keltainen tuhkakuppi.
+SEQ:0501K_sHokamiTriptych/mHokami=Paneloitua seinää vasten on senkki, jolla on tumma rintakuva, pieniä pääkalloja, kaksi lamppua ja maalattu, kokoon taittuva triptyykki, jossa on uskonnollisia ikoneja.
+SEQ:0501K_sResetHokamiWindowFront/mHokami=Luther on toinen polvi maassa roihuavan takan edessä ja kohentaa tulta, kun Kara kävelee hänen takanaan ohi.
+SEQ:0501K_sNoMemoryWhiskyGlass/mHokami=Luther polvistuu tulen ääressä. Matalalla pöydällä punaisen sohvan edessä: tarjotin naposteltavaa, sikarilaatikko, keltainen tuhkakuppi ja pieni metallimuki.
+SEQ:0501K_sNoMemoryWhiskyGlass/Cam_ICO=Lähikuva sikarilaatikosta ja pienestä metallimukista pöydän reunalla.
+SEQ:0501K_sNoMemoryWhiskyGlass/mFlashback_2=Muisto murtautuu esiin kohinaraitojen läpi: parrakas Zlatko istuu sohvalla kädet levitettyinä selkänojalle.
+# Tarjotin Zlatkolle
+SEQ:0501K_sHokamiOstrich/mHokami=Tarjotin käsissään Kara nousee suuria portaita: punainen kuviollinen matto, kierteinen puinen kaidepylväs, lasimaalausikkunat tasanteen yllä.
+SEQ:0501K_sResetZlatkoAtWork/mPutDown=Tarjotin mukanaan Kara astuu Zlatkon verstaaseen: punaisia metallikärryjä, katosta riippuvia kaapeleita, kirkkaita työvaloja. Zlatko työskentelee tummanpunaisessa paidassaan työpenkin ääressä.
+SEQ:0501K_sHokamiWorkshopTable/mHokami=Zlatko nostaa katseensa työpenkistä. Lähellä naisandroidi makaa pöydällä sinistä nestettä sisältävien riippuvien pussien alla, ja androidi, jonka keho on avattu, seisoo laudoilla tukitun ikkunan vieressä.
+SEQ:0501K_sHokamiWorkshopTable/Cam_ICO=Lähikuva pöydällä makaavasta androidista: pitkät ruskeat hiukset, silmät kiinni, kaapeli kytkettynä kaulaan, ohimon rengas hehkuu sinisenä. Hänen vieressään on työkalulaukku.
+SEQ:0501K_sResetWorkshopTray/mPutTray=Kara laskee tarjottimen, jolla on sipsejä, keksejä ja donitsi, Zlatkon työpenkille sahalaitaisen veitsen viereen.
+SEQ:0501K_sResetWorkshopTray/mVideoFlashback=Muistonvälähdys, rakeinen ja pikselöity: joku harmaassa paidassa laskee pastalautasen pöydälle lasin viereen; pienempi hahmo tummanpunaisessa paidassa istuu pöydän ääressä.
+SEQ:0501K_sResetWorkshopTray/mBackToReality=Takaisin verstaassa: lähikuva Zlatkon parrakkaista kasvoista, kun hän virnistää ja kumartuu eteenpäin. Kara seisoo katsomassa häntä.
+# Torso
+SEQ:0501K_sResetWorkshopBust/TakeBust=Verstaan lattialla on naisandroidin torso: ajeltu pää, ei käsivarsia, metalliliitännät olkapäissä, katkaistu vyötäröltä. Kara seisoo aivan sen vieressä.
+SEQ:0501K_sResetMissionForLuther/ZLATKO_CALL_LUTHER=Kara nostaa torson ja pitää sitä itseään vasten; sen ajeltu pää on hänen kasvojensa korkeudella.
+SEQ:0501K_sResetMissionForLuther/BRINGTORSO=Kara kantaa torsoa hämärän verstaan läpi kohti peiliovea.
+SEQ:0501K_sStoreRoomBust/mLeaveBustReset=Hämärässä varastohuoneessa Kara pitelee torsoa pöydän vieressä, jolla on irti leikattu käsivarsi; lähellä on toinen käsivarreton torso ja harmaa androidin pää.
+SEQ:0501K_sNoMemoryRA9/mStart=Varastohuoneen hämärässä Kara seisoo pöydän edessä, jolla kalju, käsivarreton androidin torso lepää harmaan androidin pään vieressä; taempana pöydillä on lisää androidien kehoja.
+# Muistojen etsintää talosta
+SEQ:0501K_sNoMemoryPipe/mCrystalPipe=Senkin ääressä hilseilevää puupaneelia vasten Kara poimii käteensä itse tehdyn piipun; hänen vieressään seisoo kalpea androidi, jonka pää on kääritty. Piippu on folioon kääritty pieni purkki, jonka kyljessä on metalliputki.
+SEQ:0501K_sNoMemoryPipe/mVideo=Valkoinen välähdys, sitten rakeinen muisto: joku kyyristelee pimeässä ja näpertää käsillään pientä pulloa.
+SEQ:0501K_sNoMemoryPipe/PUZZLE MEMORY VCOURTE_3=Kara kääntelee piippua käsissään ja laskee sen sitten takaisin senkille.
+SEQ:0501K_sNoMemoryHallMirror/mHallMirror=Kara kulkee eteisaulan poikki paksujen, kierteisten puupylväiden ja pyöreän pöydän ohi; pöydällä on lasivarjostimellinen lamppu. Perimmäisellä seinällä riippuu pieni peili.
+SEQ:0501K_sNoMemoryTalkLuther/mHokami=Porrastasanteella Luther seisoo oviaukon vieressä puupaneloidulla käytävällä. Kara kävelee hänen ohitseen kaidetta pitkin.
+SEQ:0501K_sNoMemoryAlice/mHokami=Käytävän päässä Kara pysähtyy suljetun oven eteen, joka on tummaa, säänpieksemää puuta, ja kääntyy sitten pois.
+# Aika loppuu
+SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=Lähikuva Karan kasvoista aulan lampun valossa; hän laskee katseensa ja sulkee sitten silmänsä.
+SEQ:0501K_sNoMemoryGameOver/mStart=Verstaassa Luther astuu sisään punaisen kärryn ohi Alice vierellään. Sitten Alice seisoo Karan vieressä.

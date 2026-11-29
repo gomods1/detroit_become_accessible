@@ -16,6 +16,7 @@
 #include <vector>
 
 #include "core/history.h"
+#include "features/subtitles.h"
 #include "core/log.h"
 #include "core/speech.h"
 #include "core/text.h"
@@ -217,6 +218,8 @@ bool NearSame(const std::string& a, const std::string& b) {
     return d[m] <= 2;
 }
 
+std::atomic<DWORD> g_objReviewUntil{0};  // the O key's right-button hold (ReviewObjectives)
+
 // HUD lines spoken lately (any movie): a glitched copy of one of them is not new.
 std::vector<std::pair<DWORD, std::string>> g_recentHud;
 // Objective lines already said (scenes::Hash of the text: the list's TextField and the loc text differ in line
@@ -318,7 +321,7 @@ void SpeakNewTexts(const gfx::Value& root, void* movie, const char* why, bool ev
     // The objective list is a new movie each time the game shows it (an objective done or added): say only the lines
     // not heard before, unless the player holds the right button to review the objectives (02M, 2026-11-28).
     if (ClassName(root) == "MP_TASK_LIST") {
-        bool review = (GetAsyncKeyState(VK_RBUTTON) & 0x8000) != 0;
+        bool review = (GetAsyncKeyState(VK_RBUTTON) & 0x8000) != 0 || GetTickCount() < g_objReviewUntil;
         if (!review)
             std::erase_if(added, [&](const std::string& t) { return g_heardObjectives.count(scenes::Hash(t)) != 0; });
         for (auto& t : now) g_heardObjectives.insert(scenes::Hash(t));
@@ -328,11 +331,39 @@ void SpeakNewTexts(const gfx::Value& root, void* movie, const char* why, bool ev
     for (auto& t : added) t = Glitched(t);
     if (timer && !clock.empty())
         for (auto& t : added) t += ": " + clock;
+    // Tutorials that teach the mouse ("hold the right button to see your objectives") are said the mod's way: a
+    // replacement line per tutorial key, "tuto_<loc key>" in the mod's strings (template section 10).
+    if (!added.empty() && ClassName(root) == "GLOBAL_TUTORIAL_01") {
+        unsigned long at = 0;
+        std::string key = subtitles::LastTutorial(at);
+        if (!key.empty() && GetTickCount() - at < 15000 && text::Has("tuto_" + key)) {
+            LOG("tutorial %s: mod text instead of '%s'", key.c_str(), JoinClean(added, ". ").c_str());
+            added = {text::Mod(("tuto_" + key).c_str())};
+        }
+    }
     std::string line = JoinClean(added, ". ");
+    if (!line.empty() && (timer || ClassName(root) == "MP_TASK_LIST")) history::Add(history::kObjectives, line);
     if (line.empty() || silent) return;
     LOG("%s: '%s'", why, line.c_str());
     if (event) speech::SayEvent(line);
     else speech::Say(line);
+}
+
+void ReviewObjectivesImpl() {
+    static std::atomic<bool> busy{false};
+    if (busy.exchange(true)) return;
+    g_objReviewUntil = GetTickCount() + 4500;
+    LOG("keys: O (objectives view)");
+    std::thread([] {
+        INPUT in{};
+        in.type = INPUT_MOUSE;
+        in.mi.dwFlags = MOUSEEVENTF_RIGHTDOWN;
+        SendInput(1, &in, sizeof in);
+        Sleep(3000);
+        in.mi.dwFlags = MOUSEEVENTF_RIGHTUP;
+        SendInput(1, &in, sizeof in);
+        busy = false;
+    }).detach();
 }
 
 void ReadDescription() { SpeakNewTexts(*g_desc.obj, g_desc.movie, "desc", false); }
@@ -1075,6 +1106,8 @@ void OnFlowNode(void*, const gfx::Value* a, unsigned n) {
     }).detach();
 }
 }  // namespace
+
+void ReviewObjectives() { ReviewObjectivesImpl(); }
 
 bool MenuOpen() {
     std::lock_guard lk(g_menuMu);

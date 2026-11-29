@@ -275,3 +275,36 @@ SEQ:0501K_sFindAliceCellDark/RUNAWAY_2=카라가 그들에게서 돌아서 감�
 SEQ:0501K_sFlashbackCell/mTerrorFlasback_2=거칠고 끊어지는 기억의 섬광. 줄무늬 스웨터를 입은 앨리스가 카라 옆에 있다.
 SEQ:0501K_sNoMemoryFirstFlashGen/mGen=카라의 무표정한 얼굴 클로즈업. 뒤섞인 기호들이 시야를 스치며 깜박인다.
 SEQ:0501K_sFindAliceDarkCellUturn/Movie=카라가 한 손을 감방 문에 댄 채 서서, 어둠 속에 서 있는 반쯤 벗은 여성 안드로이드를 돌아본다.
+# 05K 초기화 이후 분기 (shots/capture/05K에서 확인, 2026-11-29)
+# 거실
+SEQ:0501K_sResetLutherOrders/mLutherTalk=난롯불이 비추는 거실. 루터가 낡은 빨간 소파 옆, 벽난로 앞에 쪼그려 앉아 있다. 보조 탁자 위에는 나무 상자와 키 큰 유리잔이 놓여 있다.
+SEQ:0501K_sResetPlate/mtakePlate=카라가 벽난로 쪽으로 걸어간다. 그곳에는 루터가 부지깽이를 들고 서 있다. 낮은 탁자 위에는 간식을 담은 쟁반, 시가 상자, 노란 재떨이가 놓여 있다.
+SEQ:0501K_sHokamiTriptych/mHokami=나무 판자를 댄 벽 앞의 장식장 위에 어두운 흉상, 작은 해골들, 램프 두 개, 그리고 종교 성화가 그려진 접이식 세 폭 그림이 놓여 있다.
+SEQ:0501K_sResetHokamiWindowFront/mHokami=루터가 활활 타는 벽난로 앞에 한쪽 무릎을 꿇고 불을 돌보는 동안, 카라가 그 뒤를 지나간다.
+SEQ:0501K_sNoMemoryWhiskyGlass/mHokami=루터가 불 앞에 무릎을 꿇고 있다. 빨간 소파 앞 낮은 탁자 위에는 간식 쟁반, 시가 상자, 노란 재떨이, 작은 금속 컵이 놓여 있다.
+SEQ:0501K_sNoMemoryWhiskyGlass/Cam_ICO=탁자 가장자리에 놓인 시가 상자와 작은 금속 컵 클로즈업.
+SEQ:0501K_sNoMemoryWhiskyGlass/mFlashback_2=잡음 줄무늬를 뚫고 기억이 떠오른다. 수염 난 즐라트코가 소파에 앉아 등받이에 두 팔을 걸치고 있다.
+# 즐라트코에게 가져갈 쟁반
+SEQ:0501K_sHokamiOstrich/mHokami=쟁반을 든 카라가 큰 계단을 올라간다. 무늬가 있는 빨간 카펫, 꼬인 나무 엄지기둥, 층계참 위의 스테인드글라스 창.
+SEQ:0501K_sResetZlatkoAtWork/mPutDown=쟁반을 든 카라가 즐라트코의 작업장으로 들어간다. 빨간 금속 카트, 천장에서 늘어진 케이블, 밝은 작업등. 짙은 빨간 셔츠를 입은 즐라트코가 작업대에서 일하고 있다.
+SEQ:0501K_sHokamiWorkshopTable/mHokami=즐라트코가 작업대에서 고개를 든다. 가까이에는 파란 액체가 든 매달린 주머니들 아래 여성 안드로이드가 탁자 위에 누워 있고, 몸이 열린 안드로이드 하나가 판자로 막힌 창문 옆에 서 있다.
+SEQ:0501K_sHokamiWorkshopTable/Cam_ICO=탁자 위 안드로이드 클로즈업. 긴 갈색 머리, 감은 눈, 목에 꽂힌 케이블, 파랗게 빛나는 관자놀이의 링. 그녀 옆에는 공구 상자가 놓여 있다.
+SEQ:0501K_sResetWorkshopTray/mPutTray=카라가 감자칩, 쿠키, 도넛을 담은 쟁반을 즐라트코의 작업대 위, 톱니 모양 칼 옆에 내려놓는다.
+SEQ:0501K_sResetWorkshopTray/mVideoFlashback=거칠고 픽셀이 깨진 기억의 섬광. 회색 상의를 입은 누군가가 식탁 위 유리잔 옆에 파스타 접시를 놓는다. 짙은 빨간 상의를 입은 작은 사람이 식탁에 앉아 있다.
+SEQ:0501K_sResetWorkshopTray/mBackToReality=다시 작업장. 몸을 앞으로 숙이며 씩 웃는 즐라트코의 수염 난 얼굴 클로즈업. 카라가 선 채로 그를 지켜본다.
+# 몸통
+SEQ:0501K_sResetWorkshopBust/TakeBust=작업장 바닥에 여성 안드로이드의 몸통이 놓여 있다. 삭발한 머리, 팔은 없고, 어깨에는 금속 소켓이 있으며, 허리에서 잘려 있다. 카라가 그 바로 앞에 서 있다.
+SEQ:0501K_sResetMissionForLuther/ZLATKO_CALL_LUTHER=카라가 몸통을 들어 올려 품에 안는다. 삭발한 머리가 카라의 얼굴 높이에 온다.
+SEQ:0501K_sResetMissionForLuther/BRINGTORSO=카라가 몸통을 안고 어둑한 작업장을 지나 판넬 문 쪽으로 간다.
+SEQ:0501K_sStoreRoomBust/mLeaveBustReset=어둑한 창고에서 카라가 몸통을 든 채, 잘린 팔이 놓인 탁자 옆에 서 있다. 근처에는 팔 없는 몸통이 하나 더 있고, 회색 안드로이드 머리도 놓여 있다.
+SEQ:0501K_sNoMemoryRA9/mStart=창고의 어스름 속에서 카라가 탁자 앞에 서 있다. 탁자 위에는 머리카락도 팔도 없는 안드로이드 몸통이 회색 안드로이드 머리 옆에 놓여 있다. 뒤쪽 탁자들 위에도 안드로이드의 몸이 더 누워 있다.
+# 기억을 찾아 집 안 탐색하기
+SEQ:0501K_sNoMemoryPipe/mCrystalPipe=벗겨진 나무 판벽 앞의 장식장에서 카라가 손수 만든 파이프를 집어 든다. 옆에는 머리를 감싼 창백한 안드로이드가 서 있다. 파이프는 호일로 감싼 작은 병 옆면에 금속 관을 꽂은 것이다.
+SEQ:0501K_sNoMemoryPipe/mVideo=하얀 섬광, 그리고 거친 기억. 누군가 어둠 속에 웅크린 채 두 손으로 작은 유리병을 만지작거린다.
+SEQ:0501K_sNoMemoryPipe/PUZZLE MEMORY VCOURTE_3=카라가 파이프를 손에 들고 돌려 보다가 장식장 위에 다시 내려놓는다.
+SEQ:0501K_sNoMemoryHallMirror/mHallMirror=카라가 현관 홀을 가로지른다. 굵게 꼬인 나무 기둥들과 유리 갓 램프가 놓인 둥근 탁자를 지나간다. 맞은편 벽에는 작은 거울이 걸려 있다.
+SEQ:0501K_sNoMemoryTalkLuther/mHokami=층계참에서 루터가 나무 판자를 댄 복도의 문간 옆에 서 있다. 카라가 난간을 따라 그의 앞을 지나간다.
+SEQ:0501K_sNoMemoryAlice/mHokami=복도 끝에서 카라가 비바람에 바랜 짙은 나무로 된 닫힌 문 앞에 멈춰 섰다가 돌아선다.
+# 시간 초과
+SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=홀의 램프 불빛 속 카라의 얼굴 클로즈업. 카라가 눈을 내리깔았다가 감는다.
+SEQ:0501K_sNoMemoryGameOver/mStart=작업장으로 루터가 빨간 카트 옆을 지나 들어온다. 곁에는 앨리스가 있다. 이어서 앨리스가 카라 옆에 서 있다.

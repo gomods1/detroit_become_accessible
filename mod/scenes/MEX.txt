@@ -276,3 +276,36 @@ SEQ:0501K_sFindAliceCellDark/RUNAWAY_2=Kara les da la espalda y se voltea hacia 
 SEQ:0501K_sFlashbackCell/mTerrorFlasback_2=Un destello de memoria, granulado y entrecortado: Alice, con su suéter de rayas, junto a Kara.
 SEQ:0501K_sNoMemoryFirstFlashGen/mGen=Primer plano del rostro inexpresivo de Kara mientras símbolos revueltos parpadean frente a su vista.
 SEQ:0501K_sFindAliceDarkCellUturn/Movie=Kara está en la puerta de la celda, con una mano apoyada en ella, y mira hacia atrás a la androide semidesnuda que sigue de pie en la oscuridad.
+# 05K rama del reinicio (observado en shots/capture/05K, 2026-11-29)
+# La sala
+SEQ:0501K_sResetLutherOrders/mLutherTalk=La sala a la luz de la chimenea: Luther está en cuclillas junto al fuego, al lado de un sillón rojo gastado; en una mesita lateral hay una caja de madera y un vaso alto.
+SEQ:0501K_sResetPlate/mtakePlate=Kara camina hacia la chimenea, donde Luther está de pie con un atizador en la mano. En la mesa de centro hay una bandeja de botanas, una caja de puros y un cenicero amarillo.
+SEQ:0501K_sHokamiTriptych/mHokami=Contra la pared forrada de madera, un aparador sostiene un busto oscuro, pequeñas calaveras, dos lámparas y un tríptico plegable pintado con íconos religiosos.
+SEQ:0501K_sResetHokamiWindowFront/mHokami=Luther, con una rodilla en el piso frente a la chimenea encendida, atiza el fuego mientras Kara pasa detrás de él.
+SEQ:0501K_sNoMemoryWhiskyGlass/mHokami=Luther está arrodillado junto al fuego. En la mesa de centro, frente al sillón rojo: la bandeja de botanas, una caja de puros, un cenicero amarillo y una pequeña taza metálica.
+SEQ:0501K_sNoMemoryWhiskyGlass/Cam_ICO=Primer plano de la caja de puros y la pequeña taza metálica, en la orilla de la mesa.
+SEQ:0501K_sNoMemoryWhiskyGlass/mFlashback_2=Un recuerdo se abre paso entre franjas de estática: Zlatko, con su barba, está sentado en el sillón con los brazos extendidos sobre el respaldo.
+# La bandeja para Zlatko
+SEQ:0501K_sHokamiOstrich/mHokami=Con la bandeja en las manos, Kara sube la gran escalera: alfombra roja estampada, un pilar de madera torneada en espiral y vitrales sobre el rellano.
+SEQ:0501K_sResetZlatkoAtWork/mPutDown=Con la bandeja, Kara entra al taller de Zlatko: carritos metálicos rojos, cables que cuelgan del techo y lámparas de trabajo muy brillantes. Zlatko, con su camisa rojo oscuro, trabaja en un banco.
+SEQ:0501K_sHokamiWorkshopTable/mHokami=Zlatko levanta la vista de su banco. Cerca, una androide está acostada sobre una mesa bajo unas bolsas colgantes de líquido azul, y un androide con el cuerpo abierto está de pie junto a una ventana tapiada con tablas.
+SEQ:0501K_sHokamiWorkshopTable/Cam_ICO=Primer plano de la androide de la mesa: cabello castaño largo, ojos cerrados, un cable conectado al cuello y el anillo de la sien con un brillo azul. A su lado hay un estuche de herramientas.
+SEQ:0501K_sResetWorkshopTray/mPutTray=Kara deja la bandeja con papas fritas, galletas y una dona sobre el banco de trabajo de Zlatko, junto a un cuchillo de sierra.
+SEQ:0501K_sResetWorkshopTray/mVideoFlashback=Un destello de memoria, granulado y pixeleado: alguien con una playera gris pone un plato de pasta en una mesa, junto a un vaso; una figura más pequeña, con una playera rojo oscuro, está sentada a la mesa.
+SEQ:0501K_sResetWorkshopTray/mBackToReality=De vuelta en el taller: primer plano de la cara barbuda de Zlatko, que sonríe ampliamente mientras se inclina hacia adelante. Kara está de pie, observándolo.
+# El torso
+SEQ:0501K_sResetWorkshopBust/TakeBust=En el piso del taller está el torso de una androide: cabeza rapada, sin brazos, acoplamientos metálicos en los hombros y cortado a la altura de la cintura. Kara está de pie justo frente a él.
+SEQ:0501K_sResetMissionForLuther/ZLATKO_CALL_LUTHER=Kara levanta el torso y lo sostiene contra su cuerpo; la cabeza rapada le queda a la altura de la cara.
+SEQ:0501K_sResetMissionForLuther/BRINGTORSO=Kara lleva el torso por el taller en penumbra hacia una puerta de tableros.
+SEQ:0501K_sStoreRoomBust/mLeaveBustReset=En una bodega en penumbra, Kara sostiene el torso junto a una mesa donde hay un brazo cercenado; cerca hay otro torso sin brazos y una cabeza gris de androide.
+SEQ:0501K_sNoMemoryRA9/mStart=En la penumbra de la bodega, Kara está frente a una mesa donde un torso de androide calvo y sin brazos está junto a una cabeza gris de androide; atrás, sobre otras mesas, hay más cuerpos de androides.
+# Recorriendo la casa en busca de recuerdos
+SEQ:0501K_sNoMemoryPipe/mCrystalPipe=Frente a un aparador, contra un revestimiento de madera descarapelado, Kara toma una pipa improvisada; a su lado hay un androide pálido con la cabeza envuelta. La pipa es un frasquito envuelto en papel aluminio con un tubo metálico clavado en un costado.
+SEQ:0501K_sNoMemoryPipe/mVideo=Un destello blanco y luego un recuerdo granulado: alguien encorvado en la oscuridad manipula con las manos un pequeño frasco.
+SEQ:0501K_sNoMemoryPipe/PUZZLE MEMORY VCOURTE_3=Kara gira la pipa entre las manos y luego la vuelve a dejar en el aparador.
+SEQ:0501K_sNoMemoryHallMirror/mHallMirror=Kara cruza el vestíbulo, pasando junto a gruesas columnas de madera torneada en espiral y una mesa redonda con una lámpara de pantalla de vidrio; en la pared del fondo cuelga un pequeño espejo.
+SEQ:0501K_sNoMemoryTalkLuther/mHokami=En el rellano, Luther está junto a una puerta del pasillo forrado de madera. Kara pasa frente a él a lo largo del barandal.
+SEQ:0501K_sNoMemoryAlice/mHokami=Al final de un pasillo, Kara se detiene frente a una puerta cerrada de madera oscura y desgastada, y luego se da la vuelta.
+# Se acaba el tiempo
+SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=Primer plano de la cara de Kara a la luz de la lámpara del vestíbulo; baja la mirada y luego cierra los ojos.
+SEQ:0501K_sNoMemoryGameOver/mStart=En el taller, Luther entra pasando junto a un carrito rojo, con Alice a su lado. Después, Alice está de pie junto a Kara.

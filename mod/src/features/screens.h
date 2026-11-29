@@ -5,6 +5,9 @@
 namespace dbha::screens {
 
 void Init();  // registers the AS3 bridge handlers; call after as3::Install
+// The O key: the game's objectives view (objectives, threats, the countdown) opens only while the right mouse
+// button is held; the mod holds it for 3 s and the HUD watcher reads the view (also into the Objectives buffer).
+void ReviewObjectives();
 bool MenuOpen();  // a MENU_* screen is shown (pause, options, main menu...); any thread
 
 }  // namespace dbha::screens

@@ -275,3 +275,36 @@ SEQ:0501K_sFindAliceCellDark/RUNAWAY_2=卡拉转身背对他们，走向牢门�
 SEQ:0501K_sFlashbackCell/mTerrorFlasback_2=一段记忆闪过，画面粗糙、断断续续：穿着条纹毛衣的爱丽丝在卡拉身边。
 SEQ:0501K_sNoMemoryFirstFlashGen/mGen=卡拉毫无表情的面部特写，一串杂乱的符号在她的视野里闪烁。
 SEQ:0501K_sFindAliceDarkCellUturn/Movie=卡拉站在牢门口，一只手抵着门，回头看着站在黑暗中、半裸的女性仿生人。
+# 05K 重置后的分支（观察自 shots/capture/05K，2026-11-29）
+# 客厅
+SEQ:0501K_sResetLutherOrders/mLutherTalk=火光映照的客厅：卢瑟蹲在壁炉前，旁边是一张磨旧的红色沙发；边桌上放着一个木盒和一个高高的玻璃杯。
+SEQ:0501K_sResetPlate/mtakePlate=卡拉走向壁炉，卢瑟手握拨火棍站在那里。矮桌上放着一个装着点心的餐盘、一个雪茄盒和一个黄色烟灰缸。
+SEQ:0501K_sHokamiTriptych/mHokami=靠着镶木板的墙，一个餐边柜上摆着一尊深色半身像、几个小头骨、两盏灯，还有一幅绘有宗教圣像的折叠式三联画。
+SEQ:0501K_sResetHokamiWindowFront/mHokami=卢瑟单膝跪在熊熊燃烧的壁炉前照看炉火，卡拉从他身后走过。
+SEQ:0501K_sNoMemoryWhiskyGlass/mHokami=卢瑟跪在炉火旁。红色沙发前的矮桌上：那个点心餐盘、一个雪茄盒、一个黄色烟灰缸和一个小金属杯。
+SEQ:0501K_sNoMemoryWhiskyGlass/Cam_ICO=桌边的雪茄盒和小金属杯特写。
+SEQ:0501K_sNoMemoryWhiskyGlass/mFlashback_2=一段记忆穿过一道道干扰条纹浮现：满脸胡子的兹拉科坐在沙发上，双臂张开搭在靠背上。
+# 给兹拉科的餐盘
+SEQ:0501K_sHokamiOstrich/mHokami=卡拉端着餐盘走上气派的大楼梯：红色花纹地毯、扭纹木制楼梯柱，平台上方是彩色玻璃窗。
+SEQ:0501K_sResetZlatkoAtWork/mPutDown=卡拉端着餐盘走进兹拉科的工作坊：红色金属推车、从天花板垂下的电缆、明亮的工作灯。穿着暗红色衬衫的兹拉科正在工作台前干活。
+SEQ:0501K_sHokamiWorkshopTable/mHokami=兹拉科从工作台前抬起头。附近，一个女性仿生人躺在桌上，上方挂着一袋袋蓝色液体；另一个身体被剖开的仿生人站在一扇用木板封死的窗边。
+SEQ:0501K_sHokamiWorkshopTable/Cam_ICO=桌上仿生人的特写：棕色长发，双眼紧闭，脖子上插着一根电缆，太阳穴的圆环发着蓝光。她身旁放着一个工具箱。
+SEQ:0501K_sResetWorkshopTray/mPutTray=卡拉把装着薯片、饼干和一个甜甜圈的餐盘放在兹拉科的工作台上，旁边有一把锯齿刀。
+SEQ:0501K_sResetWorkshopTray/mVideoFlashback=一段记忆闪过，画面粗糙、像素破碎：一个穿灰色上衣的人把一盘意大利面放在桌上的玻璃杯旁；一个穿暗红色上衣、个子较小的人坐在桌前。
+SEQ:0501K_sResetWorkshopTray/mBackToReality=回到工作坊：兹拉科满脸胡子的面部特写，他凑上前咧嘴笑着。卡拉站在一旁看着他。
+# 躯干
+SEQ:0501K_sResetWorkshopBust/TakeBust=工作坊的地上放着一个女性仿生人的躯干：剃光的头，没有手臂，肩膀处有金属接口，从腰部截断。卡拉就站在它跟前。
+SEQ:0501K_sResetMissionForLuther/ZLATKO_CALL_LUTHER=卡拉抱起躯干，把它贴在身前；它剃光的头正好和她的脸一样高。
+SEQ:0501K_sResetMissionForLuther/BRINGTORSO=卡拉抱着躯干穿过昏暗的工作坊，走向一扇镶板门。
+SEQ:0501K_sStoreRoomBust/mLeaveBustReset=在昏暗的储藏室里，卡拉抱着躯干站在一张桌旁，桌上放着一条被截断的手臂；附近还有另一个没有手臂的躯干和一个灰色的仿生人头。
+SEQ:0501K_sNoMemoryRA9/mStart=在储藏室的昏暗中，卡拉面对一张桌子，桌上一个光头、没有手臂的仿生人躯干躺在一个灰色仿生人头旁边；后方的桌上还躺着更多仿生人的身体。
+# 在屋里探索，寻找记忆
+SEQ:0501K_sNoMemoryPipe/mCrystalPipe=在一面剥落的木墙板前的餐边柜旁，卡拉拿起一个自制的吸食管；她身旁站着一个头部被包住的苍白仿生人。吸食管是一个用铝箔包着的小罐子，侧面插着一根金属管。
+SEQ:0501K_sNoMemoryPipe/mVideo=一道白光闪过，接着是一段粗糙的记忆：有人在黑暗中弓着身子，双手摆弄着一个小玻璃瓶。
+SEQ:0501K_sNoMemoryPipe/PUZZLE MEMORY VCOURTE_3=卡拉把吸食管拿在手里转了转，然后放回餐边柜上。
+SEQ:0501K_sNoMemoryHallMirror/mHallMirror=卡拉穿过门厅，经过几根粗大的扭纹木柱和一张放着玻璃灯罩台灯的圆桌；远处的墙上挂着一面小镜子。
+SEQ:0501K_sNoMemoryTalkLuther/mHokami=在楼梯平台上，卢瑟站在镶木板走廊的一个门口旁。卡拉沿着栏杆从他身旁走过。
+SEQ:0501K_sNoMemoryAlice/mHokami=在走廊尽头，卡拉在一扇饱经风霜、紧闭的深色木门前停下，然后转身离开。
+# 时间到了
+SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=卡拉在门厅灯光下的面部特写；她垂下目光，然后闭上双眼。
+SEQ:0501K_sNoMemoryGameOver/mStart=在工作坊里，卢瑟经过一辆红色推车走进来，爱丽丝在他身旁。接着，爱丽丝站在卡拉身边。

@@ -275,3 +275,36 @@ SEQ:0501K_sFindAliceCellDark/RUNAWAY_2=Kara elfordul tőlük a cellaajtó felé,
 SEQ:0501K_sFlashbackCell/mTerrorFlasback_2=Egy szemcsés, töredezett emlék villan fel: Alice csíkos pulóverében, Kara mellett.
 SEQ:0501K_sNoMemoryFirstFlashGen/mGen=Közeli Kara kifejezéstelen arcáról, miközben összekuszált jelek villódznak a látóterében.
 SEQ:0501K_sFindAliceDarkCellUturn/Movie=Kara a cellaajtónál áll, egyik kezét rátámasztja, és visszanéz a sötétben álló félmeztelen női androidra.
+# 05K a törlés utáni ág (megfigyelve: shots/capture/05K, 2026-11-29)
+# A nappali
+SEQ:0501K_sResetLutherOrders/mLutherTalk=A nappali a tűz fényében: Luther a kandalló előtt guggol egy kopott piros kanapé mellett; egy kisasztalon fadoboz és egy magas pohár áll.
+SEQ:0501K_sResetPlate/mtakePlate=Kara a kandallóhoz sétál, ahol Luther piszkavassal a kezében áll. Az alacsony asztalon egy tálca rágcsálnivaló, egy szivardoboz és egy sárga hamutartó.
+SEQ:0501K_sHokamiTriptych/mHokami=A faburkolatos falnál álló tálalószekrényen egy sötét mellszobor, apró koponyák, két lámpa és egy festett, összecsukható triptichon vallásos ikonokkal.
+SEQ:0501K_sResetHokamiWindowFront/mHokami=Luther fél térdre ereszkedve a lobogó kandalló előtt a tüzet igazgatja, miközben Kara elhalad mögötte.
+SEQ:0501K_sNoMemoryWhiskyGlass/mHokami=Luther a tűz mellett térdel. A piros kanapé előtti alacsony asztalon: a tálca rágcsálnivaló, egy szivardoboz, egy sárga hamutartó és egy kis fémbögre.
+SEQ:0501K_sNoMemoryWhiskyGlass/Cam_ICO=Közeli a szivardobozról és a kis fémbögréről az asztal szélén.
+SEQ:0501K_sNoMemoryWhiskyGlass/mFlashback_2=Zajcsíkokon át egy emlék tör elő: a szakállas Zlatko a kanapén ül, karját szétterítve a háttámlán.
+# A tálca Zlatkónak
+SEQ:0501K_sHokamiOstrich/mHokami=A tálcával a kezében Kara felmegy a díszes lépcsőn: piros mintás szőnyeg, csavart fa korlátoszlop, ólomüveg ablakok a lépcsőpihenő fölött.
+SEQ:0501K_sResetZlatkoAtWork/mPutDown=A tálcával Kara belép Zlatko műhelyébe: piros fém szerszámkocsik, a mennyezetről lógó kábelek, erős munkalámpák. Zlatko sötétvörös ingében egy munkapadnál dolgozik.
+SEQ:0501K_sHokamiWorkshopTable/mHokami=Zlatko felnéz a munkapadról. A közelben egy női android fekszik egy asztalon, kék folyadékkal teli, felakasztott zacskók alatt, egy felnyitott testű android pedig egy bedeszkázott ablak mellett áll.
+SEQ:0501K_sHokamiWorkshopTable/Cam_ICO=Közeli az asztalon fekvő androidról: hosszú barna haj, csukott szem, a nyakába dugott kábel, a halántékán kéken világít a gyűrű. Mellette egy szerszámosláda.
+SEQ:0501K_sResetWorkshopTray/mPutTray=Kara leteszi a chipsszel, keksszel és egy fánkkal megrakott tálcát Zlatko munkapadjára, egy recés élű kés mellé.
+SEQ:0501K_sResetWorkshopTray/mVideoFlashback=Egy emlék villan fel, szemcsés és pixeles: valaki szürke felsőben egy tányér tésztát tesz az asztalra egy pohár mellé; egy kisebb alak sötétvörös felsőben ül az asztalnál.
+SEQ:0501K_sResetWorkshopTray/mBackToReality=Vissza a műhelyben: közeli Zlatko szakállas arcáról, ahogy vigyorogva előrehajol. Kara áll és figyeli.
+# A törzs
+SEQ:0501K_sResetWorkshopBust/TakeBust=A műhely padlóján egy női android törzse áll: borotvált fej, karok nincsenek, fém foglalatok a vállaknál, derékban levágva. Kara közvetlenül fölötte áll.
+SEQ:0501K_sResetMissionForLuther/ZLATKO_CALL_LUTHER=Kara felemeli a törzset és magához szorítja; a törzs borotvált feje Kara arcának magasságába kerül.
+SEQ:0501K_sResetMissionForLuther/BRINGTORSO=Kara a félhomályos műhelyen át egy kazettás ajtó felé viszi a törzset.
+SEQ:0501K_sStoreRoomBust/mLeaveBustReset=Egy félhomályos raktárban Kara a törzset tartja egy asztal mellett, amelyen egy levágott kar fekszik; a közelben egy másik kar nélküli törzs és egy szürke androidfej.
+SEQ:0501K_sNoMemoryRA9/mStart=A raktár félhomályában Kara egy asztal előtt áll, amelyen egy kopasz, kar nélküli androidtörzs fekszik egy szürke androidfej mellett; hátrébb további androidtestek fekszenek asztalokon.
+# Emlékek után kutatva a házban
+SEQ:0501K_sNoMemoryPipe/mCrystalPipe=Egy tálalószekrénynél, hámló faburkolat előtt Kara felvesz egy rögtönzött pipát; mellette egy sápadt android áll, bebugyolált fejjel. A pipa egy kis, alufóliába csomagolt üvegcse, az oldalában fémcsővel.
+SEQ:0501K_sNoMemoryPipe/mVideo=Fehér villanás, aztán egy szemcsés emlék: valaki a sötétben görnyedve a kezével egy kis fiolával babrál.
+SEQ:0501K_sNoMemoryPipe/PUZZLE MEMORY VCOURTE_3=Kara a kezében forgatja a pipát, aztán visszateszi a tálalószekrényre.
+SEQ:0501K_sNoMemoryHallMirror/mHallMirror=Kara átvág az előcsarnokon, vastag, csavart faoszlopok és egy kerek asztal mellett, amelyen üvegernyős lámpa áll; a túlsó falon kis tükör lóg.
+SEQ:0501K_sNoMemoryTalkLuther/mHokami=A lépcsőpihenőn Luther egy ajtónyílás mellett áll a faburkolatos folyosón. Kara a korlát mentén elhalad mellette.
+SEQ:0501K_sNoMemoryAlice/mHokami=Egy folyosó végén Kara megáll egy zárt, sötét, viharvert faajtó előtt, aztán elfordul.
+# Lejárt az idő
+SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=Közeli Kara arcáról az előcsarnok lámpafényében; lesüti a szemét, aztán lehunyja.
+SEQ:0501K_sNoMemoryGameOver/mStart=A műhelyben Luther belép egy piros szerszámkocsi mellett, oldalán Alice-szel. Aztán Alice Kara mellett áll.

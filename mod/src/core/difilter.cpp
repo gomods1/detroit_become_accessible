@@ -9,8 +9,8 @@
 namespace dbha::difilter {
 namespace {
 
-// DirectInput keyboard offsets are scan codes (DIK_*): Tab, Page Up, Page Down, B, M, F1.
-constexpr unsigned char kReserved[] = {0x0f, 0xc9, 0xd1, 0x30, 0x32, 0x3b};
+// DirectInput keyboard offsets are scan codes (DIK_*): Tab, Page Up, Page Down, B, M, F1, O.
+constexpr unsigned char kReserved[] = {0x0f, 0xc9, 0xd1, 0x30, 0x32, 0x3b, 0x18};
 std::atomic<bool> g_block{true};
 bool (*g_gate)() = nullptr;  // false while a game menu is open: the game owns every key there
 bool Blocking() { return g_block && (!g_gate || g_gate()); }

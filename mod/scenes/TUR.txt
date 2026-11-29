@@ -275,3 +275,36 @@ SEQ:0501K_sFindAliceCellDark/RUNAWAY_2=Kara, yüzü kıpırtısız, onlardan yü
 SEQ:0501K_sFlashbackCell/mTerrorFlasback_2=Grenli ve kesik kesik bir anı parlaması: çizgili kazağıyla Alice, Kara'nın yanında.
 SEQ:0501K_sNoMemoryFirstFlashGen/mGen=Kara'nın ifadesiz yüzüne yakın çekim; görüşünde karmakarışık simgeler titreşiyor.
 SEQ:0501K_sFindAliceDarkCellUturn/Movie=Kara, bir eli kapıya dayalı, hücrenin kapısında duruyor ve karanlıkta ayakta duran yarı çıplak kadın androide dönüp bakıyor.
+# 05K hafıza silme sonrası dal (shots/capture/05K içinde gözlemlendi, 2026-11-29)
+# Oturma odası
+SEQ:0501K_sResetLutherOrders/mLutherTalk=Ateşin ışığında oturma odası: Luther, eskimiş kırmızı bir kanepenin yanında ocağın başına çömelmiş; bir yan sehpada ahşap bir kutu ve uzun bir bardak duruyor.
+SEQ:0501K_sResetPlate/mtakePlate=Kara, Luther'in elinde bir şömine maşasıyla durduğu şömineye doğru yürüyor. Alçak masada bir tepsi atıştırmalık, bir puro kutusu ve sarı bir kül tablası var.
+SEQ:0501K_sHokamiTriptych/mHokami=Ahşap kaplamalı duvarın önündeki bir konsolun üzerinde koyu renkli bir büst, küçük kafatasları, iki lamba ve dini ikonlarla boyanmış katlanır bir triptik duruyor.
+SEQ:0501K_sResetHokamiWindowFront/mHokami=Luther, harıl harıl yanan şöminenin önünde tek dizinin üstüne çökmüş ateşle uğraşırken Kara arkasından geçiyor.
+SEQ:0501K_sNoMemoryWhiskyGlass/mHokami=Luther ateşin başında diz çökmüş. Kırmızı kanepenin önündeki alçak masada: atıştırmalık tepsisi, bir puro kutusu, sarı bir kül tablası ve küçük metal bir kupa.
+SEQ:0501K_sNoMemoryWhiskyGlass/Cam_ICO=Masanın kenarındaki puro kutusuna ve küçük metal kupaya yakın çekim.
+SEQ:0501K_sNoMemoryWhiskyGlass/mFlashback_2=Parazit çizgilerinin arasından bir anı beliriyor: sakallı Zlatko kanepede oturmuş, kollarını arkalığın üzerine yaymış.
+# Zlatko'nun tepsisi
+SEQ:0501K_sHokamiOstrich/mHokami=Kara, elinde tepsiyle büyük merdivenden çıkıyor: kırmızı desenli halı, burgulu ahşap bir trabzan babası, sahanlığın üstünde vitray pencereler.
+SEQ:0501K_sResetZlatkoAtWork/mPutDown=Kara tepsiyle Zlatko'nun atölyesine giriyor: kırmızı metal arabalar, tavandan sarkan kablolar, parlak çalışma lambaları. Koyu kırmızı gömleğiyle Zlatko bir tezgâhta çalışıyor.
+SEQ:0501K_sHokamiWorkshopTable/mHokami=Zlatko tezgâhından başını kaldırıyor. Yakında bir kadın android, asılı mavi sıvı torbalarının altında bir masada yatıyor; gövdesi açılmış bir android de tahtalarla kapatılmış bir pencerenin yanında duruyor.
+SEQ:0501K_sHokamiWorkshopTable/Cam_ICO=Masadaki androide yakın çekim: uzun kahverengi saçlar, kapalı gözler, boynuna takılı bir kablo, şakağındaki halka mavi parlıyor. Yanında bir alet çantası duruyor.
+SEQ:0501K_sResetWorkshopTray/mPutTray=Kara cips, kurabiye ve bir donut dolu tepsiyi Zlatko'nun tezgâhına, tırtıklı bir bıçağın yanına bırakıyor.
+SEQ:0501K_sResetWorkshopTray/mVideoFlashback=Grenli ve pikselli bir anı parlaması: gri üstlü biri masaya, bir bardağın yanına bir tabak makarna koyuyor; koyu kırmızı üstlü, daha ufak bir figür masada oturuyor.
+SEQ:0501K_sResetWorkshopTray/mBackToReality=Yeniden atölyede: öne doğru eğilirken sırıtan Zlatko'nun sakallı yüzüne yakın çekim. Kara ayakta durmuş onu izliyor.
+# Üst gövde
+SEQ:0501K_sResetWorkshopBust/TakeBust=Atölyenin zemininde bir kadın androidin üst gövdesi duruyor: kazınmış kafa, kol yok, omuzlarda metal yuvalar, belden kesilmiş. Kara hemen başında duruyor.
+SEQ:0501K_sResetMissionForLuther/ZLATKO_CALL_LUTHER=Kara üst gövdeyi kaldırıp kendine yaslıyor; gövdenin kazınmış kafası Kara'nın yüzüyle aynı hizaya geliyor.
+SEQ:0501K_sResetMissionForLuther/BRINGTORSO=Kara üst gövdeyi loş atölyenin içinden panelli bir kapıya doğru taşıyor.
+SEQ:0501K_sStoreRoomBust/mLeaveBustReset=Loş bir depoda Kara, üst gövdeyi üzerinde kesik bir kol duran bir masanın yanında tutuyor; yakında kolsuz bir üst gövde daha ve gri bir android kafası duruyor.
+SEQ:0501K_sNoMemoryRA9/mStart=Deponun loşluğunda Kara, üzerinde kel ve kolsuz bir android üst gövdesiyle gri bir android kafasının yan yana durduğu bir masanın karşısında duruyor; arkada, masalarda başka android bedenleri yatıyor.
+# Anılar için evi keşfetmek
+SEQ:0501K_sNoMemoryPipe/mCrystalPipe=Soyulmuş ahşap kaplamanın önündeki bir konsolun başında Kara derme çatma bir pipo alıyor; yanında başı sarılı, soluk bir android duruyor. Pipo, folyoya sarılmış, yanına metal bir boru saplanmış küçük bir kavanoz.
+SEQ:0501K_sNoMemoryPipe/mVideo=Beyaz bir parlama, ardından grenli bir anı: karanlıkta kamburunu çıkarmış biri, elleriyle küçük bir şişeyle uğraşıyor.
+SEQ:0501K_sNoMemoryPipe/PUZZLE MEMORY VCOURTE_3=Kara pipoyu ellerinde çeviriyor, sonra konsolun üzerine geri koyuyor.
+SEQ:0501K_sNoMemoryHallMirror/mHallMirror=Kara giriş holünden geçiyor; kalın, burgulu ahşap sütunların ve üzerinde cam abajurlu bir lamba olan yuvarlak bir masanın yanından geçiyor. Karşı duvarda küçük bir ayna asılı.
+SEQ:0501K_sNoMemoryTalkLuther/mHokami=Sahanlıkta Luther, ahşap kaplamalı koridordaki bir kapı aralığının yanında duruyor. Kara korkuluk boyunca onun yanından geçiyor.
+SEQ:0501K_sNoMemoryAlice/mHokami=Bir koridorun sonunda Kara, yıpranmış koyu ahşaptan kapalı bir kapının önünde duruyor, sonra arkasını dönüyor.
+# Süre doldu
+SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=Holdeki lamba ışığında Kara'nın yüzüne yakın çekim; gözlerini indiriyor, sonra kapatıyor.
+SEQ:0501K_sNoMemoryGameOver/mStart=Atölyede Luther, yanında Alice'le kırmızı bir arabanın yanından geçerek içeri giriyor. Ardından Alice, Kara'nın yanında duruyor.

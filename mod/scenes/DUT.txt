@@ -275,3 +275,36 @@ SEQ:0501K_sFindAliceCellDark/RUNAWAY_2=Kara wendt zich van hen af, naar de celde
 SEQ:0501K_sFlashbackCell/mTerrorFlasback_2=Een flits van een herinnering, korrelig en gebroken: Alice in haar gestreepte trui naast Kara.
 SEQ:0501K_sNoMemoryFirstFlashGen/mGen=Close-up van Kara's lege gezicht terwijl warrige tekens door haar zicht flikkeren.
 SEQ:0501K_sFindAliceDarkCellUturn/Movie=Kara staat bij de celdeur, één hand ertegenaan, en kijkt achterom naar de halfnaakte vrouwelijke android die in het donker staat.
+# 05K tak na de reset (waargenomen in shots/capture/05K, 2026-11-29)
+# De woonkamer
+SEQ:0501K_sResetLutherOrders/mLutherTalk=De woonkamer in het licht van het haardvuur: Luther zit gehurkt bij de haard naast een versleten rode bank; op een bijzettafel staan een houten kistje en een hoog glas.
+SEQ:0501K_sResetPlate/mtakePlate=Kara loopt naar de open haard, waar Luther staat met een pook in zijn hand. Op de lage tafel liggen een dienblad met snacks, een sigarenkistje en een gele asbak.
+SEQ:0501K_sHokamiTriptych/mHokami=Tegen de gelambriseerde muur staat een dressoir met een donkere buste, kleine schedels, twee lampen en een beschilderd, opvouwbaar drieluik met religieuze iconen.
+SEQ:0501K_sResetHokamiWindowFront/mHokami=Luther zit op één knie voor het hoog oplaaiende haardvuur en port het vuur op, terwijl Kara achter hem langsloopt.
+SEQ:0501K_sNoMemoryWhiskyGlass/mHokami=Luther knielt bij het vuur. Op de lage tafel voor de rode bank: het dienblad met snacks, een sigarenkistje, een gele asbak en een kleine metalen beker.
+SEQ:0501K_sNoMemoryWhiskyGlass/Cam_ICO=Close-up van het sigarenkistje en de kleine metalen beker aan de rand van de tafel.
+SEQ:0501K_sNoMemoryWhiskyGlass/mFlashback_2=Door strepen ruis breekt een herinnering heen: Zlatko, met zijn baard, zit op de bank met zijn armen over de rugleuning gespreid.
+# Het dienblad voor Zlatko
+SEQ:0501K_sHokamiOstrich/mHokami=Met het dienblad loopt Kara de grote trap op: een rode loper met motief, een gedraaide houten trappaal, glas-in-loodramen boven de overloop.
+SEQ:0501K_sResetZlatkoAtWork/mPutDown=Met het dienblad komt Kara Zlatko's werkplaats binnen: rode metalen karren, kabels die van het plafond hangen, felle werklampen. Zlatko, in zijn donkerrode overhemd, werkt aan een werkbank.
+SEQ:0501K_sHokamiWorkshopTable/mHokami=Zlatko kijkt op van zijn werkbank. Vlakbij ligt een vrouwelijke android op een tafel onder hangende zakken blauwe vloeistof, en een android met een opengelegd lichaam staat bij een dichtgetimmerd raam.
+SEQ:0501K_sHokamiWorkshopTable/Cam_ICO=Close-up van de android op de tafel: lang bruin haar, gesloten ogen, een kabel in haar hals, de ring op haar slaap gloeit blauw. Naast haar ligt een gereedschapskoffer.
+SEQ:0501K_sResetWorkshopTray/mPutTray=Kara zet het dienblad met chips, koekjes en een donut neer op Zlatko's werkbank, naast een kartelmes.
+SEQ:0501K_sResetWorkshopTray/mVideoFlashback=Een flits van een herinnering, korrelig en gepixeld: iemand in een grijs shirt zet een bord pasta op een tafel naast een glas; een kleinere gestalte in een donkerrood shirt zit aan tafel.
+SEQ:0501K_sResetWorkshopTray/mBackToReality=Terug in de werkplaats: close-up van Zlatko's bebaarde gezicht; grijnzend buigt hij zich naar voren. Kara staat naar hem te kijken.
+# De torso
+SEQ:0501K_sResetWorkshopBust/TakeBust=Op de vloer van de werkplaats staat de torso van een vrouwelijke android: kaalgeschoren hoofd, geen armen, metalen aansluitingen bij de schouders, bij de taille afgesneden. Kara staat er vlak bij.
+SEQ:0501K_sResetMissionForLuther/ZLATKO_CALL_LUTHER=Kara tilt de torso op en houdt hem tegen zich aan; het kaalgeschoren hoofd komt ter hoogte van haar gezicht.
+SEQ:0501K_sResetMissionForLuther/BRINGTORSO=Kara draagt de torso door de schemerige werkplaats naar een paneeldeur.
+SEQ:0501K_sStoreRoomBust/mLeaveBustReset=In een schemerige opslagruimte houdt Kara de torso vast bij een tafel waarop een afgehakte arm ligt; vlakbij liggen nog een armloze torso en een grijs androidhoofd.
+SEQ:0501K_sNoMemoryRA9/mStart=In het halfdonker van de opslagruimte staat Kara voor een tafel waarop een kale, armloze androidtorso naast een grijs androidhoofd ligt; daarachter liggen nog meer androidlichamen op tafels.
+# Het huis doorzoeken naar herinneringen
+SEQ:0501K_sNoMemoryPipe/mCrystalPipe=Bij een dressoir tegen afbladderende houten lambrisering pakt Kara een zelfgemaakte pijp op; naast haar staat een bleke android met een omwikkeld hoofd. De pijp is een klein potje in aluminiumfolie met een metalen buisje in de zijkant.
+SEQ:0501K_sNoMemoryPipe/mVideo=Een witte flits, dan een korrelige herinnering: iemand zit voorovergebogen in het donker en is met zijn handen bezig met een klein flesje.
+SEQ:0501K_sNoMemoryPipe/PUZZLE MEMORY VCOURTE_3=Kara draait de pijp rond in haar handen en legt hem dan terug op het dressoir.
+SEQ:0501K_sNoMemoryHallMirror/mHallMirror=Kara loopt door de hal, langs dikke, gedraaide houten pilaren en een ronde tafel met een lamp met glazen kap; aan de achterwand hangt een kleine spiegel.
+SEQ:0501K_sNoMemoryTalkLuther/mHokami=Op de overloop staat Luther bij een deuropening in de gelambriseerde gang. Kara loopt langs de trapleuning aan hem voorbij.
+SEQ:0501K_sNoMemoryAlice/mHokami=Aan het eind van een gang blijft Kara staan voor een gesloten deur van donker, verweerd hout en draait zich dan om.
+# De tijd is om
+SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=Close-up van Kara's gezicht in het lamplicht van de hal; ze slaat haar ogen neer en sluit ze dan.
+SEQ:0501K_sNoMemoryGameOver/mStart=In de werkplaats komt Luther binnen langs een rode kar, met Alice naast zich. Daarna staat Alice naast Kara.

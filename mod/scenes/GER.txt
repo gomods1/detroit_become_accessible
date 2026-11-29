@@ -275,3 +275,36 @@ SEQ:0501K_sFindAliceCellDark/RUNAWAY_2=Kara wendet sich von ihnen ab zur Zellent
 SEQ:0501K_sFlashbackCell/mTerrorFlasback_2=Ein Erinnerungsblitz, körnig und zerrissen: Alice in ihrem gestreiften Pullover neben Kara.
 SEQ:0501K_sNoMemoryFirstFlashGen/mGen=Nahaufnahme von Karas leerem Gesicht, während wirre Zeichen durch ihre Sicht flackern.
 SEQ:0501K_sFindAliceDarkCellUturn/Movie=Kara steht an der Zellentür, eine Hand dagegen gestützt, und blickt zu der halbnackten Androidenfrau zurück, die im Dunkeln steht.
+# 05K Zweig nach der Zurücksetzung (beobachtet in shots/capture/05K, 2026-11-29)
+# Das Wohnzimmer
+SEQ:0501K_sResetLutherOrders/mLutherTalk=Das Wohnzimmer im Feuerschein: Luther hockt am Kamin neben einem abgenutzten roten Sofa; auf einem Beistelltisch stehen eine Holzkiste und ein hohes Glas.
+SEQ:0501K_sResetPlate/mtakePlate=Kara geht zum Kamin, wo Luther mit einem Schürhaken in der Hand steht. Auf dem niedrigen Tisch liegen ein Tablett mit Snacks, eine Zigarrenkiste und ein gelber Aschenbecher.
+SEQ:0501K_sHokamiTriptych/mHokami=An der holzvertäfelten Wand steht eine Anrichte mit einer dunklen Büste, kleinen Schädeln, zwei Lampen und einem bemalten, aufklappbaren Triptychon mit religiösen Ikonen.
+SEQ:0501K_sResetHokamiWindowFront/mHokami=Luther kniet auf einem Knie vor dem lodernden Kaminfeuer und schürt es, während Kara hinter ihm vorbeigeht.
+SEQ:0501K_sNoMemoryWhiskyGlass/mHokami=Luther kniet am Feuer. Auf dem niedrigen Tisch vor dem roten Sofa: das Tablett mit Snacks, eine Zigarrenkiste, ein gelber Aschenbecher und ein kleiner Metallbecher.
+SEQ:0501K_sNoMemoryWhiskyGlass/Cam_ICO=Nahaufnahme der Zigarrenkiste und des kleinen Metallbechers am Tischrand.
+SEQ:0501K_sNoMemoryWhiskyGlass/mFlashback_2=Durch Streifen von Bildrauschen bricht eine Erinnerung hervor: Der bärtige Zlatko sitzt auf dem Sofa, die Arme auf der Rückenlehne ausgebreitet.
+# Das Tablett für Zlatko
+SEQ:0501K_sHokamiOstrich/mHokami=Mit dem Tablett steigt Kara die große Treppe hinauf: ein roter gemusterter Teppich, ein gedrechselter Treppenpfosten aus Holz, Buntglasfenster über dem Treppenabsatz.
+SEQ:0501K_sResetZlatkoAtWork/mPutDown=Mit dem Tablett betritt Kara Zlatkos Werkstatt: rote Metallwagen, von der Decke hängende Kabel, helle Arbeitslampen. Zlatko arbeitet in seinem dunkelroten Hemd an einer Werkbank.
+SEQ:0501K_sHokamiWorkshopTable/mHokami=Zlatko blickt von seiner Werkbank auf. In der Nähe liegt eine Androidenfrau auf einem Tisch unter hängenden Beuteln mit blauer Flüssigkeit, und ein Android mit aufgeschnittenem Körper steht an einem mit Brettern vernagelten Fenster.
+SEQ:0501K_sHokamiWorkshopTable/Cam_ICO=Nahaufnahme der Androidin auf dem Tisch: langes braunes Haar, geschlossene Augen, ein Kabel steckt in ihrem Hals, ihr Ring an der Schläfe leuchtet blau. Neben ihr liegt ein Werkzeugkoffer.
+SEQ:0501K_sResetWorkshopTray/mPutTray=Kara stellt das Tablett mit Chips, Keksen und einem Donut auf Zlatkos Werkbank ab, neben einem Messer mit Wellenschliff.
+SEQ:0501K_sResetWorkshopTray/mVideoFlashback=Ein Erinnerungsblitz, körnig und verpixelt: Jemand in einem grauen Oberteil stellt einen Teller Nudeln neben einem Glas auf einen Tisch; eine kleinere Gestalt in einem dunkelroten Oberteil sitzt am Tisch.
+SEQ:0501K_sResetWorkshopTray/mBackToReality=Zurück in der Werkstatt: Nahaufnahme von Zlatkos bärtigem Gesicht, er grinst und beugt sich vor. Kara steht da und beobachtet ihn.
+# Der Torso
+SEQ:0501K_sResetWorkshopBust/TakeBust=Auf dem Werkstattboden steht der Torso einer Androidin: kahl geschorener Kopf, keine Arme, Metallfassungen an den Schultern, an der Taille abgetrennt. Kara steht direkt davor.
+SEQ:0501K_sResetMissionForLuther/ZLATKO_CALL_LUTHER=Kara hebt den Torso hoch und drückt ihn an sich; sein kahl geschorener Kopf ist auf Höhe ihres Gesichts.
+SEQ:0501K_sResetMissionForLuther/BRINGTORSO=Kara trägt den Torso durch die düstere Werkstatt auf eine Kassettentür zu.
+SEQ:0501K_sStoreRoomBust/mLeaveBustReset=In einem düsteren Lagerraum hält Kara den Torso an einem Tisch, auf dem ein abgetrennter Arm liegt; daneben liegen ein weiterer armloser Torso und ein grauer Androidenkopf.
+SEQ:0501K_sNoMemoryRA9/mStart=Im Halbdunkel des Lagerraums steht Kara vor einem Tisch, auf dem ein kahler, armloser Androidentorso neben einem grauen Androidenkopf liegt; dahinter liegen weitere Androidenkörper auf Tischen.
+# Auf der Suche nach Erinnerungen im Haus
+SEQ:0501K_sNoMemoryPipe/mCrystalPipe=An einer Anrichte vor abblätternder Holzvertäfelung nimmt Kara eine selbst gebastelte Pfeife in die Hand; neben ihr steht ein blasser Android mit umwickeltem Kopf. Die Pfeife ist ein kleines, in Alufolie gewickeltes Glas mit einem Metallröhrchen in der Seite.
+SEQ:0501K_sNoMemoryPipe/mVideo=Ein weißer Blitz, dann eine körnige Erinnerung: Jemand kauert im Dunkeln und hantiert mit den Händen an einem kleinen Fläschchen.
+SEQ:0501K_sNoMemoryPipe/PUZZLE MEMORY VCOURTE_3=Kara dreht die Pfeife in den Händen und legt sie dann zurück auf die Anrichte.
+SEQ:0501K_sNoMemoryHallMirror/mHallMirror=Kara durchquert die Eingangshalle, vorbei an dicken, gedrehten Holzsäulen und einem runden Tisch mit einer Lampe mit Glasschirm; an der hinteren Wand hängt ein kleiner Spiegel.
+SEQ:0501K_sNoMemoryTalkLuther/mHokami=Auf dem Treppenabsatz steht Luther an einer Tür im holzvertäfelten Flur. Kara geht am Geländer entlang an ihm vorbei.
+SEQ:0501K_sNoMemoryAlice/mHokami=Am Ende eines Flurs bleibt Kara vor einer geschlossenen Tür aus dunklem, verwittertem Holz stehen und wendet sich dann ab.
+# Die Zeit ist abgelaufen
+SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=Nahaufnahme von Karas Gesicht im Lampenlicht der Halle; sie senkt den Blick und schließt dann die Augen.
+SEQ:0501K_sNoMemoryGameOver/mStart=In der Werkstatt kommt Luther an einem roten Wagen vorbei herein, Alice an seiner Seite. Dann steht Alice neben Kara.

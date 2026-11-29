@@ -275,3 +275,36 @@ SEQ:0501K_sFindAliceCellDark/RUNAWAY_2=Kara vänder sig från dem mot celldörre
 SEQ:0501K_sFlashbackCell/mTerrorFlasback_2=En minnesblixt, kornig och sönderhackad: Alice i sin randiga tröja bredvid Kara.
 SEQ:0501K_sNoMemoryFirstFlashGen/mGen=Närbild av Karas uttryckslösa ansikte medan virriga tecken flimrar över hennes synfält.
 SEQ:0501K_sFindAliceDarkCellUturn/Movie=Kara står vid celldörren med en hand mot den och ser tillbaka på den halvnakna kvinnliga androiden som står i mörkret.
+# 05K grenen efter nollställningen (observerat i shots/capture/05K, 2026-11-29)
+# Vardagsrummet
+SEQ:0501K_sResetLutherOrders/mLutherTalk=Vardagsrummet i skenet från brasan: Luther sitter på huk vid eldstaden bredvid en nött röd soffa; på ett sidobord står en trälåda och ett högt glas.
+SEQ:0501K_sResetPlate/mtakePlate=Kara går fram till den öppna spisen, där Luther står med en eldgaffel i handen. På det låga bordet ligger en bricka med tilltugg, en cigarrlåda och ett gult askfat.
+SEQ:0501K_sHokamiTriptych/mHokami=Mot den panelade väggen står en skänk med en mörk byst, små dödskallar, två lampor och en målad, hopfällbar triptyk med religiösa ikoner.
+SEQ:0501K_sResetHokamiWindowFront/mHokami=Luther står på ett knä framför den flammande brasan och sköter elden medan Kara går förbi bakom honom.
+SEQ:0501K_sNoMemoryWhiskyGlass/mHokami=Luther knäböjer vid elden. På det låga bordet framför den röda soffan: brickan med tilltugg, en cigarrlåda, ett gult askfat och en liten metallmugg.
+SEQ:0501K_sNoMemoryWhiskyGlass/Cam_ICO=Närbild av cigarrlådan och den lilla metallmuggen vid bordskanten.
+SEQ:0501K_sNoMemoryWhiskyGlass/mFlashback_2=Ett minne bryter igenom i strimmor av brus: Zlatko, med skägg, sitter i soffan med armarna utsträckta längs ryggstödet.
+# Brickan till Zlatko
+SEQ:0501K_sHokamiOstrich/mHokami=Med brickan går Kara uppför den stora trappan: röd mönstrad matta, en vriden trästolpe, glasmålningar ovanför trappavsatsen.
+SEQ:0501K_sResetZlatkoAtWork/mPutDown=Med brickan kliver Kara in i Zlatkos verkstad: röda metallvagnar, kablar som hänger från taket, starka arbetslampor. Zlatko, i sin mörkröda skjorta, arbetar vid en arbetsbänk.
+SEQ:0501K_sHokamiWorkshopTable/mHokami=Zlatko tittar upp från arbetsbänken. Nära ligger en kvinnlig android på ett bord under hängande påsar med blå vätska, och en android med uppskuren kropp står vid ett igenspikat fönster.
+SEQ:0501K_sHokamiWorkshopTable/Cam_ICO=Närbild av androiden på bordet: långt brunt hår, slutna ögon, en kabel inkopplad i halsen, ringen vid tinningen lyser blått. Bredvid henne ligger en verktygslåda.
+SEQ:0501K_sResetWorkshopTray/mPutTray=Kara ställer brickan med chips, kakor och en munk på Zlatkos arbetsbänk, bredvid en sågtandad kniv.
+SEQ:0501K_sResetWorkshopTray/mVideoFlashback=En minnesblixt, kornig och pixlig: någon i en grå tröja ställer en tallrik pasta på ett bord bredvid ett glas; en mindre gestalt i en mörkröd tröja sitter vid bordet.
+SEQ:0501K_sResetWorkshopTray/mBackToReality=Tillbaka i verkstaden: närbild av Zlatkos skäggiga ansikte när han flinar och lutar sig fram. Kara står och ser på honom.
+# Bålen
+SEQ:0501K_sResetWorkshopBust/TakeBust=På verkstadsgolvet står bålen av en kvinnlig android: rakat huvud, inga armar, metallfästen vid axlarna, avskuren vid midjan. Kara står alldeles intill.
+SEQ:0501K_sResetMissionForLuther/ZLATKO_CALL_LUTHER=Kara lyfter bålen och håller den intill sig; det rakade huvudet kommer i höjd med hennes ansikte.
+SEQ:0501K_sResetMissionForLuther/BRINGTORSO=Kara bär bålen genom den dunkla verkstaden mot en spegeldörr.
+SEQ:0501K_sStoreRoomBust/mLeaveBustReset=I ett dunkelt förråd håller Kara bålen vid ett bord där en avhuggen arm ligger; intill ligger ännu en armlös bål och ett grått androidhuvud.
+SEQ:0501K_sNoMemoryRA9/mStart=I förrådets halvmörker står Kara vid ett bord där en skallig, armlös androidbål ligger bredvid ett grått androidhuvud; längre bak ligger fler androidkroppar på bord.
+# Huset genomsöks efter minnen
+SEQ:0501K_sNoMemoryPipe/mCrystalPipe=Vid en skänk mot flagnande träpanel tar Kara upp en hemgjord pipa; bredvid henne står en blek android med inlindat huvud. Pipan är en liten burk inlindad i folie med ett metallrör instucket i sidan.
+SEQ:0501K_sNoMemoryPipe/mVideo=En vit blixt, sedan ett kornigt minne: någon sitter hopkrupen i mörkret och pysslar med en liten flaska.
+SEQ:0501K_sNoMemoryPipe/PUZZLE MEMORY VCOURTE_3=Kara vänder pipan i händerna och lägger sedan tillbaka den på skänken.
+SEQ:0501K_sNoMemoryHallMirror/mHallMirror=Kara går genom entréhallen, förbi tjocka, vridna träpelare och ett runt bord med en lampa med glasskärm; en liten spegel hänger på bortre väggen.
+SEQ:0501K_sNoMemoryTalkLuther/mHokami=På trappavsatsen står Luther vid en dörröppning i den panelade korridoren. Kara går förbi honom längs räcket.
+SEQ:0501K_sNoMemoryAlice/mHokami=I slutet av en korridor stannar Kara framför en stängd dörr av mörkt, väderbitet trä och vänder sig sedan bort.
+# Tiden är ute
+SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=Närbild av Karas ansikte i lampljuset i hallen; hon sänker blicken och sluter sedan ögonen.
+SEQ:0501K_sNoMemoryGameOver/mStart=I verkstaden kommer Luther in förbi en röd vagn med Alice vid sin sida. Sedan står Alice bredvid Kara.
