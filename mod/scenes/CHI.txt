@@ -308,3 +308,12 @@ SEQ:0501K_sNoMemoryAlice/mHokami=在走廊盡頭，卡菈在一扇飽經風霜�
 # 時間到了
 SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=卡菈在大廳燈光下的臉部特寫；她垂下目光，接著閉上雙眼。
 SEQ:0501K_sNoMemoryGameOver/mStart=在工作坊裡，盧瑟經過一輛紅色推車走進來，愛麗絲在他身旁。接著，愛麗絲站在卡菈身邊。
+# 在屋裡探索，尋找記憶（2，2026-11-29）
+SEQ:0501K_sNoMemoryCoatRack/mLook=大廳的一個角落，卡菈面向鑲木板的牆，站在鐵製燭臺下；上方的掛鉤上掛著一件大衣，她身旁的傘架裡插著幾根手杖。
+SEQ:0501K_sResetFrontDoor/mDoorClosed_2=大廳裡靠近一根扭紋木柱的角落：木板牆上方有一面小鏡子，還有一座高高的鐵製燭臺。卡菈走進畫面。
+SEQ:0501K_sNoMemoryCoatRack/Cam_ICO_2=一件白色滾邊的綠色連帽外套特寫，掛在鑲木板牆的掛鉤上，就在燭臺旁。
+SEQ:0501K_sNoMemoryCoatRack/mFlashback_3=一段記憶穿過一道道雜訊浮現：盧瑟的臉部特寫，接著是卡菈的臉，然後是垂著目光的茲拉科。
+SEQ:0501K_sNoMemoryCoatRack/Movie_2=一道白光閃過，卡菈回到了大廳，站在那件綠色連帽外套前。
+SEQ:0501K_sHokamiLibraryLivingLeft/mHokami=卡菈穿過一間昏暗的書房：高大的書架上擺著幾個小頭骨，一張皮革扶手椅靠著書桌，桌上的檯燈蓋著一塊白布，還有一張堆滿紙張的撞球檯。地上有一顆紅球。
+SEQ:0501K_sNoMemoryFireLiving/mStart=雕花的大壁爐裡燃著熊熊烈火，旁邊卻沒有人；卡菈從爐前走過，朝餐具櫃走去。
+SEQ:0501K_sNoMemoryFireLiving/mIFSleptSquat_2=卡菈在溫暖火光中的臉部特寫，她垂著目光。接著她站在壁爐旁，面向擺著檯燈和彩繪三聯畫的餐具櫃。

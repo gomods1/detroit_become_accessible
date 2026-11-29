@@ -308,3 +308,12 @@ SEQ:0501K_sNoMemoryAlice/mHokami=Au bout d'un couloir, Kara s'arrête devant une
 # Le temps est écoulé
 SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=Gros plan sur le visage de Kara à la lueur de la lampe du hall ; elle baisse les yeux, puis les ferme.
 SEQ:0501K_sNoMemoryGameOver/mStart=Dans l'atelier, Luther entre en passant devant un chariot rouge, Alice à ses côtés. Puis Alice se tient près de Kara.
+# La maison fouillée en quête de souvenirs (2), 2026-11-29
+SEQ:0501K_sNoMemoryCoatRack/mLook=Dans un coin du hall, Kara fait face au mur lambrissé, sous un candélabre en fer ; au-dessus, un manteau pend à une patère, et à côté d'elle des cannes sont rangées dans un porte-parapluies.
+SEQ:0501K_sResetFrontDoor/mDoorClosed_2=Le coin du hall près d'un pilier en bois torsadé : un petit miroir au-dessus des lambris et un grand candélabre en fer. Kara entre dans le champ.
+SEQ:0501K_sNoMemoryCoatRack/Cam_ICO_2=Gros plan sur une veste verte à capuche bordée de blanc, accrochée à une patère contre le mur lambrissé, à côté du candélabre.
+SEQ:0501K_sNoMemoryCoatRack/mFlashback_3=Un souvenir surgit à travers des traînées de parasites : gros plan sur le visage de Luther, puis sur celui de Kara, puis sur celui de Zlatko, les yeux baissés.
+SEQ:0501K_sNoMemoryCoatRack/Movie_2=Un flash blanc, et Kara se retrouve dans le hall, debout devant la veste verte à capuche.
+SEQ:0501K_sHokamiLibraryLivingLeft/mHokami=Kara traverse une bibliothèque plongée dans la pénombre : de hauts rayonnages où sont posés de petits crânes, un fauteuil en cuir devant un bureau dont la lampe est couverte d'un drap blanc, et un billard jonché de papiers. Une boule rouge traîne par terre.
+SEQ:0501K_sNoMemoryFireLiving/mStart=Un grand feu flambe dans la vaste cheminée sculptée, sans personne auprès ; Kara passe devant et se dirige vers le buffet.
+SEQ:0501K_sNoMemoryFireLiving/mIFSleptSquat_2=Gros plan sur le visage de Kara dans la chaude lueur du feu, les yeux baissés. Puis elle se tient près de l'âtre, face au buffet avec ses lampes et son triptyque peint.

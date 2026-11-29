@@ -308,3 +308,12 @@ SEQ:0501K_sNoMemoryAlice/mHokami=Am Ende eines Flurs bleibt Kara vor einer gesch
 # Die Zeit ist abgelaufen
 SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=Nahaufnahme von Karas Gesicht im Lampenlicht der Halle; sie senkt den Blick und schließt dann die Augen.
 SEQ:0501K_sNoMemoryGameOver/mStart=In der Werkstatt kommt Luther an einem roten Wagen vorbei herein, Alice an seiner Seite. Dann steht Alice neben Kara.
+# Auf der Suche nach Erinnerungen im Haus (2), 2026-11-29
+SEQ:0501K_sNoMemoryCoatRack/mLook=In einer Ecke der Halle steht Kara vor der holzvertäfelten Wand, unter einem eisernen Kerzenleuchter; darüber hängt ein Mantel an einem Haken, und neben ihr stecken Spazierstöcke in einem Schirmständer.
+SEQ:0501K_sResetFrontDoor/mDoorClosed_2=Die Ecke der Halle neben einer gedrehten Holzsäule: ein kleiner Spiegel über der Vertäfelung und ein hoher eiserner Kerzenleuchter. Kara kommt ins Bild.
+SEQ:0501K_sNoMemoryCoatRack/Cam_ICO_2=Nahaufnahme einer grünen Kapuzenjacke mit weißem Besatz, die an einem Haken an der holzvertäfelten Wand hängt, neben dem Kerzenleuchter.
+SEQ:0501K_sNoMemoryCoatRack/mFlashback_3=Durch Streifen von Bildrauschen bricht eine Erinnerung hervor: Nahaufnahme von Luthers Gesicht, dann von Karas, dann von Zlatkos mit gesenktem Blick.
+SEQ:0501K_sNoMemoryCoatRack/Movie_2=Ein weißer Blitz, und Kara ist zurück in der Halle; sie steht vor der grünen Kapuzenjacke.
+SEQ:0501K_sHokamiLibraryLivingLeft/mHokami=Kara geht durch eine dämmrige Bibliothek: hohe Bücherregale mit kleinen Schädeln darauf, ein Ledersessel vor einem Schreibtisch, dessen Lampe mit einem weißen Tuch verhängt ist, und ein mit Papieren übersäter Billardtisch. Auf dem Boden liegt eine rote Kugel.
+SEQ:0501K_sNoMemoryFireLiving/mStart=Im großen, geschnitzten Kamin lodert ein Feuer, doch niemand ist dort; Kara geht daran vorbei zur Anrichte.
+SEQ:0501K_sNoMemoryFireLiving/mIFSleptSquat_2=Nahaufnahme von Karas Gesicht im warmen Feuerschein, den Blick gesenkt. Dann steht sie am Kamin, der Anrichte mit ihren Lampen und dem bemalten Triptychon zugewandt.

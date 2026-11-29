@@ -308,3 +308,12 @@ SEQ:0501K_sNoMemoryAlice/mHokami=廊下の突き当たりで、カーラが風�
 # 時間切れ
 SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=ホールのランプの明かりに照らされたカーラの顔のアップ。彼女は目を伏せ、それから閉じる。
 SEQ:0501K_sNoMemoryGameOver/mStart=作業場に、ルーサーが赤いワゴンの脇を通って入ってくる。そばにはアリス。それから、アリスがカーラの隣に立っている。
+# 記憶を求めて屋敷を探索する（2、2026-11-29）
+SEQ:0501K_sNoMemoryCoatRack/mLook=ホールの片隅で、カーラが鉄の燭台の下、板張りの壁に向かって立っている。その上のフックにはコートが掛かり、そばの傘立てには杖が何本か差してある。
+SEQ:0501K_sResetFrontDoor/mDoorClosed_2=ねじれた木の柱のそばの、ホールの一角。板張りの上に小さな鏡、背の高い鉄の燭台。カーラが画面に入ってくる。
+SEQ:0501K_sNoMemoryCoatRack/Cam_ICO_2=白い縁取りのある緑のフード付きの上着のアップ。板張りの壁のフックに、燭台と並んで掛かっている。
+SEQ:0501K_sNoMemoryCoatRack/mFlashback_3=ノイズの筋を突き破って記憶がよみがえる。ルーサーの顔のアップ、続いてカーラの顔、そして目を伏せたズラトコの顔。
+SEQ:0501K_sNoMemoryCoatRack/Movie_2=白い閃光。カーラはホールに戻り、緑のフード付きの上着の前に立っている。
+SEQ:0501K_sHokamiLibraryLivingLeft/mHokami=カーラが薄暗い図書室を通り抜ける。小さな頭蓋骨が置かれた背の高い本棚、白い布をかぶせたランプのある机と革の肘掛け椅子、書類が散らばったビリヤード台。床には赤い球が転がっている。
+SEQ:0501K_sNoMemoryFireLiving/mStart=彫刻の施された大きな暖炉で火が燃え盛っているが、そばには誰もいない。カーラはその前を通り過ぎ、サイドボードへ向かう。
+SEQ:0501K_sNoMemoryFireLiving/mIFSleptSquat_2=炎の温かな光に照らされたカーラの顔のアップ。目を伏せている。やがて彼女は暖炉のそばに立ち、ランプと彩色された三連祭壇画が並ぶサイドボードのほうを向いている。

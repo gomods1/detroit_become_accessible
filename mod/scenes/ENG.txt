@@ -308,3 +308,12 @@ SEQ:0501K_sNoMemoryAlice/mHokami=At the end of a corridor, Kara stops before a c
 # Out of time
 SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=Close on Kara's face in the lamplight of the hall; she lowers her eyes, then closes them.
 SEQ:0501K_sNoMemoryGameOver/mStart=In the workshop, Luther walks in past a red trolley with Alice at his side. Then Alice stands beside Kara.
+# exploring the house for memories (2), 2026-11-29
+SEQ:0501K_sNoMemoryCoatRack/mLook=In a corner of the hall, Kara faces the panelled wall beneath an iron candelabra; a coat hangs on a peg above, and walking sticks stand in a holder beside her.
+SEQ:0501K_sResetFrontDoor/mDoorClosed_2=The corner of the hall by a twisted wooden pillar: a small mirror above the panelling and a tall iron candelabra. Kara walks into view.
+SEQ:0501K_sNoMemoryCoatRack/Cam_ICO_2=Close on a green hooded jacket with white trim, hanging on a peg against the panelled wall beside the candelabra.
+SEQ:0501K_sNoMemoryCoatRack/mFlashback_3=A memory breaks through in streaks of static: close on Luther's face, then Kara's, then Zlatko's, his eyes lowered.
+SEQ:0501K_sNoMemoryCoatRack/Movie_2=A white flash, and Kara is back in the hall, standing before the green hooded jacket.
+SEQ:0501K_sHokamiLibraryLivingLeft/mHokami=Kara walks through a dim library: tall bookshelves with small skulls on them, a leather armchair at a desk whose lamp is draped in a white cloth, and a billiard table strewn with papers. A red ball lies on the floor.
+SEQ:0501K_sNoMemoryFireLiving/mStart=A fire blazes in the big carved fireplace, with no one beside it; Kara walks past toward the sideboard.
+SEQ:0501K_sNoMemoryFireLiving/mIFSleptSquat_2=Close on Kara's face in the warm firelight, her eyes lowered. Then she stands by the hearth, facing the sideboard with its lamps and painted triptych.

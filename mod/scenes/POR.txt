@@ -308,3 +308,12 @@ SEQ:0501K_sNoMemoryAlice/mHokami=Ao fundo de um corredor, a Kara para diante de 
 # O tempo esgota-se
 SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=Grande plano do rosto da Kara à luz do candeeiro do vestíbulo; ela baixa os olhos e depois fecha-os.
 SEQ:0501K_sNoMemoryGameOver/mStart=Na oficina, o Luther entra, passando por um carrinho vermelho, com a Alice ao seu lado. Depois, a Alice está de pé ao lado da Kara.
+# A casa explorada em busca de memórias (2), 2026-11-29
+SEQ:0501K_sNoMemoryCoatRack/mLook=Num canto do vestíbulo, a Kara está virada para a parede forrada a madeira, por baixo de um candelabro de ferro; mais acima, um casaco pende de um gancho e, ao lado dela, há bengalas num bengaleiro.
+SEQ:0501K_sResetFrontDoor/mDoorClosed_2=O canto do vestíbulo junto a uma coluna de madeira torneada: um pequeno espelho por cima dos painéis de madeira e um alto candelabro de ferro. A Kara entra no enquadramento.
+SEQ:0501K_sNoMemoryCoatRack/Cam_ICO_2=Grande plano de um casaco verde com capuz e debrum branco, pendurado num gancho na parede forrada a madeira, ao lado do candelabro.
+SEQ:0501K_sNoMemoryCoatRack/mFlashback_3=Uma memória irrompe entre riscas de estática: grande plano do rosto do Luther, a seguir o da Kara e, por fim, o do Zlatko, de olhos baixos.
+SEQ:0501K_sNoMemoryCoatRack/Movie_2=Um clarão branco, e a Kara está de volta ao vestíbulo, de pé diante do casaco verde com capuz.
+SEQ:0501K_sHokamiLibraryLivingLeft/mHokami=A Kara atravessa uma biblioteca na penumbra: estantes altas com pequenas caveiras, um cadeirão de couro diante de uma secretária cujo candeeiro está tapado com um pano branco, e uma mesa de bilhar coberta de papéis. No chão há uma bola vermelha.
+SEQ:0501K_sNoMemoryFireLiving/mStart=Um fogo vivo arde na grande lareira esculpida, sem ninguém junto dela; a Kara passa à frente, a caminho do aparador.
+SEQ:0501K_sNoMemoryFireLiving/mIFSleptSquat_2=Grande plano do rosto da Kara à luz quente do fogo, de olhos baixos. Depois, ela está de pé junto à lareira, virada para o aparador com os candeeiros e o tríptico pintado.

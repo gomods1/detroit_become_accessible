@@ -308,3 +308,12 @@ SEQ:0501K_sNoMemoryAlice/mHokami=For enden af en gang standser Kara foran en luk
 # Tiden er gået
 SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=Nærbillede af Karas ansigt i lampelyset i hallen; hun slår øjnene ned og lukker dem så.
 SEQ:0501K_sNoMemoryGameOver/mStart=I værkstedet kommer Luther ind forbi en rød vogn med Alice ved sin side. Derefter står Alice ved siden af Kara.
+# Huset gennemsøges for minder (2), 2026-11-29
+SEQ:0501K_sNoMemoryCoatRack/mLook=I et hjørne af entréhallen står Kara vendt mod den træpanelerede væg under en lysestage af jern; ovenover hænger en frakke på en knage, og ved siden af hende står spadserestokke i et paraplystativ.
+SEQ:0501K_sResetFrontDoor/mDoorClosed_2=Hjørnet af entréhallen ved en snoet træsøjle: et lille spejl over panelerne og en høj lysestage af jern. Kara kommer ind i billedet.
+SEQ:0501K_sNoMemoryCoatRack/Cam_ICO_2=Nærbillede af en grøn hættejakke med hvid kant, der hænger på en knage op ad den træpanelerede væg ved siden af lysestagen.
+SEQ:0501K_sNoMemoryCoatRack/mFlashback_3=Et minde bryder igennem i striber af støj: nærbillede af Luthers ansigt, så af Karas, så af Zlatkos med sænket blik.
+SEQ:0501K_sNoMemoryCoatRack/Movie_2=Et hvidt glimt, og Kara er tilbage i entréhallen, hvor hun står foran den grønne hættejakke.
+SEQ:0501K_sHokamiLibraryLivingLeft/mHokami=Kara går gennem et dunkelt bibliotek: høje bogreoler med små kranier på hylderne, en lænestol af læder ved et skrivebord, hvis lampe er dækket af et hvidt klæde, og et billardbord fyldt med papirer. På gulvet ligger en rød kugle.
+SEQ:0501K_sNoMemoryFireLiving/mStart=Ilden blusser i den store, udskårne pejs, men der er ingen ved den; Kara går forbi hen mod skænken.
+SEQ:0501K_sNoMemoryFireLiving/mIFSleptSquat_2=Nærbillede af Karas ansigt i ildens varme skær med sænket blik. Så står hun ved pejsen, vendt mod skænken med lamperne og det malede triptykon.

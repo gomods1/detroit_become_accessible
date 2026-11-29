@@ -308,3 +308,12 @@ SEQ:0501K_sNoMemoryAlice/mHokami=Egy folyosó végén Kara megáll egy zárt, s�
 # Lejárt az idő
 SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=Közeli Kara arcáról az előcsarnok lámpafényében; lesüti a szemét, aztán lehunyja.
 SEQ:0501K_sNoMemoryGameOver/mStart=A műhelyben Luther belép egy piros szerszámkocsi mellett, oldalán Alice-szel. Aztán Alice Kara mellett áll.
+# Emlékek után kutatva a házban (2), 2026-11-29
+SEQ:0501K_sNoMemoryCoatRack/mLook=Az előcsarnok egyik sarkában Kara a faburkolatos fal felé fordulva áll egy többágú vas gyertyatartó alatt; fölötte egy kabát lóg egy fogason, mellette pedig sétabotok állnak egy esernyőtartóban.
+SEQ:0501K_sResetFrontDoor/mDoorClosed_2=Az előcsarnok sarka egy csavart faoszlop mellett: kis tükör a faburkolat fölött és egy magas, többágú vas gyertyatartó. Kara belép a képbe.
+SEQ:0501K_sNoMemoryCoatRack/Cam_ICO_2=Közeli egy fehér szegélyű, zöld kapucnis dzsekiről, amely egy fogason lóg a faburkolatos falon, a gyertyatartó mellett.
+SEQ:0501K_sNoMemoryCoatRack/mFlashback_3=Zajcsíkokon át egy emlék tör elő: közeli Luther arcáról, aztán Karáéról, végül Zlatkóéról, aki lesüti a szemét.
+SEQ:0501K_sNoMemoryCoatRack/Movie_2=Fehér villanás, és Kara ismét az előcsarnokban áll, a zöld kapucnis dzseki előtt.
+SEQ:0501K_sHokamiLibraryLivingLeft/mHokami=Kara végigmegy egy félhomályos könyvtárszobán: magas könyvespolcok apró koponyákkal, egy bőrfotel egy íróasztalnál, amelynek lámpájára fehér kendőt terítettek, és egy papírokkal teleszórt biliárdasztal. A padlón egy piros golyó hever.
+SEQ:0501K_sNoMemoryFireLiving/mStart=A nagy, faragott kandallóban lobog a tűz, de senki sincs mellette; Kara elhalad előtte a tálalószekrény felé.
+SEQ:0501K_sNoMemoryFireLiving/mIFSleptSquat_2=Közeli Kara arcáról a tűz meleg fényében, lesütött szemmel. Aztán a kandallónál áll, a tálalószekrény felé fordulva, amelyen a lámpák és a festett triptichon állnak.

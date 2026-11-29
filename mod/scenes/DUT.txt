@@ -308,3 +308,12 @@ SEQ:0501K_sNoMemoryAlice/mHokami=Aan het eind van een gang blijft Kara staan voo
 # De tijd is om
 SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=Close-up van Kara's gezicht in het lamplicht van de hal; ze slaat haar ogen neer en sluit ze dan.
 SEQ:0501K_sNoMemoryGameOver/mStart=In de werkplaats komt Luther binnen langs een rode kar, met Alice naast zich. Daarna staat Alice naast Kara.
+# Het huis doorzoeken naar herinneringen (2), 2026-11-29
+SEQ:0501K_sNoMemoryCoatRack/mLook=In een hoek van de hal staat Kara met haar gezicht naar de gelambriseerde muur, onder een ijzeren kandelaar; daarboven hangt een jas aan een haak en naast haar staan wandelstokken in een paraplubak.
+SEQ:0501K_sResetFrontDoor/mDoorClosed_2=De hoek van de hal bij een gedraaide houten pilaar: een kleine spiegel boven de lambrisering en een hoge ijzeren kandelaar. Kara komt in beeld.
+SEQ:0501K_sNoMemoryCoatRack/Cam_ICO_2=Close-up van een groen jack met capuchon en witte bies, dat aan een haak tegen de gelambriseerde muur hangt, naast de kandelaar.
+SEQ:0501K_sNoMemoryCoatRack/mFlashback_3=Door strepen ruis breekt een herinnering heen: close-up van Luthers gezicht, dan van dat van Kara, dan van dat van Zlatko, met neergeslagen ogen.
+SEQ:0501K_sNoMemoryCoatRack/Movie_2=Een witte flits, en Kara staat weer in de hal, voor het groene jack met capuchon.
+SEQ:0501K_sHokamiLibraryLivingLeft/mHokami=Kara loopt door een schemerige bibliotheek: hoge boekenkasten met kleine schedels erop, een leren fauteuil bij een bureau waarvan de lamp met een witte doek is afgedekt, en een biljarttafel bezaaid met papieren. Op de vloer ligt een rode bal.
+SEQ:0501K_sNoMemoryFireLiving/mStart=In de grote, gebeeldhouwde open haard brandt een fel vuur, maar er is niemand bij; Kara loopt erlangs naar het dressoir.
+SEQ:0501K_sNoMemoryFireLiving/mIFSleptSquat_2=Close-up van Kara's gezicht in de warme gloed van het vuur, met neergeslagen ogen. Dan staat ze bij de haard, met haar gezicht naar het dressoir met de lampen en het beschilderde drieluik.

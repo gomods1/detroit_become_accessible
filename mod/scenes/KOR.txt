@@ -308,3 +308,12 @@ SEQ:0501K_sNoMemoryAlice/mHokami=복도 끝에서 카라가 비바람에 바랜 
 # 시간 초과
 SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=홀의 램프 불빛 속 카라의 얼굴 클로즈업. 카라가 눈을 내리깔았다가 감는다.
 SEQ:0501K_sNoMemoryGameOver/mStart=작업장으로 루터가 빨간 카트 옆을 지나 들어온다. 곁에는 앨리스가 있다. 이어서 앨리스가 카라 옆에 서 있다.
+# 기억을 찾아 집 안 탐색하기 (2), 2026-11-29
+SEQ:0501K_sNoMemoryCoatRack/mLook=홀 한쪽 구석, 카라가 철제 촛대 아래에서 나무 판자를 댄 벽을 마주하고 서 있다. 그 위 고리에는 코트가 걸려 있고, 옆의 우산꽂이에는 지팡이 몇 개가 꽂혀 있다.
+SEQ:0501K_sResetFrontDoor/mDoorClosed_2=꼬인 나무 기둥 옆, 홀의 한쪽 구석. 판자벽 위에 작은 거울이 걸려 있고, 키 큰 철제 촛대가 서 있다. 카라가 화면 안으로 들어온다.
+SEQ:0501K_sNoMemoryCoatRack/Cam_ICO_2=흰 테두리가 있는 초록색 후드 재킷 클로즈업. 촛대 옆, 나무 판자를 댄 벽의 고리에 걸려 있다.
+SEQ:0501K_sNoMemoryCoatRack/mFlashback_3=잡음 줄무늬를 뚫고 기억이 떠오른다. 루터의 얼굴 클로즈업, 이어서 카라의 얼굴, 그리고 눈을 내리깐 즐라트코의 얼굴.
+SEQ:0501K_sNoMemoryCoatRack/Movie_2=하얀 섬광. 카라는 다시 홀로 돌아와 초록색 후드 재킷 앞에 서 있다.
+SEQ:0501K_sHokamiLibraryLivingLeft/mHokami=카라가 어둑한 서재를 지나간다. 작은 해골들이 놓인 높은 책장, 흰 천을 씌운 램프가 있는 책상 앞의 가죽 안락의자, 서류가 어지럽게 흩어진 당구대. 바닥에는 빨간 공이 하나 놓여 있다.
+SEQ:0501K_sNoMemoryFireLiving/mStart=조각 장식이 된 커다란 벽난로에서 불이 활활 타고 있지만 곁에는 아무도 없다. 카라가 그 앞을 지나 장식장 쪽으로 간다.
+SEQ:0501K_sNoMemoryFireLiving/mIFSleptSquat_2=따뜻한 불빛 속 카라의 얼굴 클로즈업. 눈을 내리깔고 있다. 이어서 카라가 벽난로 곁에 서서, 램프들과 채색된 세 폭 그림이 놓인 장식장을 바라본다.

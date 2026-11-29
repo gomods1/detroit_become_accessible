@@ -308,3 +308,12 @@ SEQ:0501K_sNoMemoryAlice/mHokami=Na końcu korytarza Kara zatrzymuje się przed 
 # Koniec czasu
 SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=Zbliżenie na twarz Kary w świetle lampy w holu; spuszcza wzrok, a potem zamyka oczy.
 SEQ:0501K_sNoMemoryGameOver/mStart=W warsztacie Luther wchodzi, mijając czerwony wózek, z Alice u boku. Potem Alice stoi obok Kary.
+# Przeszukiwanie domu w poszukiwaniu wspomnień (2), 2026-11-29
+SEQ:0501K_sNoMemoryCoatRack/mLook=W kącie holu Kara stoi twarzą do ściany wyłożonej boazerią, pod żelaznym kandelabrem; wyżej na haczyku wisi płaszcz, a obok niej w stojaku na parasole tkwią laski.
+SEQ:0501K_sResetFrontDoor/mDoorClosed_2=Kąt holu przy skręconej drewnianej kolumnie: małe lusterko nad boazerią i wysoki żelazny kandelabr. Kara wchodzi w kadr.
+SEQ:0501K_sNoMemoryCoatRack/Cam_ICO_2=Zbliżenie na zieloną kurtkę z kapturem i białą lamówką, wiszącą na haczyku na ścianie wyłożonej boazerią, obok kandelabru.
+SEQ:0501K_sNoMemoryCoatRack/mFlashback_3=Przez pasy zakłóceń przebija się wspomnienie: zbliżenie na twarz Luthera, potem Kary, potem Zlatka ze spuszczonym wzrokiem.
+SEQ:0501K_sNoMemoryCoatRack/Movie_2=Biały błysk i Kara znów jest w holu; stoi przed zieloną kurtką z kapturem.
+SEQ:0501K_sHokamiLibraryLivingLeft/mHokami=Kara przechodzi przez mroczną bibliotekę: wysokie regały z małymi czaszkami na półkach, skórzany fotel przy biurku, na którym stoi lampa przykryta białym płótnem, i stół bilardowy zasłany papierami. Na podłodze leży czerwona bila.
+SEQ:0501K_sNoMemoryFireLiving/mStart=W dużym rzeźbionym kominku buzuje ogień, ale nikogo przy nim nie ma; Kara przechodzi obok w stronę kredensu.
+SEQ:0501K_sNoMemoryFireLiving/mIFSleptSquat_2=Zbliżenie na twarz Kary w ciepłym blasku ognia, ze spuszczonym wzrokiem. Potem Kara stoi przy kominku, zwrócona w stronę kredensu z lampami i malowanym tryptykiem.

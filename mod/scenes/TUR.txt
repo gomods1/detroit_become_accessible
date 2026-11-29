@@ -308,3 +308,12 @@ SEQ:0501K_sNoMemoryAlice/mHokami=Bir koridorun sonunda Kara, yıpranmış koyu a
 # Süre doldu
 SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=Holdeki lamba ışığında Kara'nın yüzüne yakın çekim; gözlerini indiriyor, sonra kapatıyor.
 SEQ:0501K_sNoMemoryGameOver/mStart=Atölyede Luther, yanında Alice'le kırmızı bir arabanın yanından geçerek içeri giriyor. Ardından Alice, Kara'nın yanında duruyor.
+# Anılar için evi keşfetmek (2), 2026-11-29
+SEQ:0501K_sNoMemoryCoatRack/mLook=Holün bir köşesinde Kara, demir bir şamdanın altında, ahşap kaplamalı duvara dönük duruyor; yukarıda bir askıda bir palto asılı, yanında ise bir şemsiyelikte bastonlar duruyor.
+SEQ:0501K_sResetFrontDoor/mDoorClosed_2=Holün burgulu ahşap bir sütunun yanındaki köşesi: ahşap kaplamanın üstünde küçük bir ayna ve uzun bir demir şamdan. Kara kadraja giriyor.
+SEQ:0501K_sNoMemoryCoatRack/Cam_ICO_2=Ahşap kaplamalı duvarda, şamdanın yanında bir askıda asılı duran, beyaz şeritli, yeşil kapüşonlu bir cekete yakın çekim.
+SEQ:0501K_sNoMemoryCoatRack/mFlashback_3=Parazit çizgilerinin arasından bir anı beliriyor: Luther'in yüzüne yakın çekim, ardından Kara'nınkine, ardından da gözlerini indirmiş Zlatko'nunkine.
+SEQ:0501K_sNoMemoryCoatRack/Movie_2=Beyaz bir parlama ve Kara yeniden holde; yeşil kapüşonlu ceketin önünde duruyor.
+SEQ:0501K_sHokamiLibraryLivingLeft/mHokami=Kara loş bir kütüphaneden geçiyor: üzerlerinde küçük kafatasları olan yüksek kitap rafları, lambası beyaz bir örtüyle kapatılmış bir çalışma masasının yanında deri bir koltuk ve kâğıtlarla dolu bir bilardo masası. Yerde kırmızı bir top duruyor.
+SEQ:0501K_sNoMemoryFireLiving/mStart=Büyük, oymalı şöminede harıl harıl bir ateş yanıyor ama başında kimse yok; Kara önünden geçip konsola doğru yürüyor.
+SEQ:0501K_sNoMemoryFireLiving/mIFSleptSquat_2=Ateşin sıcak ışığında, gözlerini indirmiş Kara'nın yüzüne yakın çekim. Ardından şöminenin yanında, lambaların ve boyalı triptiğin durduğu konsola dönük duruyor.

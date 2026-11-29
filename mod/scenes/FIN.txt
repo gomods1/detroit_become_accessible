@@ -308,3 +308,12 @@ SEQ:0501K_sNoMemoryAlice/mHokami=Käytävän päässä Kara pysähtyy suljetun o
 # Aika loppuu
 SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=Lähikuva Karan kasvoista aulan lampun valossa; hän laskee katseensa ja sulkee sitten silmänsä.
 SEQ:0501K_sNoMemoryGameOver/mStart=Verstaassa Luther astuu sisään punaisen kärryn ohi Alice vierellään. Sitten Alice seisoo Karan vieressä.
+# Muistojen etsintää talosta (2), 2026-11-29
+SEQ:0501K_sNoMemoryCoatRack/mLook=Eteisaulan nurkassa Kara seisoo kasvot paneloitua seinää kohti rautaisen kynttelikön alla; ylempänä koukussa roikkuu takki, ja hänen vieressään on kävelykeppejä sateenvarjotelineessä.
+SEQ:0501K_sResetFrontDoor/mDoorClosed_2=Eteisaulan nurkka kierteisen puupylvään vieressä: pieni peili paneloinnin yläpuolella ja korkea rautainen kynttelikkö. Kara astuu kuvaan.
+SEQ:0501K_sNoMemoryCoatRack/Cam_ICO_2=Lähikuva vihreästä, valkoreunaisesta hupputakista, joka roikkuu koukussa paneloitua seinää vasten kynttelikön vieressä.
+SEQ:0501K_sNoMemoryCoatRack/mFlashback_3=Muisto murtautuu esiin kohinaraitojen läpi: lähikuva Lutherin kasvoista, sitten Karan ja sitten Zlatkon, jonka katse on luotu alas.
+SEQ:0501K_sNoMemoryCoatRack/Movie_2=Valkoinen välähdys, ja Kara on taas eteisaulassa vihreän hupputakin edessä.
+SEQ:0501K_sHokamiLibraryLivingLeft/mHokami=Kara kulkee hämärän kirjaston läpi: korkeita kirjahyllyjä, joilla on pieniä pääkalloja, nahkainen nojatuoli kirjoituspöydän ääressä, pöydän lamppu valkoisella liinalla peitettynä, ja papereiden peittämä biljardipöytä. Lattialla on punainen pallo.
+SEQ:0501K_sNoMemoryFireLiving/mStart=Suuressa, veistetyssä takassa roihuaa tuli, mutta sen ääressä ei ole ketään; Kara kävelee ohi kohti senkkiä.
+SEQ:0501K_sNoMemoryFireLiving/mIFSleptSquat_2=Lähikuva Karan kasvoista tulen lämpimässä hehkussa, katse luotuna alas. Sitten hän seisoo takan luona kasvot kohti senkkiä, jolla ovat lamput ja maalattu triptyykki.

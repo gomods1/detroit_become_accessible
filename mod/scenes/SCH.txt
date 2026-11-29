@@ -308,3 +308,12 @@ SEQ:0501K_sNoMemoryAlice/mHokami=在走廊尽头，卡拉在一扇饱经风霜�
 # 时间到了
 SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=卡拉在门厅灯光下的面部特写；她垂下目光，然后闭上双眼。
 SEQ:0501K_sNoMemoryGameOver/mStart=在工作坊里，卢瑟经过一辆红色推车走进来，爱丽丝在他身旁。接着，爱丽丝站在卡拉身边。
+# 在屋里探索，寻找记忆（2，2026-11-29）
+SEQ:0501K_sNoMemoryCoatRack/mLook=门厅的一个角落里，卡拉面朝镶木板的墙，站在铁烛台下；上方的挂钩上挂着一件大衣，她身旁的伞架里插着几根手杖。
+SEQ:0501K_sResetFrontDoor/mDoorClosed_2=门厅里靠近一根扭纹木柱的角落：护墙板上方有一面小镜子，还有一座高高的铁烛台。卡拉走进画面。
+SEQ:0501K_sNoMemoryCoatRack/Cam_ICO_2=一件白色滚边的绿色连帽外套特写，挂在镶木板墙的挂钩上，就在烛台旁边。
+SEQ:0501K_sNoMemoryCoatRack/mFlashback_3=一段记忆穿过一道道干扰条纹浮现：卢瑟的面部特写，接着是卡拉的脸，然后是垂着目光的兹拉科。
+SEQ:0501K_sNoMemoryCoatRack/Movie_2=一道白光闪过，卡拉回到了门厅，站在那件绿色连帽外套前。
+SEQ:0501K_sHokamiLibraryLivingLeft/mHokami=卡拉穿过一间昏暗的书房：高大的书架上摆着几个小头骨，一把皮扶手椅靠着书桌，桌上的台灯盖着一块白布，还有一张堆满纸张的台球桌。地上有一个红球。
+SEQ:0501K_sNoMemoryFireLiving/mStart=雕花的大壁炉里燃着熊熊烈火，旁边却没有人；卡拉从炉前走过，朝餐边柜走去。
+SEQ:0501K_sNoMemoryFireLiving/mIFSleptSquat_2=卡拉在温暖火光中的面部特写，她垂着目光。接着她站在壁炉旁，面朝摆着台灯和彩绘三联画的餐边柜。

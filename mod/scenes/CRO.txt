@@ -308,3 +308,12 @@ SEQ:0501K_sNoMemoryAlice/mHokami=Na kraju hodnika Kara zastaje pred zatvorenim v
 # Isteklo vrijeme
 SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=Krupni kadar Karina lica u svjetlu svjetiljke u predvorju; spušta pogled, a zatim zatvara oči.
 SEQ:0501K_sNoMemoryGameOver/mStart=U radionicu ulazi Luther, prolazeći pokraj crvenih kolica, s Alice uz sebe. Zatim Alice stoji pokraj Kare.
+# Pretraživanje kuće u potrazi za sjećanjima (2), 2026-11-29
+SEQ:0501K_sNoMemoryCoatRack/mLook=U kutu predvorja Kara stoji okrenuta prema zidu obloženom drvom, ispod željeznog svijećnjaka; iznad visi kaput na kuki, a pokraj nje u stalku za kišobrane stoje štapovi za šetnju.
+SEQ:0501K_sResetFrontDoor/mDoorClosed_2=Kut predvorja uz uvijeni drveni stup: malo zrcalo iznad drvene obloge i visok željezni svijećnjak. Kara ulazi u kadar.
+SEQ:0501K_sNoMemoryCoatRack/Cam_ICO_2=Krupni kadar zelene jakne s kapuljačom i bijelim rubom, koja visi na kuki na zidu obloženom drvom, pokraj svijećnjaka.
+SEQ:0501K_sNoMemoryCoatRack/mFlashback_3=Kroz pruge smetnji probija se sjećanje: krupni kadar Lutherova lica, zatim Karina, pa Zlatkova, spuštena pogleda.
+SEQ:0501K_sNoMemoryCoatRack/Movie_2=Bijeli bljesak i Kara je ponovno u predvorju; stoji pred zelenom jaknom s kapuljačom.
+SEQ:0501K_sHokamiLibraryLivingLeft/mHokami=Kara prolazi polumračnom knjižnicom: visoke police s knjigama i malim lubanjama, kožnati naslonjač uz pisaći stol čija je svjetiljka prekrivena bijelom tkaninom, i biljarski stol zatrpan papirima. Na podu leži crvena kugla.
+SEQ:0501K_sNoMemoryFireLiving/mStart=U velikom rezbarenom kaminu plamti vatra, ali nikoga nema uz nju; Kara prolazi pokraj nje prema komodi.
+SEQ:0501K_sNoMemoryFireLiving/mIFSleptSquat_2=Krupni kadar Karina lica u toplom sjaju vatre, spuštena pogleda. Zatim stoji uz kamin, okrenuta prema komodi sa svjetiljkama i oslikanim triptihom.

@@ -308,3 +308,12 @@ SEQ:0501K_sNoMemoryAlice/mHokami=In fondo a un corridoio, Kara si ferma davanti 
 # Tempo scaduto
 SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=Primo piano del viso di Kara alla luce della lampada dell'ingresso; abbassa lo sguardo, poi chiude gli occhi.
 SEQ:0501K_sNoMemoryGameOver/mStart=Nell'officina, Luther entra passando accanto a un carrello rosso, con Alice al suo fianco. Poi Alice è in piedi accanto a Kara.
+# In giro per la casa in cerca di ricordi (2), 2026-11-29
+SEQ:0501K_sNoMemoryCoatRack/mLook=In un angolo dell'ingresso, Kara è rivolta verso la parete rivestita di legno, sotto un candelabro di ferro; più in alto un cappotto è appeso a un gancio e accanto a lei alcuni bastoni da passeggio stanno in un portaombrelli.
+SEQ:0501K_sResetFrontDoor/mDoorClosed_2=L'angolo dell'ingresso accanto a una colonna di legno tortile: un piccolo specchio sopra la boiserie e un alto candelabro di ferro. Kara entra in campo.
+SEQ:0501K_sNoMemoryCoatRack/Cam_ICO_2=Primo piano di una giacca verde col cappuccio bordata di bianco, appesa a un gancio contro la parete rivestita di legno, accanto al candelabro.
+SEQ:0501K_sNoMemoryCoatRack/mFlashback_3=Un ricordo affiora tra strisce di disturbo: primo piano del viso di Luther, poi di quello di Kara, poi di quello di Zlatko, con gli occhi bassi.
+SEQ:0501K_sNoMemoryCoatRack/Movie_2=Un lampo bianco, e Kara è di nuovo nell'ingresso, in piedi davanti alla giacca verde col cappuccio.
+SEQ:0501K_sHokamiLibraryLivingLeft/mHokami=Kara attraversa una biblioteca in penombra: alti scaffali con sopra piccoli teschi, una poltrona di pelle davanti a una scrivania con la lampada coperta da un telo bianco e un tavolo da biliardo ingombro di carte. Sul pavimento c'è una palla rossa.
+SEQ:0501K_sNoMemoryFireLiving/mStart=Un fuoco vivace arde nel grande camino scolpito, senza nessuno accanto; Kara gli passa davanti diretta verso la credenza.
+SEQ:0501K_sNoMemoryFireLiving/mIFSleptSquat_2=Primo piano del viso di Kara nella calda luce del fuoco, con gli occhi bassi. Poi è in piedi accanto al focolare, di fronte alla credenza con le lampade e il trittico dipinto.
