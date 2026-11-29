@@ -79,6 +79,9 @@ DWORD g_announcedAt = 0;
 // Its text and key: the prompt slot is released soon after it hides (05K: "COGER (Reset Plate)" hidden and gone
 // 1 s after it was said).
 std::string g_announcedSpoken, g_announcedKey;
+// It was performed (won or lost) since: a hidden prompt that already did its job is never searched for again (05K,
+// 2026-11-29: Enter right after a door opened searched around that door and wedged Kara in its frame).
+bool g_announcedEnded = false;
 // Door prompts announced lately: (target without spaces, when). Their name family is the current phase's doors
 // (rooms::Family, OpenDoorLocked). g_mu.
 std::vector<std::pair<std::string, DWORD>> g_doorTargets;
@@ -440,7 +443,10 @@ void OnEvent(const char* what, void* movie, const gfx::Value*, unsigned) {
     if (it == g_prompts.end()) return;
     Prompt& p = it->second;
     if (strcmp(what, "istart")) p.done = true;
-    if (!strcmp(what, "iwin") || !strcmp(what, "ilose")) p.ended = true;
+    if (!strcmp(what, "iwin") || !strcmp(what, "ilose")) {
+        p.ended = true;
+        if (movie == g_announced) g_announcedEnded = true;
+    }
     if (!strcmp(what, "iwin") && p.type != kTypeFight && !IsLookHint(p)) {
         if (!p.label.empty()) g_chainLabel = p.label;
         if (!p.label.empty() || p.chained) g_chainAt = GetTickCount();
@@ -645,6 +651,7 @@ void Announce(const PendingShow& ps) {
         g_announcedAt = now;
         g_announcedSpoken = line;
         g_announcedKey = p.key;
+        g_announcedEnded = false;
     }
     if (DoorKey(p.key)) {
         size_t o = line.find(" ("), c = o == std::string::npos ? o : line.find(')', o);
@@ -1683,8 +1690,18 @@ void PerformCurrent() {
                        !g_announcedSpoken.empty() && GetTickCount() - g_announcedAt < kAnnouncedMs) {
                 // Announced, then hidden as the player turned (05K, 2026-11-29: "COGER (Reset Plate)" shown on the
                 // way to Luther, gone once Kara faced him; Enter searched around Luther). Search for that action.
+                // Not a door passed on the way to something else: Enter at the destination is for the destination
+                // (05K, 2026-11-29: at Alice's coat, Enter searched for "ABRIR (Reset Front Door)" heard in passing).
+                const bool passingDoor = DoorKey(g_announcedKey) && g_focusAt && LONG(g_announcedAt - g_focusAt) > 0 &&
+                                         g_focusName.find("Door") == std::string::npos &&
+                                         g_focusName.find("door") == std::string::npos;
+                if (passingDoor)
+                    LOG("perform: '%s' was a door passed on the way to '%s'; not searching for it",
+                        g_announcedSpoken.c_str(), g_focusName.c_str());
                 world::Interaction act;
-                if (ActionFor(g_announcedKey, act, true) || AnchorNamed(g_announcedSpoken, act)) {
+                if (g_announcedEnded) LOG("perform: '%s' was already performed", g_announcedSpoken.c_str());
+                if (!passingDoor && !g_announcedEnded &&
+                    (ActionFor(g_announcedKey, act, true) || AnchorNamed(g_announcedSpoken, act))) {
                     LOG("perform: '%s' just announced but hidden; searching for it", g_announcedSpoken.c_str());
                     std::string k = g_announcedKey;
                     g_focusKey = k.size() > 1 && k[0] == '$' ? k.substr(1) : k;

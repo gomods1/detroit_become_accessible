@@ -9,12 +9,12 @@ sh tools/playtest/dev.sh select "$1" | grep Spoke | tail -1
 n=$(wc -l < "$L")
 python tools/playtest/keys.py b
 # The walk ends when the player hears it end ("Has llegado", "Detenido a ...") and no door detour or search follows
-# within 4 s (a path error stop is not the end: the door detour takes over).
+# within 5 s (a door opened on the way resumes the walk 3 s after it; a path error stop is not the end: the door detour takes over).
 k=$n
 for i in 1 2 3 4 5 6; do
   timeout 150 sh -c "until tail -n +$k \"$L\" | grep -q 'Has llegado\|Detenido a\|Atascado\|search: gave\|steer ended'; do sleep 0.5; done"
-  k=$(wc -l < "$L"); sleep 4
-  tail -n +$k "$L" | grep -q 'route: door handled\|search: attempt\|Caminando hacia' || break
+  k=$(wc -l < "$L"); sleep 5
+  tail -n +$k "$L" | grep -q 'route: door handled\|search: attempt\|Caminando hacia\|perform: \|search: prompt drawn' || break
 done
 m=$(wc -l < "$L")
 python tools/playtest/keys.py enter   # search around it: its action or look hint shows once it is on screen

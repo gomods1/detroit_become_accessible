@@ -107,5 +107,12 @@ checked by `python -I tools/validate_lang.py` (all 25 languages present since se
   "zBlock_CapsuleChanged") block the engine planner, not the character: autowalk routes through stairs zones and
   path-probes while steering. A go-to toward a point off the floor can push the player through a wall (fell off
   the level in 05K): never project a target onto another storey's floor.
+- Room script zones are not volumes you can test a point against: each "shape" is a thin strip (1-3 m2) along a wall
+  or a corridor; world::Zones(n) samples n points inside each with the engine's own sampler (shape vtbl+0x3d0). Some
+  zones are door sets ("Upstairs": a shape at every door) and room names starting with 'Z' are rooms ("Zlatko's
+  room"), not trigger zones. Door points come in pairs across a door ("...01A" / "...01B"): classify rooms 0.8 m out
+  on each side (features/rooms).
+- The game only advances while its window is in front: wait loops that keep it focused (keys.py with no key) let
+  countdowns run; a terminal in front pauses the game (05K timer).
 - Chapter select only lists finished chapters: an unfinished chapter's earlier checkpoints cannot be reloaded;
   CONTINUAR resumes at the last flowchart state.

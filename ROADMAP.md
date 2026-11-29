@@ -49,6 +49,8 @@ Items are ticked `[x]` only when verified in the running game (template rule 14/
 - [x] Autowalk to the selected thing using the game's own locomotion/navmesh (2026-11-25, 14 m walk around obstacles)
 - [x] Autowalk across storeys through stairs zones and past navmesh blockers (path probes while steering; 05K
   basement -> living room, 3 runs, 2026-11-29)
+- [x] Room / door planner (room zones sampled, door pairs, shortest walk): 05K storeroom -> corridor -> big room doors
+  opened in turn, 3 runs (2026-11-29)
 - [ ] Positional audio cues (rule 21) for interactables and walls
 - [~] Connor: face scan verified (02C bar, 2026-11-27); clue close-ups (sample / analyse) verified; evidence list, reconstruction (scrub timeline), probability readouts TODO
 - [~] Kara/Markus specific modes (preconstruction, plan routes) - Kara's quick-thinking marker view: finder built, not verified;
@@ -97,7 +99,8 @@ authored from tools/playtest/capture.py screenshots + subtitle logs (observed, n
 - [x] The Nest (05C) played to its end with mod controls (Rupert-not-found branch, 25%) (2026-11-28)
 - [x] Time to Decide (06MA) completed blind (70%) (2026-11-29)
 - [~] Zlatko (05K): reset branch played to its end with mod controls (timer ran out: "Kara remains reset", 21%;
-  2026-11-29); the memory search before the countdown and the escape branch still to play
+  2026-11-29); memory phase: 5 memories found and mapped (80 %, STATUS session 16), SAWENOUGHMEMORIES and the escape
+  still to play
 - [ ] Sighted pass + blindfold pass per chapter, prologue to epilogue (PLAYTEST.md)
 
 ## M8 — Release

@@ -1,5 +1,67 @@
 # STATUS
 
+## SESSION 16 (2026-11-29) - room/door planner rebuilt and verified; Enter/door fixes; 05K memory phase mapped
+
+**Story position**: unchanged, 05K "Zlatko" reset branch, memory phase. Live saves still the 05K "obey your new
+master" state (no run reached a chapter end: every run was stopped or left at the countdown). Replay with
+`tools/playtest/route_05k_memory.sh --relaunch` (~4 min to the memory phase), then
+`tools/playtest/route_05k_memories.sh [items...]` (new: walk, search, hold Q on look hints, follow-up prompts).
+
+**Verified in game (SPA, 05K memory phase, 5 runs)**
+- **Room planner** (features/rooms, rewritten): storeroom -> corridor (Store Door 01) -> big room (Big Room Door 01A)
+  -> books, first try, in 3 runs; pipe room -> corridor (Store Door 02B) -> big room; big room -> corridor (Big Room
+  Door 02B) -> downstairs. Fixes, each from a dump of the live zones (dev `zones`, `rooms`):
+  (f) "Upstairs" was a door set (a shape at every door) joining every room to every other: zones with shapes at 4+
+  door points are dropped; zones of the same area merged (same first word, or shapes within 0.6 m with no door between);
+  "Zlatko's room" was dropped as a 'Z' trigger zone (now: 'z'/'Z' + capital only);
+  zone shapes are thin strips along walls / corridors (not volumes): world::Zones(n) samples points inside each with the
+  engine's own sampler (shape vtbl+0x3d0, re/NAV_RE.md 7);
+  door points come in pairs across a door (A corridor side, B room side): a pair joins the room 0.8 m out on its A side
+  and the one 0.8 m out on its B side (all 9 upstairs doors right); next to a door the player's room is the side she
+  is on (the nearest zone point said "storeroom" in the corridor and the plan opened another storeroom);
+  shortest walk (Dijkstra, distance + 2 m per door, doors announced lately cheaper, other phase families dearer)
+  instead of fewest doors; doors tried on the route are left out of the next plan.
+- (e) A door search performs the door it found, not another door announced meanwhile (3 other doors announced on
+  the corridor, the big room's was taken).
+- (c, partly) Enter on a door prompt during a door search: the door opens and the walk it was for resumes ("resuming
+  the walk after it"; before, Kara stood idle for 2 minutes of the countdown).
+- Enter on a prompt announced and since performed (won/lost) no longer searches for it ("was already performed";
+  the search had wedged Kara in a door frame).
+- Built, not verified: a hidden door prompt heard while walking to something else no longer takes Enter at the
+  destination (at Alice's coat Enter searched for "ABRIR (Reset Front Door)"); the door detour names the door's own
+  prompt when seen ("AL PASILLO" instead of "ABRIR").
+
+**05K memory phase, what is known now** (flowchart memory nodes: DOORHOLE, ALICEBOOK, COATRACK, WHISKY, CRACKPIPE,
+MONSTERSCELL, TABLET, TRAY, FIREPLACE, RA9, TV)
+- Kara's name has 10 levels (THOUGHTS_0501K_MYNAMEISKARA01..10, "ME LLAMO KARA" at 10); the HUD readout comes after
+  each memory: 1st 30 %, 2nd 50-60 %, 80 % ("Me llamo Kar") after 4-5. About 6 are needed; best run reached 80 %.
+- Memories that worked: pipe (OBSERVAR, flecha derecha: first flash), Alice's book upstairs = "No Memory Books" in the
+  big room (EXAMINAR, flecha abajo), hall mirror (look hint, then MIRAR flecha arriba), Alice's coat in the hall (look
+  hint by it), whisky glass (look hint at the living-room table).
+- No memory: RA9 (OBSERVAR, exit OBSERVAR flecha arriba), upstairs fire (COMPROBAR + COMPROBAR flecha abajo),
+  living-room fire (COMPROBAR flecha arriba), front door (ABRIR: "door closed" clip), TV (ENCENDER: History channel
+  plays; sequences m_IF_HoldUp_* suggest a hold-up channel switch, never prompted), "No Memory Basement", "Alice Book
+  Living" (no action), living-room library look.
+- Order / state matters: the whisky gave nothing in one run and a memory in another (after the coat); the coat's look
+  hint did not appear in the last run (after hall mirror + front door). Not understood yet.
+- Bath mirror (upstairs bathroom): not reached - the bathroom's corridor door is a "Lost" door; reach it through the
+  pipe room's door 03 ("sDoorStoreToBath").
+- The countdown runs only while the game is in front; it pauses in some interactions (QDF_pauseTimer) and stood at
+  "1 segundo" while the objectives tutorial was up.
+- HYPOTHESIS: the objectives tutorial ("hold RMB", spoken as the O instruction) blocks Kara's movement until RMB is
+  held (WASD did nothing; after O she walked).
+
+**Next (in order)**
+1. 05K: reach SAWENOUGHMEMORIES: try pipe -> books -> bath mirror (via door 03) -> hall mirror -> coat -> whisky, and
+   the shotgun ("Memory Back Shot Gun", bedroom); log the HUD level after each; then the escape (hide / bathroom
+   android / bear / chase).
+2. Verify the built items above (passing door prompt, door label).
+3. Kara wedged in a door frame ("Atascado" every walk, 05K big room door): autowalk could step back along the door
+   normal before retrying.
+4. TV channel switch prompts (05K m_IF_HoldUp_*): find how the game asks for them (no GLOBAL_ACTION_01 init, no AS3
+   call while watching; Frida on the mod's OnTrace showed nothing).
+5. The objectives tutorial: if it blocks movement, say so ("the game waits until you press O").
+
 ## SESSION 15 (2026-11-29) - 05K basement blocker solved (stairs routing), countdown spoken, reset branch played out
 
 **Story position**: 05K "Zlatko", reset branch. Played to its end once: the 10-minute memory countdown ran out ->
