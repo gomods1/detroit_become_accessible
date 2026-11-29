@@ -216,38 +216,40 @@ std::string DirName(double angleDeg) {
 }
 
 std::string InputText(const Prompt& p, const std::string& keyLabel) {
-    // Keyboard + mouse layout (the game's PC tutorials: "interact using the mouse", gyro = both buttons + mouse).
+    // Said as an instruction with the keys the player has (the user, 2026-11-28 / 11-29: "pulsa D", "flecha abajo";
+    // never the mouse: "Mouse is a no go"). Mouse moves and quick (gyro) moves in a direction: that arrow key
+    // (PerformDirection); rotations, mouse shakes and mouse buttons: Enter (PerformCurrent). The game's own keyboard
+    // keys (E, Q, Space, movement keys) are named as they are.
+    const bool mouseButton = keyLabel == "LMB" || keyLabel == "RMB" || keyLabel == "MMB";
     std::string base;
     switch (p.device) {
         case kDevStick:
             if (p.gameplay == kGameplayHokami)
                 base = text::Format("in_look", DirName(p.angle));
             else if (p.gameplay == kGameplayStickWiggle)
-                base = text::Mod(p.deviceId == 1 ? "in_wiggle_mouse" : "in_wiggle_keys");
+                base = text::Mod(p.deviceId == 1 ? "in_wiggle_enter" : "in_wiggle_keys");
             else if (p.action == kActRotation)
-                base = text::Mod(p.rotation >= 0 ? "in_mouse_rotate_cw" : "in_mouse_rotate_ccw");
+                base = text::Mod(p.rotation >= 0 ? "in_rotate_cw" : "in_rotate_ccw");
             else
-                base = text::Format(p.deviceId == 1 ? "in_mouse_dir" : "in_keys_dir", DirName(p.angle));
+                base = p.deviceId == 1 ? text::Format("in_arrow_dir", DirName(p.angle))
+                                       : text::Format("in_keys_dir", DirName(p.angle));
             break;
-        case kDevGyro: base = text::Format("in_gyro", DirName(p.angle)); break;
+        case kDevGyro: base = text::Format("in_gyro_arrow", DirName(p.angle)); break;
         case kDevButton:
         case kDevKeyboard:
         case kDevXboxButton:
-            base = keyLabel.empty() ? text::Mod("in_unknown")
-                   : keyLabel == "LMB" ? text::Mod("in_lmb")
-                   : keyLabel == "RMB" ? text::Mod("in_rmb")
-                   : keyLabel == "MMB" ? text::Mod("in_mmb") : keyLabel;
+            base = keyLabel.empty() ? text::Mod("in_unknown") : mouseButton ? text::Mod("key_enter") : keyLabel;
             break;
         default: base = text::Mod("in_unknown"); break;
     }
-    // Said as an instruction (the player's request, 2026-11-28): "pulsa D", "mueve hacia abajo", "mantén Q".
     bool mouseMove = p.device == kDevStick && p.deviceId == 1 && p.action != kActRotation &&
                      p.gameplay != kGameplayHokami && p.gameplay != kGameplayStickWiggle;
+    // One Enter does the whole mouse-button gesture (hold or repeat): "press Enter".
+    if (mouseButton && p.device != kDevStick) return text::Format("in_press", base);
     if (p.gameplay == kGameplayHokami && p.device != kDevStick) return text::Format("in_look_hold", base);
-    if (p.behavior == kBehHold) return mouseMove ? text::Format("in_hold_mouse", DirName(p.angle))
-                                                 : text::Format("in_hold", base);
+    if (mouseMove) return base;  // "down arrow": the arrow does the move (a hold too)
+    if (p.behavior == kBehHold) return text::Format("in_hold", base);
     if (p.behavior == kBehMash) return text::Format("in_mash", base);
-    if (mouseMove) return text::Format("in_move_mouse", DirName(p.angle));
     if (p.device == kDevButton || p.device == kDevKeyboard || p.device == kDevXboxButton ||
         (p.device == kDevStick && p.deviceId != 1 && p.action != kActRotation && p.gameplay != kGameplayHokami &&
          p.gameplay != kGameplayStickWiggle))
@@ -1821,8 +1823,7 @@ void PerformCurrent() {
 
 std::string PadButtonKeyName(const gfx::Value& self, int button) {
     std::string k = KeyLabelFor(BindingFor(self, button));
-    if (k == "LMB") return text::Mod("in_lmb");
-    if (k == "RMB") return text::Mod("in_rmb");
+    if (k == "LMB" || k == "RMB" || k == "MMB") return text::Mod("key_enter");  // never the mouse: Enter does it
     return k;
 }
 

@@ -20,6 +20,8 @@ translate only what was added since the last pass, appending to the file).
    symbols or arrows, no markup. Keyboard keys: the name of the key as usually said in that language
    (`key_*` entries and keys named inside sentences: Enter, Tab, Backspace, Page Down, Control, Shift, arrows). Letter
    keys (W A S D B M Q E F) and the game's digit keys stay as they are.
+   Never mention the mouse (buttons, moving, turning it): players do every mouse action with the mod's keys
+   (arrows for directions, Enter for the rest); the user ruled "Mouse is a no go" (2026-11-29).
 4. Use the game's own words: `extract/loc/<CODE>.json` (dict loc key -> text; copyrighted, read only, never copy it
    into the repo) has the game's text in each language. Find the English term in `extract/loc/ENG.json`, then read
    the same key in `<CODE>.json`. Chapter titles are `GUI_MENU_CHAPTERS_<chapter>` (the `@<chapter>=` description
