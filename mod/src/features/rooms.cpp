@@ -100,7 +100,7 @@ std::vector<Door> Plan(const world::Vec3& from, const world::Vec3& to, const std
     std::set<std::string> seen{start};
     std::queue<std::string> q;
     q.push(start);
-    while (!q.empty() && !seen.count(goal)) {
+    while (!q.empty()) {  // every reachable room (the nearest one to the target may be needed below)
         std::string r = q.front();
         q.pop();
         for (auto& [next, door] : adj[r])
@@ -109,16 +109,29 @@ std::vector<Door> Plan(const world::Vec3& from, const world::Vec3& to, const std
                 q.push(next);
             }
     }
+    // The target's room is not behind any door (zones open onto each other: 05K "Corridor + stairs" at the stair
+    // head, no door): go to the reachable room nearest the target instead.
+    std::string end = goal;
     if (!seen.count(goal)) {
-        LOG("rooms: no door route from '%s' to '%s'", start.c_str(), goal.c_str());
-        return {};
+        float bd = 1e9f;
+        end.clear();
+        for (auto& s : shapes) {
+            if (!seen.count(s.room) || std::fabs(s.pos.y - to.y) > 1.6f) continue;
+            float d = std::hypot(s.pos.x - to.x, s.pos.z - to.z);
+            if (d < bd) bd = d, end = s.room;
+        }
+        if (end.empty() || end == start) {
+            LOG("rooms: no door route from '%s' to '%s'", start.c_str(), goal.c_str());
+            return {};
+        }
+        LOG("rooms: '%s' not behind a door; going to '%s' (%.1f m from the target)", goal.c_str(), end.c_str(), bd);
     }
     std::vector<Door> path;
-    for (std::string r = goal; r != start; r = prev[r].first) path.push_back(prev[r].second);
+    for (std::string r = end; r != start; r = prev[r].first) path.push_back(prev[r].second);
     std::reverse(path.begin(), path.end());
     std::string names;
     for (auto& d : path) names += " '" + d.name + "'";
-    LOG("rooms: '%s' -> '%s' through%s", start.c_str(), goal.c_str(), names.c_str());
+    LOG("rooms: '%s' -> '%s' through%s", start.c_str(), end.c_str(), names.c_str());
     return path;
 }
 

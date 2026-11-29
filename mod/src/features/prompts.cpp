@@ -189,6 +189,7 @@ struct Route {
     world::Vec3 target;
     DWORD at = 0;
     std::vector<world::Vec3> doors;
+    int nearDoors = 0;  // NearDoorLocked steps on this route (05K: two unreachable doors alternated forever)
 } g_route;
 constexpr size_t kMaxRouteDoors = 3;
 // Prompts drawn recently, with their engine action's position: the Actions view lists them while they are off
@@ -1254,6 +1255,11 @@ bool DoorKey(const std::string& k) {
 bool NearDoorLocked() {
     world::Pose me;
     if (!world::PlayerPose(me)) return false;
+    if (g_route.nearDoors >= 2) {
+        LOG("route: door out of reach; no more doors next to the player on this route");
+        return false;
+    }
+    ++g_route.nearDoors;
     const world::Vec3 farDoor = g_focusPos;
     auto tried = [&](const world::Vec3& p) {
         for (auto& d : g_route.doors)
