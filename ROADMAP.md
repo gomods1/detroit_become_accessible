@@ -67,8 +67,10 @@ authored from tools/playtest/capture.py screenshots + subtitle logs (observed, n
 - [x] Cutscenes without dialogue: sequence-start hook, SEQ:<sequence>/<clip> keys (verified 2026-11-28)
 - [~] Videos (TV channels, screens): Bink fingerprints, VID:<id> keys (built 2026-11-28)
 - [ ] Replay chapters 01C-03M and describe every story cinematic by SEQ key (they have subtitle anchors only)
-- [~] Chapter intros + key cutscenes for every chapter (01C … epilogue), ENG master text - 01KB, 02K, 02M, 03C done; 03K, 04K partial (ENG+SPA)
-- [~] Translations of the descriptions to all 25 languages (session 13; new descriptions need the same pass: tools/validate_lang.py --missing)
+- [~] Chapter intros + key cutscenes for every chapter (01C … epilogue), ENG master text - every capture described (session 14:
+  01KB-06MA, 05K); progress and gaps per chapter: COVERAGE.md (tools/coverage.py)
+- [~] Translations of the descriptions to all 25 languages (session 14: native-translator agents, idiomatic; new descriptions need the
+  same pass: tools/validate_lang.py --missing)
 
 ## M5 — QTE and action
 - [~] QTE cue sounds + speech; decide assists with the user (game's Casual mode first) - fight prompts announced on first frame (built); timer factors located (GAME_CONFIG +0x7a8)

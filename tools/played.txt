@@ -1,0 +1,16 @@
+# Chapters played with the mod (hand-kept from STATUS.md; tools/coverage.py adds evidence from captures and logs).
+# <GUI chapter code> <state> <note>   state: done (played to its end) | partial | no
+01C done session 2: played to its end with mod controls (scripted route), before capture.py
+01KB done session 3: completed blind (shots/capture/01KB)
+01MB done session 4: completed blind
+02C done session 4: completed blind
+02K done session 5: good ending (bus), checkpoints replayed (shots/capture/02K)
+02M done session 5: finished (shots/capture/02M)
+03C done session 8: completed blind 52% (shots/capture/03C)
+03K done session 7: completed blind 31% (shots/capture/03K)
+03M done session 7: completed blind 68%, before capture.py
+04K done session 9: motel, chase (shots/capture/04K)
+05M done session 12: completed blind 75% (shots/capture/05M)
+05C partial session 13: branch Rupert not found; chase / rooftop / attic never reached (shots/capture/05C)
+06MA done session 13: completed blind 70% (shots/capture/06MA)
+05K partial session 13: reset branch, blocked in the basement (shots/capture/05K)

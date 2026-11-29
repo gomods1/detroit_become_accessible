@@ -1,100 +1,111 @@
-# Scènebeschrijvingen, Nederlands. Zie ENG.txt.
+# Scènebeschrijvingen, Nederlands (Engels is de terugval voor elke taal). SLEUTEL=tekst. SLEUTEL: een loc-sleutel (ondertitelregel X…, doel
+# THOUGHTS_…), uitgesproken zodra die tekst verschijnt, of @<hoofdstukcode>, uitgesproken nadat het hoofdstuk is geladen (codes:
+# GUI_MENU_CHAPTERS_<code> in de loc-tabellen). Voer na het toevoegen van loc-sleutels "python -I tools/scenes.py anchors" uit.
+# SEQ:<hoofdstuk>_<sequentie>[/<clip>] start wanneer die filmsequentie speelt (geen dialoog nodig; de logregels "scenes: sequence" sommen ze op),
+# VID:<b>x<h>_<frames>f_<hash> wanneer een video begint ("scenes: video"). Gebruik bij voorkeur SEQ-ankers voor filmsequenties.
+# Schrijf alleen op wat in het spel is waargenomen (screenshots, logs) - sjabloonregel 13. Houd de regels kort.
+
+# Hoofdmenu
 X5002X_MAINMENU_*=Hoofdmenu. Chloe, een blonde android met een oplichtende ring op haar slaap, kijkt je van dichtbij aan en praat tegen je.
-@01C=De gijzelaar. Connor, een onderhandelaarsandroid van de politie, komt aan in een luxe appartement hoog boven Detroit. Een android die Daniel heet, heeft een agent neergeschoten en houdt een klein meisje, Emma, vast aan de rand van het terras. Het SWAT-team van commandant Allen wacht af.
-@01MA=Kleurtinten. Markus, een android, loopt door een drukke straat in Detroit voor een boodschap voor zijn eigenaar, de schilder Carl Manfred.
+
+# Hoofdstukken
+@01C=De gijzelaar. Connor, een android die voor de politie als onderhandelaar werkt, komt aan in een luxe appartement hoog boven Detroit. Een android die Daniel heet, heeft een agent neergeschoten en houdt een klein meisje, Emma, vast aan de rand van het terras. Het SWAT-team van commandant Allen wacht af.
+@01MA=Kleurtinten. Markus, een android, loopt door een drukke straat in Detroit; hij doet een boodschap voor zijn eigenaar, de schilder Carl Manfred.
 @01KA=Opening. Kara, een huishoudandroid, komt aan bij het vervallen huis van haar eigenaar Todd Williams, die er met zijn dochter Alice woont.
 @01KB=Een nieuw thuis. Kara doet het huishouden in het huis van Todd. Todd zit weer achter zijn videogames; Alice blijft boven op zichzelf.
 
-# 01KB Een nieuw thuis
-X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=De kamer van Alice. Alice kruipt in de hoek in een tent van lakens, verlicht door snoeren gekleurde lampjes.
+# 01KB Een nieuw thuis (waargenomen in shots/capture/01KB, 2026-11-27)
+X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=De kamer van Alice. Alice kruipt in de hoek in een tent van lakens, verlicht door snoeren met gekleurde lampjes.
 X0101K_ALICE_BOOK_PC_X01KKARA_TITLE=Kara houdt het boek vast: een geïllustreerde Alice in Wonderland, met Alice in een blauwe jurk tussen reusachtige speelkaarten en rozenstruiken.
-@02K=Stormachtige nacht. De nacht valt over het vervallen huis van Todd, waar Kara Todd en zijn dochter Alice bedient.
+@02K=Stormachtige nacht. Het wordt nacht bij het vervallen huis van Todd, waar Kara Todd en zijn dochter Alice bedient.
 
-# 02K Stormachtige nacht
-X0201K_DINNER_ANDROIDS_*=Het avondeten: twee borden spaghetti op tafel. Todd zweet en is onrustig; Alice zit naast hem.
-X0201K_DINNER_GOWILD_*=Todd verliest zijn zelfbeheersing. Hij staat schreeuwend over Alice heen en grijpt naar haar; ze trekt zich van hem los.
+# 02K Stormachtige nacht (waargenomen in shots/capture/02K, 2026-11-27)
+X0201K_DINNER_ANDROIDS_*=Het avondeten: twee borden spaghetti op tafel. Todd zweet en is opgefokt; Alice zit naast hem.
+X0201K_DINNER_GOWILD_*=Todd verliest zijn zelfbeheersing. Hij staat schreeuwend over Alice heen en grijpt naar haar; ze rukt zich van hem los.
 X0201K_TODD_FIGHT_*=Todd keert zich tegen Kara. Zijn vuist komt op haar neer; blauw bloed loopt uit haar neus en mond, en hij grijpt haar bij de keel.
-X0201K_TIMEOUT_ALICEDEAD_*=Te laat. In de kamer van Alice staat Todd over Alice heen, die roerloos ligt, en legt zijn hand op haar gezicht.
-X0201K_RUNAWAY_MAINDOOR_PC_X02KDAD_TODD=De voordeur. Kara friemelt aan de deurketting, met Alice dicht tegen zich aan.
-X0201K_RUNAWAY_SUCCESS_*=De bus. Alice stapt in en loopt door het gangpad tussen de stoelen, Kara's hand op haar schouder. Achtergelaten in de regen schreeuwt Todd hen na.
+X0201K_TIMEOUT_ALICEDEAD_*=Te laat. In de kamer van Alice staat Todd over de roerloze Alice heen en legt zijn hand op haar gezicht.
+X0201K_RUNAWAY_MAINDOOR_PC_X02KDAD_TODD=De voordeur. Kara friemelt aan de deurketting, Alice dicht tegen zich aan.
+X0201K_RUNAWAY_SUCCESS_*=De bus. Alice stapt in en loopt door het gangpad tussen de stoelen, Kara's hand op haar schouder. Todd blijft achter in de regen en schreeuwt hen na.
 [02K]
 THOUGHTS_0201K_RUN=De gang boven. Kara, haar gezicht gekneusd en blauw besmeurd, leidt Alice aan de hand naar de trap.
-X0201K_INTRO_DINNER_*=Todd ligt onderuitgezakt op de bank in de schemerige woonkamer, het hoofd achterover, de mond open; rode kristallen en een spuitbus liggen verspreid op de salontafel. Kara staat naast hem. Alice kijkt toe.
-THOUGHTS_0201K_DONTMOVE=De hal onder aan de trap, donker en vol vlekken. Kara staat stil, de handen op de rug, zoals bevolen. Als ze naar de trap loopt, rijst er een rode muur voor haar op: oplichtende waarschuwingsstrepen en het bevel, herhaald en haperend. Het is haar programmering.
-THOUGHTS_0201K_GOTOALICE=De rode muur barst en spat uiteen in een storm van rode scherven. Kara staat in de hal, vrij van het bevel.
+X0201K_INTRO_DINNER_*=Todd hangt onderuitgezakt op de bank in de schemerige woonkamer, het hoofd achterover, de mond open; op de salontafel liggen rode kristallen en een spuitbus. Kara staat naast hem. Alice kijkt toe.
+THOUGHTS_0201K_DONTMOVE=De hal onder aan de trap, donker en vol vlekken. Kara staat stil, de handen op de rug, zoals bevolen. Loopt ze naar de trap, dan rijst er een rode muur voor haar op: oplichtende waarschuwingsstrepen en het bevel, steeds herhaald en haperend. Het is haar programmering.
+THOUGHTS_0201K_GOTOALICE=De rode muur barst en spat uiteen in een storm van rode scherven. Kara staat in de hal, bevrijd van het bevel.
 THOUGHTS_0201K_REASONTODD=Kara's zicht wordt grijs en doorzichtig: de woonkamer verschijnt als een scan in lijnen van licht, met afmetingen die in de lucht zweven.
-X0201K_TIMEOUT_ALICEDEAD_*|THOUGHTS_0201K_OVERFENCE=Kara ligt kapot op het natte gazon voor het huis, in de regen. Binnen staat de deur van de kamer van Alice op een kier, met een leeg bed en een klein roze lampje. Todds gezicht, in de schaduw. Een traan rolt over Kara's gezicht, haar mond blauw besmeurd.
-THOUGHTS_0201K_TAKEBUS=Buiten, in de regen. Kara en Alice rennen door de straat langs een verlicht reclamebord. Een bus met het opschrift 53 Downtown staat bij de halte, met de lichten aan.
+X0201K_TIMEOUT_ALICEDEAD_*|THOUGHTS_0201K_OVERFENCE=Kara ligt kapot op het natte gazon voor het huis, in de regen. Binnen staat de deur van de kamer van Alice op een kier: een leeg bed en een klein roze lampje. Todds gezicht, in de schaduw. Een traan rolt over Kara's gezicht, haar mond blauw besmeurd.
+THOUGHTS_0201K_TAKEBUS=Buiten, in de regen. Kara en Alice rennen door de straat langs een verlicht reclamebord. Bij de halte staat een bus met het opschrift 53 Downtown, de lichten aan.
 []
-# 02M Gebroken
+# 02M Gebroken (waargenomen in shots/capture/02M, 2026-11-28)
 @02M=Gebroken. Nacht. Markus brengt zijn eigenaar, de schilder Carl Manfred, na een feest naar huis.
 X0201M_INTRO_ARRIVAL_VO_X02MHOUSEALARMVOICE_WELCOMEKCH=Carls voorhal: donkere houten lambrisering, wandlampen, een kleed van zebrahuid en een groot beschilderd doek bij de trap. Markus rijdt Carl naar binnen, de oude schilder in een donkere jas en een kleurige gestreepte sjaal.
 X0201M_WORKSHOP_LEO_PC_X02MCARL_STOP=Het atelier: bakstenen muren, planken vol verf en opgerolde doeken. Een jonge man in een donker leren jack rommelt tussen de schilderijen op een werktafel: Leo.
 X0201M_WORKSHOP_LEO_PC_X02MMARKUSINT_HEARTATTACK=Carl grijpt naar zijn borst en zakt in elkaar in zijn rolstoel. Markus buigt zich over hem heen, het lichtje op zijn slaap rood, tranen over zijn gezicht.
 X0201M_WORKSHOP_LEO_PC_X02MLEO_SHOT=Twee politieagenten staan tussen Carls boekenkasten en richten hun pistolen op Markus. Leo draait zich naar hen om.
 [02M]
-THOUGHTS_0201M_BREAKPART01=Leo heeft Markus op de grond geduwd. Markus' zicht wordt grijs, en tussen hem en Leo staat een rode muur van waarschuwingsstrepen, met het bevel om zich niet te verdedigen haperend erover. Elke stap vooruit drukt ertegenaan.
+THOUGHTS_0201M_BREAKPART01=Leo heeft Markus op de grond geduwd. Markus' zicht wordt grijs, en tussen hem en Leo staat een rode muur van waarschuwingsstrepen, waarover haperend het bevel loopt dat hij zich niet mag verdedigen. Bij elke stap vooruit moet hij ertegenin duwen.
 []
-# 03K Vluchtelingen
+# 03K Vluchtelingen (waargenomen in shots/capture/03K, 2026-11-28)
 @03K=Vluchtelingen. Nacht en regen boven Detroit. Kara en Alice zijn met de bus tot de eindhalte gereden.
 X0301K_BUS_INTRO_PC_X03KCONTROLLER_INTROCONT=In de nachtbus. Alice slaapt tegen Kara's schouder. De chauffeur, in een donker jack en met een pet, komt door het gangpad naar hen toe.
 X0302K_LAVOMATIC_INTRO_FA_X03KKARA_INTRO=De wasserette: rijen wasmachines en blauwe plastic stoeltjes. Een jonge man in een jack met capuchon zit te lezen op een tablet, een wasmand aan zijn voeten.
-X0301K_BUS_INTRO_PC_X03KKARA_WAKEUP=Close-up van Kara's gezicht, de ring op haar slaap blauw oplichtend, terwijl ze zich over Alice buigt, die tegen haar aan slaapt.
-X0301K_BUS_SHELTER_PC_X03KKARA_BUSSHELTER02=Een lege straat 's nachts tussen donkere woonblokken, stoom stijgt op uit de grond. Kara staat daar in haar grijze androiduniform, de blauwe driehoek op haar borst licht op.
+X0301K_BUS_INTRO_PC_X03KKARA_WAKEUP=Close-up van Kara's gezicht, de ring op haar slaap licht blauw op. Ze buigt zich over Alice, die tegen haar aan slaapt.
+X0301K_BUS_SHELTER_PC_X03KKARA_BUSSHELTER02=Een lege straat 's nachts tussen donkere woontorens, uit de grond stijgt stoom op. Kara staat daar in haar grijze androiduniform, de blauwe driehoek op haar borst licht op.
 X0302K_LAVOMATIC_CLOTH_PC_X03KALICE_NOTOURS=Kara opent een machine en haalt er de kleren van een vreemde uit. De jonge man met de rode pet houdt zijn hoofd omlaag; Alice staart Kara angstig aan.
 [03K]
 THOUGHTS_0301K_FINDSHELTER=Een natte straathoek 's nachts onder een verhoogde weg op pijlers: het neonbord van een biologische koffiezaak, een wasserette, gesloten winkels. Kara staat er in haar androiduniform, Alice naast haar.
-THOUGHTS_0301K_DISCREET=De man gaat helemaal op in zijn tablet. Zijn kleren liggen op de stoel naast hem, binnen Kara's bereik.
+THOUGHTS_0301K_DISCREET=De man gaat helemaal op in zijn tablet. Zijn kleren liggen naast hem op de stoel, binnen Kara's bereik.
 THOUGHTS_0301K_LAVOBRING=De achterkamer van de wasserette: turquoise plastic stoeltjes tegen een lichtgroene muur en een metalen tafel. Alice zit daar te wachten.
 THOUGHTS_0301K_LAVOSUCCESS=Kara heeft zich omgekleed: een donker jack met capuchon en een donkere pet verbergen nu haar androiduniform.
 []
-# 03C Wachten op Hank
+# 03C Wachten op Hank (waargenomen in shots/capture/03C, 2026-11-28)
 @03C=Wachten op Hank. Het hoofdbureau van de politie van Detroit: een open kantoor met bureaus, schermen en glazen wanden, het embleem van het korps in de vloer verwerkt. Connor, in zijn grijze androidjasje, wacht op inspecteur Hank Anderson.
 X0302C_HANK_CONNORBACK_PC_X03CCONNOR_CONNORALIVE=Hank staat voor Connor: een versleten bruin leren jack over een schreeuwerig bedrukt overhemd, grijs haar en baard onverzorgd.
 X0302C_HANK_PARTNER_PC_X03CHANK_DESK=Het vrije bureau staat tegenover dat van Hank: een stoel, een lamp en een terminal. Het wordt het bureau van Connor.
-X0302C_HANK_PARTNER2_PC_X03CHANK_FILE=Hank, gebogen over zijn scherm achter een doos O'Mansley-donuts, kijkt niet op.
+X0302C_HANK_PARTNER2_PC_X03CHANK_FILE=Hank zit achter een doos O'Mansley-donuts over zijn scherm gebogen en kijkt niet op.
 [03C]
 THOUGHTS_031C_BRIEFING=Door de glazen wand van het kantoor van hoofdinspecteur Fowler: Fowler zit aan zijn bureau voor een wandscherm met kaarten en foto's; Hank leunt over het bureau en wijst ernaar.
 THOUGHTS_0301C_JOINHANK=Hank zit onderuitgezakt aan zijn rommelige bureau, de armen over elkaar, van Connor afgewend.
 []
-# 04K Op de vlucht
-@04K=Op de vlucht. Kamer 28 van het motel: houten wandbetimmering, een kleine televisie, een lamp met een rode voet. Kara, in een grijs bedrukt shirt, waakt over Alice terwijl ze wakker wordt.
+# 04K Op de vlucht (waargenomen in shots/capture/04K, 2026-11-28)
+@04K=Op de vlucht. Kamer 28 van het motel: houten wandbetimmering, een kleine televisie, een lamp met een rode voet. Kara, in een grijs bedrukt shirt, waakt over Alice, die wakker wordt.
 X0401K_MOTEL_WAKEUP_PC_X04KKARA_SORRY=Close-up van Kara's gezicht, de ring op haar slaap blauw. Alice gaat rechtop zitten in bed.
 X0401K_MOTEL_COMPLIMENT_PC_X04KALICE_COMPLIMENT=Kara's haar is nu kort geknipt, en ze heeft de oplichtende ring met een mesje uit haar slaap gesneden: niets verraadt meer dat ze een android is.
+X0401K_MOTEL_RECEPTION_PC_X04KHANK_AX400=De receptie van het motel, 's nachts. Hank, in zijn leren jack, staat aan de balie tegenover de beheerder; Connor wacht bij de glazen deur, buiten staat een politieagent.
+X0401K_MOTEL_RECEPTION_PC_X04KCONNOR_AX400=Connor houdt zijn open handpalm voor de ogen van de beheerder: een oudere man met een grijze baard en een pet met de tekst We Shall Rise.
 [04K]
-THOUGHTS_0401K_HAIRCOLOR=In de badkamerspiegel Kara's spiegelbeeld: haar haar kort geknipt. Elke kleur die ze kiest, verschijnt in de spiegel op haar haar.
+THOUGHTS_0401K_HAIRCOLOR=In de badkamerspiegel Kara's spiegelbeeld, haar haar kort geknipt. Elke kleur die ze kiest, verschijnt in de spiegel op haar haar.
 []
-# Filmsequenties (SEQ:<sequentie>[/<clip>], game/sequences.h): starten met de sequentie zelf, zonder dialoog.
-# 04K motel, Connor
-SEQ:0401K_sMWhereAreYouGoing/WAITME01=Nacht, buiten bij de receptie van het motel, onder het afdak van de galerij. Hank draait zich naar Connor om voor het verlichte raam, met neonborden die achter hen gloeien.
+# Filmsequenties (SEQ:<sequentie>[/<clip>], game/sequences.h): starten met de filmsequentie zelf, geen dialoog nodig.
+# 04K motel, Connor (waargenomen in shots/capture/04K, 2026-11-28)
+SEQ:sMWhereAreYouGoing/WAITME01=Nacht, buiten bij de receptie van het motel, onder het afdak van de galerij. Hank draait zich naar Connor om voor het verlichte raam, achter hen gloeien neonborden.
 SEQ:0401K_sMHankGoToRoom/mGoToRoom=Hank loopt weg naar de kamers. Connor blijft alleen achter op de natte galerij bij de receptie; op het parkeerterrein staan politieauto's.
 SEQ:0401K_sMConnorOpenRoom/mOpen=Connor duwt de deur van kamer 28 open.
 SEQ:0401K_sSCStartAtMotel/mMotelExit=Kara, in een groen jack met capuchon, neemt Alice mee weg van het motel. Alice kijkt angstig om.
 SEQ:0401K_sSCHideMotel/mGETOUT=Een straat 's nachts in de stromende regen. Kara en Alice lopen hand in hand langs de etalages; verderop houdt een politieagent de voorbijgangers in de gaten.
-SEQ:0401K_sSCCaughtCrosswalk01Motel/Movie=Bij het zebrapad herkent een politieagent hen en roept, de portofoon op zijn schouder kraakt.
-SEQ:0401K_sCHIntro/START MOTEL PARKING=Connor zet de achtervolging in en rent door de natte straat tussen mensen met paraplu's.
+SEQ:0401K_sSCCaughtCrosswalk01Motel/Movie=Bij het zebrapad herkent een politieagent hen en roept iets, de portofoon op zijn schouder kraakt.
+SEQ:0401K_sCHIntro/START MOTEL PARKING=Connor zet de achtervolging in en rent door de natte straat, tussen mensen met paraplu's.
 SEQ:0401K_sCHGameOver/LOST_3=Connor blijft staan in de regen: het spoor is kwijt. Hank haalt hem in.
-SEQ:0401K_sSCPeopleMover/mPeopleMover_NEW=Aan boord van een automatische trein, een rood met witte wagon. Kara houdt zich vast aan een paal; Alice blijft dicht bij haar.
+SEQ:0401K_sSCPeopleMover/mPeopleMover_NEW=Aan boord van een automatische trein, in een rood met witte wagon. Kara houdt zich vast aan een paal; Alice blijft dicht bij haar.
 SEQ:0401K_sSCPeopleMover/mPeopleMover_finish=Alice, in een zwart gewatteerd jack en een sjaal, met natte ogen, leunt tegen Kara aan.
-# 05M Jericho
-@05M=Jericho. Een metrostation 's nachts, het perron afgezet met gele lampjes, schermen en borden met de tekst "Androidcompartiment". Markus, in een donkere jas, rijdt mee in het androidcompartiment, met één hand aan een paal.
+# 05M Jericho (waargenomen in shots/capture/05M, 2026-11-28)
+@05M=Jericho. Een metrostation 's nachts, de perronrand afgezet met gele lampjes, schermen en borden met de tekst "Androidcompartiment". Markus, in een donkere jas, rijdt mee in het androidcompartiment, met één hand aan een paal.
 @05M:continueTrail=Achter het hek: een autokerkhof en parkeerterrein onder de nachtelijke hemel, uitgebrande auto's roesten weg tegen een donkere bakstenen muur.
 VID:1920x1080_197f_b9384e4d=Een herinnering flitst door ruis heen: het gezicht van een beschadigde android in het donker.
 SEQ:0501M_sTrainIntro/WatchHand=Op het perron kijkt Markus naar een klein rood kaartje in zijn open hand.
-SEQ:0501M_sTrainIntro/SOUND_Start_Watch=Het symbool vult Markus' zicht: een rode muurschildering van een figuur en in het midden een rode cirkel met twee pijlen, de ene omhoog, de andere omlaag.
+SEQ:0501M_sTrainIntro/SOUND_Start_Watch=Het symbool vult Markus' zicht: een rode muurschildering van een figuur, met in het midden een rode cirkel met twee pijlen, de ene omhoog, de andere omlaag.
 SEQ:0501M_sTrainLeaveStation/Start=De trein vertrekt. Markus staat op het perron onder een bord "Geen androids". Daarachter ligt de stationshal: witte tegels, een grote muurschildering en een dakloze man in een geel jack met een rode pet, die bij een bank op de grond zit.
 SEQ:0501M_sPushDumpster2/Pull01_4=Op het autokerkhof, onder een boom in herfstkleuren, pakt Markus een blauwe afvalcontainer vast; verderop staan roestige rode vaten en een autowrak tegen de bakstenen muur.
 SEQ:0501M_sClimParkingCarRoof/Climb_2=De container staat nu tegen een hoge muur van rode baksteen, onder een gebouw vol zwarte en witte graffiti. Markus klimt omhoog naar het dak.
-SEQ:0501M_sPreconstruct2/N01SUCCESSN1=Voorbeeld: een doorzichtige Markus van oplichtende lijnen klimt tegen de bakstenen muur op naar een richel.
-SEQ:0501M_sPreconstruct2/N02SUCCESSN2=Voorbeeld: de oplichtende figuur bereikt de rand van het dak aan de overkant.
-SEQ:0501M_sPreconstruct2/Climb=Markus loopt de geplande route echt: de muur op, een hand op de dakrand en over de kloof.
+SEQ:0501M_sPreconstruct2/N01SUCCESSN1=Voorvertoning: een doorzichtige Markus van oplichtende lijnen klimt tegen de bakstenen muur op naar een richel.
+SEQ:0501M_sPreconstruct2/N02SUCCESSN2=Voorvertoning: de oplichtende figuur bereikt de rand van het dak aan de overkant.
+SEQ:0501M_sPreconstruct2/Climb=Markus voert de geplande route echt uit: de muur op, een hand op de dakrand en over de kloof.
 SEQ:0501M_sPreconstruct3/mStart=Markus kijkt omhoog naar een hoog, vervallen bakstenen gebouw: kapotte ramen, metalen brandtrappen en een verbleekte geschilderde reclame voor een reparatiewerkplaats. De weg naar boven moet gepland worden.
-SEQ:0501M_sPreconstruct3/N01_Fail=Voorbeeld: de oplichtende figuur klimt op een roestige luifel.
-SEQ:0501M_sPreconstruct3/N01_Succ=Voorbeeld: de oplichtende figuur klimt op een metalen container tegen de muur.
-SEQ:0501M_sPreconstruct3/N02_Fail=Voorbeeld: de figuur springt naar een losse buis aan de muur.
-SEQ:0501M_sPreconstruct3/N02_Succ=Voorbeeld: de figuur rent over een richel en springt naar de overkant.
-SEQ:0501M_sPreconstruct3/N03_Succ=Voorbeeld: de figuur bereikt de kooiladder van de brandtrap.
-SEQ:0501M_sPreconstruct3/Parkour_Ending=Markus loopt de route echt, van container naar richel naar ladder, en klimt het dak op onder de avondlucht.
+SEQ:0501M_sPreconstruct3/N01_Fail=Voorvertoning: de oplichtende figuur klimt op een roestige luifel.
+SEQ:0501M_sPreconstruct3/N01_Succ=Voorvertoning: de oplichtende figuur klimt op een metalen container tegen de muur.
+SEQ:0501M_sPreconstruct3/N02_Fail=Voorvertoning: de figuur springt naar een losse buis aan de muur.
+SEQ:0501M_sPreconstruct3/N02_Succ=Voorvertoning: de figuur rent over een richel en springt naar de overkant.
+SEQ:0501M_sPreconstruct3/N03_Succ=Voorvertoning: de figuur bereikt de kooiladder van de brandtrap.
+SEQ:0501M_sPreconstruct3/Parkour_Ending=Markus voert de route echt uit, van container naar richel, van richel naar ladder, en klimt onder de avondlucht het dak op.
 SEQ:0501M_sJerichoBoat/DiscoverBoat=Roestige letters op een donkere scheepsromp vormen het woord JERICHO. Markus stapt tussen het onkruid door het avondlicht in: aan de overkant van het water ligt een enorm, vervallen vrachtschip, bereikbaar via een verroeste traliebrug.
 SEQ:0501M_sGeorgeRousseFindOut/Start=Markus trekt aan losse planken die over een gat in de muur zijn gespijkerd.
 SEQ:0501M_sTryOnCatWalk/Start_2=Markus bereikt de verroeste loopbrug die naar het schip leidt.
@@ -104,19 +115,164 @@ SEQ:0501M_sStrangeShape/sStrangeShape=In de lichtbundel van de zaklamp glipt een
 SEQ:0501M_sBoatEndCollapsing/CamSys_Collapse=De verroeste loopbrug bezwijkt onder Markus.
 SEQ:0501M_sBoatEnd/New Fall=Markus valt in het ruim; zijn zaklamp rolt weg over de natte vloer.
 SEQ:0501M_sBoatEnd/Welcome=In het donker verzamelen androids in versleten uniformen zich rond Markus. Een blonde android stapt naar voren en gaat tegenover hem staan.
+# 05M Jericho - metroperron en stationshal (waargenomen in shots/capture/05M, 2026-11-29)
+SEQ:0501M_sTrainIntro/Release=Markus staat op de gele rand van het perron en laat zijn hand zakken; het rode kaartje ligt nog in zijn handpalm.
+# Stationshal
+SEQ:0501M_sMarkusHandQrReminder/WatchHand=In de betegelde stationshal staat Markus, in een versleten grijze jas met capuchon, voor een muurschildering van een enorme geschilderde hand. De dakloze man met de rode pet zit vlakbij op de grond, naast een lege bank.
+# 05M Jericho - graffiti in de stationshal, daken en de muur van de reparatiewerkplaats (waargenomen in shots/capture/05M, 2026-11-29)
+# Stationshal
+SEQ:0501M_sShowR2/Movie_2=Markus loopt naar de grote muurschildering in de stationshal: een enorme figuur in rood en zwart op de betegelde muur, met de dakloze man vlakbij op de grond.
+SEQ:0501M_sMPARQrCodeTag01/Mpar_Part01_3=In het donker brengt Markus zijn hand naar de muur; dan staat hij vlak voor de rode muurschildering, waar onder de figuur een grote witte cirkel is geschilderd.
+# Daken
+SEQ:0501M_sPreconstruct2/N02_TEST=Tweede stuk, in grijs: een oplichtende omtrek van Markus hangt aan een metalen buis boven de steeg tussen twee daken, een andere staat bij de bakstenen muur van het pakhuis.
+SEQ:0501M_sPreconstruct2/ConfirmPath=De route staat vast: de oplichtende omtrek van Markus heft zijn armen naar een lang, vervallen pakhuis onder een bewolkte lucht, met daarachter een hijskraan.
+SEQ:0501M_sPreconstruct2/ConfirmPath_2=De voorvertoning schiet terug naar Markus. De kleur keert terug: hij staat in warm avondlicht voor een lage bakstenen muur en de lichte gevel van een pakhuis.
+SEQ:0501M_sRoofDrop/Drop=Op een dak vol onkruid staat Markus aan de rand naast een bakstenen muur en een grijze deur vol krijtgraffiti, en kijkt naar beneden.
+# De muur van de reparatiewerkplaats
+SEQ:0501M_sMPARQrCodeTag08/MPAR01=Markus scant een verbleekte geschilderde reclame op een muur van rode baksteen: afgesleten witte letters en tekeningen, met in een hoek de woorden Repairs Store.
+SEQ:0501M_sMPARQrCodeTag08/ON LAST MPAR TEST=De scan glijdt over enorme verbleekte sierletters op de donkere baksteen.
+SEQ:0501M_sMPARQrCodeTag08/Mpar_LastPart=Gevonden: onder de woorden Repairs Store, verstopt in de oude reclame, een witte ruit met pijlen omhoog en omlaag, het symbool van Jericho.
+SEQ:0501M_sTagFlash/QrCodes_09=Markus kijkt in zijn open handpalm. Er flitst een beeld op van de volgende plek: een vervallen hal met een betonnen pilaar en graffiti op gele muren.
+SEQ:0501M_sPreconstruct3/N01_Listener=De tijd staat stil en het terrein wordt grijs: Markus staat roerloos tussen onkruid en puin, links een roestige ijzeren trap, voor hem een gele markering op een metalen container.
+SEQ:0501M_sPreconstruct3/N02_Listener=Volgend stuk: de oplichtende figuur staat op de container. Verderop liggen golfplaten daken en een stenen richel langs de bakstenen muur, met gele markeringen op de richel en op een dak in de verte.
+# 05M Jericho - muurschildering op het autokerkhof, daken, het vervallen gebouw, de haven en het schip (waargenomen in shots/capture/05M, 2026-11-29)
+# Muur van de reparatiewerkplaats, routeplanning
+SEQ:0501M_sPreconstruct3/UnlockWayEnd=De geplande route is compleet: boven de bakstenen muur verschijnt een wit, open hangslot, de oplichtende figuur van Markus staat bij de deuropening.
+# Autokerkhof: de muurschildering met het machinehoofd
+SEQ:0501M_sMPARQrCodeTag05Part2/MPAR01=Markus scant een enorme zwart-witte muurschildering hoog op een lichte bakstenen muur: een mechanisch hoofd, één en al tandwielen, raderen en kabels.
+SEQ:0501M_sMPARQrCodeTag05Part2/Mpar_LastPart=Gevonden: tussen de geschilderde tandwielen licht het symbool van Jericho blauw op, een ruit met pijlen omhoog en omlaag.
+SEQ:0501M_sTagFlash/QrCodes_08=Markus kijkt in zijn open handpalm. Er flitst een beeld op van de volgende plek: een verbleekte geschilderde reclame op rode baksteen, met de woorden Repairs Store.
+# Daken
+SEQ:0501M_sPreconstruct2/Intro_2=Onder een blauwe lucht staat Markus aan de afgebrokkelde rand van een dak vol roestige ijzeren staven; langs de bakstenen muur eronder klimt klimop.
+SEQ:0501M_sPreconstruct2/Intro_4=Markus kijkt over de kloof: aan de overkant een lager dak met een airco-unit en een struik met oranje bladeren tegen een bakstenen muur.
+# Het vervallen gebouw
+SEQ:0501M_sMPARQrCodeTag09/MPAR 01=In een donker, vervallen gebouw staat Markus voor muren en een betonnen pilaar met brede rode geschilderde strepen en lichtgele vormen erover.
+SEQ:0501M_sMPARQrCodeTag09/Mpar_LastPart=Gevonden: over muur en pilaar heen licht de blauwe omtrek van het symbool van Jericho op, een ruit met pijlen omhoog en omlaag.
+SEQ:0501M_sTagFlash/QrCodes_09B=Op Markus' handpalm een beeld van de volgende plek: een vervallen gebouw van lichte baksteen met een gapende deuropening, planken ervoor op de grond.
+SEQ:0501M_sGeorgeRousseFindOut/End=De planken laten los en er ontstaat een smalle opening in de dichtgetimmerde muur; aan de andere kant schemert licht door.
+# De haven
+SEQ:0501M_sHokamiOnConveyorDest/Hokami=Markus staat in laag, goudkleurig zonlicht aan de voet van een verroeste stalen toren met een lier, tegen een bakstenen muur en een hek van gaas.
+SEQ:0501M_sHokamiOnConveyorDest/Cam_ICO=Uitzicht vanaf de loopbrug: die eindigt in een verwrongen wrak van gebroken planken en roestige staven, hangend boven de geplaveide kade beneden.
+SEQ:0501M_sPreconstructBoat01/Run=Markus staat onder een roestig platform met tanks, omheinde looppaden en trappen met groene leuningen, naast een bakstenen muur in de avondzon.
+SEQ:0501M_sPreconstructBoat01/Run_2=Markus staat boven op het platform; boven hem loopt een stalen trap verder omhoog, en daarachter ligt de lichte romp van het schip met oranje reddingsboten.
+SEQ:0501M_sWalkOnCraneLadder/Run=Op een stalen bordes bij zonsondergang bereikt Markus een roestige ladder langs de zijkant van de kraan. Achter hem staan silo's en het dak van een pakhuis.
+# Binnen in het schip
+SEQ:0501M_sBoatFallingEnterV2/brakout=In de groenige schemer binnen in de romp klampt Markus zich vast aan een roestige ladder en trekt zich omhoog.
+SEQ:0501M_sOpenCrewCorridorDoor1/OpenDoor=Aan het eind van een smalle, donkere gang pakt Markus de hendel van een zware gele waterdichte deur, onder een groen nooduitgangsbord.
+SEQ:0501M_sBoatTakeFlashlight/OpenLocker=In de donkere gang opent Markus een smal wandkastje; binnenin glanst iets van metaal.
+SEQ:0501M_sBoatTakeFlashlight/TakeFlashlight=Markus houdt een lange zwarte metalen zaklamp vast. Al snel verlicht de lichtbundel de roestbruine muren en de natte vloer van de gang.
+SEQ:0501M_sOpenCrewCorridorDoor2/LockedDoor=In de lichtbundel van de zaklamp draait Markus aan het wiel van een gele waterdichte deur; die gaat niet open.
+SEQ:0501M_sBoatLockedDoor05/LockedDoor=Markus, een donker silhouet tegen de bundel van zijn eigen zaklamp, probeert een andere deur; die blijft dicht.
+SEQ:0501M_sBoatLockedDoor/LockedDoor=Markus duwt tegen een gele hutdeur met afbladderende verf; die blijft dicht.
+SEQ:0501M_sBoatJumpHole/Jump=Met geheven zaklamp staat Markus voor een ruimte vol gebroken planken en neergestorte balken.
+SEQ:0501M_sBoatLockedDoor06/LockedDoor=Markus pakt het zwarte wiel van weer een gele deur; het wil niet draaien.
+SEQ:0501M_sBoatEnterMachinery/OpenDoor=Markus draait het wiel van een deur om en stapt een enorme, donkere machinekamer in: relingen, loopbruggen en logge motoren in de lichtbundel van de zaklamp.
+SEQ:0501M_sBoatEnd/GetUp=Markus ligt voorover op de natte metalen vloer, de brandende zaklamp naast zijn hand.
+SEQ:0501M_sBoatEnd/GetUp2=In bijna volledige duisternis duwt Markus zich op tot op zijn knieën, één hand aan een buizenreling.
 
-# 05C Het nest
+# 05C Het nest (waargenomen in shots/c05_open.png en shots/capture/05C, 2026-11-28; de engine-sequenties heten 0301C_*)
 @05C=Het nest. Een regenachtige nacht in Detroit. Een donkere auto staat langs de stoeprand geparkeerd voor een fel verlicht eettentje op de hoek, waar een paar mensen aan de toonbank staan.
 SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/IntroCarEND=In de geparkeerde auto zit Connor achter het met regen bespatte zijraam en kijkt naar buiten.
 SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/MPAR_OutOfCar=Buiten stroomt de regen over de donkere auto. Daarachter staan twee mannen in donkere jassen aan de verlichte toonbank van het eettentje.
 SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=Hank draait zich om en ziet Connor vlak achter zich in de regen staan, zijn gezicht nat.
-SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=Connor voegt zich bij Hank aan een ronde statafel bij de foodtruck. Hank, in zijn versleten leren jack, drinkt uit een papieren bekertje, zijn hamburgerdoos open voor zich.
-SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=Een flits van een herinnering in een bleke witte waas: het gezicht van Connor van dichtbij, op het terras van de gijzeling.
-SEQ:0501C_sShelterIntro/INTRO=Een oud flatgebouw. Connor staat roerloos in een kooilift, zijn gezicht uitdrukkingsloos, het lampje op zijn slaap blauw oplichtend.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=Connor voegt zich bij Hank aan een ronde statafel bij de voedseltruck. Hank, in zijn versleten leren jack, drinkt uit een papieren bekertje, zijn hamburgerdoos open voor zich.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=Een flits van een herinnering in een bleke, witte waas: het gezicht van Connor van dichtbij, op het terras van de gijzeling.
+SEQ:0501C_sShelterIntro/INTRO=Een oud flatgebouw. Connor staat roerloos in een kooilift, zijn gezicht uitdrukkingsloos, de LED op zijn slaap blauw oplichtend.
+# 05C Het nest - de voedseltruck en het flatgebouw (waargenomen in shots/capture/05C, 2026-11-29)
+# Voedseltruck
+SEQ:0301C_POLICE_WORKS_seqFoodTruckServed/HEREYOUGO=Achter de toonbank vult de kok een papieren bekertje aan een koffieapparaat naast een frisdranktap, terwijl Hank en Connor aan de toonbank wachten.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckServed/ITFOLLOWS=De kok, in een oranje schort, geeft de bestelling aan. Hank draait zich om met een hamburgerdoos in de ene hand en een papieren beker met een rood-wit rietje in de andere.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckSee/ITFOLLOWS=Connor loopt over de natte stoep naar Hank, die aan een statafel onder gele parasols staat te eten. Verderop versperren rood-witte wegafzettingen de straat, onder een stalen brug.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/CONNOR_BLINK=Extreme close-up van Connors oog. De ring op zijn slaap licht geel op.
+# Het flatgebouw
+SEQ:0501C_sShelterDoorSmash/mSTART=Een schemerige gang met gebarsten, afbladderende muren en een versleten geblokte vloer. Connor en Hank staan bij een donkere voordeur.
+SEQ:0501C_sShelterDoorSmash/mKNOCK_2=Connor klopt met zijn vuist op de bekraste deur. Hank wacht naast hem, met gefronste wenkbrauwen.
+SEQ:0501C_sHankShelterBreakIn02/mStart=Hank gaat als eerste de flat in: een pikdonkere gang, een baan bleek licht van boven, aan het eind een witte deur met afbladderende verf. Connor volgt hem.
+[05C]
+THOUGHTS_0501C_INVESTIGATE=De flat is verloederd: muren vol gekrabbel, afval op de vloer. In een kamer drommen tientallen duiven samen op de vloer rond een omgevallen vogelkooi en een oude ladekast.
+[]
+SEQ:0501C_sShelterCardIdReticule/mStart=Duiven fladderen op van de ladekast als Connor naar iets grijpt dat erop ligt.
+SEQ:0501C_sShelterCardIdReticule/mCyc=Connor houdt een rijbewijs uit Michigan vast met de foto van een jonge man met donker haar. Zijn scan geeft het een rood stempel: vals identiteitsbewijs.
+SEQ:0501C_sHankShelterWritings/mAction=In een donkere gang steekt Connor een hand uit naar een muur vol gekrabbelde letters.
+SEQ:0501C_sHankShelterPause/mAction=Een kale kamer met afbladderende witte deuren en kastdeuren met lamellen, waardoor licht naar binnen valt. Hank staat in het halfdonker dicht bij Connor.
+SEQ:0501C_sShelterSeedBoxes/mStart=Connor reikt langs een duif naar een plank en pakt een doos vogelzaad, bedrukt met papegaaien en vruchten.
+SEQ:0501C_sShelterGameover/START=In een kamer met een kleine boekenkast draait Hank zich naar Connor om.
+SEQ:0501C_sShelterGameover/LEAVE=Close-up van Connors onbewogen gezicht. Hank wendt zich van hem af, Connor kijkt hem over zijn schouder na.
 
-# 06MA Tijd om te beslissen
+# 06MA Tijd om te beslissen (waargenomen in shots/capture/06MA, 2026-11-28)
 @06MA=Tijd om te beslissen. In het donkere ruim van het schip houdt Markus, in een gescheurd shirt, een zaklamp omhoog. Om hem heen staan androids in versleten uniformen.
 THOUGHTS_0601M_SETTLEIN=Het ruim van Jericho: roestige wanden met rode strepen, water op de vloer, kleine groepjes androids in het halfdonker.
 SEQ:0601M_sLucy/LUCY=Een donkere hoek waar dikke, geribbelde kabels hangen. Lucy wacht daar in de schaduw.
 SEQ:0601M_sLucy/TAKE=Een hand reikt een fles blauw thirium aan.
 SEQ:0601M_sLucy/PYTHIE_2=Lucy steekt haar open hand uit naar Markus.
+# 06MA Tijd om te beslissen - het ruim van Jericho (waargenomen in shots/capture/06MA, 2026-11-29)
+X0503M_JERICHO_ENCOUNTER_PC_X05MJOSH_WELCOME=Josh draagt een vlekkerig paars T-shirt en een spijkerbroek; Simon, blond, een grijs jasje over een sweater van Detroit University; North, het donkere haar naar achteren gebonden, een wijde grijze top die haar schouders vrijlaat, een zwarte korte broek en laarzen.
+SEQ:0601M_sIntroJericho/DISILLUSIONED=Gezien vanuit de kring: Josh, Simon en North staan tegenover Markus, tussen androids in versleten uniformen, een in een witte jas, een ander in een gele werkoverall.
+SEQ:0601M_sIntroJericho/CONT=Close-up van Simons gezicht: kort blond haar, lichtblauwe ogen, de lippen iets van elkaar.
+SEQ:0601M_sBarrelFire04/CONDITION=Een koude, rood verroeste olieton staat bij een muur vol rode vlekken, tussen verspreide gebroken planken.
+# Lucy's hoek
+SEQ:0601M_sLucy/SHOWME_2=Lucy staat bij een lage krat die als zitplaats dient, tussen de hangende kabels: een donkere android in een gescheurde, met roet besmeurde jurk, met gloeiende vonken die om haar heen in de lucht zweven.
+SEQ:0601M_sLucy/LOTOFBLOOD=Markus zit op de krat. Close-up van zijn blote onderarm door de gescheurde mouw van zijn shirt.
+X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_LOTOFBLOOD01=Lucy pakt een metalen staaf met een roodgloeiende punt en houdt die naar Markus uit.
+SEQ:0601M_sLucy/DRINK_2=Markus drinkt uit de fles; op het blauwe etiket staat CyberLife.
+SEQ:0601M_sLucy/PYTHIE_1=Lucy staat vlak voor de zittende Markus, met kabels om haar hoofd gewonden. Hij kijkt naar haar op.
+X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_PYTHIE02=Close-up van Lucy's gezicht, de ogen dicht: donkere strepen lopen omlaag vanaf haar wimpers en fijne barstjes trekken over haar wang.
+# North
+SEQ:0601M_sHereIsMarla/TONORTH=Markus loopt naar North in een donkere hoek van het ruim; achter hen brandt een klein vuur in een metalen krat.
+SEQ:0601M_sHereIsMarla/CONT=Close-up van Norths gezicht tegen een roestrode muur: bruine ogen, het donkere haar naar achteren gebonden, de ring op haar slaap blauw oplichtend.
+SEQ:0601M_sBarrelFire02/SMOOTH=Close-up van een olieton: er liggen een paar verkoolde, koude houtblokken in, met Markus' hand erboven.
+# De lege kratten
+SEQ:0601M_sCyberlifeCratesEmpty/START=Witte plastic kratten met het opschrift CyberLife staan tegen de muur opgestapeld, verlicht door Markus' zaklamp.
+SEQ:0601M_sCyberlifeCratesEmpty/ANALYZE=Close-up van de zijkant van de lege krat in de lichtbundel van de zaklamp: een gedrukte vierkante code en het met een sjabloon aangebrachte nummer S66.
+# De stervende android
+SEQ:0601M_sDyingWoman/DYING=Close-up van een stervende vrouwelijke android: grijze, smoezelige huid, en strepen blauw thirium die uit haar ogen over haar wangen lopen.
+# Simon tussen de kratten
+SEQ:0601M_sCouncil/mStart=Markus vindt Simon tussen opgestapelde witte kratten met het opschrift CyberLife. North en Josh staan er vlakbij terwijl ze praten.
+
+# 05K Zlatko - het huis van Zlatko (waargenomen in shots/capture/05K, 2026-11-29)
+@05K=Zlatko. Nacht. Kara, met een donkerrode muts en een groen jack met capuchon, tranen op haar wangen, neemt Alice' gezicht in haar handen.
+# Buiten bij het hek en de voordeur
+SEQ:0501K_sIntroPortal/EMPTY_2=Door de spijlen van een hoog ijzeren hek, overwoekerd met dorre takken, turen Kara en Alice naar het donkere terrein erachter.
+SEQ:0501K_sIntroDoor/mStart=Boven aan een overwoekerd pad en uitgesleten stenen treden staan Kara en Alice hand in hand voor een hoge dubbele deur van donker, verweerd hout.
+X0501K_ZLAKTO_MEET_PC_X05KZLATKO_MEET=De deur gaat op een kier open: een zwaargebouwde man met een dikke baard en lang, donker, achterovergekamd haar gluurt naar Kara. Zlatko.
+# In het huis
+SEQ:0501K_sMeetComeIn/mStart=Een statige, sombere hal: een brede, gesneden houten trap, verbleekt behang met motief en een lamp die brandt op een rond tafeltje.
+SEQ:0501K_sHokamiPortraitHall/mHokami=In een gang hangt een grote, sierlijke vergulde lijst aan verbleekt blauw behang, boven een dressoir met een oude klok tussen twee kandelaars. Kara kijkt ernaar en slaat dan haar ogen neer.
+SEQ:0501K_sMeetChitChat/mStart_2=In de woonkamer komt een heel lange android naast Zlatko staan: Luther, een donkere man in een grijs T-shirt en een spijkerbroek. Alice kruipt angstig tegen Kara aan.
+X0501K_ZLAKTO_CHITCHAT_PC_X05KZLATKO_CHITCHAT=Zonder jassen zitten Kara, in haar grijs bedrukte shirt, en Alice, in een gestreepte trui, op een versleten rode bank. Zlatko, in een donkerrood overhemd, zit tegenover hen met een metalen beker; op de lage tafel tussen hen in ligt een sigarenkistje.
+SEQ:0501K_sMeetTooKind/mTooKind=Zlatko staat op. Kara komt overeind van de rode bank, Alice aan de hand.
+SEQ:0501K_sMeetZlatkoWaitKara/mTurnBack=Hand in hand volgen Kara en Alice Zlatko de woonkamer uit, naar een donkere deuropening.
+SEQ:0501K_sHokamiLibraryHall/mHokami=Onder aan een trap, tussen kasten vol oude boeken, staat een dikke, gedraaide houten trappaal op een gesneden voetstuk met afgesleten vergulde rozetten.
+SEQ:0501K_sMeetDoubtsDyn/DOUBTS=Een smalle achtergang van kale baksteen en gebarsten pleisterwerk naast een houten deur. Alice blijft daar staan en Kara draait zich naar haar om.
+# De kelder
+SEQ:0501K_sMeetWarning/mStart=Hand in hand volgen Kara en Alice Zlatko naar beneden, een kelder in van ruwe houten planken met een vloer van zand en aarde.
+SEQ:0501K_sMeetCellarComeIn/mStart=Een lange keldergang: bakstenen muren, een houten ladder, plassen op de stoffige vloer en aan het eind een rij cellen achter houten tralies.
+SEQ:0501K_sMeetAliceGotoCell/mTerror=Kara loopt langs de cellen, langs hun houten tralies en de duisternis erachter.
+SEQ:0501K_sMeetUturnToAliceCell/mUturn=Close-up van Kara's gezicht terwijl ze zich in de gang omdraait.
+SEQ:0501K_sMeetTerror/mTerror=Alice is voor een cel blijven staan, verstijfd, en staart door de tralies. Kara gaat naar haar terug.
+SEQ:0501K_sMeetTerror/mFA Kara=Kara legt een hand op Alice' schouder. Het gezicht van het meisje is strak van angst.
+SEQ:0501K_sMeetCellarComeInFAOnly/mStart=Weer hand in hand lopen Kara en Alice verder langs de cellen.
+SEQ:0501K_sMeetTracker/mStart=De kelder wordt ruimer: een oude ronde put afgedekt met planken, witte kratten, roestige vaten en een kleine generator. Zlatko en Luther lopen voorop.
+SEQ:0501K_sHokamiControlTable/mHokami=Achter hangende plastic zeilen staat Zlatko's machine: witte robotarmen rond een rond metalen platform, dikke gestreepte kabels die aan een ring erboven hangen, een klein raampje hoog in de bakstenen muur.
+# De machine
+SEQ:0501K_sMeetRollercoaster/INTRO SPEECH=Kara staat op het platform. Zlatko staat tegenover haar, voor lichtbakken met groene röntgenbeelden van androidlichamen, naast een bureau met rode digitale tellers.
+SEQ:0501K_sMeetRollercoaster/VUE SUBJECTIVE=Door Kara's ogen, vanuit de machine: een bevlekte bakstenen muur, een roestige buis en een emmer op een tafel met een kleed erover. Zlatko ijsbeert rond de afgedekte put.
+SEQ:0501K_sMeetRollercoaster/KARA BREAK=De armen van de machine klemmen Kara's polsen vast en houden haar armen wijd gespreid; ze verzet zich, dan sluiten haar ogen zich en valt haar hoofd achterover. Luthers grote hand sluit zich om Alice' arm.
+SEQ:0501K_sMeetRollercoaster/SUB=Kara, vastgeklemd in de machine, schreeuwt, haar gezicht vertrokken van angst.
+SEQ:0501K_sMeetRollercoaster/RESET PART 1=Zlatko staat alleen voor de hangende plastic zeilen en kijkt naar Kara.
+SEQ:0501K_sMeetRollercoaster/mGUIReset Display=Kara's zicht vervaagt tot grijze vormen terwijl het wissen van haar geheugen begint.
+SEQ:0501K_sMeetRollercoaster/TRACKER_V2_2=Door Kara's wazige ogen, omlaag gericht naar het platform: Alice staat vlak voor haar, haar gezicht dichtbij, en kijkt naar haar op.
+SEQ:0501K_sTrapped/VARIABLE ICO=Kara is alleen, nog steeds vastgeklemd in de machine, tegenover de bevlekte bakstenen muur, de roestige buis en de emmer op de tafel. Rechts van haar hangt een plastic zeil.
+SEQ:0501K_sTrapped/Et_la_qui_voila=Kara kijkt omhoog: vlak boven haar hangen dikke kabels uit de machine, een met groene strepen, een geel met zwart. Haar hand strekt zich ernaar uit.
+SEQ:0501K_sTrapped/mCable03Fail_3=Haar hand komt te kort: de metalen boei om haar pols houdt hem tegen.
+SEQ:0501K_sTrapped/FAILURE=De reset is voltooid. Kara staat er met haar armen nog omhooggehouden door de robotarmen, haar gezicht kalm en leeg. Later wacht ze voor de plastic zeilen, de handen op de rug.
+# Na de reset, de cellen
+SEQ:0501K_sResetCell02Hokami/mLook=Kara loopt door de celgang, langs een gescheurde grijze doek die over de tralies hangt.
+SEQ:0501K_sResetCell03Hokami/mLook=Kara tuurt een donkere cel in: buizen onder het plafond en een oud vat in het halfdonker.
+SEQ:0501K_sFindAliceCellCome/COME=Kara blijft staan bij een cel met houten tralies en schuift de oude ijzeren grendel terug.
+SEQ:0501K_sFindAliceCellDark/DARK=In de donkere cel wordt Kara's gezicht nauwelijks verlicht door één tl-buis aan de muur.
+SEQ:0501K_sFindAliceCellDark/DARK_DialReset=Uit het donker komt een android zonder huid: een grijs omhulsel, oranje gloeiende ogen, een blauwe ring op de slaap. Achter hem laat een vrouwelijke android een opengereten rug zien.
+SEQ:0501K_sFindAliceCellDark/RUNAWAY_2=Kara wendt zich van hen af, naar de celdeur, haar gezicht onbewogen.
+SEQ:0501K_sFlashbackCell/mTerrorFlasback_2=Een flits van een herinnering, korrelig en gebroken: Alice in haar gestreepte trui naast Kara.
+SEQ:0501K_sNoMemoryFirstFlashGen/mGen=Close-up van Kara's lege gezicht terwijl warrige tekens door haar zicht flikkeren.
+SEQ:0501K_sFindAliceDarkCellUturn/Movie=Kara staat bij de celdeur, één hand ertegenaan, en kijkt achterom naar de halfnaakte vrouwelijke android die in het donker staat.

@@ -1,126 +1,278 @@
-# 場景描述，繁體中文。鍵值與格式請參考 ENG.txt。
+# 場景描述，繁體中文（ENG.txt 為所有語言的備用檔）。KEY=文字。KEY：在地化鍵值（字幕行 X…、目標
+# THOUGHTS_…），該文字出現時朗讀；或 @<章節代碼>，章節載入後朗讀（代碼：
+# 在地化表中的 GUI_MENU_CHAPTERS_<代碼>）。新增鍵值後請執行 "python -I tools/scenes.py anchors"。
+# SEQ:<章節>_<序列>[/<片段>] 在該過場動畫播放時觸發（不需要對白；記錄檔中的 "scenes: sequence" 行會列出）。
+# VID:<寬>x<高>_<影格數>f_<雜湊> 在影片開始播放時觸發（"scenes: video"）。過場動畫優先使用 SEQ 錨點。
+# 只寫在遊戲中實際觀察到的內容（截圖、記錄檔），見範本規則 13。條目保持簡短。
 
 # 主選單
-X5002X_MAINMENU_*=主選單。克蘿伊是一名金髮仿生人，太陽穴上有個發光的圓環，她在近處面對著你，對你說話。
+X5002X_MAINMENU_*=主選單。金髮仿生人克蘿伊近距離面對著你說話，她的太陽穴上有一圈發光的圓環。
 
 # 章節
-@01C=人質。警方的談判專家仿生人康納，抵達底特律高處的一間豪華公寓。一個名叫丹尼爾的仿生人開槍射傷了一名警員，並挾持一個小女孩艾瑪，站在露台邊緣。艾倫隊長的特警隊正在待命。
-@01MA=色調。仿生人馬庫斯走在底特律熱鬧的街道上，替他的主人、畫家卡爾·曼費德跑腿。
-@01KA=開場。家用仿生人卡菈來到主人陶德·威廉斯破舊的家。陶德和女兒愛麗絲住在一起。
-@01KB=新家。卡菈在陶德家做家事。陶德又回去打電玩了；愛麗絲獨自待在樓上。
+@01C=人質。警方的仿生人談判專家康納，來到一間高踞底特律上空的豪華公寓。名叫丹尼爾的仿生人開槍打傷了一名警員，挾持小女孩艾瑪站在露台邊緣。艾倫隊長的特警隊正在待命。
+@01MA=色調。仿生人馬庫斯替主人、畫家卡爾‧曼費德跑腿，走在底特律熱鬧的街頭。
+@01KA=開場。家用仿生人卡菈來到主人陶德‧威廉斯破舊的家。陶德和女兒愛麗絲住在這裡。
+@01KB=新家。卡菈在陶德家做家事。陶德又跑回去打電動；愛麗絲則獨自躲在樓上。
 
-# 01KB 新家
-X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=愛麗絲的房間。愛麗絲爬進角落裡用床單搭成的帳篷，帳篷被一串串彩色燈泡照亮。
-X0101K_ALICE_BOOK_PC_X01KKARA_TITLE=卡菈拿著那本書：一本有插圖的《愛麗絲夢遊仙境》，穿著藍色洋裝的愛麗絲置身於巨大的撲克牌和玫瑰花叢之間。
-@02K=暴風雨之夜。夜幕降臨在陶德破舊的家，卡菈在這裡服侍陶德和他的女兒愛麗絲。
+# 01KB 新家（於 shots/capture/01KB 觀察，2026-11-27）
+X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=愛麗絲的房間。愛麗絲鑽進角落用床單搭成的帳篷裡，帳篷被一串串彩色小燈照亮。
+X0101K_ALICE_BOOK_PC_X01KKARA_TITLE=卡菈手上拿著那本書：一本有插圖的《愛麗絲夢遊仙境》，畫中穿藍色洋裝的愛麗絲置身在巨大的撲克牌和玫瑰花叢之間。
+@02K=暴風雨之夜。夜幕籠罩陶德破舊的家，卡菈在這裡服侍陶德和他的女兒愛麗絲。
 
-# 02K 暴風雨之夜
-X0201K_DINNER_ANDROIDS_*=晚餐：桌上有兩盤義大利麵。陶德滿身大汗，情緒激動；愛麗絲在他旁邊。
-X0201K_DINNER_GOWILD_*=陶德失控了。他站在愛麗絲面前大吼，伸手要抓她；她從他身邊躲開。
-X0201K_TODD_FIGHT_*=陶德轉而攻擊卡菈。他的拳頭朝她砸下；藍色的血從她的鼻子和嘴裡流出，他掐住她的喉嚨。
-X0201K_TIMEOUT_ALICEDEAD_*=太遲了。在愛麗絲的房間裡，陶德站在一動也不動躺著的愛麗絲身旁，把手放在她臉上。
-X0201K_RUNAWAY_MAINDOOR_PC_X02KDAD_TODD=前門。卡菈手忙腳亂地解開門鏈，愛麗絲緊緊貼著她。
-X0201K_RUNAWAY_SUCCESS_*=公車。愛麗絲上了車，沿著座位間的走道往前走，卡菈的手搭在她肩上。被留在雨中的陶德在她們身後大喊。
+# 02K 暴風雨之夜（於 shots/capture/02K 觀察，2026-11-27）
+X0201K_DINNER_ANDROIDS_*=晚餐：桌上擺著兩盤義大利麵。陶德滿身大汗、焦躁不安；愛麗絲就在他旁邊。
+X0201K_DINNER_GOWILD_*=陶德失控了。他站在愛麗絲面前俯身大吼，伸手抓她；她往後閃躲。
+X0201K_TODD_FIGHT_*=陶德轉而攻擊卡菈。他的拳頭朝她砸下，藍色的血從她的鼻子和嘴裡流出；他接著掐住她的喉嚨。
+X0201K_TIMEOUT_ALICEDEAD_*=太遲了。愛麗絲的房間裡，愛麗絲一動也不動地躺著，陶德站在她身旁，把手放在她臉上。
+X0201K_RUNAWAY_MAINDOOR_PC_X02KDAD_TODD=前門。卡菈手忙腳亂地想解開門鍊，愛麗絲緊緊貼在她身邊。
+X0201K_RUNAWAY_SUCCESS_*=公車。愛麗絲上了車，沿著座位間的走道往前走，卡菈的手搭在她肩上。被留在雨中的陶德在後面對她們大吼。
 [02K]
-THOUGHTS_0201K_RUN=樓上的走廊。卡菈臉上滿是瘀傷和藍色血痕，牽著愛麗絲的手走向樓梯。
-X0201K_INTRO_DINNER_*=昏暗的客廳裡，陶德癱坐在沙發上，頭往後仰，嘴巴張開；茶几上散落著紅色結晶和一罐噴霧罐。卡菈站在他身旁。愛麗絲在一旁看著。
-THOUGHTS_0201K_DONTMOVE=樓梯下的門廳，陰暗又髒污。卡菈依照命令，雙手背在身後站著不動。如果她朝樓梯移動，面前就會升起一道紅牆：發光的警示條紋，和不斷重複、閃爍失真的命令。這是她的程式設定。
-THOUGHTS_0201K_GOTOALICE=紅牆出現裂痕，炸裂成一陣紅色碎片的風暴。卡菈站在門廳裡，擺脫了命令。
-THOUGHTS_0201K_REASONTODD=卡菈的視野變成灰色而透明：客廳變成一幅用光線勾勒的掃描圖，空中飄浮著各種尺寸數據。
-X0201K_TIMEOUT_ALICEDEAD_*|THOUGHTS_0201K_OVERFENCE=雨中，卡菈殘破地躺在屋前濕漉漉的草坪上。屋內，愛麗絲的房門半開，裡面是一張空床和一盞粉紅色小燈。陶德的臉隱沒在陰影中。一滴淚水從卡菈臉上滑落，她的嘴邊沾著藍色血痕。
-THOUGHTS_0201K_TAKEBUS=屋外，雨中。卡菈和愛麗絲沿著街道奔跑，經過一塊發光的廣告看板。一輛標示著「53 Downtown」的公車亮著燈，停在站牌旁。
+THOUGHTS_0201K_RUN=樓上的走廊。卡菈臉上滿是瘀青和藍色血痕，牽著愛麗絲的手走向樓梯。
+X0201K_INTRO_DINNER_*=昏暗的客廳裡，陶德癱在沙發上，頭往後仰，嘴巴張開；茶几上散落著紅色結晶和一個噴霧罐。卡菈站在他身旁，愛麗絲在一旁看著。
+THOUGHTS_0201K_DONTMOVE=樓梯下方的門廳，陰暗又髒汙。卡菈照著命令，雙手背在身後站著不動。只要她往樓梯移動，面前就會升起一道紅牆：發光的警示條紋，還有不斷重複、閃爍失真的命令。這就是她的程式設定。
+THOUGHTS_0201K_GOTOALICE=紅牆出現裂痕，炸成一陣紅色碎片的風暴。卡菈站在門廳裡，擺脫了命令。
+THOUGHTS_0201K_REASONTODD=卡菈的視野變得灰暗透明：客廳化為一幅用光線勾勒的掃描圖，空中浮現各種測量數值。
+X0201K_TIMEOUT_ALICEDEAD_*|THOUGHTS_0201K_OVERFENCE=雨中，卡菈殘破地倒在屋前濕漉漉的草坪上。屋裡，愛麗絲的房門半掩，只見一張空床和一盞粉紅色小燈。陶德的臉隱沒在陰影中。一滴淚滑下卡菈的臉頰，她的嘴邊沾著藍色血痕。
+THOUGHTS_0201K_TAKEBUS=屋外，雨中。卡菈和愛麗絲沿街奔跑，經過一塊發亮的廣告看板。一輛標示「53 Downtown」的公車亮著燈，停在站牌旁。
 []
-# 02M 破碎
-@02M=破碎。夜晚。馬庫斯帶著他的主人、畫家卡爾·曼費德從派對回家。
-X0201M_INTRO_ARRIVAL_VO_X02MHOUSEALARMVOICE_WELCOMEKCH=卡爾家的前廳：深色木頭牆板、壁燈、一張斑馬皮地毯，樓梯旁還有一幅巨大的畫作。馬庫斯推著卡爾的輪椅進門，這位老畫家穿著深色大衣，圍著一條彩色條紋圍巾。
-X0201M_WORKSHOP_LEO_PC_X02MCARL_STOP=畫室：磚牆，架子上擺滿了顏料和捲起的畫布。一個穿深色皮夾克的年輕男子正在工作檯上翻找畫作：他是李奧。
-X0201M_WORKSHOP_LEO_PC_X02MMARKUSINT_HEARTATTACK=卡爾抓著胸口，癱倒在輪椅上。馬庫斯俯身在他上方，太陽穴上的燈變成紅色，淚水流下他的臉龐。
-X0201M_WORKSHOP_LEO_PC_X02MLEO_SHOT=兩名警員站在卡爾的書架之間，舉槍對準馬庫斯。李奧轉身面向他們。
+# 02M 破碎（於 shots/capture/02M 觀察，2026-11-28）
+@02M=破碎。夜晚。馬庫斯接他的主人、畫家卡爾‧曼費德從派對回家。
+X0201M_INTRO_ARRIVAL_VO_X02MHOUSEALARMVOICE_WELCOMEKCH=卡爾家的前廳：深色木頭護牆板、壁燈、斑馬皮地毯，樓梯旁有一幅大型畫作。馬庫斯推著卡爾的輪椅進門，老畫家穿著深色大衣，圍著一條彩色條紋圍巾。
+X0201M_WORKSHOP_LEO_PC_X02MCARL_STOP=畫室：磚牆，架上堆滿顏料和捲起的畫布。一名穿深色皮夾克的年輕男子正在工作檯上翻找畫作：他是李奧。
+X0201M_WORKSHOP_LEO_PC_X02MMARKUSINT_HEARTATTACK=卡爾按著胸口，癱倒在輪椅上。馬庫斯俯身靠向他，太陽穴上的燈變成紅色，淚水滑下臉龐。
+X0201M_WORKSHOP_LEO_PC_X02MLEO_SHOT=兩名警員站在卡爾的書架間，舉槍對準馬庫斯。李奧轉身面向他們。
 [02M]
-THOUGHTS_0201M_BREAKPART01=李奧把馬庫斯推倒在地。馬庫斯的視野變成灰色，他和李奧之間升起一道紅色警示條紋的牆，上面閃爍失真地顯示著不准自衛的命令。每往前一步，都會被牆擋住。
+THOUGHTS_0201M_BREAKPART01=李奧把馬庫斯推倒在地。馬庫斯的視野轉為灰色，他和李奧之間立著一道紅色警示條紋的牆，牆上閃爍著失真的命令：不准自衛。他每往前一步，都得頂著這道牆使勁推進。
 []
-# 03K 逃亡
-@03K=逃亡。底特律的夜晚下著雨。卡菈和愛麗絲搭公車坐到了終點站。
-X0301K_BUS_INTRO_PC_X03KCONTROLLER_INTROCONT=夜班公車上。愛麗絲靠在卡菈的肩上睡著了。穿著深色夾克、戴著帽子的司機沿著走道朝她們走來。
-X0302K_LAVOMATIC_INTRO_FA_X03KKARA_INTRO=自助洗衣店：一排排洗衣機和藍色塑膠椅。一名穿連帽外套的年輕男子坐著看平板，腳邊放著一個洗衣籃。
+# 03K 逃亡（於 shots/capture/03K 觀察，2026-11-28）
+@03K=逃亡。底特律的夜裡下著雨。卡菈和愛麗絲搭公車一路坐到了終點站。
+X0301K_BUS_INTRO_PC_X03KCONTROLLER_INTROCONT=夜班公車上。愛麗絲靠在卡菈肩上睡著了。穿深色夾克、戴帽子的司機沿著走道朝她們走來。
+X0302K_LAVOMATIC_INTRO_FA_X03KKARA_INTRO=自助洗衣店：一排排洗衣機和藍色塑膠椅。一名穿連帽外套的年輕男子坐著看平板，腳邊放著洗衣籃。
 X0301K_BUS_INTRO_PC_X03KKARA_WAKEUP=卡菈的臉部特寫，太陽穴上的圓環發出藍光。她俯身看著靠在她身上熟睡的愛麗絲。
-X0301K_BUS_SHELTER_PC_X03KKARA_BUSSHELTER02=夜裡，陰暗的大樓之間一條空蕩蕩的街道，地面冒出蒸氣。卡菈穿著灰色的仿生人制服站在那裡，胸前的藍色三角形發著光。
-X0302K_LAVOMATIC_CLOTH_PC_X03KALICE_NOTOURS=卡菈打開一台洗衣機，拿出陌生人的衣服。戴紅色帽子的年輕男子一直低著頭；愛麗絲害怕地看著卡菈。
+X0301K_BUS_SHELTER_PC_X03KKARA_BUSSHELTER02=夜裡，陰暗的高樓之間一條空蕩蕩的街道，地面冒著蒸氣。卡菈穿著灰色仿生人制服站在那裡，胸前的藍色三角形發著光。
+X0302K_LAVOMATIC_CLOTH_PC_X03KALICE_NOTOURS=卡菈打開一台洗衣機，拿出別人的衣服。戴紅帽子的年輕男子一直低著頭；愛麗絲害怕地看著卡菈。
 [03K]
-THOUGHTS_0301K_FINDSHELTER=夜裡，一條架在柱子上的高架道路下，濕漉漉的街角：有機咖啡店的霓虹燈、一間自助洗衣店、拉下鐵門的店面。卡菈穿著仿生人制服，愛麗絲站在她身旁。
-THOUGHTS_0301K_DISCREET=男子專心看著平板。他的衣服放在旁邊的座位上，卡菈伸手就拿得到。
-THOUGHTS_0301K_LAVOBRING=自助洗衣店的後面房間：淺綠色牆邊有一排青綠色塑膠椅，還有一張金屬桌。愛麗絲坐在那裡等著。
-THOUGHTS_0301K_LAVOSUCCESS=卡菈換了衣服：深色連帽外套和深色帽子，現在遮住了她的仿生人制服。
+THOUGHTS_0301K_FINDSHELTER=夜裡，柱子撐起的高架道路下方，一個濕漉漉的街角：有機咖啡店的霓虹燈、一間自助洗衣店、拉下鐵門的店面。卡菈穿著仿生人制服，愛麗絲站在她身旁。
+THOUGHTS_0301K_DISCREET=男子專心看著平板。他的衣服就放在旁邊的座位上，卡菈伸手就拿得到。
+THOUGHTS_0301K_LAVOBRING=自助洗衣店後方的小房間：淺綠色牆邊排著青綠色塑膠椅，還有一張金屬桌。愛麗絲坐在那裡等著。
+THOUGHTS_0301K_LAVOSUCCESS=卡菈換好衣服了：深色連帽外套和深色帽子，遮住了她的仿生人制服。
 []
-# 03C 等待漢克
-@03C=等待漢克。底特律警局中央分局：一間開放式辦公室，擺滿辦公桌、螢幕和玻璃牆，地板上嵌著警局的徽章。穿著灰色仿生人夾克的康納，正在等候漢克·安德森副隊長。
-X0302C_HANK_CONNORBACK_PC_X03CCONNOR_CONNORALIVE=漢克站在康納面前：花俏圖案的襯衫外面套著一件穿舊的棕色皮夾克，灰色的頭髮和鬍子亂糟糟的。
-X0302C_HANK_PARTNER_PC_X03CHANK_DESK=那張空辦公桌就在漢克的辦公桌對面：一張椅子、一盞檯燈和一台終端機。這裡將成為康納的座位。
+# 03C 等待漢克（於 shots/capture/03C 觀察，2026-11-28）
+@03C=等待漢克。底特律警局中央分局：開放式辦公室裡滿是辦公桌、螢幕和玻璃牆，地板上嵌著警局的徽章。穿著灰色仿生人夾克的康納，正在等候漢克‧安德森副隊長。
+X0302C_HANK_CONNORBACK_PC_X03CCONNOR_CONNORALIVE=漢克站在康納面前：花俏的圖案襯衫外面套著一件穿舊的棕色皮夾克，灰白的頭髮和鬍子亂糟糟的。
+X0302C_HANK_PARTNER_PC_X03CHANK_DESK=那張空辦公桌就在漢克的辦公桌對面：一張椅子、一盞檯燈和一台終端機。這裡就是康納的座位了。
 X0302C_HANK_PARTNER2_PC_X03CHANK_FILE=漢克躲在一盒O'Mansley甜甜圈後面，弓著身子盯著螢幕，連頭都不抬。
 [03C]
-THOUGHTS_031C_BRIEFING=透過福勒隊長辦公室的玻璃牆：福勒坐在辦公桌前，背後是一面顯示地圖和照片的牆面螢幕；漢克俯身靠在桌上，伸手指著。
-THOUGHTS_0301C_JOINHANK=漢克癱坐在凌亂的辦公桌前，雙手抱胸，背對著康納。
+THOUGHTS_031C_BRIEFING=透過玻璃牆看進福勒隊長的辦公室：福勒坐在辦公桌前，背後的牆面螢幕顯示著地圖和照片；漢克俯身靠在桌上，伸手指著。
+THOUGHTS_0301C_JOINHANK=漢克雙手抱胸，癱坐在凌亂的辦公桌前，背對著康納。
 []
-# 04K 逃跑
-@04K=逃跑。汽車旅館的28號房：木板牆、一台小電視、一盞紅色底座的檯燈。穿著灰色花紋襯衫的卡菈，守在剛醒來的愛麗絲身旁。
+# 04K 逃跑（於 shots/capture/04K 觀察，2026-11-28）
+@04K=逃跑。汽車旅館的28號房：木板牆、一台小電視、一盞紅色底座的檯燈。穿灰色花紋襯衫的卡菈，守在剛醒來的愛麗絲身邊。
 X0401K_MOTEL_WAKEUP_PC_X04KKARA_SORRY=卡菈的臉部特寫，太陽穴上的圓環是藍色的。愛麗絲在床上坐起身。
-X0401K_MOTEL_COMPLIMENT_PC_X04KALICE_COMPLIMENT=卡菈現在剪了短髮，還用刀片把太陽穴上發光的圓環割了下來：再也沒有任何東西會讓人看出她是仿生人。
+X0401K_MOTEL_COMPLIMENT_PC_X04KALICE_COMPLIMENT=卡菈剪了一頭短髮，還用刀片把太陽穴上發光的圓環割掉了：她身上再也沒有任何仿生人的標記。
+X0401K_MOTEL_RECEPTION_PC_X04KHANK_AX400=夜晚的汽車旅館櫃台。穿皮夾克的漢克站在櫃台前，面對著經理；康納在玻璃門旁等著，門外有一名警員。
+X0401K_MOTEL_RECEPTION_PC_X04KCONNOR_AX400=康納攤開手掌，舉到經理眼前。經理是個留著灰色鬍子的老先生，戴著一頂寫著「We Shall Rise」的帽子。
 [04K]
-THOUGHTS_0401K_HAIRCOLOR=浴室鏡子裡映出卡菈的身影：她剪了短髮。她選擇的每一種顏色，都會出現在鏡中她的頭髮上。
+THOUGHTS_0401K_HAIRCOLOR=浴室鏡子映出卡菈的身影：她剪了短髮。她選的每一種顏色，都會出現在鏡中她的頭髮上。
 []
-# 過場動畫序列（SEQ:<序列>[/<片段>]，game/sequences.h）：隨過場動畫本身觸發，不需要對話。
-# 04K 汽車旅館，康納
-SEQ:0401K_sMWhereAreYouGoing/WAITME01=夜晚，汽車旅館櫃台外，走廊的屋簷下。漢克在亮著燈的窗前轉身面向康納，他們身後的霓虹招牌閃閃發光。
-SEQ:0401K_sMHankGoToRoom/mGoToRoom=漢克朝客房走去。康納獨自留在櫃台旁濕漉漉的走廊上；停車場裡停著幾輛警車。
+# 過場動畫序列（SEQ:<序列>[/<片段>]，game/sequences.h）：隨過場動畫本身觸發，不需要對白。
+# 04K 汽車旅館，康納（於 shots/capture/04K 觀察，2026-11-28）
+SEQ:sMWhereAreYouGoing/WAITME01=夜晚，汽車旅館櫃台外的走廊屋簷下。漢克在亮著燈的窗前轉身面對康納，兩人身後的霓虹招牌閃閃發亮。
+SEQ:0401K_sMHankGoToRoom/mGoToRoom=漢克往客房走去。康納獨自留在櫃台旁濕漉漉的走廊上；停車場裡停著幾輛警車。
 SEQ:0401K_sMConnorOpenRoom/mOpen=康納推開28號房的門。
-SEQ:0401K_sSCStartAtMotel/mMotelExit=穿著綠色連帽外套的卡菈帶著愛麗絲離開汽車旅館。愛麗絲害怕地回頭張望。
-SEQ:0401K_sSCHideMotel/mGETOUT=夜裡的街道下著滂沱大雨。卡菈和愛麗絲手牽著手，沿著一排店面往前走；前方有一名警員正在注意來往的路人。
-SEQ:0401K_sSCCaughtCrosswalk01Motel/Movie=在斑馬線上，一名警員認出了她們並大喊，他肩上的無線電沙沙作響。
-SEQ:0401K_sCHIntro/START MOTEL PARKING=康納追了上去，在撐著傘的人群之間沿著濕漉漉的街道奔跑。
-SEQ:0401K_sCHGameOver/LOST_3=康納在雨中停下腳步：線索斷了。漢克追上了他。
-SEQ:0401K_sSCPeopleMover/mPeopleMover_NEW=在一輛自動列車上，一節紅白相間的車廂裡。卡菈抓著扶桿；愛麗絲緊緊貼著她。
-SEQ:0401K_sSCPeopleMover/mPeopleMover_finish=穿著黑色羽絨外套、圍著圍巾的愛麗絲，眼眶泛淚，依偎在卡菈身上。
-# 05M 耶利哥
-@05M=耶利哥。夜晚的地鐵站，月台邊緣亮著一排黃燈，還有螢幕和寫著「仿生人車廂」的標示。穿著深色大衣的馬庫斯坐在仿生人車廂裡，一手扶著扶桿。
-@05M:continueTrail=圍欄後面：夜空下的一座廢車場和停車場，燒毀的汽車靠著深色磚牆生鏽。
-VID:1920x1080_197f_b9384e4d=一段記憶在雜訊中閃現：黑暗中一個受損仿生人的臉。
-SEQ:0501M_sTrainIntro/WatchHand=在月台上，馬庫斯看著攤開的手掌中一張小小的紅色卡片。
-SEQ:0501M_sTrainIntro/SOUND_Start_Watch=符號佔滿了馬庫斯的視野：一幅畫著人形的紅色壁畫，中央是一個紅色圓圈，裡面有兩個箭頭，一個朝上，一個朝下。
-SEQ:0501M_sTrainLeaveStation/Start=列車駛離。馬庫斯站在月台上，頭頂是一塊「禁止仿生人」的標示。再過去是車站大廳：白色磁磚、牆上一幅大壁畫，還有一名穿著黃色夾克、戴紅色帽子的遊民坐在長椅旁的地上。
-SEQ:0501M_sPushDumpster2/Pull01_4=在廢車場裡的一棵秋樹下，馬庫斯抓住一個藍色的大型垃圾箱；遠處的磚牆邊立著幾個生鏽的紅色油桶和一輛報廢的汽車。
-SEQ:0501M_sClimParkingCarRoof/Climb_2=垃圾箱現在靠在一面高大的紅磚牆邊，上方是一棟布滿黑白塗鴉的建築。馬庫斯朝屋頂爬上去。
-SEQ:0501M_sPreconstruct2/N01SUCCESSN1=預覽：一個用發光線條描繪的透明馬庫斯，沿著磚牆朝一處突出的平台爬上去。
+SEQ:0401K_sSCStartAtMotel/mMotelExit=穿綠色連帽外套的卡菈帶著愛麗絲離開汽車旅館。愛麗絲害怕地回頭張望。
+SEQ:0401K_sSCHideMotel/mGETOUT=夜裡的街道下著滂沱大雨。卡菈和愛麗絲手牽手，沿著店面往前走；前方有一名警員正盯著來往的路人。
+SEQ:0401K_sSCCaughtCrosswalk01Motel/Movie=在斑馬線上，一名警員認出了她們，大聲喊叫，肩上的無線電沙沙作響。
+SEQ:0401K_sCHIntro/START MOTEL PARKING=康納拔腿追上去，在撐傘的人群間沿著濕漉漉的街道奔跑。
+SEQ:0401K_sCHGameOver/LOST_3=康納在雨中停下腳步：線索斷了。漢克追了上來。
+SEQ:0401K_sSCPeopleMover/mPeopleMover_NEW=一列自動駕駛的電車上，紅白相間的車廂裡。卡菈抓著扶桿，愛麗絲緊緊貼著她。
+SEQ:0401K_sSCPeopleMover/mPeopleMover_finish=穿著黑色羽絨外套、圍著圍巾的愛麗絲眼眶泛淚，依偎在卡菈身上。
+# 05M 耶利哥（於 shots/capture/05M 觀察，2026-11-28）
+@05M=耶利哥。夜晚的地鐵站，月台邊緣亮著一排黃燈，還有螢幕和寫著「仿生人車廂」的標示。穿深色大衣的馬庫斯搭著仿生人車廂，一手抓著扶桿。
+@05M:continueTrail=圍欄後方：夜空下的一片廢車場和停車場，燒毀的車輛靠著深色磚牆生鏽。
+VID:1920x1080_197f_b9384e4d=一段記憶在雜訊中閃現：黑暗中，一個受損仿生人的臉。
+SEQ:0501M_sTrainIntro/WatchHand=月台上，馬庫斯看著攤開的掌心中一張紅色小卡片。
+SEQ:0501M_sTrainIntro/SOUND_Start_Watch=符號佔滿了馬庫斯的視野：一幅畫著人形的紅色壁畫，正中央是一個紅色圓圈，裡面有兩個箭頭，一個朝上，一個朝下。
+SEQ:0501M_sTrainLeaveStation/Start=列車駛離。馬庫斯站在月台上一塊「禁止仿生人」的標示下方。再過去是車站大廳：白色磁磚、牆上的大幅壁畫，還有一名穿黃色夾克、戴紅色帽子的遊民坐在長椅旁的地上。
+SEQ:0501M_sPushDumpster2/Pull01_4=廢車場裡，一棵秋天的樹下，馬庫斯抓住一個藍色的垃圾子母車；遠處的磚牆邊立著幾個生鏽的紅色油桶和一輛報廢汽車。
+SEQ:0501M_sClimParkingCarRoof/Climb_2=垃圾子母車現在靠在一面高大的紅磚牆邊，上方是一棟滿是黑白塗鴉的建築。馬庫斯往屋頂爬上去。
+SEQ:0501M_sPreconstruct2/N01SUCCESSN1=預覽：一個用發光線條勾勒出的透明馬庫斯，沿著磚牆往一處突出的平台爬上去。
 SEQ:0501M_sPreconstruct2/N02SUCCESSN2=預覽：發光的人影抵達對面屋頂的邊緣。
 SEQ:0501M_sPreconstruct2/Climb=馬庫斯實際走一遍規劃好的路線：爬上牆，一手攀住屋頂邊緣，越過縫隙。
-SEQ:0501M_sPreconstruct3/mStart=馬庫斯抬頭望著一棟高大廢棄的磚造建築：破碎的窗戶、金屬逃生梯，還有一幅褪色的修理店牆面廣告。必須規劃上去的路線。
+SEQ:0501M_sPreconstruct3/mStart=馬庫斯抬頭望著一棟高大的廢棄磚造建築：破窗、金屬逃生梯，還有一幅褪色的修理店牆面廣告。得先規劃好往上爬的路線。
 SEQ:0501M_sPreconstruct3/N01_Fail=預覽：發光的人影爬上一個生鏽的遮雨棚。
 SEQ:0501M_sPreconstruct3/N01_Succ=預覽：發光的人影爬上靠牆的一個金屬貨櫃。
 SEQ:0501M_sPreconstruct3/N02_Fail=預覽：人影跳向牆上一根鬆脫的管子。
-SEQ:0501M_sPreconstruct3/N02_Succ=預覽：人影沿著突出的平台奔跑，跳到另一邊。
-SEQ:0501M_sPreconstruct3/N03_Succ=預覽：人影抵達逃生梯上有護籠的爬梯。
-SEQ:0501M_sPreconstruct3/Parkour_Ending=馬庫斯實際走一遍路線，從貨櫃到平台再到爬梯，最後在傍晚的天空下爬上屋頂。
-SEQ:0501M_sJerichoBoat/DiscoverBoat=深色船身上生鏽的字母拼出JERICHO。馬庫斯穿過雜草，走進傍晚的光線中：水的另一邊是一艘巨大的廢棄貨輪，要經由一座生鏽的格狀步橋才能到達。
+SEQ:0501M_sPreconstruct3/N02_Succ=預覽：人影沿著突出的平台奔跑，跳到另一頭。
+SEQ:0501M_sPreconstruct3/N03_Succ=預覽：人影抵達逃生梯上有護籠的直梯。
+SEQ:0501M_sPreconstruct3/Parkour_Ending=馬庫斯實際走一遍路線，從貨櫃到平台再到直梯，最後在傍晚的天空下爬上屋頂。
+SEQ:0501M_sJerichoBoat/DiscoverBoat=深色船身上，生鏽的字母拼出JERICHO。馬庫斯穿過雜草，走進傍晚的光線裡：水的另一頭是一艘巨大的廢棄貨輪，要走過一座生鏽的格狀步道橋才能抵達。
 SEQ:0501M_sGeorgeRousseFindOut/Start=馬庫斯拉扯釘在牆壁缺口上的幾塊鬆動木板。
-SEQ:0501M_sTryOnCatWalk/Start_2=馬庫斯來到通往船隻的生鏽步橋。
-SEQ:0501M_sFoundWayOnCrane/Start=馬庫斯從起重機吊臂的末端，直直往下看著遠在下方、船隻甲板上一個開著的艙口。
-SEQ:0501M_sBoatFallingEnterV2/Intro_ARM=馬庫斯跳進船艙裡的黑暗中。
+SEQ:0501M_sTryOnCatWalk/Start_2=馬庫斯來到通往貨輪的生鏽步道橋。
+SEQ:0501M_sFoundWayOnCrane/Start=馬庫斯從吊車吊臂的末端往正下方看，遠在下方的船甲板上有一個敞開的艙口。
+SEQ:0501M_sBoatFallingEnterV2/Intro_ARM=馬庫斯跳進船裡的黑暗之中。
 SEQ:0501M_sStrangeShape/sStrangeShape=手電筒的光束中，一個人影沿著黑暗的走廊溜走了。
 SEQ:0501M_sBoatEndCollapsing/CamSys_Collapse=生鏽的狹窄走道在馬庫斯腳下崩塌。
-SEQ:0501M_sBoatEnd/New Fall=馬庫斯掉進貨艙裡；他的手電筒在濕漉漉的地上滾遠。
-SEQ:0501M_sBoatEnd/Welcome=黑暗中，一群穿著破舊制服的仿生人圍住了馬庫斯。一個金髮仿生人走上前來，與他面對面。
+SEQ:0501M_sBoatEnd/New Fall=馬庫斯跌進貨艙；他的手電筒在濕漉漉的地板上滾遠。
+SEQ:0501M_sBoatEnd/Welcome=黑暗中，一群穿著破舊制服的仿生人圍住馬庫斯。一個金髮仿生人走上前來，和他面對面。
+# 05M 耶利哥：地鐵月台和車站大廳（於 shots/capture/05M 觀察，2026-11-29）
+SEQ:0501M_sTrainIntro/Release=馬庫斯站在月台的黃色邊線上，放下手；紅色卡片還在他掌心。
+# 車站大廳
+SEQ:0501M_sMarkusHandQrReminder/WatchHand=在鋪著磁磚的車站大廳裡，穿著舊灰色連帽大衣的馬庫斯面對一幅畫著巨大手掌的壁畫。戴紅帽子的遊民坐在附近的地上，旁邊是一張空長椅。
+# 05M 耶利哥：車站大廳的塗鴉、屋頂和修理店的牆（於 shots/capture/05M 觀察，2026-11-29）
+# 車站大廳
+SEQ:0501M_sShowR2/Movie_2=馬庫斯走向車站大廳的大幅壁畫：磁磚牆上用紅黑兩色畫著一個巨大的人形，遊民就坐在附近的地上。
+SEQ:0501M_sMPARQrCodeTag01/Mpar_Part01_3=黑暗中，馬庫斯朝牆壁舉起手，接著貼近紅色壁畫站著，人形下方畫著一個白色大圓圈。
+# 屋頂
+SEQ:0501M_sPreconstruct2/N02_TEST=第二段路線，畫面一片灰：一個發光的馬庫斯輪廓吊在兩座屋頂間橫跨巷子的金屬管上，另一個站在倉庫的磚牆旁。
+SEQ:0501M_sPreconstruct2/ConfirmPath=路線確定了：發光的馬庫斯輪廓朝著陰天下一棟狹長的廢棄倉庫舉起雙臂，遠處矗立著一座吊車。
+SEQ:0501M_sPreconstruct2/ConfirmPath_2=預覽畫面迅速收回到馬庫斯身上。色彩恢復了：他站在溫暖的傍晚陽光下，面對一道矮磚牆和倉庫淺色的山牆。
+SEQ:0501M_sRoofDrop/Drop=在雜草叢生的屋頂上，馬庫斯站在邊緣往下看，旁邊是一面磚牆和一扇布滿粉筆塗鴉的灰色門。
+# 修理店的牆
+SEQ:0501M_sMPARQrCodeTag08/MPAR01=馬庫斯掃描紅磚牆上一幅褪色的手繪廣告：斑駁的白色字母和圖案，一角寫著 Repairs Store。
+SEQ:0501M_sMPARQrCodeTag08/ON LAST MPAR TEST=掃描掠過暗色磚牆上一排褪色的巨大草寫字母。
+SEQ:0501M_sMPARQrCodeTag08/Mpar_LastPart=找到了：Repairs Store 字樣下方，舊廣告裡藏著一個白色菱形，帶著上下指向的箭頭，正是耶利哥的符號。
+SEQ:0501M_sTagFlash/QrCodes_09=馬庫斯看著攤開的掌心。下一個地點的影像閃現出來：一座廢棄的大廳，有一根水泥柱，黃色牆面上滿是塗鴉。
+SEQ:0501M_sPreconstruct3/N01_Listener=時間凍結，院子變成一片灰：馬庫斯靜止在雜草和瓦礫間，左邊是一道生鏽的鐵梯，前方的金屬貨櫃上有一個黃色標記。
+SEQ:0501M_sPreconstruct3/N02_Listener=下一段路線：發光的人影站在貨櫃上。前方是幾片波浪鐵皮屋頂，以及沿著磚牆延伸的石砌突出平台，平台和遠處的屋頂上都有黃色標記。
+# 05M 耶利哥：廢車場壁畫、屋頂、廢棄建築、碼頭和船（於 shots/capture/05M 觀察，2026-11-29）
+# 修理店的牆，路線規劃
+SEQ:0501M_sPreconstruct3/UnlockWayEnd=規劃的路線完成了：磚牆上出現一個打開的白色鎖頭，發光的馬庫斯人影站在門口旁。
+# 廢車場：機械頭像壁畫
+SEQ:0501M_sMPARQrCodeTag05Part2/MPAR01=馬庫斯掃描淺色磚牆高處的一幅巨大黑白壁畫：一顆由大小齒輪和纜線構成的機械頭。
+SEQ:0501M_sMPARQrCodeTag05Part2/Mpar_LastPart=找到了：在畫出的齒輪之間，耶利哥的符號發出藍光，是一個帶著上下指向箭頭的菱形。
+SEQ:0501M_sTagFlash/QrCodes_08=馬庫斯看著攤開的掌心。下一個地點的影像閃現出來：紅磚上一幅褪色的手繪廣告，寫著 Repairs Store。
+# 屋頂
+SEQ:0501M_sPreconstruct2/Intro_2=藍天下，馬庫斯站在屋頂殘破的邊緣，四周豎著生鏽的鋼筋；下方的磚牆爬滿常春藤。
+SEQ:0501M_sPreconstruct2/Intro_4=馬庫斯望向縫隙對面：另一側是一座較低的屋頂，上面有一台冷氣室外機，磚牆邊還有一叢橘色葉子的灌木。
+# 廢棄建築
+SEQ:0501M_sMPARQrCodeTag09/MPAR 01=在一棟陰暗的廢棄建築裡，馬庫斯面對牆壁和一根水泥柱，上面橫著幾道寬寬的紅漆條紋和淡黃色的圖形。
+SEQ:0501M_sMPARQrCodeTag09/Mpar_LastPart=找到了：橫跨牆面和柱子，耶利哥的符號以藍色輪廓亮起，是一個帶著上下指向箭頭的菱形。
+SEQ:0501M_sTagFlash/QrCodes_09B=馬庫斯的掌心浮現下一個地點的影像：一棟殘破的淺色磚造建築，門口大開，前面散落著木板。
+SEQ:0501M_sGeorgeRousseFindOut/End=木板被拆下，封住的牆上露出一道窄縫；另一頭透進微弱的光。
+# 碼頭
+SEQ:0501M_sHokamiOnConveyorDest/Hokami=在低斜的金色陽光下，馬庫斯站在一座裝著絞盤的生鏽鋼塔底下，背後是磚牆和鐵絲網圍籬。
+SEQ:0501M_sHokamiOnConveyorDest/Cam_ICO=從步道橋上往外看：橋的盡頭是一團扭曲的殘骸，斷裂的木板和生鏽的鐵條懸在下方的石板碼頭上空。
+SEQ:0501M_sPreconstructBoat01/Run=傍晚的陽光下，馬庫斯站在磚牆邊，頭頂是一座生鏽的平台，上面有儲槽、圍著欄杆的走道和綠色扶手的樓梯。
+SEQ:0501M_sPreconstructBoat01/Run_2=馬庫斯已經上了平台；一道鋼梯在他頭頂往上延伸，再過去是貨輪淺色的船身和橘色的救生艇。
+SEQ:0501M_sWalkOnCraneLadder/Run=夕陽下，馬庫斯在一處鋼製平台上走到吊車側面的一道生鏽梯子前。他身後是幾座筒倉和倉庫屋頂。
+# 船艙內
+SEQ:0501M_sBoatFallingEnterV2/brakout=船身裡一片昏暗的綠色幽光中，馬庫斯攀住一道生鏽的梯子，把自己撐上去。
+SEQ:0501M_sOpenCrewCorridorDoor1/OpenDoor=在狹窄陰暗的走廊盡頭，綠色緊急標誌下方，馬庫斯抓住一扇厚重黃色艙門的拉桿。
+SEQ:0501M_sBoatTakeFlashlight/OpenLocker=陰暗的走廊上，馬庫斯打開牆上一個窄長的置物櫃；裡面有個金屬的東西閃了一下。
+SEQ:0501M_sBoatTakeFlashlight/TakeFlashlight=馬庫斯握著一支黑色的長型金屬手電筒。不久，光束照亮了走廊上滿是鏽痕的牆面和潮濕的地板。
+SEQ:0501M_sOpenCrewCorridorDoor2/LockedDoor=手電筒的光束中，馬庫斯轉動一扇黃色艙門的轉輪；門打不開。
+SEQ:0501M_sBoatLockedDoor05/LockedDoor=馬庫斯在自己手電筒的光束前成了一道黑色剪影，他試著打開另一扇門；門依然緊閉。
+SEQ:0501M_sBoatLockedDoor/LockedDoor=馬庫斯推了推一扇掉漆的黃色艙房門；門依然緊閉。
+SEQ:0501M_sBoatJumpHole/Jump=馬庫斯舉著手電筒，面前的房間堆滿了斷裂的木板和掉落的橫梁。
+SEQ:0501M_sBoatLockedDoor06/LockedDoor=馬庫斯握住另一扇黃色艙門的黑色轉輪；轉輪動也不動。
+SEQ:0501M_sBoatEnterMachinery/OpenDoor=馬庫斯轉動門上的轉輪，走進一座廣闊陰暗的機房：手電筒光束中浮現欄杆、狹窄走道和龐大的機器。
+SEQ:0501M_sBoatEnd/GetUp=馬庫斯臉朝下趴在潮濕的金屬地板上，手邊躺著一支還亮著的手電筒。
+SEQ:0501M_sBoatEnd/GetUp2=在幾乎全黑的環境中，馬庫斯一手撐著管狀欄杆，撐起身子跪了起來。
 
-# 05C 巢穴
+# 05C 巢穴（於 shots/c05_open.png 和 shots/capture/05C 觀察，2026-11-28；引擎中的序列名稱為 0301C_*）
 @05C=巢穴。底特律一個下雨的夜晚。一輛深色汽車停在路邊，前方是一間燈火通明的街角小吃店，有幾個人站在櫃台前。
-SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/IntroCarEND=在停著的車裡，康納坐在佈滿雨痕的側窗後，望著窗外。
-SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/MPAR_OutOfCar=車外，雨水沿著深色的車身流下。再過去，兩名穿深色夾克的男子站在小吃攤亮著燈的櫃台前。
-SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=漢克轉過身，發現康納就站在他正後方的雨中，臉上濕漉漉的。
-SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=康納走到餐車外的一張圓形站立式桌子旁，和漢克站在一起。穿著舊皮夾克的漢克拿著紙杯喝東西，面前放著一個打開的漢堡盒。
-SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=一段記憶在蒼白的白霧中閃現：康納的臉部特寫，地點是人質事件的那個露台。
-SEQ:0501C_sShelterIntro/INTRO=一棟老舊的公寓大樓。康納一動也不動地站在一部籠式電梯裡，面無表情，太陽穴上的LED顯示燈發出藍光。
+SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/IntroCarEND=停著的車裡，康納坐在滿是雨痕的側窗後，望著窗外。
+SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/MPAR_OutOfCar=車外，雨水順著深色車身流下。再過去，兩名穿深色夾克的男子站在小吃攤亮著燈的櫃台前。
+SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=漢克一轉身，就看見康納站在他正後方的雨中，臉上濕漉漉的。
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=康納走到餐車外的一張圓形高腳桌旁，和漢克站在一起。穿著舊皮夾克的漢克拿著紙杯喝東西，面前擺著一個打開的漢堡盒。
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=一段記憶在蒼白的白霧中閃現：康納的臉部特寫，地點是人質事件的那座露台。
+SEQ:0501C_sShelterIntro/INTRO=一棟老舊的公寓大樓。康納一動也不動地站在一部柵欄式電梯裡，面無表情，太陽穴上的LED顯示燈發出藍光。
+# 05C 巢穴：餐車和公寓大樓（於 shots/capture/05C 觀察，2026-11-29）
+# 餐車
+SEQ:0301C_POLICE_WORKS_seqFoodTruckServed/HEREYOUGO=櫃台後面，廚師在汽水機旁的咖啡機前把紙杯裝滿，漢克和康納在櫃台前等著。
+SEQ:0301C_POLICE_WORKS_seqFoodTruckServed/ITFOLLOWS=繫著橘色圍裙的廚師把餐點遞出來。漢克轉身離開，一手拿著漢堡盒，另一手拿著插了紅白吸管的紙杯。
+SEQ:0301C_POLICE_WORKS_seqFoodTruckSee/ITFOLLOWS=康納沿著濕漉漉的人行道走向漢克，漢克正站在黃色陽傘下的高腳桌旁吃東西。再過去的街道被紅白相間的施工路障擋住，上方是一座鋼橋。
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/CONNOR_BLINK=康納眼睛的大特寫。他太陽穴上的圓環發出黃光。
+# 公寓大樓
+SEQ:0501C_sShelterDoorSmash/mSTART=昏暗的走廊上，牆面龜裂剝落，棋盤格地板也已磨損。康納和漢克站在一扇陰暗的公寓門前。
+SEQ:0501C_sShelterDoorSmash/mKNOCK_2=康納用拳頭敲著那扇滿是刮痕的門。漢克在一旁皺著眉頭等著。
+SEQ:0501C_sHankShelterBreakIn02/mStart=漢克先走進屋內：漆黑的玄關走道，一道蒼白的光從上方灑下，盡頭是一扇掉漆的白門。康納跟在他後面。
+[05C]
+THOUGHTS_0501C_INVESTIGATE=屋內一片荒廢：牆上寫滿了字，地上滿是垃圾。其中一個房間裡，幾十隻鴿子擠在地上，圍著一個翻倒的鳥籠和一個舊五斗櫃。
+[]
+SEQ:0501C_sShelterCardIdReticule/mStart=康納伸手去拿五斗櫃上的東西，鴿子紛紛拍翅飛起。
+SEQ:0501C_sShelterCardIdReticule/mCyc=康納拿著一張密西根州駕照，上面是一名黑髮年輕男子的照片。他的掃描用紅字標示：假證件。
+SEQ:0501C_sHankShelterWritings/mAction=在一條陰暗的走廊上，康納朝一面寫滿潦草字跡的牆舉起手。
+SEQ:0501C_sHankShelterPause/mAction=一個空蕩蕩的房間，有幾扇掉漆的白門和百葉式的櫥櫃門，光線從葉片間透進來。漢克站在昏暗中，離康納不遠。
+SEQ:0501C_sShelterSeedBoxes/mStart=康納越過一隻鴿子，伸手從架上拿下一盒鳥飼料，盒子上印著鸚鵡和水果。
+SEQ:0501C_sShelterGameover/START=在一個擺著小書架的房間裡，漢克轉身面對康納。
+SEQ:0501C_sShelterGameover/LEAVE=康納面無表情的臉部特寫。漢克轉身背對他，康納越過肩膀看著他。
 
-# 06MA 抉擇時刻
-@06MA=抉擇時刻。在船上黑暗的貨艙裡，穿著破爛襯衫的馬庫斯舉起手電筒。他周圍站著穿著破舊制服的仿生人。
-THOUGHTS_0601M_SETTLEIN=耶利哥的貨艙：布滿紅色條痕的生鏽牆壁、地上的積水，昏暗中一小群一小群的仿生人。
-SEQ:0601M_sLucy/LUCY=一個掛滿粗大波紋電纜的黑暗角落。露西在陰影中等待著。
+# 06MA 抉擇時刻（於 shots/capture/06MA 觀察，2026-11-28）
+@06MA=抉擇時刻。在船上黑暗的貨艙裡，穿著破襯衫的馬庫斯舉起手電筒。周圍站著穿破舊制服的仿生人。
+THOUGHTS_0601M_SETTLEIN=耶利哥的貨艙：生鏽的牆上滿是紅色條痕，地上積著水，昏暗中聚著一小群一小群的仿生人。
+SEQ:0601M_sLucy/LUCY=一個掛滿粗大波紋電纜的陰暗角落。露西在陰影中等著。
 SEQ:0601M_sLucy/TAKE=一隻手遞出一瓶藍色的釱。
-SEQ:0601M_sLucy/PYTHIE_2=露西向馬庫斯伸出張開的手。
+SEQ:0601M_sLucy/PYTHIE_2=露西朝馬庫斯伸出張開的手。
+# 06MA 抉擇時刻：耶利哥的貨艙（於 shots/capture/06MA 觀察，2026-11-29）
+X0503M_JERICHO_ENCOUNTER_PC_X05MJOSH_WELCOME=喬許穿著沾有污漬的紫色T恤和牛仔褲；賽門一頭金髮，底特律大學的大學T外面套著灰色夾克；諾絲深色頭髮往後紮起，穿著寬鬆的灰色露肩上衣、黑色短褲和靴子。
+SEQ:0601M_sIntroJericho/DISILLUSIONED=從圍成的圈子裡看出去：喬許、賽門和諾絲面對著馬庫斯，四周是穿著破舊制服的仿生人，其中一個穿白袍，另一個穿黃色工作服。
+SEQ:0601M_sIntroJericho/CONT=賽門的臉部特寫：金色短髮、淡藍色眼睛，嘴唇微張。
+SEQ:0601M_sBarrelFire04/CONDITION=一個生鏽發紅的冰冷油桶立在滿是紅色污痕的牆邊，周圍散落著斷裂的木板。
+# 露西的角落
+SEQ:0601M_sLucy/SHOWME_2=露西站在垂掛的電纜間，旁邊有一個當作座椅的矮箱子。她是一名深色皮膚的仿生人，穿著破爛、滿是煤灰的洋裝，周圍的空氣中飄著餘燼。
+SEQ:0601M_sLucy/LOTOFBLOOD=馬庫斯坐在箱子上。特寫他從破襯衫袖子露出的赤裸前臂。
+X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_LOTOFBLOOD01=露西拿起一根尖端燒得通紅的金屬棒，遞向馬庫斯。
+SEQ:0601M_sLucy/DRINK_2=馬庫斯拿起瓶子喝；藍色標籤上寫著模控生命。
+SEQ:0601M_sLucy/PYTHIE_1=露西站在坐著的馬庫斯面前，頭上纏繞著電纜。馬庫斯抬頭看著她。
+X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_PYTHIE02=露西閉著眼睛的臉部特寫：深色的痕跡從睫毛往下流，臉頰上布滿蛛網般的細小裂痕。
+# 諾絲
+SEQ:0601M_sHereIsMarla/TONORTH=馬庫斯走向貨艙陰暗角落裡的諾絲；他們身後，一個金屬箱裡燒著一小團火。
+SEQ:0601M_sHereIsMarla/CONT=諾絲的臉部特寫，背景是一面鏽紅色的牆：棕色眼睛、往後紮起的深色頭髮，太陽穴上的圓環發出藍光。
+SEQ:0601M_sBarrelFire02/SMOOTH=油桶特寫：裡面躺著幾塊已經冷掉的焦黑木柴，馬庫斯的手懸在上方。
+# 空箱子
+SEQ:0601M_sCyberlifeCratesEmpty/START=牆邊堆著印有模控生命字樣的白色塑膠箱，被馬庫斯的手電筒照亮。
+SEQ:0601M_sCyberlifeCratesEmpty/ANALYZE=手電筒光束下，空箱側面的特寫：一個印上去的方形條碼，還有用模板噴上的編號S66。
+# 垂死的仿生人
+SEQ:0601M_sDyingWoman/DYING=一名垂死女性仿生人的特寫：灰暗髒汙的皮膚，藍色的釱從她眼中流下，在臉頰上留下一道道痕跡。
+# 箱子堆中的賽門
+SEQ:0601M_sCouncil/mStart=馬庫斯在堆疊的白色模控生命箱子之間找到賽門。兩人交談時，諾絲和喬許就站在旁邊。
+
+# 05K 茲拉科：茲拉科的家（於 shots/capture/05K 觀察，2026-11-29）
+@05K=茲拉科。夜晚。戴著暗紅色毛帽、穿著綠色連帽外套的卡菈，臉上掛著淚，雙手捧著愛麗絲的臉。
+# 大門外和前門
+SEQ:0501K_sIntroPortal/EMPTY_2=透過一道纏滿枯枝的高大鐵門欄杆，卡菈和愛麗絲望向裡面漆黑的庭院。
+SEQ:0501K_sIntroDoor/mStart=走上雜草叢生的小徑和磨損的石階，卡菈和愛麗絲手牽著手，站在一扇飽經風霜的深色木製高大雙開門前。
+X0501K_ZLAKTO_MEET_PC_X05KZLATKO_MEET=門開了一道縫：一個留著濃密鬍子、長長黑髮往後梳的魁梧男子往外打量卡菈。他就是茲拉科。
+# 屋內
+SEQ:0501K_sMeetComeIn/mStart=寬敞陰森的門廳：一道寬大的雕花木樓梯、褪色的花紋壁紙，一張小圓桌上亮著一盞燈。
+SEQ:0501K_sHokamiPortraitHall/mHokami=走廊褪色的藍色壁紙上，掛著一個華麗的大型鍍金畫框，下方的邊櫃上擺著一座古董鐘，兩側各有一個燭台。卡菈看著畫框，然後垂下眼睛。
+SEQ:0501K_sMeetChitChat/mStart_2=客廳裡，一名非常高大的仿生人走到茲拉科身旁：他是盧瑟，深色皮膚，穿著灰色T恤和牛仔褲。愛麗絲往卡菈身上縮。
+X0501K_ZLAKTO_CHITCHAT_PC_X05KZLATKO_CHITCHAT=脫下外套的卡菈穿著灰色花紋襯衫，愛麗絲穿著條紋毛衣，兩人坐在一張磨舊的紅色沙發上。對面坐著穿暗紅色襯衫的茲拉科，手裡拿著一個金屬杯；他們之間的矮桌上放著一個雪茄盒。
+SEQ:0501K_sMeetTooKind/mTooKind=茲拉科站起身。卡菈牽著愛麗絲的手，從紅色沙發上站起來。
+SEQ:0501K_sMeetZlatkoWaitKara/mTurnBack=卡菈和愛麗絲手牽手，跟著茲拉科走出客廳，朝一個陰暗的門口走去。
+SEQ:0501K_sHokamiLibraryHall/mHokami=在擺滿舊書的書架之間，樓梯底部有一根粗大的扭紋木製欄杆柱，立在一個雕花底座上，底座上鑲著磨舊的鍍金玫瑰花飾。
+SEQ:0501K_sMeetDoubtsDyn/DOUBTS=一條狹窄的後走廊，牆面是裸露的磚塊和龜裂的灰泥，旁邊有一扇木門。愛麗絲在那裡停下腳步，卡菈回過頭看她。
+# 地下室
+SEQ:0501K_sMeetWarning/mStart=卡菈和愛麗絲手牽手，跟著茲拉科走下地下室，四周是粗糙的木板，地面是沙土。
+SEQ:0501K_sMeetCellarComeIn/mStart=一條長長的地下通道：磚牆、一把木梯、滿是灰塵的地上有幾灘水，盡頭是一排用木柵欄封住的牢房。
+SEQ:0501K_sMeetAliceGotoCell/mTerror=卡菈沿著牢房往前走，經過一道道木柵欄和後面的黑暗。
+SEQ:0501K_sMeetUturnToAliceCell/mUturn=卡菈沿著通道往回走時的臉部特寫。
+SEQ:0501K_sMeetTerror/mTerror=愛麗絲在一間牢房前停住，整個人僵住，盯著柵欄裡面。卡菈走回她身邊。
+SEQ:0501K_sMeetTerror/mFA Kara=卡菈把手搭在愛麗絲肩上。女孩的臉因恐懼而緊繃。
+SEQ:0501K_sMeetCellarComeInFAOnly/mStart=卡菈和愛麗絲再次手牽著手，繼續走過一間間牢房。
+SEQ:0501K_sMeetTracker/mStart=地下室豁然開闊：一口用木板蓋住的老舊圓井、幾個白色箱子、生鏽的鐵桶和一台小型發電機。茲拉科和盧瑟走在前面。
+SEQ:0501K_sHokamiControlTable/mHokami=垂掛的塑膠布後方是茲拉科的機器：幾支白色機械手臂圍著一座圓形金屬平台，上方的圓環垂下粗大的條紋電纜，磚牆高處有一扇小窗。
+# 機器
+SEQ:0501K_sMeetRollercoaster/INTRO SPEECH=卡菈站在平台上。茲拉科面對著她，身後是一排燈箱，顯示著仿生人身體的綠色X光影像，旁邊是一張擺滿紅色數字計數器的桌子。
+SEQ:0501K_sMeetRollercoaster/VUE SUBJECTIVE=從機器內部，透過卡菈的眼睛看出去：一面髒汙的磚牆、一根生鏽的管子，還有一個放在蓋著布的桌上的水桶。茲拉科繞著蓋起來的井來回踱步。
+SEQ:0501K_sMeetRollercoaster/KARA BREAK=機器的手臂夾住卡菈的手腕，把她的雙臂大大撐開；她掙扎了一下，接著閉上眼睛，頭往後一倒。盧瑟的大手抓住了愛麗絲的手臂。
+SEQ:0501K_sMeetRollercoaster/SUB=被固定在機器裡的卡菈大聲喊叫，臉因恐懼而扭曲。
+SEQ:0501K_sMeetRollercoaster/RESET PART 1=茲拉科獨自站在垂掛的塑膠布前，看著卡菈。
+SEQ:0501K_sMeetRollercoaster/mGUIReset Display=記憶重設開始，卡菈的視野模糊成一團團灰色的形狀。
+SEQ:0501K_sMeetRollercoaster/TRACKER_V2_2=透過卡菈模糊的雙眼，視線斜斜朝下望向平台：愛麗絲就在她正前方，臉湊得很近，抬頭看著她。
+SEQ:0501K_sTrapped/VARIABLE ICO=卡菈獨自一人，仍被固定在機器裡，面對著髒汙的磚牆、生鏽的管子和桌上的水桶。她右邊垂著一片塑膠布。
+SEQ:0501K_sTrapped/Et_la_qui_voila=卡菈抬頭往上看：機器的粗大電纜就垂在她頭頂上方，一條是綠色條紋，一條是黃黑相間。她使勁把手伸向它們。
+SEQ:0501K_sTrapped/mCable03Fail_3=她的手搆不到：手腕上的金屬銬環把手扣住了。
+SEQ:0501K_sTrapped/FAILURE=重設完成了。卡菈的雙臂仍被機械手臂舉著，她站在那裡，神情平靜而空洞。之後，她雙手背在身後，站在塑膠布前等待。
+# 重設之後，牢房
+SEQ:0501K_sResetCell02Hokami/mLook=卡菈沿著牢房通道走去，經過一塊掛在柵欄上的破爛灰布。
+SEQ:0501K_sResetCell03Hokami/mLook=卡菈往一間陰暗的牢房裡看：天花板下有幾根管子，昏暗中有一個舊桶子。
+SEQ:0501K_sFindAliceCellCome/COME=卡菈在一間木柵欄牢房前停下，拉開老舊的鐵門閂。
+SEQ:0501K_sFindAliceCellDark/DARK=陰暗的牢房裡，只有牆上一根燈管勉強照亮卡菈的臉。
+SEQ:0501K_sFindAliceCellDark/DARK_DialReset=一名被剝去皮膚的仿生人從黑暗中走出來：灰色外殼、發出橘光的眼睛，太陽穴上有一圈藍色圓環。他身後，一名女性仿生人的背部被撕裂開來。
+SEQ:0501K_sFindAliceCellDark/RUNAWAY_2=卡菈轉身背對他們，走向牢房門口，臉上依然毫無表情。
+SEQ:0501K_sFlashbackCell/mTerrorFlasback_2=一段記憶閃現，畫面粗糙又斷斷續續：穿著條紋毛衣的愛麗絲在卡菈身邊。
+SEQ:0501K_sNoMemoryFirstFlashGen/mGen=卡菈面無表情的臉部特寫，一串混亂的符號在她的視野中閃爍。
+SEQ:0501K_sFindAliceDarkCellUturn/Movie=卡菈站在牢房門口，一手抵著門，回頭看著站在黑暗中、半裸的女性仿生人。

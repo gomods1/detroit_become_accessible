@@ -1,16 +1,26 @@
-# Descripciones de escenas, español. Ver ENG.txt.
+# Descripciones de escenas, español de España (si falta una línea se usa ENG.txt). CLAVE=texto. CLAVE: una clave de
+# localización (línea de subtítulo X…, objetivo THOUGHTS_…) que se lee cuando aparece ese texto, o @<código de capítulo>,
+# que se lee al cargar el capítulo (códigos: GUI_MENU_CHAPTERS_<código> en las tablas de localización). Ejecuta
+# "python -I tools/scenes.py anchors" tras añadir claves de localización.
+# SEQ:<capítulo>_<secuencia>[/<clip>] salta cuando se reproduce esa cinemática (no hace falta diálogo; las líneas de registro "scenes: sequence" las listan),
+# VID:<w>x<h>_<frames>f_<hash> cuando empieza un vídeo ("scenes: video"). Para las cinemáticas, mejor anclas SEQ.
+# Escribe solo lo observado en el juego (capturas, registros) - regla 13 de la plantilla. Entradas breves.
+
+# Menú principal
 X5002X_MAINMENU_*=Menú principal. Chloe, una androide rubia con un anillo luminoso en la sien, te mira de cerca y te habla.
-@01C=El rehén. Connor, un androide negociador de la policía, llega a un ático de lujo sobre Detroit. Un androide llamado Daniel ha disparado a un policía y retiene a una niña, Emma, al borde de la terraza. El equipo SWAT del capitán Allen espera.
+
+# Capítulos
+@01C=La rehén. Connor, un androide negociador de la policía, llega a un ático de lujo sobre Detroit. Un androide llamado Daniel ha disparado a un policía y retiene a una niña, Emma, al borde de la terraza. El equipo SWAT del capitán Allen espera.
 @01MA=Matices de color. Markus, un androide, cruza una calle concurrida de Detroit haciendo un recado para su dueño, el pintor Carl Manfred.
-@01KA=Apertura. Kara, una androide doméstica, llega a la casa destartalada de su dueño, Todd Williams, que vive con su hija Alice.
+@01KA=Obertura. Kara, una androide doméstica, llega a la casa destartalada de su dueño, Todd Williams, que vive con su hija Alice.
 @01KB=Un nuevo hogar. Kara hace las tareas de la casa de Todd. Todd ha vuelto a sus videojuegos; Alice se queda sola arriba.
 
-# 01KB Un nuevo hogar
+# 01KB Un nuevo hogar (observado en shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=El cuarto de Alice. Alice se mete a gatas en una tienda de sábanas en el rincón, iluminada con guirnaldas de luces de colores.
 X0101K_ALICE_BOOK_PC_X01KKARA_TITLE=Kara sostiene el libro: una edición ilustrada de Alicia en el país de las maravillas, con Alicia de vestido azul entre naipes gigantes y rosales.
 @02K=Noche de tormenta. Cae la noche sobre la casa destartalada de Todd, donde Kara atiende a Todd y a su hija Alice.
 
-# 02K Noche de tormenta
+# 02K Noche de tormenta (observado en shots/capture/02K, 2026-11-27)
 X0201K_DINNER_ANDROIDS_*=La cena: dos platos de espaguetis en la mesa. Todd suda y está alterado; Alice está a su lado.
 X0201K_DINNER_GOWILD_*=Todd pierde el control. Se planta delante de Alice gritando e intenta agarrarla; ella se aparta de él.
 X0201K_TODD_FIGHT_*=Todd se vuelve contra Kara. Le descarga el puño encima; a Kara le cae sangre azul de la nariz y la boca, y él la agarra del cuello.
@@ -26,7 +36,7 @@ THOUGHTS_0201K_REASONTODD=La vista de Kara se vuelve gris y transparente: el sal
 X0201K_TIMEOUT_ALICEDEAD_*|THOUGHTS_0201K_OVERFENCE=Kara yace destrozada en el césped mojado frente a la casa, bajo la lluvia. Dentro, la puerta del cuarto de Alice está entreabierta sobre una cama vacía y una pequeña lámpara rosa. La cara de Todd, en sombra. Una lágrima corre por la cara de Kara, con la boca manchada de azul.
 THOUGHTS_0201K_TAKEBUS=Fuera, bajo la lluvia. Kara y Alice corren por la calle junto a un cartel iluminado. Un autobús con el letrero 53 Downtown espera en la parada, con las luces encendidas.
 []
-# 02M Roto
+# 02M Roto (observado en shots/capture/02M, 2026-11-28)
 @02M=Roto. De noche. Markus trae a casa a su dueño, el pintor Carl Manfred, después de una fiesta.
 X0201M_INTRO_ARRIVAL_VO_X02MHOUSEALARMVOICE_WELCOMEKCH=El recibidor de Carl: paneles de madera oscura, apliques en las paredes, una alfombra de piel de cebra y un gran lienzo pintado junto a la escalera. Markus entra empujando la silla de Carl, el viejo pintor con abrigo oscuro y una bufanda de rayas de colores.
 X0201M_WORKSHOP_LEO_PC_X02MCARL_STOP=El estudio: paredes de ladrillo y estanterías llenas de pinturas y lienzos enrollados. Un joven con chaqueta de cuero oscura revuelve los cuadros sobre una mesa de trabajo: Leo.
@@ -35,15 +45,15 @@ X0201M_WORKSHOP_LEO_PC_X02MLEO_SHOT=Dos agentes de policía, entre las estanter�
 [02M]
 THOUGHTS_0201M_BREAKPART01=Leo ha tirado a Markus al suelo. La vista de Markus se vuelve gris y entre él y Leo se alza un muro rojo de franjas de aviso, con la orden de no defenderse parpadeando encima. Cada paso adelante choca contra él.
 []
-# 03K Fugitivas
-@03K=Fugitivas. Noche y lluvia sobre Detroit. Kara y Alice han llegado en autobús al final de la línea.
+# 03K Fugitivos (observado en shots/capture/03K, 2026-11-28)
+@03K=Fugitivos. Noche y lluvia sobre Detroit. Kara y Alice han llegado en autobús al final de la línea.
 X0301K_BUS_INTRO_PC_X03KCONTROLLER_INTROCONT=Dentro del autobús nocturno. Alice duerme apoyada en el hombro de Kara. El conductor, con chaqueta oscura y gorra, se acerca por el pasillo.
 X0302K_LAVOMATIC_INTRO_FA_X03KKARA_INTRO=La lavandería: filas de lavadoras y asientos de plástico azul. Un joven con chaqueta con capucha lee una tableta, con un cesto de ropa a los pies.
 X0301K_BUS_INTRO_PC_X03KKARA_WAKEUP=Primer plano de Kara, con el anillo de la sien brillando en azul, inclinada sobre Alice, que duerme apoyada en ella.
 X0301K_BUS_SHELTER_PC_X03KKARA_BUSSHELTER02=Una calle vacía de noche entre bloques oscuros, con vapor saliendo del suelo. Kara está allí con su uniforme gris de androide; el triángulo azul del pecho brilla.
 X0302K_LAVOMATIC_CLOTH_PC_X03KALICE_NOTOURS=Kara abre una máquina y saca la ropa de un desconocido. El joven de la gorra roja no levanta la cabeza; Alice mira a Kara, asustada.
 [03K]
-THOUGHTS_0301K_FINDSHELTER=Una esquina mojada de noche bajo una carretera elevada sobre pilares: el neón de una cafetería, una lavandería, tiendas cerradas. Kara está con su uniforme de androide y Alice a su lado.
+THOUGHTS_0301K_FINDSHELTER=Una esquina mojada de noche bajo una carretera elevada sobre pilares: el neón de una cafetería ecológica, una lavandería, tiendas cerradas. Kara está con su uniforme de androide y Alice a su lado.
 THOUGHTS_0301K_DISCREET=El hombre está absorto en su tableta. Su ropa está en el asiento de al lado, al alcance de Kara.
 THOUGHTS_0301K_LAVOBRING=La trastienda de la lavandería: asientos de plástico turquesa junto a una pared verde pálido y una mesa metálica. Alice espera allí sentada.
 THOUGHTS_0301K_LAVOSUCCESS=Kara se ha cambiado: una chaqueta oscura con capucha y una gorra oscura tapan ahora su uniforme de androide.
@@ -61,12 +71,14 @@ THOUGHTS_0301C_JOINHANK=Hank está hundido en su silla ante su mesa desordenada,
 @04K=A la fuga. La habitación 28 del motel: paredes forradas de madera, un televisor pequeño, una lámpara de pie rojo. Kara, con una camisa gris estampada, vela a Alice mientras se despierta.
 X0401K_MOTEL_WAKEUP_PC_X04KKARA_SORRY=Primer plano de Kara, con el anillo de la sien en azul. Alice se incorpora en la cama.
 X0401K_MOTEL_COMPLIMENT_PC_X04KALICE_COMPLIMENT=Kara lleva ahora el pelo corto, y se ha arrancado con una cuchilla el anillo luminoso de la sien: ya nada la delata como androide.
+X0401K_MOTEL_RECEPTION_PC_X04KHANK_AX400=La recepción del motel, de noche. Hank, con su chaqueta de cuero, está en el mostrador frente al encargado; Connor espera junto a la puerta de cristal, con un policía fuera.
+X0401K_MOTEL_RECEPTION_PC_X04KCONNOR_AX400=Connor alza la palma abierta ante los ojos del encargado, un hombre mayor de barba gris con una gorra que dice We Shall Rise.
 [04K]
 THOUGHTS_0401K_HAIRCOLOR=En el espejo del baño, el reflejo de Kara con el pelo corto. Cada color que elige aparece en su pelo en el espejo.
 []
-# Secuencias cinemáticas (SEQ:<secuencia>[/<clip>], game/sequences.h): suenan con la propia cinemática, sin diálogo.
+# Secuencias cinemáticas (SEQ:<secuencia>[/<clip>], game/sequences.h): saltan con la propia cinemática, sin necesidad de diálogo.
 # 04K motel, Connor (observado en shots/capture/04K, 2026-11-28)
-SEQ:0401K_sMWhereAreYouGoing/WAITME01=De noche, frente a la recepción del motel, bajo el tejadillo del pasillo. Hank se vuelve hacia Connor delante de la ventana iluminada; detrás brillan letreros de neón.
+SEQ:sMWhereAreYouGoing/WAITME01=De noche, frente a la recepción del motel, bajo el tejadillo del pasillo. Hank se vuelve hacia Connor delante de la ventana iluminada; detrás brillan letreros de neón.
 SEQ:0401K_sMHankGoToRoom/mGoToRoom=Hank se aleja hacia las habitaciones. Connor se queda solo en el pasillo mojado junto a la recepción; en el aparcamiento hay coches de policía.
 SEQ:0401K_sMConnorOpenRoom/mOpen=Connor empuja la puerta de la habitación 28.
 SEQ:0401K_sSCStartAtMotel/mMotelExit=Kara, con una chaqueta verde con capucha, se lleva a Alice del motel. Alice mira atrás, asustada.
@@ -104,6 +116,60 @@ SEQ:0501M_sStrangeShape/sStrangeShape=En el haz de la linterna, una figura se es
 SEQ:0501M_sBoatEndCollapsing/CamSys_Collapse=La pasarela oxidada cede bajo los pies de Markus.
 SEQ:0501M_sBoatEnd/New Fall=Markus cae a la bodega; la linterna rueda por el suelo mojado.
 SEQ:0501M_sBoatEnd/Welcome=En la oscuridad, unos androides con uniformes gastados rodean a Markus. Un androide rubio da un paso al frente y se planta ante él.
+# 05M Jericho - andén del metro y vestíbulo de la estación (observado en shots/capture/05M, 2026-11-29)
+SEQ:0501M_sTrainIntro/Release=De pie sobre el borde amarillo del andén, Markus baja la mano; la tarjeta roja sigue en su palma.
+# vestíbulo de la estación
+SEQ:0501M_sMarkusHandQrReminder/WatchHand=En el vestíbulo alicatado de la estación, Markus, con un abrigo gris gastado con capucha, está ante un mural de una enorme mano pintada. Cerca, el hombre sin hogar de la gorra roja está sentado en el suelo, junto a un banco vacío.
+# 05M Jericho - grafitis del vestíbulo, tejados y la pared del taller (observado en shots/capture/05M, 2026-11-29)
+# Vestíbulo de la estación
+SEQ:0501M_sShowR2/Movie_2=Markus se acerca al gran mural del vestíbulo: una figura enorme pintada en rojo y negro sobre los azulejos, con el hombre sin hogar sentado en el suelo cerca.
+SEQ:0501M_sMPARQrCodeTag01/Mpar_Part01_3=En la oscuridad, Markus alza la mano hacia la pared y luego se queda junto al mural rojo, donde hay un gran círculo blanco pintado bajo la figura.
+# Tejados
+SEQ:0501M_sPreconstruct2/N02_TEST=Segundo tramo, en gris: una silueta luminosa de Markus cuelga de una tubería metálica sobre el callejón entre dos tejados; otra está junto al muro de ladrillo del almacén.
+SEQ:0501M_sPreconstruct2/ConfirmPath=La ruta está trazada: la silueta luminosa de Markus alza los brazos hacia un largo almacén abandonado bajo un cielo nublado, con una grúa al fondo.
+SEQ:0501M_sPreconstruct2/ConfirmPath_2=La previsualización vuelve de golpe a Markus. Regresa el color: está bajo la luz cálida del atardecer, ante un muro bajo de ladrillo y el frontón claro de un almacén.
+SEQ:0501M_sRoofDrop/Drop=En un tejado invadido por la maleza, Markus está en el borde, junto a un muro de ladrillo y una puerta gris llena de pintadas de tiza, mirando hacia abajo.
+# La pared del taller
+SEQ:0501M_sMPARQrCodeTag08/MPAR01=Markus escanea un anuncio pintado y desvaído en un muro de ladrillo rojo: letras blancas gastadas y dibujos, con las palabras Repairs Store en una esquina.
+SEQ:0501M_sMPARQrCodeTag08/ON LAST MPAR TEST=El escaneo recorre unas enormes letras cursivas desvaídas pintadas sobre el ladrillo oscuro.
+SEQ:0501M_sMPARQrCodeTag08/Mpar_LastPart=Encontrado: bajo las palabras Repairs Store, un rombo blanco con flechas hacia arriba y hacia abajo, el símbolo de Jericho, escondido en el viejo anuncio.
+SEQ:0501M_sTagFlash/QrCodes_09=Markus se mira la palma abierta. Parpadea la imagen del siguiente lugar: una nave abandonada con un pilar de hormigón y grafitis en paredes amarillas.
+SEQ:0501M_sPreconstruct3/N01_Listener=El tiempo se congela y el patio se vuelve gris: Markus está quieto entre maleza y escombros, con una escalera de hierro oxidada a su izquierda y, delante, una marca amarilla en un contenedor metálico.
+SEQ:0501M_sPreconstruct3/N02_Listener=Siguiente tramo: la figura luminosa está sobre el contenedor. Delante hay tejados de chapa ondulada y una cornisa de piedra a lo largo del muro de ladrillo, con marcas amarillas en la cornisa y en un tejado lejano.
+# 05M Jericho - mural del desguace, tejados, el edificio abandonado, los muelles y el barco (observado en shots/capture/05M, 2026-11-29)
+# Pared del taller, planificación de la ruta
+SEQ:0501M_sPreconstruct3/UnlockWayEnd=La ruta planeada está completa: aparece un candado blanco abierto sobre el muro de ladrillo, con la figura luminosa de Markus junto a la entrada.
+# Desguace: el mural de la cabeza mecánica
+SEQ:0501M_sMPARQrCodeTag05Part2/MPAR01=Markus escanea un enorme mural en blanco y negro pintado en lo alto de un muro de ladrillo claro: una cabeza mecánica hecha de engranajes, ruedas dentadas y cables.
+SEQ:0501M_sMPARQrCodeTag05Part2/Mpar_LastPart=Encontrado: entre los engranajes pintados brilla en azul el símbolo de Jericho, un rombo con flechas hacia arriba y hacia abajo.
+SEQ:0501M_sTagFlash/QrCodes_08=Markus se mira la palma abierta. Parpadea la imagen del siguiente lugar: un anuncio pintado y desvaído sobre ladrillo rojo, con las palabras Repairs Store.
+# Tejados
+SEQ:0501M_sPreconstruct2/Intro_2=Bajo un cielo azul, Markus está en el borde roto de un tejado erizado de varillas de hierro oxidadas; la hiedra trepa por el muro de ladrillo de abajo.
+SEQ:0501M_sPreconstruct2/Intro_4=Markus mira al otro lado del hueco: enfrente, un tejado más bajo con un aparato de aire acondicionado y un arbusto de hojas naranjas contra un muro de ladrillo.
+# El edificio abandonado
+SEQ:0501M_sMPARQrCodeTag09/MPAR 01=Dentro de un edificio abandonado y oscuro, Markus está ante unas paredes y un pilar de hormigón cruzados por anchas franjas de pintura roja y formas de un amarillo pálido.
+SEQ:0501M_sMPARQrCodeTag09/Mpar_LastPart=Encontrado: sobre la pared y el pilar brilla el contorno azul del símbolo de Jericho, un rombo con flechas hacia arriba y hacia abajo.
+SEQ:0501M_sTagFlash/QrCodes_09B=En la palma de Markus, la imagen del siguiente lugar: un edificio en ruinas de ladrillo claro con un portal abierto de par en par y tablas tiradas delante.
+SEQ:0501M_sGeorgeRousseFindOut/End=Las tablas se sueltan y dejan un hueco estrecho en la pared tapiada; al otro lado se ve una luz tenue.
+# Los muelles
+SEQ:0501M_sHokamiOnConveyorDest/Hokami=Markus está bajo la luz dorada y rasante del sol, al pie de una torre de acero oxidada con un torno, junto a un muro de ladrillo y una valla de tela metálica.
+SEQ:0501M_sHokamiOnConveyorDest/Cam_ICO=Vista desde la pasarela: acaba en un amasijo retorcido de tablas rotas y barras oxidadas, suspendido sobre el muelle adoquinado.
+SEQ:0501M_sPreconstructBoat01/Run=Markus está bajo una plataforma oxidada de depósitos, pasarelas valladas y escaleras de barandilla verde, junto a un muro de ladrillo al sol del atardecer.
+SEQ:0501M_sPreconstructBoat01/Run_2=Markus ya está en la plataforma; sobre él sube una escalera de acero y, al fondo, se ve el casco claro del barco con botes salvavidas naranjas.
+SEQ:0501M_sWalkOnCraneLadder/Run=En un rellano de acero, al atardecer, Markus llega a una escalerilla oxidada que sube por el costado de la grúa. Detrás hay silos y el tejado de un almacén.
+# Dentro del barco
+SEQ:0501M_sBoatFallingEnterV2/brakout=En la penumbra verdosa del interior del casco, Markus se aferra a una escalerilla oxidada y se impulsa hacia arriba.
+SEQ:0501M_sOpenCrewCorridorDoor1/OpenDoor=Al fondo de un pasillo estrecho y oscuro, Markus agarra la palanca de una pesada puerta estanca amarilla bajo un cartel verde de emergencia.
+SEQ:0501M_sBoatTakeFlashlight/OpenLocker=En el pasillo oscuro, Markus abre una taquilla estrecha empotrada en la pared; dentro brilla algo metálico.
+SEQ:0501M_sBoatTakeFlashlight/TakeFlashlight=Markus sostiene una linterna larga de metal negro. Su haz no tarda en iluminar las paredes surcadas de óxido y el suelo mojado del pasillo.
+SEQ:0501M_sOpenCrewCorridorDoor2/LockedDoor=A la luz de la linterna, Markus gira el volante de una puerta estanca amarilla; no se abre.
+SEQ:0501M_sBoatLockedDoor05/LockedDoor=Markus, una silueta oscura recortada contra el haz de su propia linterna, prueba otra puerta; sigue cerrada.
+SEQ:0501M_sBoatLockedDoor/LockedDoor=Markus empuja la puerta amarilla y desconchada de un camarote; sigue cerrada.
+SEQ:0501M_sBoatJumpHole/Jump=Con la linterna en alto, Markus se encuentra ante una sala atestada de tablas rotas y vigas caídas.
+SEQ:0501M_sBoatLockedDoor06/LockedDoor=Markus agarra el volante negro de otra puerta amarilla; no gira.
+SEQ:0501M_sBoatEnterMachinery/OpenDoor=Markus gira el volante de una puerta y entra en una enorme sala de máquinas a oscuras: barandillas, pasarelas y motores colosales a la luz de la linterna.
+SEQ:0501M_sBoatEnd/GetUp=Markus yace boca abajo en el suelo metálico mojado, con la linterna encendida junto a la mano.
+SEQ:0501M_sBoatEnd/GetUp2=Casi a oscuras, Markus se incorpora hasta quedar de rodillas, con una mano en una barandilla de tubo.
 
 # 05C El nido (observado en shots/c05_open.png y shots/capture/05C, 2026-11-28; las secuencias del motor son 0301C_*)
 @05C=El nido. Una noche de lluvia en Detroit. Un coche oscuro está aparcado junto a la acera, frente a un puesto de comida de esquina muy iluminado, donde unas cuantas personas esperan en el mostrador.
@@ -113,6 +179,26 @@ SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=Hank se da la vuelta y se encuen
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=Connor se une a Hank en una mesa alta y redonda junto al puesto de comida. Hank, con su chaqueta de cuero gastada, bebe de un vaso de papel, con la caja de la hamburguesa abierta delante.
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=Un destello de memoria, en una neblina blanca y pálida: la cara de Connor, de cerca, en la terraza de la escena del rehén.
 SEQ:0501C_sShelterIntro/INTRO=Un viejo edificio de apartamentos. Connor está inmóvil en un ascensor de reja, con la cara inexpresiva y el LED de la sien brillando en azul.
+# 05C El nido - el puesto de comida y el edificio de apartamentos (observado en shots/capture/05C, 2026-11-29)
+# Puesto de comida
+SEQ:0301C_POLICE_WORKS_seqFoodTruckServed/HEREYOUGO=Tras el mostrador, el cocinero llena un vaso de papel en una cafetera, junto a un dispensador de refrescos, mientras Hank y Connor esperan en el mostrador.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckServed/ITFOLLOWS=El cocinero, con delantal naranja, entrega el pedido. Hank se da la vuelta con la caja de la hamburguesa en una mano y, en la otra, un vaso de papel con una pajita roja y blanca.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckSee/ITFOLLOWS=Connor camina por la acera mojada hacia Hank, que come en una mesa alta bajo sombrillas amarillas. Más allá, unas vallas de obra rojas y blancas cortan la calle bajo un puente de acero.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/CONNOR_BLINK=Primerísimo plano del ojo de Connor. El anillo de la sien brilla en amarillo.
+# El edificio de apartamentos
+SEQ:0501C_sShelterDoorSmash/mSTART=Un pasillo en penumbra, de paredes agrietadas y desconchadas y suelo ajedrezado gastado. Connor y Hank están ante la puerta oscura de un piso.
+SEQ:0501C_sShelterDoorSmash/mKNOCK_2=Connor golpea con el puño la puerta arañada. Hank espera a su lado, con el ceño fruncido.
+SEQ:0501C_sHankShelterBreakIn02/mStart=Hank entra primero en el piso: un recibidor completamente a oscuras, un haz de luz pálida que cae desde arriba y una puerta blanca desconchada al fondo. Connor lo sigue.
+[05C]
+THOUGHTS_0501C_INVESTIGATE=El piso está en ruinas: paredes llenas de garabatos y basura por el suelo. En una habitación, decenas de palomas abarrotan el suelo alrededor de una jaula volcada y una vieja cómoda.
+[]
+SEQ:0501C_sShelterCardIdReticule/mStart=Las palomas alzan el vuelo desde la cómoda cuando Connor alarga la mano hacia algo que hay encima.
+SEQ:0501C_sShelterCardIdReticule/mCyc=Connor sostiene un carné de conducir de Michigan con la foto de un joven de pelo oscuro. Su escaneo lo marca en rojo: identificación falsa.
+SEQ:0501C_sHankShelterWritings/mAction=En un pasillo oscuro, Connor levanta la mano hacia una pared cubierta de letras garabateadas.
+SEQ:0501C_sHankShelterPause/mAction=Una habitación vacía con puertas blancas desconchadas y armarios de lamas, entre las que se cuela la luz. Hank está cerca de Connor en la penumbra.
+SEQ:0501C_sShelterSeedBoxes/mStart=Connor alarga la mano, pasando junto a una paloma, hasta un estante y coge una caja de alpiste con loros y fruta dibujados.
+SEQ:0501C_sShelterGameover/START=En una habitación con una pequeña estantería, Hank se vuelve hacia Connor.
+SEQ:0501C_sShelterGameover/LEAVE=Primer plano del rostro inmóvil de Connor. Hank se aparta de él; Connor lo observa por encima del hombro.
 
 # 06MA Hora de decidir (observado en shots/capture/06MA, 2026-11-28)
 @06MA=Hora de decidir. En la bodega oscura del barco, Markus, con la camisa rota, sostiene una linterna. A su alrededor hay androides con uniformes gastados.
@@ -120,3 +206,74 @@ THOUGHTS_0601M_SETTLEIN=La bodega de Jericho: paredes oxidadas con manchas rojas
 SEQ:0601M_sLucy/LUCY=Un rincón oscuro del que cuelgan cables gruesos y estriados. Lucy espera allí, en la sombra.
 SEQ:0601M_sLucy/TAKE=Una mano ofrece una botella de thirium azul.
 SEQ:0601M_sLucy/PYTHIE_2=Lucy tiende la mano abierta hacia Markus.
+# 06MA Hora de decidir - la bodega de Jericho (observado en shots/capture/06MA, 2026-11-29)
+X0503M_JERICHO_ENCOUNTER_PC_X05MJOSH_WELCOME=Josh lleva una camiseta morada manchada y vaqueros; Simon, rubio, una chaqueta gris sobre una sudadera de la Universidad de Detroit; North, con el pelo oscuro recogido, una blusa gris holgada que le deja los hombros al aire, pantalones cortos negros y botas.
+SEQ:0601M_sIntroJericho/DISILLUSIONED=Visto desde dentro del corro: Josh, Simon y North miran a Markus, entre androides con uniformes gastados; uno lleva una bata blanca y otro, un mono de trabajo amarillo.
+SEQ:0601M_sIntroJericho/CONT=Primer plano de Simon: pelo rubio corto, ojos azul claro, los labios entreabiertos.
+SEQ:0601M_sBarrelFire04/CONDITION=Un bidón frío, rojo de óxido, junto a una pared con manchas rojas, entre tablas rotas desperdigadas.
+# El rincón de Lucy
+SEQ:0601M_sLucy/SHOWME_2=Lucy está junto a un cajón bajo que sirve de asiento, entre los cables colgantes: una androide de piel oscura con un vestido roto y tiznado de hollín, y a su alrededor flotan brasas.
+SEQ:0601M_sLucy/LOTOFBLOOD=Markus se sienta en el cajón. Primer plano de su antebrazo desnudo, que asoma por la manga rota de la camisa.
+X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_LOTOFBLOOD01=Lucy coge una barra de metal con la punta al rojo vivo y la tiende hacia Markus.
+SEQ:0601M_sLucy/DRINK_2=Markus bebe de la botella; su etiqueta azul dice CyberLife.
+SEQ:0601M_sLucy/PYTHIE_1=Lucy, con cables enroscados alrededor de la cabeza, está de pie muy cerca de Markus, que sigue sentado. Él alza la vista hacia ella.
+X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_PYTHIE02=Primer plano de Lucy con los ojos cerrados: le bajan regueros oscuros desde las pestañas y finas grietas le surcan la mejilla.
+# North
+SEQ:0601M_sHereIsMarla/TONORTH=Markus se acerca a North en un rincón oscuro de la bodega; detrás de ellos arde una pequeña hoguera en una caja metálica.
+SEQ:0601M_sHereIsMarla/CONT=Primer plano de North contra una pared rojo óxido: ojos castaños, el pelo oscuro recogido y el anillo de la sien brillando en azul.
+SEQ:0601M_sBarrelFire02/SMOOTH=Primer plano de un bidón: dentro hay unos cuantos troncos carbonizados y fríos, con la mano de Markus encima.
+# Las cajas vacías
+SEQ:0601M_sCyberlifeCratesEmpty/START=Unas cajas de plástico blanco con el sello de CyberLife se apilan contra la pared, a la luz de la linterna de Markus.
+SEQ:0601M_sCyberlifeCratesEmpty/ANALYZE=Primer plano del lateral de la caja vacía a la luz de la linterna: un código cuadrado impreso y el número S66 estarcido.
+# La androide agonizante
+SEQ:0601M_sDyingWoman/DYING=Primer plano de una androide agonizante: piel gris y mugrienta, y regueros de thirium azul que le caen de los ojos por las mejillas.
+# Simon entre las cajas
+SEQ:0601M_sCouncil/mStart=Markus encuentra a Simon entre cajas blancas apiladas con el sello de CyberLife. North y Josh están cerca mientras hablan.
+
+# 05K Zlatko - la casa de Zlatko (observado en shots/capture/05K, 2026-11-29)
+@05K=Zlatko. De noche. Kara, con un gorro granate y una chaqueta verde con capucha, con lágrimas en las mejillas, sostiene la cara de Alice entre las manos.
+# Ante la verja y la puerta principal
+SEQ:0501K_sIntroPortal/EMPTY_2=A través de los barrotes de una alta verja de hierro enredada de ramas secas, Kara y Alice escudriñan el terreno oscuro del otro lado.
+SEQ:0501K_sIntroDoor/mStart=Tras subir por un camino invadido por la maleza y unos escalones de piedra gastados, Kara y Alice, de la mano, están ante una alta puerta doble de madera oscura y castigada por el tiempo.
+X0501K_ZLAKTO_MEET_PC_X05KZLATKO_MEET=La puerta se entreabre: un hombre corpulento de barba poblada y pelo largo, oscuro y peinado hacia atrás se asoma y mira a Kara. Es Zlatko.
+# Dentro de la casa
+SEQ:0501K_sMeetComeIn/mStart=Un vestíbulo grandioso y lúgubre: una ancha escalera de madera tallada, papel pintado estampado y desvaído y una lámpara encendida sobre una mesita redonda.
+SEQ:0501K_sHokamiPortraitHall/mHokami=En un pasillo, un gran marco dorado y recargado cuelga del papel pintado azul desvaído, sobre un aparador con un reloj antiguo entre dos candelabros. Kara lo mira y luego baja la vista.
+SEQ:0501K_sMeetChitChat/mStart_2=En el salón, un androide altísimo se coloca junto a Zlatko: Luther, un hombre de piel oscura con camiseta gris y vaqueros. Alice se encoge contra Kara.
+X0501K_ZLAKTO_CHITCHAT_PC_X05KZLATKO_CHITCHAT=Ya sin abrigos, Kara, con su camisa gris estampada, y Alice, con un jersey de rayas, están sentadas en un sofá rojo gastado. Zlatko, con camisa granate, se sienta enfrente con una taza metálica; en la mesa baja, entre ellos, hay una caja de puros.
+SEQ:0501K_sMeetTooKind/mTooKind=Zlatko se pone en pie. Kara se levanta del sofá rojo, sin soltar la mano de Alice.
+SEQ:0501K_sMeetZlatkoWaitKara/mTurnBack=Kara y Alice, de la mano, siguen a Zlatko fuera del salón hacia una puerta a oscuras.
+SEQ:0501K_sHokamiLibraryHall/mHokami=Al pie de una escalera, entre estanterías de libros viejos, un grueso pilar de madera torneada en espiral se alza sobre un pedestal tallado con rosetas doradas gastadas.
+SEQ:0501K_sMeetDoubtsDyn/DOUBTS=Un estrecho pasillo trasero de ladrillo visto y yeso agrietado, junto a una puerta de madera. Alice se detiene allí y Kara se vuelve hacia ella.
+# El sótano
+SEQ:0501K_sMeetWarning/mStart=Kara y Alice, de la mano, siguen a Zlatko escaleras abajo hasta un sótano de tablones toscos con suelo de tierra arenosa.
+SEQ:0501K_sMeetCellarComeIn/mStart=Un largo pasillo en el sótano: paredes de ladrillo, una escalera de mano de madera, charcos en el suelo polvoriento y, al fondo, una hilera de celdas cerradas con barrotes de madera.
+SEQ:0501K_sMeetAliceGotoCell/mTerror=Kara avanza junto a las celdas, ante sus barrotes de madera y la oscuridad que hay detrás.
+SEQ:0501K_sMeetUturnToAliceCell/mUturn=Primer plano de Kara mientras se da la vuelta en el pasillo.
+SEQ:0501K_sMeetTerror/mTerror=Alice se ha detenido ante una celda, paralizada, mirando entre los barrotes. Kara vuelve con ella.
+SEQ:0501K_sMeetTerror/mFA Kara=Kara le pone una mano en el hombro a Alice. La niña tiene la cara crispada por el miedo.
+SEQ:0501K_sMeetCellarComeInFAOnly/mStart=De nuevo de la mano, Kara y Alice siguen adelante junto a las celdas.
+SEQ:0501K_sMeetTracker/mStart=El sótano se ensancha: un viejo pozo redondo tapado con tablas, cajas blancas, barriles oxidados y un pequeño generador. Zlatko y Luther van delante.
+SEQ:0501K_sHokamiControlTable/mHokami=Tras unas láminas de plástico colgantes está la máquina de Zlatko: brazos robóticos blancos en torno a una plataforma metálica redonda, gruesos cables a rayas que cuelgan de un aro y, en lo alto del muro de ladrillo, un ventanuco.
+# La máquina
+SEQ:0501K_sMeetRollercoaster/INTRO SPEECH=Kara está de pie en la plataforma. Zlatko, frente a ella, está ante unos paneles de luz con radiografías verdes de cuerpos de androides, junto a un escritorio con contadores digitales rojos.
+SEQ:0501K_sMeetRollercoaster/VUE SUBJECTIVE=A través de los ojos de Kara, desde dentro de la máquina: un muro de ladrillo manchado, una tubería oxidada y un cubo sobre una mesa cubierta con una tela. Zlatko da vueltas alrededor del pozo tapado.
+SEQ:0501K_sMeetRollercoaster/KARA BREAK=Los brazos de la máquina le atrapan las muñecas a Kara y le mantienen los brazos abiertos; ella forcejea, luego cierra los ojos y la cabeza se le cae hacia atrás. La manaza de Luther se cierra sobre el brazo de Alice.
+SEQ:0501K_sMeetRollercoaster/SUB=Kara, atrapada en la máquina, grita con la cara desencajada por el miedo.
+SEQ:0501K_sMeetRollercoaster/RESET PART 1=Zlatko está solo ante las láminas de plástico colgantes, observando a Kara.
+SEQ:0501K_sMeetRollercoaster/mGUIReset Display=La vista de Kara se emborrona en formas grises: empieza el reinicio de la memoria.
+SEQ:0501K_sMeetRollercoaster/TRACKER_V2_2=A través de los ojos borrosos de Kara, que miran hacia la plataforma: Alice está justo delante, con la cara muy cerca, mirándola desde abajo.
+SEQ:0501K_sTrapped/VARIABLE ICO=Kara está sola, aún atrapada en la máquina, frente al muro de ladrillo manchado, la tubería oxidada y el cubo sobre su mesa. A su derecha cuelga una lámina de plástico.
+SEQ:0501K_sTrapped/Et_la_qui_voila=Kara alza la vista: justo encima de ella cuelgan de la máquina unos cables gruesos, uno a rayas verdes y otro amarillo y negro. Estira la mano hacia ellos con esfuerzo.
+SEQ:0501K_sTrapped/mCable03Fail_3=La mano no llega: el grillete metálico de la muñeca la retiene.
+SEQ:0501K_sTrapped/FAILURE=El reinicio ha terminado. Kara está de pie, con los brazos aún sujetos en alto por los brazos robóticos y el rostro sereno e inexpresivo. Más tarde espera ante las láminas de plástico, con las manos a la espalda.
+# Tras el reinicio, las celdas
+SEQ:0501K_sResetCell02Hokami/mLook=Kara recorre el pasillo de las celdas y pasa junto a una tela gris rasgada que cuelga de los barrotes.
+SEQ:0501K_sResetCell03Hokami/mLook=Kara se asoma a una celda oscura: tuberías bajo el techo y un viejo barril en la penumbra.
+SEQ:0501K_sFindAliceCellCome/COME=Kara se detiene ante una celda de barrotes de madera y descorre su viejo cerrojo de hierro.
+SEQ:0501K_sFindAliceCellDark/DARK=Dentro de la celda oscura, un único tubo de luz en la pared apenas ilumina la cara de Kara.
+SEQ:0501K_sFindAliceCellDark/DARK_DialReset=De la oscuridad sale un androide sin piel: un armazón gris, ojos naranjas brillantes y un anillo azul en la sien. Detrás de él, una androide muestra la espalda desgarrada.
+SEQ:0501K_sFindAliceCellDark/RUNAWAY_2=Kara les da la espalda y se vuelve hacia la puerta de la celda, con el rostro impasible.
+SEQ:0501K_sFlashbackCell/mTerrorFlasback_2=Un destello de memoria, granulado y entrecortado: Alice, con su jersey de rayas, junto a Kara.
+SEQ:0501K_sNoMemoryFirstFlashGen/mGen=Primer plano del rostro inexpresivo de Kara mientras símbolos revueltos parpadean ante su vista.
+SEQ:0501K_sFindAliceDarkCellUturn/Movie=Kara está en la puerta de la celda, con una mano apoyada en ella, y mira hacia atrás a la androide semidesnuda que sigue de pie en la oscuridad.

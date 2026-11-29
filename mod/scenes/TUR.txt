@@ -1,4 +1,9 @@
-# Sahne betimlemeleri, Türkçe. Bkz. ENG.txt.
+# Sahne betimlemeleri, Türkçe (yedek dil İngilizcedir). ANAHTAR=metin. ANAHTAR: o metin göründüğünde seslendirilen bir loc anahtarı (altyazı satırı X…, hedef
+# THOUGHTS_…) ya da bölüm yüklendikten sonra seslendirilen @<bölüm kodu> (kodlar:
+# loc tablolarındaki GUI_MENU_CHAPTERS_<kod>). Loc anahtarı ekledikten sonra "python -I tools/scenes.py anchors" komutunu çalıştırın.
+# SEQ:<bölüm>_<sekans>[/<klip>], o sinematik oynadığında tetiklenir (diyalog gerekmez; günlükteki "scenes: sequence" satırları bunları listeler),
+# VID:<w>x<h>_<frames>f_<hash> ise bir video başladığında ("scenes: video"). Sinematikler için SEQ çapalarını tercih edin.
+# Yalnızca oyunda gözlemleneni yazın (ekran görüntüleri, günlükler) - şablon kuralı 13. Girdiler kısa olsun.
 
 # Ana menü
 X5002X_MAINMENU_*=Ana menü. Şakağında parlayan bir halka olan sarışın bir android, Chloe, sana yakından bakıyor ve seninle konuşuyor.
@@ -9,12 +14,12 @@ X5002X_MAINMENU_*=Ana menü. Şakağında parlayan bir halka olan sarışın bir
 @01KA=Açılış. Bir ev androidi olan Kara, kızı Alice'le yaşayan sahibi Todd Williams'ın bakımsız evine geliyor.
 @01KB=Yeni bir ev. Kara, Todd'un evinde ev işlerini yapıyor. Todd video oyunlarının başına dönmüş; Alice yukarıda kendi başına kalıyor.
 
-# 01KB Yeni bir ev
+# 01KB Yeni bir ev (shots/capture/01KB içinde gözlemlendi, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alice'in odası. Alice, köşede çarşaflardan yapılmış, renkli ışık zincirleriyle aydınlatılmış bir çadırın içine emekleyerek giriyor.
 X0101K_ALICE_BOOK_PC_X01KKARA_TITLE=Kara kitabı tutuyor: resimli bir Alice Harikalar Diyarında; mavi elbiseli Alice dev oyun kâğıtlarının ve gül çalılarının arasında.
 @02K=Fırtınalı gece. Kara'nın Todd'a ve kızı Alice'e hizmet ettiği, Todd'un bakımsız evinin üzerine gece çöküyor.
 
-# 02K Fırtınalı gece
+# 02K Fırtınalı gece (shots/capture/02K içinde gözlemlendi, 2026-11-27)
 X0201K_DINNER_ANDROIDS_*=Akşam yemeği: masada iki tabak spagetti. Todd terliyor ve gergin; Alice onun yanında.
 X0201K_DINNER_GOWILD_*=Todd kendini kaybediyor. Bağırarak Alice'in üzerine dikiliyor ve onu yakalamaya çalışıyor; Alice ondan kaçıyor.
 X0201K_TODD_FIGHT_*=Todd, Kara'ya saldırıyor. Yumruğunu onun üzerine indiriyor; Kara'nın burnundan ve ağzından mavi kan akıyor, Todd onu boğazından kavrıyor.
@@ -30,7 +35,7 @@ THOUGHTS_0201K_REASONTODD=Kara'nın görüşü griye dönüp saydamlaşıyor: ot
 X0201K_TIMEOUT_ALICEDEAD_*|THOUGHTS_0201K_OVERFENCE=Kara, evin önündeki ıslak çimenlerde, yağmurun altında paramparça yatıyor. İçeride, Alice'in odasının kapısı aralık; boş bir yatak ve küçük pembe bir lamba görünüyor. Todd'un yüzü gölgede. Kara'nın yüzünden bir gözyaşı süzülüyor, ağzı mavi lekelerle kaplı.
 THOUGHTS_0201K_TAKEBUS=Dışarıda, yağmurun altında. Kara ve Alice ışıklı bir reklam panosunun yanından sokak boyunca koşuyor. Durakta, üzerinde 53 Downtown yazan bir otobüs ışıkları yanık bekliyor.
 []
-# 02M Umutsuz
+# 02M Umutsuz (shots/capture/02M içinde gözlemlendi, 2026-11-28)
 @02M=Umutsuz. Gece. Markus, sahibi ressam Carl Manfred'i bir partiden eve getiriyor.
 X0201M_INTRO_ARRIVAL_VO_X02MHOUSEALARMVOICE_WELCOMEKCH=Carl'ın giriş holü: koyu ahşap lambriler, duvar lambaları, zebra derisi bir halı ve merdivenin yanında büyük, boyalı bir tuval. Markus, Carl'ı tekerlekli sandalyesiyle içeri itiyor; yaşlı ressam koyu bir palto ve renkli, çizgili bir atkı takıyor.
 X0201M_WORKSHOP_LEO_PC_X02MCARL_STOP=Atölye: tuğla duvarlar, boyalarla ve rulo yapılmış tuvallerle dolu raflar. Koyu deri ceketli genç bir adam bir çalışma masasındaki tabloları karıştırıyor: Leo.
@@ -39,7 +44,7 @@ X0201M_WORKSHOP_LEO_PC_X02MLEO_SHOT=İki polis memuru Carl'ın kitaplıklarını
 [02M]
 THOUGHTS_0201M_BREAKPART01=Leo, Markus'u yere itmiş. Markus'un görüşü griye dönüyor ve onunla Leo arasında uyarı şeritlerinden oluşan kırmızı bir duvar yükseliyor; üzerinde kendini savunmama emri titreşiyor. İleriye atılan her adım bu duvarı zorluyor.
 []
-# 03K Kaçaklar
+# 03K Kaçaklar (shots/capture/03K içinde gözlemlendi, 2026-11-28)
 @03K=Kaçaklar. Detroit'in üzerinde gece ve yağmur. Kara ve Alice otobüsle hattın sonuna kadar gelmiş.
 X0301K_BUS_INTRO_PC_X03KCONTROLLER_INTROCONT=Gece otobüsünün içi. Alice, Kara'nın omzuna yaslanmış uyuyor. Koyu ceketli ve şapkalı şoför koridordan onlara doğru geliyor.
 X0302K_LAVOMATIC_INTRO_FA_X03KKARA_INTRO=Çamaşırhane: sıra sıra çamaşır makineleri ve mavi plastik koltuklar. Kapüşonlu ceketli genç bir adam oturmuş tablet okuyor, ayaklarının dibinde bir çamaşır sepeti.
@@ -52,7 +57,7 @@ THOUGHTS_0301K_DISCREET=Adam tabletine dalmış. Giysileri yanındaki koltukta, 
 THOUGHTS_0301K_LAVOBRING=Çamaşırhanenin arka odası: açık yeşil bir duvar boyunca turkuaz plastik koltuklar ve metal bir masa. Alice orada oturmuş bekliyor.
 THOUGHTS_0301K_LAVOSUCCESS=Kara üstünü değiştirmiş: koyu renk kapüşonlu bir ceket ve koyu renk bir şapka artık android üniformasını gizliyor.
 []
-# 03C Hank'i beklerken
+# 03C Hank'i beklerken (shots/capture/03C içinde gözlemlendi, 2026-11-28)
 @03C=Hank'i beklerken. Detroit polisinin merkez karakolu: masalar, ekranlar ve cam duvarlardan oluşan açık bir ofis, zemine emniyetin amblemi işlenmiş. Gri android ceketiyle Connor, Teğmen Hank Anderson'ı bekliyor.
 X0302C_HANK_CONNORBACK_PC_X03CCONNOR_CONNORALIVE=Hank, Connor'ın karşısında duruyor: cırtlak desenli bir gömleğin üzerine eskimiş kahverengi deri ceket, kır saçı ve sakalı dağınık.
 X0302C_HANK_PARTNER_PC_X03CHANK_DESK=Boş masa, Hank'in masasının karşısında: bir sandalye, bir lamba ve bir terminal. Burası Connor'ın masası oluyor.
@@ -61,16 +66,18 @@ X0302C_HANK_PARTNER2_PC_X03CHANK_FILE=Bir kutu O'Mansley çöreğinin arkasında
 THOUGHTS_031C_BRIEFING=Yüzbaşı Fowler'ın ofisinin cam duvarının ardında: Fowler, haritalar ve fotoğraflarla dolu bir duvar ekranının önünde masasında oturuyor; Hank masanın üzerine eğilmiş, bir yeri gösteriyor.
 THOUGHTS_0301C_JOINHANK=Hank dağınık masasında çökmüş oturuyor, kolları kavuşturulmuş, sırtı Connor'a dönük.
 []
-# 04K Kaçarken
+# 04K Kaçarken (shots/capture/04K içinde gözlemlendi, 2026-11-28)
 @04K=Kaçarken. Motelin 28 numaralı odası: ahşap kaplı duvarlar, küçük bir televizyon, kırmızı ayaklı bir lamba. Gri desenli bir gömlek giymiş Kara, uyanan Alice'in başında bekliyor.
 X0401K_MOTEL_WAKEUP_PC_X04KKARA_SORRY=Kara'nın yüzüne yakın çekim, şakağındaki halka mavi. Alice yatakta doğruluyor.
 X0401K_MOTEL_COMPLIMENT_PC_X04KALICE_COMPLIMENT=Kara'nın saçları artık kısa ve şakağındaki parlayan halkayı bir bıçakla kesip çıkarmış: artık hiçbir şey onun android olduğunu belli etmiyor.
+X0401K_MOTEL_RECEPTION_PC_X04KHANK_AX400=Gece, motelin resepsiyonu. Deri ceketiyle Hank, tezgâhta müdürün karşısında duruyor; Connor cam kapının yanında bekliyor, dışarıda bir polis memuru var.
+X0401K_MOTEL_RECEPTION_PC_X04KCONNOR_AX400=Connor açık avucunu müdürün gözlerinin önüne kaldırıyor: kır sakallı, üzerinde We Shall Rise yazan bir şapka takmış yaşlıca bir adam.
 [04K]
 THOUGHTS_0401K_HAIRCOLOR=Banyo aynasında Kara'nın yansıması: saçları kısa kesilmiş. Seçtiği her renk aynadaki saçında beliriyor.
 []
-# Sinematik sekanslar (SEQ:<sekans>[/<klip>], game/sequences.h): diyalog olmadan, sinematiğin kendisiyle seslendirilir.
-# 04K motel, Connor
-SEQ:0401K_sMWhereAreYouGoing/WAITME01=Gece, motel resepsiyonunun önünde, geçidin saçağı altında. Hank ışıklı pencerenin önünde Connor'a dönüyor; arkalarında neon tabelalar parlıyor.
+# Sinematik sekanslar (SEQ:<sekans>[/<klip>], game/sequences.h): diyalog gerekmeden, sinematiğin kendisiyle tetiklenir.
+# 04K motel, Connor (shots/capture/04K içinde gözlemlendi, 2026-11-28)
+SEQ:sMWhereAreYouGoing/WAITME01=Gece, motel resepsiyonunun önünde, geçidin saçağı altında. Hank ışıklı pencerenin önünde Connor'a dönüyor; arkalarında neon tabelalar parlıyor.
 SEQ:0401K_sMHankGoToRoom/mGoToRoom=Hank odalara doğru uzaklaşıyor. Connor resepsiyonun yanındaki ıslak geçitte yalnız kalıyor; otoparkta polis arabaları duruyor.
 SEQ:0401K_sMConnorOpenRoom/mOpen=Connor 28 numaralı odanın kapısını itip açıyor.
 SEQ:0401K_sSCStartAtMotel/mMotelExit=Yeşil kapüşonlu ceketli Kara, Alice'i motelden uzaklaştırıyor. Alice korkuyla arkasına bakıyor.
@@ -80,7 +87,7 @@ SEQ:0401K_sCHIntro/START MOTEL PARKING=Connor onların peşine düşüyor, şems
 SEQ:0401K_sCHGameOver/LOST_3=Connor yağmurun altında duruyor: izi kaybetmiş. Hank ona yetişiyor.
 SEQ:0401K_sSCPeopleMover/mPeopleMover_NEW=Otomatik bir trende, kırmızı beyaz bir vagonda. Kara bir direğe tutunuyor; Alice ona sokuluyor.
 SEQ:0401K_sSCPeopleMover/mPeopleMover_finish=Siyah şişme montlu ve atkılı Alice, gözleri yaşlı, Kara'ya yaslanıyor.
-# 05M Jericho
+# 05M Jericho (shots/capture/05M içinde gözlemlendi, 2026-11-28)
 @05M=Jericho. Gece bir metro istasyonu; peronun kenarı sarı ışıklarla çevrili, ekranlar ve üzerinde "Android bölmesi" yazan tabelalar var. Koyu bir palto giymiş Markus, bir eli direkte, android bölmesinde yolculuk ediyor.
 @05M:continueTrail=Çitin ardında: gece göğünün altında bir hurdalık ve otopark, karanlık bir tuğla duvarın dibinde paslanan yanmış arabalar.
 VID:1920x1080_197f_b9384e4d=Parazitin arasından bir anı titreşiyor: karanlıkta hasarlı bir androidin yüzü.
@@ -108,8 +115,62 @@ SEQ:0501M_sStrangeShape/sStrangeShape=El fenerinin ışığında bir figür kara
 SEQ:0501M_sBoatEndCollapsing/CamSys_Collapse=Paslı iskele Markus'un altında çöküyor.
 SEQ:0501M_sBoatEnd/New Fall=Markus ambara düşüyor; el feneri ıslak zeminde yuvarlanıp uzaklaşıyor.
 SEQ:0501M_sBoatEnd/Welcome=Karanlıkta, eskimiş üniformalı androidler Markus'un etrafında toplanıyor. Sarışın bir android öne çıkıp onunla yüz yüze geliyor.
+# 05M Jericho - metro peronu ve istasyon salonu (shots/capture/05M içinde gözlemlendi, 2026-11-29)
+SEQ:0501M_sTrainIntro/Release=Peronun sarı kenarında duran Markus elini indiriyor; kırmızı kart hâlâ avucunda.
+# istasyon salonu
+SEQ:0501M_sMarkusHandQrReminder/WatchHand=Fayanslı istasyon salonunda, eskimiş gri kapüşonlu bir palto giymiş Markus, dev boyutlu bir el çizilmiş bir duvar resminin karşısında duruyor. Kırmızı şapkalı evsiz adam yakınlarda, boş bir bankın yanında yerde oturuyor.
+# 05M Jericho - istasyon salonundaki grafiti, çatılar ve tamirhane duvarı (shots/capture/05M içinde gözlemlendi, 2026-11-29)
+# İstasyon salonu
+SEQ:0501M_sShowR2/Movie_2=Markus istasyon salonundaki büyük duvar resmine doğru yürüyor: fayanslı duvara kırmızı ve siyahla boyanmış dev bir figür; evsiz adam yakınlarda yerde oturuyor.
+SEQ:0501M_sMPARQrCodeTag01/Mpar_Part01_3=Karanlıkta Markus elini duvara doğru kaldırıyor, sonra figürün altına büyük beyaz bir dairenin boyandığı kırmızı duvar resminin hemen önünde duruyor.
+# Çatılar
+SEQ:0501M_sPreconstruct2/N02_TEST=İkinci etap, gri tonlarda: Markus'un parlayan bir silueti iki çatı arasındaki ara sokağın üzerinden geçen metal bir borudan sarkıyor, bir diğeri deponun tuğla duvarının yanında duruyor.
+SEQ:0501M_sPreconstruct2/ConfirmPath=Rota belirlendi: Markus'un parlayan silueti, bulutlu gökyüzünün altındaki uzun, terk edilmiş bir depoya doğru kollarını kaldırıyor; ötede bir vinç yükseliyor.
+SEQ:0501M_sPreconstruct2/ConfirmPath_2=Önizleme hızla Markus'a geri dönüyor. Renkler geri geliyor: Markus sıcak akşam ışığında, alçak bir tuğla duvarın ve bir deponun soluk renkli üçgen cephesinin karşısında duruyor.
+SEQ:0501M_sRoofDrop/Drop=Yabani otlarla kaplı bir çatıda Markus, bir tuğla duvarın ve tebeşir grafitileriyle kaplı gri bir kapının yanında, kenarda durup aşağı bakıyor.
+# Tamirhane duvarı
+SEQ:0501M_sMPARQrCodeTag08/MPAR01=Markus kırmızı tuğla bir duvardaki solmuş, boyalı bir reklamı tarıyor: aşınmış beyaz harfler ve çizimler, bir köşede de Repairs Store yazısı.
+SEQ:0501M_sMPARQrCodeTag08/ON LAST MPAR TEST=Tarama, koyu tuğlalara boyanmış kocaman, solmuş el yazısı harflerin üzerinde geziniyor.
+SEQ:0501M_sMPARQrCodeTag08/Mpar_LastPart=Bulundu: Repairs Store yazısının altında, eski reklamın içine gizlenmiş, okları yukarıyı ve aşağıyı gösteren beyaz bir eşkenar dörtgen: Jericho'nun sembolü.
+SEQ:0501M_sTagFlash/QrCodes_09=Markus açık avucuna bakıyor. Bir sonraki yerin görüntüsü titreşerek beliriyor: beton bir sütunu ve sarı duvarlarında grafitiler olan, terk edilmiş bir salon.
+SEQ:0501M_sPreconstruct3/N01_Listener=Zaman donuyor ve avlu griye bürünüyor: Markus yabani otların ve molozların arasında kıpırdamadan duruyor; solunda paslı demir bir merdiven, önünde metal bir konteynerin üzerinde sarı bir işaret var.
+SEQ:0501M_sPreconstruct3/N02_Listener=Sonraki etap: parlayan figür konteynerin üzerinde duruyor. İleride oluklu sac çatılar ve tuğla duvar boyunca uzanan taş bir çıkıntı var; çıkıntıda ve uzaktaki bir çatıda sarı işaretler görülüyor.
+# 05M Jericho - hurdalıktaki duvar resmi, çatılar, terk edilmiş bina, rıhtım ve gemi (shots/capture/05M içinde gözlemlendi, 2026-11-29)
+# Tamirhane duvarı, rota planlama
+SEQ:0501M_sPreconstruct3/UnlockWayEnd=Planlanan rota tamamlandı: tuğla duvarın üzerinde açık, beyaz bir asma kilit beliriyor; Markus'un parlayan figürü kapı aralığının yanında duruyor.
+# Hurdalık: mekanik kafa duvar resmi
+SEQ:0501M_sMPARQrCodeTag05Part2/MPAR01=Markus soluk renkli bir tuğla duvarın yükseklerine boyanmış dev, siyah beyaz bir duvar resmini tarıyor: baştan aşağı dişliler, çarklar ve kablolardan oluşan mekanik bir kafa.
+SEQ:0501M_sMPARQrCodeTag05Part2/Mpar_LastPart=Bulundu: boyalı dişlilerin arasında Jericho'nun sembolü, okları yukarıyı ve aşağıyı gösteren bir eşkenar dörtgen, mavi parlıyor.
+SEQ:0501M_sTagFlash/QrCodes_08=Markus açık avucuna bakıyor. Bir sonraki yerin görüntüsü titreşerek beliriyor: kırmızı tuğlaların üzerinde, Repairs Store yazılı, solmuş, boyalı bir reklam.
+# Çatılar
+SEQ:0501M_sPreconstruct2/Intro_2=Mavi gökyüzünün altında Markus, paslı demir çubukların fışkırdığı bir çatının kırık kenarında duruyor; aşağıda tuğla duvara sarmaşık tırmanıyor.
+SEQ:0501M_sPreconstruct2/Intro_4=Markus boşluğun karşısına bakıyor: öbür yanda, üzerinde bir klima ünitesi olan daha alçak bir çatı ve bir tuğla duvarın dibinde turuncu yapraklı bir çalı.
+# Terk edilmiş bina
+SEQ:0501M_sMPARQrCodeTag09/MPAR 01=Karanlık, terk edilmiş bir binanın içinde Markus, üzerlerinden geniş kırmızı boya şeritleri ve soluk sarı şekiller geçen duvarların ve beton bir sütunun karşısında duruyor.
+SEQ:0501M_sMPARQrCodeTag09/Mpar_LastPart=Bulundu: duvarla sütunun üzerine yayılan Jericho sembolü, okları yukarıyı ve aşağıyı gösteren bir eşkenar dörtgen, mavi bir dış hatla parlıyor.
+SEQ:0501M_sTagFlash/QrCodes_09B=Markus'un avucunda bir sonraki yerin görüntüsü: soluk renkli tuğladan, ağzı açık bir kapısı olan, önünde tahtalar yatan harap bir bina.
+SEQ:0501M_sGeorgeRousseFindOut/End=Tahtalar sökülüyor ve tahtayla kapatılmış duvarda dar bir aralık açılıyor; öbür taraftan loş bir ışık sızıyor.
+# Rıhtım
+SEQ:0501M_sHokamiOnConveyorDest/Hokami=Markus alçak, altın rengi güneş ışığında, vinçli paslı çelik bir kulenin dibinde, bir tuğla duvarın ve tel örgü bir çitin önünde duruyor.
+SEQ:0501M_sHokamiOnConveyorDest/Cam_ICO=Yaya köprüsünden görünüm: köprü, aşağıdaki Arnavut kaldırımlı rıhtımın üzerinde sarkan, kırık tahtalardan ve paslı demirlerden oluşan eğri büğrü bir enkazla son buluyor.
+SEQ:0501M_sPreconstructBoat01/Run=Markus akşam güneşinde, bir tuğla duvarın yanında, tanklarla, korkuluklu geçitlerle ve yeşil korkuluklu merdivenlerle dolu paslı bir platformun altında duruyor.
+SEQ:0501M_sPreconstructBoat01/Run_2=Markus platformun üzerinde; yukarıya çelik bir merdiven uzanıyor, ötede geminin turuncu filikalı, soluk renkli gövdesi görünüyor.
+SEQ:0501M_sWalkOnCraneLadder/Run=Gün batımında, çelik bir sahanlıkta Markus vincin yan tarafındaki paslı bir merdivene ulaşıyor. Arkasında silolar ve bir deponun çatısı yükseliyor.
+# Geminin içi
+SEQ:0501M_sBoatFallingEnterV2/brakout=Gövdenin içindeki loş, yeşilimsi karanlıkta Markus paslı bir merdivene tutunup kendini yukarı çekiyor.
+SEQ:0501M_sOpenCrewCorridorDoor1/OpenDoor=Dar, karanlık bir koridorun sonunda Markus, yeşil bir acil durum tabelasının altındaki ağır, sarı, su geçirmez bir kapının kolunu kavrıyor.
+SEQ:0501M_sBoatTakeFlashlight/OpenLocker=Karanlık koridorda Markus duvardaki dar bir dolabı açıyor; içeride metal bir şey parıldıyor.
+SEQ:0501M_sBoatTakeFlashlight/TakeFlashlight=Markus'un elinde uzun, siyah, metal bir el feneri var. Az sonra feneri, koridorun pas lekeli duvarlarını ve ıslak zeminini aydınlatıyor.
+SEQ:0501M_sOpenCrewCorridorDoor2/LockedDoor=El fenerinin ışığında Markus sarı, su geçirmez bir kapının volanını çeviriyor; kapı açılmıyor.
+SEQ:0501M_sBoatLockedDoor05/LockedDoor=Kendi el fenerinin ışığında koyu bir siluete dönüşen Markus başka bir kapıyı deniyor; kapı kapalı kalıyor.
+SEQ:0501M_sBoatLockedDoor/LockedDoor=Markus boyası dökülmüş sarı bir kamara kapısını itiyor; kapı kapalı kalıyor.
+SEQ:0501M_sBoatJumpHole/Jump=El fenerini kaldırmış olan Markus, kırık tahtalar ve düşmüş kirişlerle tıkanmış bir odanın karşısında duruyor.
+SEQ:0501M_sBoatLockedDoor06/LockedDoor=Markus sarı bir kapının daha siyah volanını kavrıyor; volan dönmüyor.
+SEQ:0501M_sBoatEnterMachinery/OpenDoor=Markus bir kapının volanını çevirip geniş, karanlık bir makine dairesine giriyor: el fenerinin ışığında korkuluklar, iskeleler ve devasa makineler.
+SEQ:0501M_sBoatEnd/GetUp=Markus ıslak metal zeminde yüzüstü yatıyor; el feneri, ışığı yanık hâlde, elinin yanında duruyor.
+SEQ:0501M_sBoatEnd/GetUp2=Neredeyse zifiri karanlıkta Markus, bir eli boru korkulukta, dizlerinin üzerine doğruluyor.
 
-# 05C Yuva
+# 05C Yuva (shots/c05_open.png ve shots/capture/05C içinde gözlemlendi, 2026-11-28; motor sekansları 0301C_*)
 @05C=Yuva. Detroit'te yağmurlu bir gece. Koyu renk bir araba, birkaç kişinin tezgâhta beklediği, ışıl ışıl aydınlatılmış bir köşe büfesinin önünde kaldırım kenarına park etmiş.
 SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/IntroCarEND=Park etmiş arabanın içinde Connor, yağmurla çizgilenmiş yan camın ardında oturmuş dışarı bakıyor.
 SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/MPAR_OutOfCar=Dışarıda yağmur koyu renk arabanın üzerinden sel gibi akıyor. Arabanın ötesinde, koyu ceketli iki adam büfenin ışıklı tezgâhında duruyor.
@@ -117,10 +178,101 @@ SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=Hank arkasını dönüyor ve Con
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=Connor, yemek kamyonunun önündeki yuvarlak bir bar masasında Hank'in yanına geliyor. Eskimiş deri ceketiyle Hank kâğıt bir bardaktan içiyor; hamburger kutusu önünde açık duruyor.
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=Soluk beyaz bir pus içinde bir anı parlıyor: rehine olayının yaşandığı terasta, Connor'ın yüzü yakından.
 SEQ:0501C_sShelterIntro/INTRO=Eski bir apartman binası. Connor kafesli bir asansörde kıpırdamadan duruyor; yüzü ifadesiz, şakağındaki LED mavi parlıyor.
+# 05C Yuva - yemek kamyonu ve apartman binası (shots/capture/05C içinde gözlemlendi, 2026-11-29)
+# Yemek kamyonu
+SEQ:0301C_POLICE_WORKS_seqFoodTruckServed/HEREYOUGO=Tezgâhın arkasında aşçı, gazlı içecek makinesinin yanındaki kahve makinesinden kâğıt bir bardak dolduruyor; Hank ile Connor tezgâhta bekliyor.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckServed/ITFOLLOWS=Turuncu önlüklü aşçı siparişi uzatıyor. Hank, bir elinde hamburger kutusu, öbür elinde kırmızı beyaz pipetli kâğıt bir bardakla dönüp uzaklaşıyor.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckSee/ITFOLLOWS=Connor ıslak kaldırımda, sarı şemsiyelerin altındaki bir bar masasında yemek yiyen Hank'e doğru yürüyor. Ötede, çelik bir köprünün altında, kırmızı beyaz yol çalışması bariyerleri caddeyi kapatıyor.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/CONNOR_BLINK=Connor'ın gözüne çok yakın çekim. Şakağındaki halka sarı parlıyor.
+# Apartman binası
+SEQ:0501C_sShelterDoorSmash/mSTART=Duvarları çatlamış, boyası dökülmüş, damalı zemini aşınmış loş bir koridor. Connor ile Hank karanlık bir daire kapısının önünde duruyor.
+SEQ:0501C_sShelterDoorSmash/mKNOCK_2=Connor çizik kapıya yumruğuyla vuruyor. Hank kaşlarını çatmış, yanında bekliyor.
+SEQ:0501C_sHankShelterBreakIn02/mStart=Daireye önce Hank giriyor: zifiri karanlık bir hol, yukarıdan süzülen soluk bir ışık huzmesi, en dipte boyası dökülmüş beyaz bir kapı. Connor arkasından geliyor.
+[05C]
+THOUGHTS_0501C_INVESTIGATE=Daire harabe hâlinde: duvarlar yazılarla dolu, yerde çöpler. Odalardan birinde onlarca güvercin, devrilmiş bir kuş kafesinin ve eski bir şifonyerin çevresinde yere üşüşmüş.
+[]
+SEQ:0501C_sShelterCardIdReticule/mStart=Connor şifonyerin üzerinde duran bir şeye uzanırken güvercinler kanat çırparak havalanıyor.
+SEQ:0501C_sShelterCardIdReticule/mCyc=Connor'ın elinde, koyu saçlı genç bir adamın fotoğrafı olan bir Michigan ehliyeti var. Taraması üzerine kırmızıyla damga vuruyor: sahte kimlik.
+SEQ:0501C_sHankShelterWritings/mAction=Karanlık bir koridorda Connor elini, karalanmış yazılarla kaplı bir duvara doğru kaldırıyor.
+SEQ:0501C_sHankShelterPause/mAction=Boyası dökülmüş beyaz kapıları ve aralıklarından ışık sızan panjurlu dolap kapakları olan çıplak bir oda. Hank loşlukta Connor'ın yakınında duruyor.
+SEQ:0501C_sShelterSeedBoxes/mStart=Connor bir güvercinin yanından rafa uzanıp üzerinde papağan ve meyve resimleri olan bir kutu kuş yemi indiriyor.
+SEQ:0501C_sShelterGameover/START=Küçük bir kitaplığın bulunduğu bir odada Hank, Connor'a dönüyor.
+SEQ:0501C_sShelterGameover/LEAVE=Connor'ın kıpırtısız yüzüne yakın çekim. Hank ondan yüzünü çeviriyor; Connor omzunun üzerinden onu izliyor.
 
-# 06MA Karar zamanı
+# 06MA Karar zamanı (shots/capture/06MA içinde gözlemlendi, 2026-11-28)
 @06MA=Karar zamanı. Geminin karanlık ambarında, yırtık bir gömlek giymiş Markus bir el fenerini havaya kaldırıyor. Etrafında eskimiş üniformalı androidler duruyor.
 THOUGHTS_0601M_SETTLEIN=Jericho'nun ambarı: kırmızı çizgilerle kaplı paslı duvarlar, zeminde su, loşlukta küçük android grupları.
 SEQ:0601M_sLucy/LUCY=Kalın, oluklu kabloların sarktığı karanlık bir köşe. Lucy orada, gölgelerde bekliyor.
 SEQ:0601M_sLucy/TAKE=Bir el, bir şişe mavi tiriyum uzatıyor.
 SEQ:0601M_sLucy/PYTHIE_2=Lucy açık elini Markus'a doğru uzatıyor.
+# 06MA Karar zamanı - Jericho'nun ambarı (shots/capture/06MA içinde gözlemlendi, 2026-11-29)
+X0503M_JERICHO_ENCOUNTER_PC_X05MJOSH_WELCOME=Josh lekeli mor bir tişört ve kot pantolon giymiş; sarışın Simon, Detroit University yazan bir sweatshirt'ün üzerine gri bir ceket; koyu saçlarını arkada toplamış North ise omuzları açık, bol, gri bir üst, siyah bir şort ve botlar.
+SEQ:0601M_sIntroJericho/DISILLUSIONED=Çemberin içinden bakış: Josh, Simon ve North, eskimiş üniformalı androidlerin arasında Markus'un karşısında duruyor; androidlerden biri beyaz önlüklü, bir diğeri sarı iş tulumlu.
+SEQ:0601M_sIntroJericho/CONT=Simon'ın yüzüne yakın çekim: kısa sarı saçlar, açık mavi gözler, hafifçe aralık dudaklar.
+SEQ:0601M_sBarrelFire04/CONDITION=Pastan kızıla dönmüş, soğuk bir yağ varili, etrafa saçılmış kırık tahtaların arasında, kırmızı lekelerle kaplı bir duvarın yanında duruyor.
+# Lucy'nin köşesi
+SEQ:0601M_sLucy/SHOWME_2=Lucy, sarkan kabloların arasında, oturak olarak kullanılan alçak bir sandığın yanında duruyor: yırtık, isle kararmış bir elbise giymiş, koyu tenli bir android; çevresinde havada közler uçuşuyor.
+SEQ:0601M_sLucy/LOTOFBLOOD=Markus sandığa oturuyor. Gömleğinin yırtık kolunun arasından görünen çıplak ön koluna yakın çekim.
+X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_LOTOFBLOOD01=Lucy ucu kor hâline gelmiş metal bir çubuk alıp Markus'a uzatıyor.
+SEQ:0601M_sLucy/DRINK_2=Markus şişeden içiyor; mavi etiketinde CyberLife yazıyor.
+SEQ:0601M_sLucy/PYTHIE_1=Başına kablolar dolanmış olan Lucy, oturan Markus'un hemen önünde duruyor. Markus başını kaldırıp ona bakıyor.
+X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_PYTHIE02=Lucy'nin gözleri kapalı yüzüne yakın çekim: kirpiklerinden aşağı koyu çizgiler iniyor, yanağını ince çatlaklar ağ gibi sarmış.
+# North
+SEQ:0601M_sHereIsMarla/TONORTH=Markus ambarın karanlık bir köşesinde North'un yanına gidiyor; arkalarında metal bir sandığın içinde küçük bir ateş yanıyor.
+SEQ:0601M_sHereIsMarla/CONT=Pas kırmızısı bir duvarın önünde North'un yüzüne yakın çekim: kahverengi gözler, arkada toplanmış koyu saçlar, şakağında mavi parlayan halka.
+SEQ:0601M_sBarrelFire02/SMOOTH=Bir yağ variline yakın çekim: içinde birkaç kömürleşmiş, soğumuş odun; üzerlerinde Markus'un eli.
+# Boş sandıklar
+SEQ:0601M_sCyberlifeCratesEmpty/START=Üzerlerinde CyberLife damgası olan beyaz plastik sandıklar duvarın dibine istiflenmiş; Markus'un el feneri onları aydınlatıyor.
+SEQ:0601M_sCyberlifeCratesEmpty/ANALYZE=El fenerinin ışığında boş sandığın yan yüzüne yakın çekim: basılı, kare bir kod ve şablonla yazılmış S66 numarası.
+# Ölmek üzere olan android
+SEQ:0601M_sDyingWoman/DYING=Ölmek üzere olan bir kadın androide yakın çekim: gri, kir içinde bir ten ve gözlerinden yanaklarına süzülen mavi tiriyum izleri.
+# Sandıkların arasında Simon
+SEQ:0601M_sCouncil/mStart=Markus, CyberLife damgalı, istiflenmiş beyaz sandıkların arasında Simon'ı buluyor. Onlar konuşurken North ile Josh hemen yakınlarında duruyor.
+
+# 05K Zlatko - Zlatko'nun evi (shots/capture/05K içinde gözlemlendi, 2026-11-29)
+@05K=Zlatko. Gece. Koyu kırmızı bir bere ve yeşil kapüşonlu bir ceket giymiş, yanaklarından gözyaşları süzülen Kara, Alice'in yüzünü avuçlarının arasına alıyor.
+# Kapının dışı ve ön kapı
+SEQ:0501K_sIntroPortal/EMPTY_2=Kara ile Alice, kuru dalların sardığı yüksek bir demir kapının parmaklıkları arasından ötedeki karanlık araziye bakıyor.
+SEQ:0501K_sIntroDoor/mStart=Otlarla kaplı bir patikanın ve aşınmış taş basamakların sonunda Kara ile Alice, el ele, koyu renkli, yıpranmış ahşaptan yüksek, çift kanatlı bir kapının önünde duruyor.
+X0501K_ZLAKTO_MEET_PC_X05KZLATKO_MEET=Kapı aralanıyor: gür sakallı, uzun koyu saçlarını geriye taramış iri yarı bir adam dışarı, Kara'ya bakıyor. Zlatko.
+# Evin içi
+SEQ:0501K_sMeetComeIn/mStart=Görkemli, kasvetli bir giriş holü: geniş, oymalı ahşap bir merdiven, solmuş desenli duvar kâğıdı ve küçük, yuvarlak bir masanın üzerinde yanan bir lamba.
+SEQ:0501K_sHokamiPortraitHall/mHokami=Bir koridorda, solmuş mavi duvar kâğıdının üzerinde, iki şamdanın arasında eski bir saatin durduğu bir konsolun üstünde büyük, süslü, yaldızlı bir çerçeve asılı. Kara ona bakıyor, sonra gözlerini indiriyor.
+SEQ:0501K_sMeetChitChat/mStart_2=Oturma odasında çok uzun boylu bir android Zlatko'nun yanına geliyor: gri tişörtlü ve kot pantolonlu, koyu tenli bir adam, Luther. Alice, Kara'ya sokuluyor.
+X0501K_ZLAKTO_CHITCHAT_PC_X05KZLATKO_CHITCHAT=Montlarını çıkarmış olan Kara gri desenli gömleğiyle, Alice de çizgili kazağıyla eskimiş kırmızı bir kanepede oturuyor. Koyu kırmızı gömlekli Zlatko, elinde metal bir kupayla karşılarında oturuyor; aralarındaki alçak masada bir puro kutusu duruyor.
+SEQ:0501K_sMeetTooKind/mTooKind=Zlatko ayağa kalkıyor. Kara da Alice'in elini tutarak kırmızı kanepeden kalkıyor.
+SEQ:0501K_sMeetZlatkoWaitKara/mTurnBack=Kara ile Alice el ele, Zlatko'nun peşinden oturma odasından çıkıp karanlık bir kapı aralığına doğru ilerliyor.
+SEQ:0501K_sHokamiLibraryHall/mHokami=Bir merdivenin dibinde, eski kitaplarla dolu rafların arasında, kalın, burgulu ahşap bir trabzan babası, aşınmış yaldızlı rozetlerle süslü oymalı bir kaidenin üzerinde duruyor.
+SEQ:0501K_sMeetDoubtsDyn/DOUBTS=Ahşap bir kapının yanında, tuğlaları çıplak, sıvası çatlamış dar bir arka koridor. Alice orada duruyor, Kara da ona doğru dönüyor.
+# Mahzen
+SEQ:0501K_sMeetWarning/mStart=Kara ile Alice el ele, Zlatko'nun peşinden kaba ahşap tahtalı, kumlu toprak zeminli bir mahzene iniyor.
+SEQ:0501K_sMeetCellarComeIn/mStart=Mahzende uzun bir geçit: tuğla duvarlar, ahşap bir merdiven, tozlu zeminde su birikintileri ve en sonda ahşap parmaklıklarla kapatılmış bir sıra hücre.
+SEQ:0501K_sMeetAliceGotoCell/mTerror=Kara, hücrelerin ahşap parmaklıklarının ve ardlarındaki karanlığın önünden geçerek ilerliyor.
+SEQ:0501K_sMeetUturnToAliceCell/mUturn=Kara geçitte geri dönerken yüzüne yakın çekim.
+SEQ:0501K_sMeetTerror/mTerror=Alice bir hücrenin önünde durmuş, donakalmış hâlde parmaklıkların arasından bakıyor. Kara onun yanına geri dönüyor.
+SEQ:0501K_sMeetTerror/mFA Kara=Kara elini Alice'in omzuna koyuyor. Küçük kızın yüzü korkudan gerilmiş.
+SEQ:0501K_sMeetCellarComeInFAOnly/mStart=Kara ile Alice yeniden el ele, hücrelerin önünden geçerek yürümeye devam ediyor.
+SEQ:0501K_sMeetTracker/mStart=Mahzen genişliyor: üzeri tahtalarla örtülmüş eski, yuvarlak bir kuyu, beyaz sandıklar, paslı variller ve küçük bir jeneratör. Zlatko ile Luther önden yürüyor.
+SEQ:0501K_sHokamiControlTable/mHokami=Sarkan plastik perdelerin ardında Zlatko'nun makinesi duruyor: yuvarlak metal bir platformun çevresinde beyaz robot kollar, yukarıdaki bir halkadan sarkan kalın, çizgili kablolar ve tuğla duvarın yükseğinde küçük bir pencere.
+# Makine
+SEQ:0501K_sMeetRollercoaster/INTRO SPEECH=Kara platformun üzerinde duruyor. Zlatko, android bedenlerinin yeşil röntgen görüntülerini gösteren ışıklı panellerin önünde, kırmızı dijital sayaçlarla dolu bir masanın yanında, onun karşısında duruyor.
+SEQ:0501K_sMeetRollercoaster/VUE SUBJECTIVE=Kara'nın gözünden, makinenin içinden: lekeli bir tuğla duvar, paslı bir boru ve örtülü bir masanın üzerinde bir kova. Zlatko örtülü kuyunun etrafında volta atıyor.
+SEQ:0501K_sMeetRollercoaster/KARA BREAK=Makinenin kolları Kara'nın bileklerini kıskaç gibi kavrayıp kollarını iki yana açık tutuyor; Kara direniyor, sonra gözleri kapanıyor ve başı geriye düşüyor. Luther'in iri eli Alice'in kolunu kavrıyor.
+SEQ:0501K_sMeetRollercoaster/SUB=Makineye kıstırılmış Kara, yüzü korkudan çarpılmış hâlde bağırıyor.
+SEQ:0501K_sMeetRollercoaster/RESET PART 1=Zlatko sarkan plastik perdelerin önünde tek başına durup Kara'yı izliyor.
+SEQ:0501K_sMeetRollercoaster/mGUIReset Display=Hafıza silme işlemi başlarken Kara'nın görüşü bulanıklaşıp gri şekillere dönüşüyor.
+SEQ:0501K_sMeetRollercoaster/TRACKER_V2_2=Kara'nın bulanık gözlerinden, platforma doğru eğik bir bakışla: Alice hemen önünde, yüzü ona çok yakın, başını kaldırmış ona bakıyor.
+SEQ:0501K_sTrapped/VARIABLE ICO=Kara yalnız, hâlâ makineye kenetli; karşısında lekeli tuğla duvar, paslı boru ve masasının üzerindeki kova var. Sağında bir plastik perde sarkıyor.
+SEQ:0501K_sTrapped/Et_la_qui_voila=Kara yukarı bakıyor: makineden, hemen üzerinden kalın kablolar sarkıyor; biri yeşil çizgili, biri sarı siyah. Eli onlara uzanmaya çalışıyor.
+SEQ:0501K_sTrapped/mCable03Fail_3=Eli yetişmiyor: bileğindeki metal kelepçe onu geri tutuyor.
+SEQ:0501K_sTrapped/FAILURE=Silme işlemi tamamlandı. Kara, kolları hâlâ robot kollar tarafından havada tutulmuş hâlde duruyor; yüzü sakin ve ifadesiz. Daha sonra, elleri arkasında kenetli, plastik perdelerin önünde bekliyor.
+# Silme işleminden sonra, hücreler
+SEQ:0501K_sResetCell02Hokami/mLook=Kara hücre geçidi boyunca, parmaklıkların üzerine sarkan yırtık, gri bir bezin yanından geçerek yürüyor.
+SEQ:0501K_sResetCell03Hokami/mLook=Kara karanlık bir hücrenin içine bakıyor: tavanın altında borular ve loşlukta eski bir varil.
+SEQ:0501K_sFindAliceCellCome/COME=Kara ahşap parmaklıklı bir hücrenin önünde durup eski demir sürgüsünü çekiyor.
+SEQ:0501K_sFindAliceCellDark/DARK=Karanlık hücrenin içinde Kara'nın yüzünü, duvardaki tek bir floresan lamba zar zor aydınlatıyor.
+SEQ:0501K_sFindAliceCellDark/DARK_DialReset=Karanlığın içinden derisi soyulmuş bir android çıkıyor: gri bir kabuk, turuncu parlayan gözler, şakağında mavi bir halka. Arkasında bir kadın android, yarılıp açılmış sırtını gösteriyor.
+SEQ:0501K_sFindAliceCellDark/RUNAWAY_2=Kara, yüzü kıpırtısız, onlardan yüzünü çevirip hücrenin kapısına dönüyor.
+SEQ:0501K_sFlashbackCell/mTerrorFlasback_2=Grenli ve kesik kesik bir anı parlaması: çizgili kazağıyla Alice, Kara'nın yanında.
+SEQ:0501K_sNoMemoryFirstFlashGen/mGen=Kara'nın ifadesiz yüzüne yakın çekim; görüşünde karmakarışık simgeler titreşiyor.
+SEQ:0501K_sFindAliceDarkCellUturn/Movie=Kara, bir eli kapıya dayalı, hücrenin kapısında duruyor ve karanlıkta ayakta duran yarı çıplak kadın androide dönüp bakıyor.

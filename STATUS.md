@@ -1,5 +1,39 @@
 # STATUS
 
+## SESSION 14 (2026-11-29) - descriptions of every capture, 25 languages; coverage tracking
+
+**Descriptions written from all captures** (shots/capture, ~13,000 frames): ENG.txt went from 96 to 212 entries.
+New: 05K complete (@05K intro, gate, house, cellar, machine, reset, cells: 41), 05M (+41: station hall, graffiti
+scans and palm images, rooftop / repair-shop / derelict-building route previews, docks, crane, inside the ship:
+locker, flashlight, locked doors, machinery hall, fall), 05C (+15: food truck, apartment door, pigeon flat, fake ID,
+bird seed, Hank's stay/leave), 06MA (+17: welcome circle, North, Simon, Lucy's nook, barrels, empty CyberLife
+crates, dying android, Simon's plan), 04K (+2: motel reception). Drafted by agents from the frames, reviewed;
+captures 01KB-03K predate sequence logging (subtitle anchors only, already described).
+Skipped on purpose: crowd extras (CARL_sPBY*, JERICHO_sPBY*), idle loops, camera / FX / black / loading clips,
+main menu (9999X), repeated cuts, 128x64 texture videos, Hank's background routine clips in 05C (frames show only
+Connor). Translations: all 24 languages localised by native-translator agents (idiomatic, not literal; existing
+lines reviewed too).
+
+**Coverage tracking (new)**: `python -I tools/coverage.py` writes COVERAGE.md: per chapter played / capture frames /
+descriptions / story sequences seen of total / seen but not described, plus the list of story sequences never
+seen (other branches, missed paths). Hand data: tools/played.txt (update it when a chapter is played). Chapters
+played before sequence logging (01C 01MB 02C 03M, and 01KB-03K captures) show "-": replay with capture.py.
+
+**Fixed**
+- `SEQ:0401K_sMWhereAreYouGoing/WAITME01` could never fire: the engine names it `DETROIT_sMWhereAreYouGoing`, and
+  sequences::Short strips `DETROIT_` (no chapter part), so the key is `SEQ:sMWhereAreYouGoing/WAITME01` (renamed in
+  all 25 files). NOT verified in game. The other 04K SEQ keys (ConnorOpenRoom, SCStartAtMotel, SCHideMotel,
+  SCCaughtCrosswalk01Motel, CHIntro, CHGameOver, SCPeopleMover x2) were never logged under those names: check them
+  when 04K is replayed (they may also arrive without the 0401K_ part).
+- capture.py captured the mod's own "scenes: video VID:..." / "scenes: sequence SEQ:..." (description fired) lines
+  as new events (VID:VID: keys in 05M / 06MA indexes); patterns now skip them.
+- 06MA North/Josh/Simon description re-anchored on Josh's welcome line ("North." is too short: 1 anchor of 25).
+
+**Open (session 14)**: descriptions are text-checked only, none heard in game yet (next: replay 05K / 06MA with
+capture.py and listen). Doubtful timings flagged by the drafting agents: 05K TRACKER_V2_2 (its own frames black),
+05C HankShelterWritings / HankShelterPause (Hank's clips that happened to show Connor), 06MA Lucy's rod (fires
+10-20 s before the rod appears).
+
 ## SESSION 13 (2026-11-28/29) - 05C and 06MA done blind, 05K in progress; all 25 languages; follow mode
 
 **Story position**: 05K "Zlatko" (Kara), branch "Kara is reset" (state obeyYourNewMaster, CONTINUAR resumes there):

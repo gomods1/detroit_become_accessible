@@ -89,5 +89,9 @@ checked by `python -I tools/validate_lang.py` (all 25 languages present since se
 - Line endings: files keep the ending the repo stores (`git ls-files --eol`; analysis/prompts/scanner.cpp are CRLF,
   the rest LF). Python edit scripts: read/write bytes and restore the ending; never `sed -i` an insert into a CRLF
   file. A mixed working tree makes `git diff` show whole-file rewrites.
+- Sequence names: sequences::Short strips `DETROIT_`, and a name with no chapter part stays bare ("sMWhereAreYouGoing"):
+  write SEQ keys exactly as the mod logs them ("scenes: sequence ..."), never from re/story_sequences.txt names.
+- Story coverage (what was played / described / never seen): `python -I tools/coverage.py` -> COVERAGE.md;
+  update tools/played.txt when a chapter is played.
 - Chapter select only lists finished chapters: an unfinished chapter's earlier checkpoints cannot be reloaded;
   CONTINUAR resumes at the last flowchart state.

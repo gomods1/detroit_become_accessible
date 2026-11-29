@@ -70,12 +70,14 @@ THOUGHTS_0301C_JOINHANK=Hank sits slumped at his cluttered desk, arms crossed, t
 @04K=On the Run. Room 28 of the motel: wood-panelled walls, a small television, a lamp with a red base. Kara, in a grey patterned shirt, watches over Alice as she wakes.
 X0401K_MOTEL_WAKEUP_PC_X04KKARA_SORRY=Close on Kara's face, the ring on her temple blue. Alice sits up in the bed.
 X0401K_MOTEL_COMPLIMENT_PC_X04KALICE_COMPLIMENT=Kara's hair is cut short now, and she has cut the glowing ring out of her temple with a blade: nothing marks her as an android any more.
+X0401K_MOTEL_RECEPTION_PC_X04KHANK_AX400=The motel reception at night. Hank, in his leather jacket, stands at the counter facing the manager; Connor waits by the glass door, a police officer outside.
+X0401K_MOTEL_RECEPTION_PC_X04KCONNOR_AX400=Connor holds his open palm up before the manager's eyes: an older man with a grey beard and a cap reading We Shall Rise.
 [04K]
 THOUGHTS_0401K_HAIRCOLOR=In the bathroom mirror, Kara's reflection: her hair cut short. Each colour she picks appears on her hair in the mirror.
 []
 # Cinematic sequences (SEQ:<sequence>[/<clip>], game/sequences.h): fire on the cinematic itself, no dialogue needed.
 # 04K motel, Connor (observed in shots/capture/04K, 2026-11-28)
-SEQ:0401K_sMWhereAreYouGoing/WAITME01=Night, outside the motel reception, under the walkway roof. Hank turns to face Connor in front of the lit window, neon signs glowing behind them.
+SEQ:sMWhereAreYouGoing/WAITME01=Night, outside the motel reception, under the walkway roof. Hank turns to face Connor in front of the lit window, neon signs glowing behind them.
 SEQ:0401K_sMHankGoToRoom/mGoToRoom=Hank walks off toward the rooms. Connor stays alone on the wet walkway by the reception; police cars are parked in the lot.
 SEQ:0401K_sMConnorOpenRoom/mOpen=Connor pushes open the door of room 28.
 SEQ:0401K_sSCStartAtMotel/mMotelExit=Kara, in a green hooded jacket, leads Alice away from the motel. Alice looks back, frightened.
@@ -113,6 +115,60 @@ SEQ:0501M_sStrangeShape/sStrangeShape=In the flashlight beam, a figure slips awa
 SEQ:0501M_sBoatEndCollapsing/CamSys_Collapse=The rusted catwalk gives way under Markus.
 SEQ:0501M_sBoatEnd/New Fall=Markus falls into the hold; his flashlight rolls away across the wet floor.
 SEQ:0501M_sBoatEnd/Welcome=In the dark, androids in worn uniforms gather around Markus. A blond android steps forward and faces him.
+# 05M Jericho - metro platform and station hall (observed in shots/capture/05M, 2026-11-29)
+SEQ:0501M_sTrainIntro/Release=Standing on the yellow edge of the platform, Markus lowers his hand; the red card still lies in his palm.
+# station hall
+SEQ:0501M_sMarkusHandQrReminder/WatchHand=In the tiled station hall, Markus, in a worn grey hooded coat, faces a mural of a huge painted hand. The homeless man in the red cap sits on the floor nearby, beside an empty bench.
+# 05M Jericho - station hall graffiti, rooftops and the repair shop wall (observed in shots/capture/05M, 2026-11-29)
+# Station hall
+SEQ:0501M_sShowR2/Movie_2=Markus walks up to the big mural in the station hall: a huge figure painted in red and black on the tiled wall, the homeless man sitting on the floor nearby.
+SEQ:0501M_sMPARQrCodeTag01/Mpar_Part01_3=In the dark, Markus lifts his hand toward the wall, then stands close to the red mural, where a large white circle is painted beneath the figure.
+# Rooftops
+SEQ:0501M_sPreconstruct2/N02_TEST=Second stretch, in grey: one glowing outline of Markus hangs from a metal pipe across the alley between two roofs, another stands by the brick wall of the warehouse.
+SEQ:0501M_sPreconstruct2/ConfirmPath=The route is set: the glowing outline of Markus raises his arms toward a long derelict warehouse under a cloudy sky, a crane rising beyond.
+SEQ:0501M_sPreconstruct2/ConfirmPath_2=The preview rushes back to Markus. Colour returns: he stands in warm evening light, facing a low brick wall and the pale gable of a warehouse.
+SEQ:0501M_sRoofDrop/Drop=On a rooftop overgrown with weeds, Markus stands at the edge beside a brick wall and a grey door covered in chalk graffiti, looking down.
+# The repair shop wall
+SEQ:0501M_sMPARQrCodeTag08/MPAR01=Markus scans a faded painted advert on a red brick wall: worn white letters and drawings, with the words Repairs Store in one corner.
+SEQ:0501M_sMPARQrCodeTag08/ON LAST MPAR TEST=The scan moves across huge faded cursive letters painted on the dark brick.
+SEQ:0501M_sMPARQrCodeTag08/Mpar_LastPart=Found: under the words Repairs Store, a white diamond with arrows pointing up and down, the Jericho symbol, hidden in the old advert.
+SEQ:0501M_sTagFlash/QrCodes_09=Markus looks into his open palm. An image of the next place flickers up: a derelict hall with a concrete pillar and graffiti on yellow walls.
+SEQ:0501M_sPreconstruct3/N01_Listener=Time freezes and the yard turns grey: Markus stands still among weeds and rubble, a rusty iron staircase to his left and a yellow mark on a metal container ahead.
+SEQ:0501M_sPreconstruct3/N02_Listener=Next stretch: the glowing figure stands on the container. Ahead lie corrugated metal roofs and a stone ledge along the brick wall, yellow marks on the ledge and on a far roof.
+# 05M Jericho - junkyard mural, rooftops, the derelict building, the docks and the ship (observed in shots/capture/05M, 2026-11-29)
+# Repair shop wall, route planning
+SEQ:0501M_sPreconstruct3/UnlockWayEnd=The planned route is complete: a white open padlock appears over the brick wall, the glowing figure of Markus standing by the doorway.
+# Junkyard: the machine head mural
+SEQ:0501M_sMPARQrCodeTag05Part2/MPAR01=Markus scans a huge black and white mural painted high on a pale brick wall: a mechanical head, all gears, cogs and cables.
+SEQ:0501M_sMPARQrCodeTag05Part2/Mpar_LastPart=Found: among the painted gears, the Jericho symbol glows blue, a diamond with arrows pointing up and down.
+SEQ:0501M_sTagFlash/QrCodes_08=Markus looks into his open palm. An image of the next place flickers up: a faded painted advert on red brick, with the words Repairs Store.
+# Rooftops
+SEQ:0501M_sPreconstruct2/Intro_2=Under a blue sky, Markus stands at the broken edge of a rooftop bristling with rusted iron rods; ivy climbs the brick wall below.
+SEQ:0501M_sPreconstruct2/Intro_4=Markus looks across the gap: on the far side, a lower roof with an air-conditioning unit and a bush of orange leaves against a brick wall.
+# The derelict building
+SEQ:0501M_sMPARQrCodeTag09/MPAR 01=Inside a dark derelict building, Markus faces walls and a concrete pillar crossed by broad red painted stripes and pale yellow shapes.
+SEQ:0501M_sMPARQrCodeTag09/Mpar_LastPart=Found: across the wall and pillar, the Jericho symbol glows in blue outline, a diamond with arrows pointing up and down.
+SEQ:0501M_sTagFlash/QrCodes_09B=On Markus's palm, an image of the next place: a ruined pale brick building with a gaping doorway, planks lying in front of it.
+SEQ:0501M_sGeorgeRousseFindOut/End=The planks come away, leaving a narrow gap in the boarded wall; dim light shows through from the other side.
+# The docks
+SEQ:0501M_sHokamiOnConveyorDest/Hokami=Markus stands in low golden sunlight at the foot of a rusted steel tower with a winch, against a brick wall and a chain-link fence.
+SEQ:0501M_sHokamiOnConveyorDest/Cam_ICO=Looking out from the footbridge: it ends in a twisted wreck of broken planks and rusted bars, hanging over the cobbled quay below.
+SEQ:0501M_sPreconstructBoat01/Run=Markus stands below a rusted platform of tanks, fenced walkways and green-railed stairs, beside a brick wall in the evening sun.
+SEQ:0501M_sPreconstructBoat01/Run_2=Markus is up on the platform; a steel stairway climbs above him, and beyond lies the ship's pale hull with orange lifeboats.
+SEQ:0501M_sWalkOnCraneLadder/Run=On a steel landing at sunset, Markus reaches a rusted ladder up the side of the crane. Behind him stand silos and a warehouse roof.
+# Inside the ship
+SEQ:0501M_sBoatFallingEnterV2/brakout=In the dim green gloom inside the hull, Markus clings to a rusted ladder and hauls himself up.
+SEQ:0501M_sOpenCrewCorridorDoor1/OpenDoor=At the end of a narrow dark corridor, Markus grips the lever of a heavy yellow bulkhead door under a green emergency sign.
+SEQ:0501M_sBoatTakeFlashlight/OpenLocker=In the dark corridor, Markus opens a narrow wall locker; something metal glints inside.
+SEQ:0501M_sBoatTakeFlashlight/TakeFlashlight=Markus holds a long black metal flashlight. Its beam soon lights the rust-streaked walls and wet floor of the corridor.
+SEQ:0501M_sOpenCrewCorridorDoor2/LockedDoor=In the flashlight beam, Markus turns the wheel of a yellow bulkhead door; it does not open.
+SEQ:0501M_sBoatLockedDoor05/LockedDoor=Markus, a dark silhouette against his own flashlight beam, tries another door; it stays shut.
+SEQ:0501M_sBoatLockedDoor/LockedDoor=Markus pushes at a peeling yellow cabin door; it stays shut.
+SEQ:0501M_sBoatJumpHole/Jump=Flashlight raised, Markus faces a room choked with broken planks and fallen beams.
+SEQ:0501M_sBoatLockedDoor06/LockedDoor=Markus grips the black wheel of another yellow door; it will not turn.
+SEQ:0501M_sBoatEnterMachinery/OpenDoor=Markus turns the wheel of a door and steps into a vast dark machinery hall: railings, catwalks and hulking engines in the flashlight beam.
+SEQ:0501M_sBoatEnd/GetUp=Markus lies face down on the wet metal floor, the flashlight lying lit beside his hand.
+SEQ:0501M_sBoatEnd/GetUp2=In near darkness, Markus pushes himself up onto his knees, one hand on a pipe railing.
 
 # 05C The Nest (observed in shots/c05_open.png and shots/capture/05C, 2026-11-28; engine sequences are 0301C_*)
 @05C=The Nest. A rainy night in Detroit. A dark car is parked at the kerb in front of a brightly lit corner food shop, where a few people stand at the counter.
@@ -122,6 +178,26 @@ SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=Hank turns round and finds Conno
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=Connor joins Hank at a round standing table outside the food truck. Hank, in his worn leather jacket, drinks from a paper cup, his burger box open in front of him.
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=A flash of memory in a pale white haze: Connor's face, close up, on the terrace of the hostage scene.
 SEQ:0501C_sShelterIntro/INTRO=An old apartment building. Connor stands motionless in a cage lift, his face blank, the LED at his temple glowing blue.
+# 05C The Nest - food truck and the apartment building (observed in shots/capture/05C, 2026-11-29)
+# Food truck
+SEQ:0301C_POLICE_WORKS_seqFoodTruckServed/HEREYOUGO=Behind the counter, the cook fills a paper cup at a coffee machine next to a soda dispenser, while Hank and Connor wait at the counter.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckServed/ITFOLLOWS=The cook, in an orange apron, hands over the order. Hank turns away with a burger box in one hand and a paper cup with a red and white straw in the other.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckSee/ITFOLLOWS=Connor walks along the wet pavement toward Hank, who eats at a standing table under yellow umbrellas. Red and white roadwork barriers block the street beyond, under a steel bridge.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/CONNOR_BLINK=Extreme close-up of Connor's eye. The ring at his temple glows yellow.
+# The apartment building
+SEQ:0501C_sShelterDoorSmash/mSTART=A dim corridor with cracked, peeling walls and a worn chequered floor. Connor and Hank stand at a dark apartment door.
+SEQ:0501C_sShelterDoorSmash/mKNOCK_2=Connor raps on the scratched door with his fist. Hank waits beside him, frowning.
+SEQ:0501C_sHankShelterBreakIn02/mStart=Hank goes first into the flat: a pitch-dark hallway, a shaft of pale light from above, a peeling white door at the far end. Connor follows behind him.
+[05C]
+THOUGHTS_0501C_INVESTIGATE=The flat is derelict: walls scrawled with writing, rubbish on the floor. In one room, dozens of pigeons crowd the floor around an overturned birdcage and an old chest of drawers.
+[]
+SEQ:0501C_sShelterCardIdReticule/mStart=Pigeons flap up from the chest of drawers as Connor reaches for something lying on it.
+SEQ:0501C_sShelterCardIdReticule/mCyc=Connor holds a Michigan driver's licence with the photo of a young man with dark hair. His scan stamps it in red: fake ID.
+SEQ:0501C_sHankShelterWritings/mAction=In a dark corridor, Connor raises a hand toward a wall covered in scrawled lettering.
+SEQ:0501C_sHankShelterPause/mAction=A bare room with peeling white doors and slatted cupboard doors, light falling through the slats. Hank stands near Connor in the gloom.
+SEQ:0501C_sShelterSeedBoxes/mStart=Connor reaches past a pigeon to a shelf and takes down a box of bird seed, printed with parrots and fruit.
+SEQ:0501C_sShelterGameover/START=In a room with a small bookshelf, Hank turns to face Connor.
+SEQ:0501C_sShelterGameover/LEAVE=Close on Connor's still face. Hank turns away from him, Connor watching over his shoulder.
 
 # 06MA Time to Decide (observed in shots/capture/06MA, 2026-11-28)
 @06MA=Time to Decide. In the dark hold of the ship, Markus, in a torn shirt, holds up a flashlight. Androids in worn uniforms stand around him.
@@ -129,3 +205,74 @@ THOUGHTS_0601M_SETTLEIN=The hold of Jericho: rusty walls streaked with red, wate
 SEQ:0601M_sLucy/LUCY=A dark nook hung with thick, ribbed cables. Lucy waits there in the shadows.
 SEQ:0601M_sLucy/TAKE=A hand holds out a bottle of blue thirium.
 SEQ:0601M_sLucy/PYTHIE_2=Lucy reaches her open hand out toward Markus.
+# 06MA Time to Decide - the hold of Jericho (observed in shots/capture/06MA, 2026-11-29)
+X0503M_JERICHO_ENCOUNTER_PC_X05MJOSH_WELCOME=Josh wears a stained purple T-shirt and jeans; Simon, blond, a grey jacket over a Detroit University sweatshirt; North, dark hair pulled back, a loose grey off-shoulder top, black shorts and boots.
+SEQ:0601M_sIntroJericho/DISILLUSIONED=Seen from within the circle: Josh, Simon and North face Markus, among androids in worn uniforms, one in a white coat, another in a yellow work suit.
+SEQ:0601M_sIntroJericho/CONT=Close on Simon's face: short blond hair, pale blue eyes, lips slightly parted.
+SEQ:0601M_sBarrelFire04/CONDITION=A cold oil drum, rusted red, stands by a wall streaked with red stains, among scattered broken planks.
+# Lucy's nook
+SEQ:0601M_sLucy/SHOWME_2=Lucy stands by a low crate seat among the hanging cables: a dark-skinned android in a torn, soot-stained dress, embers drifting in the air around her.
+SEQ:0601M_sLucy/LOTOFBLOOD=Markus sits on the crate. Close on his bare forearm through the torn sleeve of his shirt.
+X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_LOTOFBLOOD01=Lucy takes up a metal rod, its tip glowing red hot, and holds it out toward Markus.
+SEQ:0601M_sLucy/DRINK_2=Markus drinks from the bottle; its blue label reads CyberLife.
+SEQ:0601M_sLucy/PYTHIE_1=Lucy stands close before the seated Markus, cables wound about her head. He looks up at her.
+X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_PYTHIE02=Close on Lucy's face, eyes closed: dark streaks run down from her lashes and fine cracks web her cheek.
+# North
+SEQ:0601M_sHereIsMarla/TONORTH=Markus walks over to North in a dark corner of the hold; behind them a small fire burns in a metal crate.
+SEQ:0601M_sHereIsMarla/CONT=Close on North's face against a rust-red wall: brown eyes, dark hair pulled back, the ring at her temple glowing blue.
+SEQ:0601M_sBarrelFire02/SMOOTH=Close on an oil drum: a few charred logs lie cold inside it, Markus's hand above them.
+# The empty crates
+SEQ:0601M_sCyberlifeCratesEmpty/START=White plastic crates stamped CyberLife are stacked against the wall, lit by Markus's flashlight.
+SEQ:0601M_sCyberlifeCratesEmpty/ANALYZE=Close on the side of the empty crate in the flashlight beam: a printed square code and the stencilled number S66.
+# The dying android
+SEQ:0601M_sDyingWoman/DYING=Close on a dying android woman: grey, grimy skin, and streaks of blue thirium running from her eyes down her cheeks.
+# Simon among the crates
+SEQ:0601M_sCouncil/mStart=Markus finds Simon among stacked white crates stamped CyberLife. North and Josh stand close by as they talk.
+
+# 05K Zlatko - Zlatko's house (observed in shots/capture/05K, 2026-11-29)
+@05K=Zlatko. Night. Kara, in a dark red beanie and a green hooded jacket, tears on her cheeks, cups Alice's face in her hands.
+# Outside the gate and the front door
+SEQ:0501K_sIntroPortal/EMPTY_2=Through the bars of a tall iron gate tangled with dead branches, Kara and Alice peer at the dark grounds beyond.
+SEQ:0501K_sIntroDoor/mStart=Up an overgrown path and worn stone steps, Kara and Alice stand hand in hand before a tall double door of dark, weathered wood.
+X0501K_ZLAKTO_MEET_PC_X05KZLATKO_MEET=The door opens a crack: a heavy-set man with a thick beard and long, dark, slicked-back hair peers out at Kara. Zlatko.
+# Inside the house
+SEQ:0501K_sMeetComeIn/mStart=A grand, gloomy entrance hall: a wide carved wooden staircase, faded patterned wallpaper and a lamp glowing on a small round table.
+SEQ:0501K_sHokamiPortraitHall/mHokami=In a corridor, a large ornate gilt frame hangs on faded blue wallpaper above a sideboard holding an old clock between two candlesticks. Kara looks at it, then lowers her eyes.
+SEQ:0501K_sMeetChitChat/mStart_2=In the living room, a very tall android steps up beside Zlatko: Luther, a dark-skinned man in a grey T-shirt and jeans. Alice shrinks against Kara.
+X0501K_ZLAKTO_CHITCHAT_PC_X05KZLATKO_CHITCHAT=Without their coats, Kara in her grey patterned shirt and Alice in a striped jumper sit on a worn red sofa. Zlatko, in a dark red shirt, sits opposite with a metal cup; a cigar box lies on the low table between them.
+SEQ:0501K_sMeetTooKind/mTooKind=Zlatko gets up. Kara rises from the red sofa, holding Alice's hand.
+SEQ:0501K_sMeetZlatkoWaitKara/mTurnBack=Kara and Alice, hand in hand, follow Zlatko out of the living room toward a dark doorway.
+SEQ:0501K_sHokamiLibraryHall/mHokami=At the foot of a staircase among shelves of old books, a thick twisted wooden newel post stands on a carved pedestal set with worn gilt rosettes.
+SEQ:0501K_sMeetDoubtsDyn/DOUBTS=A narrow back corridor of bare brick and cracked plaster beside a wooden door. Alice stops there, and Kara turns back to her.
+# The cellar
+SEQ:0501K_sMeetWarning/mStart=Kara and Alice, hand in hand, follow Zlatko down into a cellar of rough wooden planks and a sandy dirt floor.
+SEQ:0501K_sMeetCellarComeIn/mStart=A long cellar passage: brick walls, a wooden ladder, puddles on the dusty floor and, at the end, a row of cells closed by wooden bars.
+SEQ:0501K_sMeetAliceGotoCell/mTerror=Kara walks along the cells, past their wooden bars and the darkness behind them.
+SEQ:0501K_sMeetUturnToAliceCell/mUturn=Close on Kara's face as she turns back down the passage.
+SEQ:0501K_sMeetTerror/mTerror=Alice has stopped in front of a cell, frozen, staring through the bars. Kara goes back to her.
+SEQ:0501K_sMeetTerror/mFA Kara=Kara lays a hand on Alice's shoulder. The girl's face is tight with fear.
+SEQ:0501K_sMeetCellarComeInFAOnly/mStart=Hand in hand again, Kara and Alice walk on past the cells.
+SEQ:0501K_sMeetTracker/mStart=The cellar opens out: an old round well covered with planks, white crates, rusty barrels and a small generator. Zlatko and Luther walk ahead.
+SEQ:0501K_sHokamiControlTable/mHokami=Behind hanging plastic sheets stands Zlatko's machine: white robotic arms around a round metal platform, thick striped cables hanging from a ring above, a small window high in the brick wall.
+# The machine
+SEQ:0501K_sMeetRollercoaster/INTRO SPEECH=Kara stands on the platform. Zlatko faces her in front of light panels showing green X-ray images of android bodies, beside a desk of red digital counters.
+SEQ:0501K_sMeetRollercoaster/VUE SUBJECTIVE=Through Kara's eyes, from inside the machine: a stained brick wall, a rusty pipe and a bucket on a cloth-covered table. Zlatko paces around the covered well.
+SEQ:0501K_sMeetRollercoaster/KARA BREAK=The machine's arms clamp Kara's wrists and hold her arms out wide; she struggles, then her eyes close and her head falls back. Luther's big hand closes on Alice's arm.
+SEQ:0501K_sMeetRollercoaster/SUB=Kara, pinned in the machine, shouts, her face twisted with fear.
+SEQ:0501K_sMeetRollercoaster/RESET PART 1=Zlatko stands alone in front of the hanging plastic sheets, watching Kara.
+SEQ:0501K_sMeetRollercoaster/mGUIReset Display=Kara's vision blurs into grey shapes as the memory reset begins.
+SEQ:0501K_sMeetRollercoaster/TRACKER_V2_2=Through Kara's blurred eyes, tilted down toward the platform: Alice is right in front of her, her face close, looking up at her.
+SEQ:0501K_sTrapped/VARIABLE ICO=Kara is alone, still clamped in the machine, facing the stained brick wall, the rusty pipe and the bucket on its table. A plastic sheet hangs at her right.
+SEQ:0501K_sTrapped/Et_la_qui_voila=Kara looks up: thick cables hang from the machine just above her, one striped green, one yellow and black. Her hand strains toward them.
+SEQ:0501K_sTrapped/mCable03Fail_3=Her hand falls short: the metal cuff at her wrist holds it back.
+SEQ:0501K_sTrapped/FAILURE=The reset is complete. Kara stands with her arms still held up by the robotic arms, her face calm and blank. Later she waits before the plastic sheets, hands clasped behind her back.
+# After the reset, the cells
+SEQ:0501K_sResetCell02Hokami/mLook=Kara walks along the cell passage, past a torn grey cloth hanging over the bars.
+SEQ:0501K_sResetCell03Hokami/mLook=Kara peers into a dark cell: pipes under the ceiling and an old barrel in the gloom.
+SEQ:0501K_sFindAliceCellCome/COME=Kara stops at a cell with wooden bars and slides back its old iron bolt.
+SEQ:0501K_sFindAliceCellDark/DARK=Inside the dark cell, Kara's face is barely lit by a single light tube on the wall.
+SEQ:0501K_sFindAliceCellDark/DARK_DialReset=Out of the dark comes an android stripped of its skin: a grey shell, glowing orange eyes, a blue ring on the temple. Behind him, a woman android shows a back torn open.
+SEQ:0501K_sFindAliceCellDark/RUNAWAY_2=Kara turns away from them toward the cell door, her face still.
+SEQ:0501K_sFlashbackCell/mTerrorFlasback_2=A flash of memory, grainy and broken: Alice in her striped jumper beside Kara.
+SEQ:0501K_sNoMemoryFirstFlashGen/mGen=Close on Kara's blank face as scrambled symbols flicker across her vision.
+SEQ:0501K_sFindAliceDarkCellUturn/Movie=Kara stands at the cell door, one hand against it, and looks back at the half-naked android woman standing in the dark.

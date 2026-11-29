@@ -20,8 +20,8 @@ PATTERNS = [
     (re.compile(r"scenes: chapter (\w+) (?:loaded|started)"), 'chapter'),
     (re.compile(r"Spoke \(event\): (.*)"), 'event'),
     (re.compile(r"choices: (.*)"), 'choice'),
-    (re.compile(r"scenes: sequence (.*)"), 'seq'),  # every cinematic clip, wordless ones too
-    (re.compile(r"scenes: video (.*)"), 'video'),  # a video starts playing (TV channels, screens)
+    (re.compile(r"scenes: sequence (?!SEQ:)(.*)"), 'seq'),  # every cinematic clip, wordless ones too
+    (re.compile(r"scenes: video (?!VID:)(.*)"), 'video'),  # a video starts playing (TV channels, screens)
 ]
 
 

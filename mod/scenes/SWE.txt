@@ -1,46 +1,55 @@
-# Scenbeskrivningar, svenska. Se ENG.txt.
-X5002X_MAINMENU_*=Huvudmeny. Chloe, en blond android med en lysande ring vid tinningen, ser på dig i närbild och pratar med dig.
-@01C=Gisslan. Connor, en förhandlarandroid hos polisen, anländer till en lyxlägenhet högt över Detroit. En android som heter Daniel har skjutit en polis och håller fast en liten flicka, Emma, ute vid kanten av terrassen. Sektionschef Allens SWAT-styrka väntar.
-@01MA=Nyanser. Markus, en android, går genom en livlig gata i Detroit på ett ärende åt sin ägare, målaren Carl Manfred.
-@01KA=Inledning. Kara, en hushållsandroid, kommer fram till det förfallna huset där hennes ägare Todd Williams bor med sin dotter Alice.
-@01KB=Ett nytt hem. Kara sköter hushållet i Todds hus. Todd har återvänt till sina tv-spel; Alice håller sig för sig själv på övervåningen.
+# Scenbeskrivningar, svenska (reserv: ENG.txt). NYCKEL=text. NYCKEL: en loc-nyckel (undertextrad X…, mål
+# THOUGHTS_…) som läses upp när den texten visas, eller @<kapitelkod> som läses upp när kapitlet har laddats (koder:
+# GUI_MENU_CHAPTERS_<kod> i loc-tabellerna). Kör "python -I tools/scenes.py anchors" efter att ha lagt till loc-nycklar.
+# SEQ:<kapitel>_<sekvens>[/<klipp>] utlöses när den filmsekvensen spelas (ingen dialog behövs; loggraderna "scenes: sequence" listar dem),
+# VID:<b>x<h>_<bildrutor>f_<hash> när en video börjar spelas ("scenes: video"). Använd helst SEQ-ankare för filmsekvenser.
+# Skriv bara det som har observerats i spelet (skärmdumpar, loggar) - mallregel 13. Håll beskrivningarna korta.
 
-# 01KB Ett nytt hem
+# Huvudmeny
+X5002X_MAINMENU_*=Huvudmeny. Chloe, en blond android med en lysande ring vid tinningen, ser på dig i närbild och pratar med dig.
+
+# Kapitel
+@01C=Gisslan. Connor, en förhandlarandroid hos polisen, kommer till en lyxlägenhet högt över Detroit. En android som heter Daniel har skjutit en polis och håller en liten flicka, Emma, ute vid terrasskanten. Sektionschef Allens SWAT-styrka väntar.
+@01MA=Nyanser. Markus, en android, går längs en livlig gata i Detroit på ett ärende åt sin ägare, målaren Carl Manfred.
+@01KA=Inledning. Kara, en hushållsandroid, kommer fram till det förfallna huset där hennes ägare Todd Williams bor med sin dotter Alice.
+@01KB=Ett nytt hem. Kara sköter hushållet i Todds hus. Todd har gått tillbaka till sina tv-spel; Alice håller sig för sig själv på övervåningen.
+
+# 01KB Ett nytt hem (observerat i shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alices rum. Alice kryper in i ett tält av lakan i hörnet, upplyst av slingor med färgade lampor.
 X0101K_ALICE_BOOK_PC_X01KKARA_TITLE=Kara håller boken: en illustrerad Alice i Underlandet, med Alice i blå klänning bland jättelika spelkort och rosenbuskar.
 @02K=Stormig natt. Natten faller över Todds förfallna hus, där Kara passar upp på Todd och hans dotter Alice.
 
-# 02K Stormig natt
-X0201K_DINNER_ANDROIDS_*=Middag: två tallrikar spagetti på bordet. Todd svettas och är upprörd; Alice sitter bredvid honom.
-X0201K_DINNER_GOWILD_*=Todd tappar kontrollen. Han står över Alice och skriker och griper efter henne; hon drar sig undan honom.
-X0201K_TODD_FIGHT_*=Todd vänder sig mot Kara. Hans knytnäve slår ner på henne; blått blod rinner ur hennes näsa och mun, och han tar strupgrepp på henne.
+# 02K Stormig natt (observerat i shots/capture/02K, 2026-11-27)
+X0201K_DINNER_ANDROIDS_*=Middag: två tallrikar spagetti på bordet. Todd är svettig och upprörd; Alice sitter bredvid honom.
+X0201K_DINNER_GOWILD_*=Todd tappar kontrollen. Han står över Alice och skriker och griper efter henne; hon drar sig undan.
+X0201K_TODD_FIGHT_*=Todd vänder sig mot Kara. Han slår henne med knytnäven; blått blod rinner ur hennes näsa och mun, och han tar strupgrepp på henne.
 X0201K_TIMEOUT_ALICEDEAD_*=För sent. I Alices rum står Todd över Alice, som ligger orörlig, och lägger handen på hennes ansikte.
-X0201K_RUNAWAY_MAINDOOR_PC_X02KDAD_TODD=Ytterdörren. Kara fumlar med säkerhetskedjan, med Alice tätt tryckt mot sig.
+X0201K_RUNAWAY_MAINDOOR_PC_X02KDAD_TODD=Ytterdörren. Kara fumlar med säkerhetskedjan, Alice tätt tryckt intill sig.
 X0201K_RUNAWAY_SUCCESS_*=Bussen. Alice kliver på och går längs mittgången mellan sätena, med Karas hand på axeln. Kvar i regnet skriker Todd efter dem.
 [02K]
 THOUGHTS_0201K_RUN=Korridoren på övervåningen. Kara, med ansiktet mörbultat och blåstrimmigt, leder Alice i handen mot trappan.
 X0201K_INTRO_DINNER_*=Todd ligger hopsjunken i soffan i det skumma vardagsrummet, med huvudet bakåtlutat och munnen öppen; röda kristaller och en sprayburk ligger utspridda på soffbordet. Kara står bredvid honom. Alice tittar på.
 THOUGHTS_0201K_DONTMOVE=Hallen vid foten av trappan, mörk och fläckig. Kara står stilla med händerna knäppta bakom ryggen, som hon har blivit beordrad. Om hon går mot trappan reser sig en röd vägg framför henne: lysande varningsränder och ordern, upprepad och flimrande. Det är hennes programmering.
 THOUGHTS_0201K_GOTOALICE=Den röda väggen spricker och exploderar i en storm av röda skärvor. Kara står i hallen, fri från ordern.
-THOUGHTS_0201K_REASONTODD=Karas synfält blir grått och genomskinligt: vardagsrummet visas som en skanning ritad i ljus, med mått som svävar i luften.
+THOUGHTS_0201K_REASONTODD=Karas synfält blir grått och genomskinligt: vardagsrummet framträder som en skanning ritad i ljus, med mått som svävar i luften.
 X0201K_TIMEOUT_ALICEDEAD_*|THOUGHTS_0201K_OVERFENCE=Kara ligger trasig på den blöta gräsmattan framför huset, i regnet. Där inne står dörren till Alices rum på glänt mot en tom säng och en liten rosa lampa. Todds ansikte i skugga. En tår rinner nedför Karas ansikte, hennes mun är blåstrimmig.
 THOUGHTS_0201K_TAKEBUS=Ute i regnet. Kara och Alice springer längs gatan förbi en upplyst reklamskylt. En buss med skylten 53 Downtown står vid hållplatsen med lyktorna tända.
 []
-# 02M Trasig
+# 02M Trasig (observerat i shots/capture/02M, 2026-11-28)
 @02M=Trasig. Natt. Markus tar hem sin ägare, målaren Carl Manfred, från en fest.
 X0201M_INTRO_ARRIVAL_VO_X02MHOUSEALARMVOICE_WELCOMEKCH=Carls entréhall: mörk träpanel, vägglampor, en matta av zebraskinn och en stor målad duk vid trappan. Markus rullar in Carl, den gamle målaren i mörk rock och en färgglad randig halsduk.
 X0201M_WORKSHOP_LEO_PC_X02MCARL_STOP=Ateljén: tegelväggar, hyllor fulla av färg och hoprullade dukar. En ung man i mörk skinnjacka rotar bland tavlorna på ett arbetsbord: Leo.
-X0201M_WORKSHOP_LEO_PC_X02MMARKUSINT_HEARTATTACK=Carl tar sig för bröstet och sjunker ihop i rullstolen. Markus böjer sig över honom, ljuset vid hans tinning är rött och tårar rinner nedför hans ansikte.
+X0201M_WORKSHOP_LEO_PC_X02MMARKUSINT_HEARTATTACK=Carl tar sig för bröstet och sjunker ihop i rullstolen. Markus böjer sig över honom, ljuset vid tinningen rött och tårar rinnande nedför ansiktet.
 X0201M_WORKSHOP_LEO_PC_X02MLEO_SHOT=Två poliser står bland Carls bokhyllor och siktar på Markus med sina pistoler. Leo vänder sig mot dem.
 [02M]
 THOUGHTS_0201M_BREAKPART01=Leo har knuffat omkull Markus. Markus synfält blir grått, och mellan honom och Leo står en röd vägg av varningsränder, där ordern att inte försvara sig flimrar fram. Varje steg framåt tar emot.
 []
-# 03K Rymlingar
+# 03K Rymlingar (observerat i shots/capture/03K, 2026-11-28)
 @03K=Rymlingar. Natt och regn över Detroit. Kara och Alice har åkt buss till ändhållplatsen.
 X0301K_BUS_INTRO_PC_X03KCONTROLLER_INTROCONT=I nattbussen. Alice sover mot Karas axel. Chauffören, i mörk jacka och keps, kommer längs mittgången fram till dem.
 X0302K_LAVOMATIC_INTRO_FA_X03KKARA_INTRO=Tvättomaten: rader av tvättmaskiner och blå plaststolar. En ung man i luvjacka sitter och läser på en surfplatta, med en tvättkorg vid fötterna.
-X0301K_BUS_INTRO_PC_X03KKARA_WAKEUP=Närbild av Karas ansikte, ringen vid tinningen lyser blått, medan hon lutar sig över Alice, som sover mot henne.
-X0301K_BUS_SHELTER_PC_X03KKARA_BUSSHELTER02=En tom gata på natten mellan mörka hyreshus, ånga stiger upp ur marken. Kara står där i sin grå androiduniform, den blå triangeln på bröstet lyser.
+X0301K_BUS_INTRO_PC_X03KKARA_WAKEUP=Närbild av Karas ansikte när hon lutar sig över Alice, som sover mot henne. Ringen vid hennes tinning lyser blått.
+X0301K_BUS_SHELTER_PC_X03KKARA_BUSSHELTER02=En tom gata på natten mellan mörka hyreshus, ånga stiger upp ur marken. Där står Kara i sin grå androiduniform, med den blå triangeln lysande på bröstet.
 X0302K_LAVOMATIC_CLOTH_PC_X03KALICE_NOTOURS=Kara öppnar en maskin och drar ut en främlings kläder. Den unge mannen i röd keps håller huvudet nere; Alice stirrar rädd på Kara.
 [03K]
 THOUGHTS_0301K_FINDSHELTER=Ett blött gathörn på natten under en upphöjd väg på pelare: neonskylten från ett ekologiskt kafé, en tvättomat, stängda butiker. Kara står där i sin androiduniform med Alice bredvid sig.
@@ -48,25 +57,27 @@ THOUGHTS_0301K_DISCREET=Mannen är försjunken i sin surfplatta. Hans kläder li
 THOUGHTS_0301K_LAVOBRING=Bakrummet i tvättomaten: turkosa plaststolar längs en blekgrön vägg och ett metallbord. Alice sitter där och väntar.
 THOUGHTS_0301K_LAVOSUCCESS=Kara har bytt om: en mörk luvjacka och en mörk keps döljer nu hennes androiduniform.
 []
-# 03C Väntar på Hank
+# 03C Väntar på Hank (observerat i shots/capture/03C, 2026-11-28)
 @03C=Väntar på Hank. Detroitpolisens huvudstation: ett öppet kontorslandskap med skrivbord, skärmar och glasväggar, med polisens emblem infällt i golvet. Connor, i sin grå androidjacka, väntar på kommissarie Hank Anderson.
-X0302C_HANK_CONNORBACK_PC_X03CCONNOR_CONNORALIVE=Hank står framför Connor: sliten brun skinnjacka över en skrikigt mönstrad skjorta, grått hår och skägg, ovårdat.
+X0302C_HANK_CONNORBACK_PC_X03CCONNOR_CONNORALIVE=Hank står framför Connor: sliten brun skinnjacka över en skrikigt mönstrad skjorta, ovårdat grått hår och skägg.
 X0302C_HANK_PARTNER_PC_X03CHANK_DESK=Det lediga skrivbordet står mitt emot Hanks: en stol, en lampa och en terminal. Det blir Connors.
-X0302C_HANK_PARTNER2_PC_X03CHANK_FILE=Hank, hopsjunken över sin skärm bakom en kartong O'Mansley-munkar, tittar inte upp.
+X0302C_HANK_PARTNER2_PC_X03CHANK_FILE=Hank sitter lutad över sin skärm bakom en kartong O'Mansley-munkar och tittar inte upp.
 [03C]
 THOUGHTS_031C_BRIEFING=Genom glasväggen till sektionschef Fowlers kontor: Fowler sitter vid sitt skrivbord framför en väggskärm med kartor och foton; Hank lutar sig över skrivbordet och pekar på den.
 THOUGHTS_0301C_JOINHANK=Hank sitter hopsjunken vid sitt stökiga skrivbord med armarna i kors, bortvänd från Connor.
 []
-# 04K På flykt
-@04K=På flykt. Rum 28 på motellet: träpanelade väggar, en liten tv, en lampa med röd fot. Kara, i en grå mönstrad skjorta, vakar över Alice medan hon vaknar.
-X0401K_MOTEL_WAKEUP_PC_X04KKARA_SORRY=Närbild av Karas ansikte, ringen vid tinningen är blå. Alice sätter sig upp i sängen.
-X0401K_MOTEL_COMPLIMENT_PC_X04KALICE_COMPLIMENT=Karas hår är nu kortklippt, och hon har skurit ut den lysande ringen ur tinningen med ett blad: ingenting avslöjar henne längre som android.
+# 04K På flykt (observerat i shots/capture/04K, 2026-11-28)
+@04K=På flykt. Rum 28 på motellet: träpanelade väggar, en liten tv, en lampa med röd fot. Kara, i en grå mönstrad skjorta, vakar över Alice som håller på att vakna.
+X0401K_MOTEL_WAKEUP_PC_X04KKARA_SORRY=Närbild av Karas ansikte, ringen vid tinningen blå. Alice sätter sig upp i sängen.
+X0401K_MOTEL_COMPLIMENT_PC_X04KALICE_COMPLIMENT=Karas hår är nu kortklippt, och hon har skurit ut den lysande ringen ur tinningen med ett blad: ingenting avslöjar längre att hon är en android.
+X0401K_MOTEL_RECEPTION_PC_X04KHANK_AX400=Motellets reception på natten. Hank, i sin skinnjacka, står vid disken mitt emot föreståndaren; Connor väntar vid glasdörren, och utanför står en polis.
+X0401K_MOTEL_RECEPTION_PC_X04KCONNOR_AX400=Connor håller upp sin öppna handflata framför föreståndarens ögon: en äldre man med grått skägg och en keps med texten We Shall Rise.
 [04K]
 THOUGHTS_0401K_HAIRCOLOR=I badrumsspegeln syns Karas spegelbild: håret kortklippt. Varje färg hon väljer syns på hennes hår i spegeln.
 []
-# Filmsekvenser (SEQ:<sekvens>[/<klipp>], game/sequences.h): utlöses av själva sekvensen, utan dialog.
-# 04K motellet, Connor
-SEQ:0401K_sMWhereAreYouGoing/WAITME01=Natt, utanför motellets reception under loftgångens tak. Hank vänder sig mot Connor framför det upplysta fönstret, med neonskyltar som lyser bakom dem.
+# Filmsekvenser (SEQ:<sekvens>[/<klipp>], game/sequences.h): utlöses av själva sekvensen, ingen dialog behövs.
+# 04K motellet, Connor (observerat i shots/capture/04K, 2026-11-28)
+SEQ:sMWhereAreYouGoing/WAITME01=Natt, utanför motellets reception under loftgångens tak. Hank vänder sig mot Connor framför det upplysta fönstret, med neonskyltar som lyser bakom dem.
 SEQ:0401K_sMHankGoToRoom/mGoToRoom=Hank går iväg mot rummen. Connor blir ensam kvar på den blöta loftgången vid receptionen; på parkeringen står polisbilar.
 SEQ:0401K_sMConnorOpenRoom/mOpen=Connor knuffar upp dörren till rum 28.
 SEQ:0401K_sSCStartAtMotel/mMotelExit=Kara, i en grön luvjacka, leder bort Alice från motellet. Alice ser sig rädd om.
@@ -75,10 +86,10 @@ SEQ:0401K_sSCCaughtCrosswalk01Motel/Movie=Vid övergångsstället känner en pol
 SEQ:0401K_sCHIntro/START MOTEL PARKING=Connor sätter efter dem och springer längs den blöta gatan mellan människor med paraplyer.
 SEQ:0401K_sCHGameOver/LOST_3=Connor stannar i regnet: spåret är förlorat. Hank hinner ikapp honom.
 SEQ:0401K_sSCPeopleMover/mPeopleMover_NEW=Ombord på ett förarlöst tåg, i en röd och vit vagn. Kara håller sig i en stång; Alice håller sig tätt intill henne.
-SEQ:0401K_sSCPeopleMover/mPeopleMover_finish=Alice, i en svart vadderad jacka och en halsduk, med fuktiga ögon, lutar sig mot Kara.
-# 05M Jericho
-@05M=Jericho. En tunnelbanestation på natten, perrongen kantad av gula lampor, skärmar och skyltar med texten "Androidavdelning". Markus, i mörk rock, åker med i androidavdelningen med en hand på en stång.
-@05M:continueTrail=Bakom stängslet: ett skrotupplag och parkering under natthimlen, utbrända bilar som rostar mot en mörk tegelmur.
+SEQ:0401K_sSCPeopleMover/mPeopleMover_finish=Alice, i en svart vadderad jacka och en halsduk, med tårar i ögonen, lutar sig mot Kara.
+# 05M Jericho (observerat i shots/capture/05M, 2026-11-28)
+@05M=Jericho. En tunnelbanestation på natten, perrongen kantad av gula lampor, skärmar och skyltar med texten "Androidavdelning". Markus, i mörk rock, åker i androidavdelningen med en hand på en stång.
+@05M:continueTrail=Bakom stängslet: ett skrotupplag och en parkering under natthimlen, utbrända bilar som rostar mot en mörk tegelmur.
 VID:1920x1080_197f_b9384e4d=Ett minne flimrar fram genom brus: ansiktet på en skadad android i mörkret.
 SEQ:0501M_sTrainIntro/WatchHand=På perrongen tittar Markus på ett litet rött kort i sin öppna hand.
 SEQ:0501M_sTrainIntro/SOUND_Start_Watch=Symbolen fyller Markus synfält: en röd väggmålning av en gestalt och i mitten en röd cirkel med två pilar, en som pekar uppåt och en som pekar nedåt.
@@ -94,7 +105,7 @@ SEQ:0501M_sPreconstruct3/N01_Succ=Förhandsvisning: den lysande gestalten klätt
 SEQ:0501M_sPreconstruct3/N02_Fail=Förhandsvisning: gestalten hoppar mot ett löst rör på väggen.
 SEQ:0501M_sPreconstruct3/N02_Succ=Förhandsvisning: gestalten springer längs en avsats och hoppar över.
 SEQ:0501M_sPreconstruct3/N03_Succ=Förhandsvisning: gestalten når brandtrappans stege med ryggskydd.
-SEQ:0501M_sPreconstruct3/Parkour_Ending=Markus tar vägen på riktigt, från containern till avsatsen till stegen, och klättrar ut på taket under kvällshimlen.
+SEQ:0501M_sPreconstruct3/Parkour_Ending=Markus tar vägen på riktigt, från containern till avsatsen och vidare till stegen, och klättrar ut på taket under kvällshimlen.
 SEQ:0501M_sJerichoBoat/DiscoverBoat=Rostiga bokstäver på ett mörkt skrov bildar ordet JERICHO. Markus kliver ut genom ogräset i kvällsljuset: på andra sidan vattnet ligger ett enormt, förfallet lastfartyg, som nås via en rostig gallerbro.
 SEQ:0501M_sGeorgeRousseFindOut/Start=Markus drar i lösa plankor som är spikade över ett hål i muren.
 SEQ:0501M_sTryOnCatWalk/Start_2=Markus når den rostiga gångbron som leder ut mot fartyget.
@@ -104,19 +115,164 @@ SEQ:0501M_sStrangeShape/sStrangeShape=I ficklampans sken smiter en gestalt iväg
 SEQ:0501M_sBoatEndCollapsing/CamSys_Collapse=Den rostiga gångbron ger vika under Markus.
 SEQ:0501M_sBoatEnd/New Fall=Markus faller ner i lastrummet; hans ficklampa rullar iväg över det blöta golvet.
 SEQ:0501M_sBoatEnd/Welcome=I mörkret samlas androider i slitna uniformer runt Markus. En blond android kliver fram och ställer sig framför honom.
+# 05M Jericho - perrongen och stationshallen (observerat i shots/capture/05M, 2026-11-29)
+SEQ:0501M_sTrainIntro/Release=Markus står på perrongens gula kant och sänker handen; det röda kortet ligger kvar i handflatan.
+# stationshallen
+SEQ:0501M_sMarkusHandQrReminder/WatchHand=I den kaklade stationshallen står Markus, i en sliten grå rock med luva, framför en väggmålning av en jättelik målad hand. Den hemlöse mannen i röd keps sitter på golvet en bit bort, bredvid en tom bänk.
+# 05M Jericho - graffitin i stationshallen, hustaken och verkstadsväggen (observerat i shots/capture/05M, 2026-11-29)
+# Stationshallen
+SEQ:0501M_sShowR2/Movie_2=Markus går fram till den stora väggmålningen i stationshallen: en jättelik gestalt målad i rött och svart på kakelväggen, med den hemlöse mannen sittande på golvet intill.
+SEQ:0501M_sMPARQrCodeTag01/Mpar_Part01_3=I mörkret lyfter Markus handen mot väggen och står sedan tätt intill den röda väggmålningen, där en stor vit cirkel är målad under gestalten.
+# Hustaken
+SEQ:0501M_sPreconstruct2/N02_TEST=Andra etappen, i grått: en lysande kontur av Markus hänger i ett metallrör över gränden mellan två tak, en annan står vid lagerbyggnadens tegelvägg.
+SEQ:0501M_sPreconstruct2/ConfirmPath=Vägen är bestämd: den lysande konturen av Markus sträcker armarna mot en lång, förfallen lagerbyggnad under en molnig himmel, med en kran som reser sig bakom.
+SEQ:0501M_sPreconstruct2/ConfirmPath_2=Förhandsvisningen rusar tillbaka till Markus. Färgerna kommer tillbaka: han står i varmt kvällsljus framför en låg tegelmur och en lagerbyggnads bleka gavel.
+SEQ:0501M_sRoofDrop/Drop=På ett tak där ogräset växer står Markus vid kanten bredvid en tegelvägg och en grå dörr full av kritgraffiti och tittar ner.
+# Verkstadsväggen
+SEQ:0501M_sMPARQrCodeTag08/MPAR01=Markus skannar en blekt målad reklam på en röd tegelvägg: slitna vita bokstäver och teckningar, med orden Repairs Store i ena hörnet.
+SEQ:0501M_sMPARQrCodeTag08/ON LAST MPAR TEST=Skanningen glider över stora, blekta snirkliga bokstäver målade på det mörka teglet.
+SEQ:0501M_sMPARQrCodeTag08/Mpar_LastPart=Hittat: under orden Repairs Store en vit romb med pilar som pekar uppåt och nedåt, Jerichos symbol, gömd i den gamla reklamen.
+SEQ:0501M_sTagFlash/QrCodes_09=Markus tittar i sin öppna handflata. En bild av nästa plats flimrar fram: en förfallen hall med en betongpelare och graffiti på gula väggar.
+SEQ:0501M_sPreconstruct3/N01_Listener=Tiden fryser och gården blir grå: Markus står stilla bland ogräs och skräp, med en rostig järntrappa till vänster och en gul markering på en metallcontainer framför sig.
+SEQ:0501M_sPreconstruct3/N02_Listener=Nästa etapp: den lysande gestalten står på containern. Framför ligger korrugerade plåttak och en stenavsats längs tegelmuren, med gula markeringar på avsatsen och på ett tak längre bort.
+# 05M Jericho - väggmålningen på skrotupplaget, hustaken, den förfallna byggnaden, hamnen och fartyget (observerat i shots/capture/05M, 2026-11-29)
+# Verkstadsväggen, planering av vägen
+SEQ:0501M_sPreconstruct3/UnlockWayEnd=Den planerade vägen är klar: ett vitt öppet hänglås visas över tegelmuren, och Markus lysande gestalt står vid dörröppningen.
+# Skrotupplaget: väggmålningen med maskinhuvudet
+SEQ:0501M_sMPARQrCodeTag05Part2/MPAR01=Markus skannar en enorm svartvit väggmålning högt upp på en ljus tegelvägg: ett mekaniskt huvud fullt av kugghjul, drev och kablar.
+SEQ:0501M_sMPARQrCodeTag05Part2/Mpar_LastPart=Hittat: bland de målade kugghjulen lyser Jerichos symbol blått, en romb med pilar som pekar uppåt och nedåt.
+SEQ:0501M_sTagFlash/QrCodes_08=Markus tittar i sin öppna handflata. En bild av nästa plats flimrar fram: en blekt målad reklam på rött tegel, med orden Repairs Store.
+# Hustaken
+SEQ:0501M_sPreconstruct2/Intro_2=Under en blå himmel står Markus vid den trasiga kanten av ett tak där rostiga armeringsjärn sticker upp; murgröna klättrar på tegelväggen nedanför.
+SEQ:0501M_sPreconstruct2/Intro_4=Markus blickar över glipan: på andra sidan ett lägre tak med ett luftkonditioneringsaggregat och en buske med orange löv mot en tegelvägg.
+# Den förfallna byggnaden
+SEQ:0501M_sMPARQrCodeTag09/MPAR 01=Inne i en mörk, förfallen byggnad står Markus framför väggar och en betongpelare med breda målade röda ränder och blekgula former.
+SEQ:0501M_sMPARQrCodeTag09/Mpar_LastPart=Hittat: över väggen och pelaren lyser Jerichos symbol i blå kontur, en romb med pilar som pekar uppåt och nedåt.
+SEQ:0501M_sTagFlash/QrCodes_09B=I Markus handflata en bild av nästa plats: en sönderfallande byggnad av ljust tegel med en gapande dörröppning och plankor framför.
+SEQ:0501M_sGeorgeRousseFindOut/End=Plankorna lossnar och lämnar en smal springa i den igenspikade väggen; ett svagt ljus syns från andra sidan.
+# Hamnen
+SEQ:0501M_sHokamiOnConveyorDest/Hokami=Markus står i lågt gyllene solljus vid foten av ett rostigt ståltorn med en vinsch, framför en tegelmur och ett nätstängsel.
+SEQ:0501M_sHokamiOnConveyorDest/Cam_ICO=Utsikt från gångbron: den slutar i ett vridet vrak av trasiga plankor och rostiga järn som hänger över den kullerstensbelagda kajen nedanför.
+SEQ:0501M_sPreconstructBoat01/Run=Markus står nedanför en rostig plattform med tankar, inhägnade gångbanor och trappor med gröna räcken, bredvid en tegelmur i kvällssolen.
+SEQ:0501M_sPreconstructBoat01/Run_2=Markus har tagit sig upp på plattformen; en ståltrappa leder vidare uppåt, och längre bort syns fartygets ljusa skrov med orange livbåtar.
+SEQ:0501M_sWalkOnCraneLadder/Run=På en stålavsats i solnedgången når Markus en rostig stege uppför kranens sida. Bakom honom står siloer och ett lagertak.
+# Inne i fartyget
+SEQ:0501M_sBoatFallingEnterV2/brakout=I det dunkla gröna mörkret inne i skrovet klamrar sig Markus fast vid en rostig stege och hävar sig upp.
+SEQ:0501M_sOpenCrewCorridorDoor1/OpenDoor=Längst bort i en smal, mörk korridor griper Markus tag i spaken på en tung gul vattentät dörr under en grön nödskylt.
+SEQ:0501M_sBoatTakeFlashlight/OpenLocker=I den mörka korridoren öppnar Markus ett smalt väggskåp; något av metall glänser där inne.
+SEQ:0501M_sBoatTakeFlashlight/TakeFlashlight=Markus håller en lång svart ficklampa av metall. Snart lyser den upp korridorens rostrandiga väggar och blöta golv.
+SEQ:0501M_sOpenCrewCorridorDoor2/LockedDoor=I ficklampans sken vrider Markus på ratten till en gul vattentät dörr; den går inte upp.
+SEQ:0501M_sBoatLockedDoor05/LockedDoor=Markus, en mörk siluett mot sin egen ficklampas ljus, försöker med en annan dörr; den förblir stängd.
+SEQ:0501M_sBoatLockedDoor/LockedDoor=Markus trycker på en gul hyttdörr med flagnande färg; den förblir stängd.
+SEQ:0501M_sBoatJumpHole/Jump=Med ficklampan höjd står Markus framför ett rum fullt av trasiga plankor och nedfallna bjälkar.
+SEQ:0501M_sBoatLockedDoor06/LockedDoor=Markus griper den svarta ratten på ännu en gul dörr; den går inte att vrida.
+SEQ:0501M_sBoatEnterMachinery/OpenDoor=Markus vrider på ratten till en dörr och kliver in i en väldig, mörk maskinhall: räcken, gångbryggor och massiva motorer i ficklampans sken.
+SEQ:0501M_sBoatEnd/GetUp=Markus ligger med ansiktet ner på det blöta metallgolvet, med den tända ficklampan bredvid handen.
+SEQ:0501M_sBoatEnd/GetUp2=I nästan totalt mörker tar sig Markus upp på knä, med en hand på ett rörräcke.
 
-# 05C Boet
+# 05C Boet (observerat i shots/c05_open.png och shots/capture/05C, 2026-11-28; motorns sekvenser heter 0301C_*)
 @05C=Boet. En regnig natt i Detroit. En mörk bil står parkerad vid trottoarkanten framför ett starkt upplyst gatukök på ett hörn, där några personer står vid disken.
 SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/IntroCarEND=Inne i den parkerade bilen sitter Connor bakom den regnstrimmiga sidorutan och tittar ut.
 SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/MPAR_OutOfCar=Ute strömmar regnet nedför den mörka bilen. Bortom den står två män i mörka jackor vid den upplysta disken på gatuköket.
 SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=Hank vänder sig om och ser Connor stå alldeles bakom honom i regnet, blöt i ansiktet.
-SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=Connor sällar sig till Hank vid ett runt ståbord utanför matvagnen. Hank, i sin slitna skinnjacka, dricker ur en pappmugg med sin hamburgerkartong öppen framför sig.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=Connor ansluter till Hank vid ett runt ståbord utanför matvagnen. Hank, i sin slitna skinnjacka, dricker ur en pappmugg med sin hamburgerkartong öppen framför sig.
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=En minnesblixt i ett blekt vitt dis: Connors ansikte i närbild, på terrassen från gisslandramat.
-SEQ:0501C_sShelterIntro/INTRO=Ett gammalt hyreshus. Connor står orörlig i en gallerhiss, med uttryckslöst ansikte och lampan vid tinningen lysande blå.
+SEQ:0501C_sShelterIntro/INTRO=Ett gammalt hyreshus. Connor står orörlig i en gallerhiss med uttryckslöst ansikte, dioden vid tinningen lysande blå.
+# 05C Boet - gatuköket och hyreshuset (observerat i shots/capture/05C, 2026-11-29)
+# Gatuköket
+SEQ:0301C_POLICE_WORKS_seqFoodTruckServed/HEREYOUGO=Bakom disken fyller kocken en pappmugg vid en kaffemaskin bredvid en läskautomat, medan Hank och Connor väntar vid disken.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckServed/ITFOLLOWS=Kocken, i orange förkläde, räcker fram beställningen. Hank vänder sig bort med en hamburgerkartong i ena handen och en pappmugg med rödvitt sugrör i den andra.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckSee/ITFOLLOWS=Connor går längs den blöta trottoaren mot Hank, som äter vid ett ståbord under gula parasoller. Rödvita vägarbetsbarriärer spärrar gatan längre bort, under en stålbro.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/CONNOR_BLINK=Extrem närbild av Connors öga. Ringen vid hans tinning lyser gult.
+# Hyreshuset
+SEQ:0501C_sShelterDoorSmash/mSTART=En dunkel korridor med spruckna, flagnande väggar och ett slitet schackrutigt golv. Connor och Hank står vid en mörk lägenhetsdörr.
+SEQ:0501C_sShelterDoorSmash/mKNOCK_2=Connor bultar med knytnäven på den repiga dörren. Hank väntar bredvid honom och rynkar pannan.
+SEQ:0501C_sHankShelterBreakIn02/mStart=Hank går först in i lägenheten: en kolsvart hall, en strimma blekt ljus ovanifrån, en vit dörr med flagnande färg längst bort. Connor följer efter honom.
+[05C]
+THOUGHTS_0501C_INVESTIGATE=Lägenheten är förfallen: väggarna fullklottrade med text, skräp på golvet. I ett av rummen trängs dussintals duvor på golvet runt en vält fågelbur och en gammal byrå.
+[]
+SEQ:0501C_sShelterCardIdReticule/mStart=Duvor flaxar upp från byrån när Connor sträcker sig efter något som ligger på den.
+SEQ:0501C_sShelterCardIdReticule/mCyc=Connor håller ett körkort från Michigan med foto på en ung man med mörkt hår. Hans skanning stämplar det i rött: falsk legitimation.
+SEQ:0501C_sHankShelterWritings/mAction=I en mörk korridor höjer Connor handen mot en vägg täckt av klottrad text.
+SEQ:0501C_sHankShelterPause/mAction=Ett kalt rum med vita dörrar med flagnande färg och skåpdörrar med spjälor, där ljuset faller in mellan spjälorna. Hank står nära Connor i halvmörkret.
+SEQ:0501C_sShelterSeedBoxes/mStart=Connor sträcker sig förbi en duva mot en hylla och tar ner en kartong fågelfrö med tryck av papegojor och frukt.
+SEQ:0501C_sShelterGameover/START=I ett rum med en liten bokhylla vänder sig Hank mot Connor.
+SEQ:0501C_sShelterGameover/LEAVE=Närbild av Connors orörliga ansikte. Hank vänder sig bort från honom, och Connor ser efter honom över axeln.
 
-# 06MA Dags att avgöra
+# 06MA Dags att avgöra (observerat i shots/capture/06MA, 2026-11-28)
 @06MA=Dags att avgöra. I fartygets mörka lastrum håller Markus, i en sönderriven skjorta, upp en ficklampa. Androider i slitna uniformer står runt honom.
 THOUGHTS_0601M_SETTLEIN=Jerichos lastrum: rostiga väggar med röda strimmor, vatten på golvet, små grupper av androider i halvmörkret.
 SEQ:0601M_sLucy/LUCY=En mörk vrå där tjocka, räfflade kablar hänger ner. Lucy väntar där i skuggorna.
 SEQ:0601M_sLucy/TAKE=En hand räcker fram en flaska blått tirium.
 SEQ:0601M_sLucy/PYTHIE_2=Lucy sträcker ut sin öppna hand mot Markus.
+# 06MA Dags att avgöra - Jerichos lastrum (observerat i shots/capture/06MA, 2026-11-29)
+X0503M_JERICHO_ENCOUNTER_PC_X05MJOSH_WELCOME=Josh bär en fläckig lila t-shirt och jeans; Simon, blond, en grå jacka över en collegetröja från Detroit University; North, mörkt hår uppsatt bakåt, en vid grå off shoulder-topp, svarta shorts och kängor.
+SEQ:0601M_sIntroJericho/DISILLUSIONED=Sett inifrån ringen: Josh, Simon och North står vända mot Markus, bland androider i slitna uniformer, en i vit rock, en annan i gul arbetsoverall.
+SEQ:0601M_sIntroJericho/CONT=Närbild av Simons ansikte: kort blont hår, ljusblå ögon, läpparna lätt åtskilda.
+SEQ:0601M_sBarrelFire04/CONDITION=En kall oljetunna, rödrostig, står vid en vägg med röda fläckar, bland utspridda trasiga plankor.
+# Lucys vrå
+SEQ:0601M_sLucy/SHOWME_2=Lucy står vid en låg låda att sitta på bland de hängande kablarna: en mörkhyad android i en trasig, sotig klänning, med glöd som svävar i luften omkring henne.
+SEQ:0601M_sLucy/LOTOFBLOOD=Markus sitter på lådan. Närbild av hans bara underarm genom den trasiga skjortärmen.
+X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_LOTOFBLOOD01=Lucy tar upp en metallstång med glödhet spets och håller fram den mot Markus.
+SEQ:0601M_sLucy/DRINK_2=Markus dricker ur flaskan; på den blå etiketten står det CyberLife.
+SEQ:0601M_sLucy/PYTHIE_1=Lucy står tätt framför Markus, som sitter, med kablar lindade kring huvudet. Han ser upp på henne.
+X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_PYTHIE02=Närbild av Lucys ansikte med slutna ögon: mörka strimmor rinner ner från ögonfransarna och fina sprickor löper som ett nät över kinden.
+# North
+SEQ:0601M_sHereIsMarla/TONORTH=Markus går fram till North i ett mörkt hörn av lastrummet; bakom dem brinner en liten eld i en metallåda.
+SEQ:0601M_sHereIsMarla/CONT=Närbild av Norths ansikte mot en roströd vägg: bruna ögon, mörkt hår uppsatt bakåt, ringen vid tinningen lysande blå.
+SEQ:0601M_sBarrelFire02/SMOOTH=Närbild av en oljetunna: några förkolnade vedträn ligger kalla i den, med Markus hand ovanför.
+# De tomma lådorna
+SEQ:0601M_sCyberlifeCratesEmpty/START=Vita plastlådor märkta CyberLife står staplade mot väggen, upplysta av Markus ficklampa.
+SEQ:0601M_sCyberlifeCratesEmpty/ANALYZE=Närbild av den tomma lådans sida i ficklampans sken: en tryckt kvadratisk kod och det schablonmålade numret S66.
+# Den döende androiden
+SEQ:0601M_sDyingWoman/DYING=Närbild av en döende kvinnlig android: grå, smutsig hud och strimmor av blått tirium som rinner från ögonen nedför kinderna.
+# Simon bland lådorna
+SEQ:0601M_sCouncil/mStart=Markus hittar Simon bland staplade vita lådor märkta CyberLife. North och Josh står alldeles intill medan de pratar.
+
+# 05K Zlatko - Zlatkos hus (observerat i shots/capture/05K, 2026-11-29)
+@05K=Zlatko. Natt. Kara, i en mörkröd mössa och en grön luvjacka, med tårar på kinderna, håller Alices ansikte mellan händerna.
+# Utanför grinden och ytterdörren
+SEQ:0501K_sIntroPortal/EMPTY_2=Genom gallret i en hög järngrind överväxt av döda grenar kikar Kara och Alice in mot den mörka tomten.
+SEQ:0501K_sIntroDoor/mStart=Uppför en igenvuxen gång och slitna stentrappsteg står Kara och Alice hand i hand framför en hög dubbeldörr av mörkt, väderbitet trä.
+X0501K_ZLAKTO_MEET_PC_X05KZLATKO_MEET=Dörren öppnas på glänt: en kraftig man med tjockt skägg och långt, mörkt, bakåtkammat hår kikar ut på Kara. Zlatko.
+# Inne i huset
+SEQ:0501K_sMeetComeIn/mStart=En ståtlig, dyster entréhall: en bred, snidad trätrappa, blekt mönstrad tapet och en lampa som lyser på ett litet runt bord.
+SEQ:0501K_sHokamiPortraitHall/mHokami=I en korridor hänger en stor, utsirad förgylld ram på blekt blå tapet ovanför en skänk med en gammal klocka mellan två ljusstakar. Kara tittar på den och sänker sedan blicken.
+SEQ:0501K_sMeetChitChat/mStart_2=I vardagsrummet kliver en mycket lång android fram bredvid Zlatko: Luther, en mörkhyad man i grå t-shirt och jeans. Alice kryper ihop intill Kara.
+X0501K_ZLAKTO_CHITCHAT_PC_X05KZLATKO_CHITCHAT=Utan ytterkläder sitter Kara, i sin grå mönstrade skjorta, och Alice, i randig tröja, i en nött röd soffa. Mitt emot sitter Zlatko i mörkröd skjorta med en metallmugg; en cigarrlåda ligger på det låga bordet mellan dem.
+SEQ:0501K_sMeetTooKind/mTooKind=Zlatko reser sig. Kara reser sig från den röda soffan med Alice i handen.
+SEQ:0501K_sMeetZlatkoWaitKara/mTurnBack=Kara och Alice följer hand i hand efter Zlatko ut ur vardagsrummet mot en mörk dörröppning.
+SEQ:0501K_sHokamiLibraryHall/mHokami=Vid foten av en trappa bland hyllor med gamla böcker står en tjock, vriden trästolpe på en snidad sockel med slitna förgyllda rosetter.
+SEQ:0501K_sMeetDoubtsDyn/DOUBTS=En smal bakre korridor med bart tegel och sprucken puts intill en trädörr. Där stannar Alice, och Kara vänder sig om mot henne.
+# Källaren
+SEQ:0501K_sMeetWarning/mStart=Kara och Alice följer hand i hand efter Zlatko ner i en källare med grova träplankor och ett golv av sandig jord.
+SEQ:0501K_sMeetCellarComeIn/mStart=En lång källargång: tegelväggar, en trästege, vattenpölar på det dammiga golvet och längst bort en rad celler stängda med träbommar.
+SEQ:0501K_sMeetAliceGotoCell/mTerror=Kara går längs cellerna, förbi deras träbommar och mörkret bakom dem.
+SEQ:0501K_sMeetUturnToAliceCell/mUturn=Närbild av Karas ansikte när hon vänder tillbaka i gången.
+SEQ:0501K_sMeetTerror/mTerror=Alice har stannat framför en cell, stel av skräck, och stirrar mellan bommarna. Kara går tillbaka till henne.
+SEQ:0501K_sMeetTerror/mFA Kara=Kara lägger en hand på Alices axel. Flickans ansikte är spänt av rädsla.
+SEQ:0501K_sMeetCellarComeInFAOnly/mStart=Hand i hand igen går Kara och Alice vidare förbi cellerna.
+SEQ:0501K_sMeetTracker/mStart=Källaren vidgar sig: en gammal rund brunn täckt med plankor, vita lådor, rostiga tunnor och ett litet elverk. Zlatko och Luther går före.
+SEQ:0501K_sHokamiControlTable/mHokami=Bakom hängande plastskynken står Zlatkos maskin: vita robotarmar kring en rund metallplattform, tjocka randiga kablar som hänger från en ring ovanför, ett litet fönster högt upp i tegelväggen.
+# Maskinen
+SEQ:0501K_sMeetRollercoaster/INTRO SPEECH=Kara står på plattformen. Zlatko står framför henne vid ljusskärmar med gröna röntgenbilder av androidkroppar, bredvid ett skrivbord med röda digitala räkneverk.
+SEQ:0501K_sMeetRollercoaster/VUE SUBJECTIVE=Genom Karas ögon, inifrån maskinen: en fläckig tegelvägg, ett rostigt rör och en hink på ett tygklätt bord. Zlatko går av och an runt den täckta brunnen.
+SEQ:0501K_sMeetRollercoaster/KARA BREAK=Maskinens armar griper om Karas handleder och håller hennes armar utsträckta; hon kämpar emot, sedan sluts hennes ögon och huvudet faller bakåt. Luthers stora hand sluter sig om Alices arm.
+SEQ:0501K_sMeetRollercoaster/SUB=Kara, fastlåst i maskinen, skriker med ansiktet förvridet av skräck.
+SEQ:0501K_sMeetRollercoaster/RESET PART 1=Zlatko står ensam framför de hängande plastskynkena och iakttar Kara.
+SEQ:0501K_sMeetRollercoaster/mGUIReset Display=Karas synfält flyter ut i grå former när minnesnollställningen börjar.
+SEQ:0501K_sMeetRollercoaster/TRACKER_V2_2=Genom Karas suddiga blick, riktad ner mot plattformen: Alice står alldeles framför henne, med ansiktet nära, och ser upp på henne.
+SEQ:0501K_sTrapped/VARIABLE ICO=Kara är ensam, fortfarande fastspänd i maskinen, vänd mot den fläckiga tegelväggen, det rostiga röret och hinken på bordet. Ett plastskynke hänger till höger om henne.
+SEQ:0501K_sTrapped/Et_la_qui_voila=Kara tittar upp: tjocka kablar hänger från maskinen strax ovanför henne, en grönrandig och en gul och svart. Hennes hand sträcker sig mot dem.
+SEQ:0501K_sTrapped/mCable03Fail_3=Handen når inte ända fram: metallbojan kring handleden håller den tillbaka.
+SEQ:0501K_sTrapped/FAILURE=Nollställningen är klar. Kara står med armarna fortfarande upplyfta av robotarmarna, med lugnt och uttryckslöst ansikte. Senare väntar hon framför plastskynkena med händerna knäppta bakom ryggen.
+# Efter nollställningen, cellerna
+SEQ:0501K_sResetCell02Hokami/mLook=Kara går längs cellgången, förbi en trasig grå trasa som hänger över bommarna.
+SEQ:0501K_sResetCell03Hokami/mLook=Kara kikar in i en mörk cell: rör under taket och en gammal tunna i dunklet.
+SEQ:0501K_sFindAliceCellCome/COME=Kara stannar vid en cell med träbommar och drar undan dess gamla järnregel.
+SEQ:0501K_sFindAliceCellDark/DARK=Inne i den mörka cellen lyses Karas ansikte knappt upp av ett enda lysrör på väggen.
+SEQ:0501K_sFindAliceCellDark/DARK_DialReset=Ur mörkret kommer en android utan hud: ett grått skal, glödande orange ögon, en blå ring vid tinningen. Bakom honom visar en kvinnlig android en sönderriven rygg.
+SEQ:0501K_sFindAliceCellDark/RUNAWAY_2=Kara vänder sig från dem mot celldörren, med orörligt ansikte.
+SEQ:0501K_sFlashbackCell/mTerrorFlasback_2=En minnesblixt, kornig och sönderhackad: Alice i sin randiga tröja bredvid Kara.
+SEQ:0501K_sNoMemoryFirstFlashGen/mGen=Närbild av Karas uttryckslösa ansikte medan virriga tecken flimrar över hennes synfält.
+SEQ:0501K_sFindAliceDarkCellUturn/Movie=Kara står vid celldörren med en hand mot den och ser tillbaka på den halvnakna kvinnliga androiden som står i mörkret.
