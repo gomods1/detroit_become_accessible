@@ -142,3 +142,4 @@ prec_failed=Esta ruta falla. Retroceso rebobina; Tab elige otra.
 prec_rewound=Rebobinado.
 prec_none=No hay rutas a la vista. Retroceso rebobina.
 walk_way_found={1}: un paso en el camino. Intro lo hace.
+glitch_text=Texto distorsionado, legible al {1} %

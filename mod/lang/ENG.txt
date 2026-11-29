@@ -142,3 +142,4 @@ prec_failed=This route fails. Backspace rewinds; Tab chooses another.
 prec_rewound=Rewound.
 prec_none=No routes in sight. Backspace rewinds.
 walk_way_found={1}: a way on. Enter does it.
+glitch_text=Distorted text, {1}% legible

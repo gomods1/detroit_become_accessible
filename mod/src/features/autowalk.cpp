@@ -477,6 +477,7 @@ void Frame(void*) {
         g_bestDist = 1e9f;
         g_alt = 0;
         g_viaTried = g_inVia = false;
+        g_via.clear();  // a stale route disabled the door search of the next walk (05K storeroom door)
         g_active = true;
         world::Pose p;
         if (world::PlayerPose(p)) g_last = g_startPos = p.pos;

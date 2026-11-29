@@ -340,9 +340,21 @@ const std::map<std::string, std::string>& Hints() {
 
 // Returns true when an objective has a hint but nothing matching it was found (the game may register the place a
 // moment after it shows the objective: 05M "BUSCA ESTE GRAFITI", 2026-11-28): the caller retries.
+// Thoughts that are not goals: hint value "-", KEY or KEY_PREFIX* (05K: THOUGHTS_0501K_MYNAMEISKARA01..10, Kara's
+// name coming back letter by letter, chose "Coat Kara").
+bool NoTarget(const std::string& k) {
+    for (auto& [name, v] : Hints()) {
+        if (v != "-") continue;
+        if (name == k) return true;
+        if (!name.empty() && name.back() == '*' && k.compare(0, name.size() - 1, name, 0, name.size() - 1) == 0)
+            return true;
+    }
+    return false;
+}
+
 bool SuggestFor(std::vector<std::string> keys) {
     std::string chapter = scenes::Chapter();
-    std::erase_if(keys, [&](const std::string& k) { return !KeyInChapter(k, chapter); });
+    std::erase_if(keys, [&](const std::string& k) { return !KeyInChapter(k, chapter) || NoTarget(k); });
     if (keys.empty()) return false;
     // A thought without a hint (tutorial lines, "PISTA ACTUALIZADA") keeps the hinted objective's places listed far
     // away (05M, 2026-11-28: after Qr Code 02 the next graffiti, 48 m off, dropped out of the list).

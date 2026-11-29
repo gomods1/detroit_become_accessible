@@ -1,11 +1,16 @@
 # Objective hints for the scanner's objective helper: KEY=part of the scanner name to select when that
 # objective appears (for objectives whose id does not name the place). Found in playthroughs; keep sorted.
+# KEY=- (or KEY_PREFIX*=-): a thought that is not a goal; the helper picks nothing for it.
 THOUGHTS_0301C_FILES=computer connor
 THOUGHTS_031C_BRIEFING=fowler office
 THOUGHTS_0401K_BREAKFAST=find food
 THOUGHTS_0401K_INVESTIGATE=hank open room
 THOUGHTS_0501C_LASTSUSPECT=door knock
+THOUGHTS_0501K_BRINGTRAY=reset plate
+THOUGHTS_0501K_DISMEMBEREDANDROID=workshop bust
 THOUGHTS_0501K_ENTERMACHINE=meet platform
+THOUGHTS_0501K_MPMEAL=reset workshop tray
+THOUGHTS_0501K_MYNAMEISKARA*=-
 THOUGHTS_0501M_DATA_DOWNLOADED=qr code
 THOUGHTS_0501M_FIND_THIS_GRAFFITI=qr code
 THOUGHTS_0501M_LOOK_FOR_GRAFFITI=qr code

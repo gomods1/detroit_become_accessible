@@ -5,6 +5,7 @@
 
 #include <algorithm>
 #include <atomic>
+#include <cmath>
 #include <cstring>
 #include <map>
 #include <set>
@@ -135,6 +136,33 @@ std::vector<std::string> ScreenTexts(const gfx::Value& root, bool rootHidden) {
     return out;
 }
 
+// Glitched text (05K: Kara's name coming back in ten steps, "M# #@m3*5 &a@.r+" ... "MY NAME IS KARA"): a screen
+// reader would spell the symbols. Said as "distorted text, N% legible", plus its letters once most are readable.
+std::string Glitched(const std::string& t) {
+    int sym = 0, letters = 0, total = 0;
+    for (size_t i = 0; i < t.size(); ++i) {
+        unsigned char c = static_cast<unsigned char>(t[i]);
+        if ((c & 0xc0) == 0x80 || c == ' ') continue;  // UTF-8 continuation bytes, spaces
+        ++total;
+        if (strchr("#@*&+", c)) ++sym;
+        else if (isalpha(c) || c >= 0xc0) ++letters;
+    }
+    if (sym < 2 || total == 0) return t;
+    int pct = int(std::lround(letters * 10.0 / total)) * 10;
+    std::string out = text::Format("glitch_text", std::to_string(pct));
+    if (pct >= 60) {
+        std::string clean;
+        for (size_t i = 0; i < t.size(); ++i) {
+            unsigned char c = static_cast<unsigned char>(t[i]);
+            bool keep = isalpha(c) || c >= 0x80 || (c == ' ' && !clean.empty() && clean.back() != ' ');
+            if (keep) clean += char(c);
+        }
+        while (!clean.empty() && clean.back() == ' ') clean.pop_back();
+        if (!clean.empty()) out += ": " + clean;
+    }
+    return out;
+}
+
 // Joins HUD fragments. A fragment without letters or digits ("%", "-") or a unit glued to a number belongs to the
 // previous one: "48" + "%" -> "48 %", not "48. %".
 std::string JoinClean(const std::vector<std::string>& v, const char* sep) {
@@ -203,6 +231,14 @@ void SpeakNewTexts(const gfx::Value& root, void* movie, const char* why, bool ev
         preconstruct::NoteTimelineTexts(now);
         return;
     }
+    // The breakout timer's flip-clock digits are separate texts ("-0", "0:", ".", "9:" ...; 05K, 2026-11-29) whose
+    // joined order is not the clock's: only its label is read.
+    if (ClassName(root) == "GLOBAL_BREAKOUT_TIMER")
+        std::erase_if(now, [](const std::string& t) {
+            for (unsigned char c : t)
+                if (isalpha(c) || c >= 0x80) return false;
+            return true;
+        });
     auto& prev = g_snap[movie];
     auto has = [](const std::vector<std::string>& v, const std::string& t) {
         return std::find(v.begin(), v.end(), t) != v.end();
@@ -265,6 +301,7 @@ void SpeakNewTexts(const gfx::Value& root, void* movie, const char* why, bool ev
     }
     if (!silent)
         for (auto& t : added) g_recentHud.emplace_back(tick, t);
+    for (auto& t : added) t = Glitched(t);
     std::string line = JoinClean(added, ". ");
     if (line.empty() || silent) return;
     LOG("%s: '%s'", why, line.c_str());

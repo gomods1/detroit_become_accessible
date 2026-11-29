@@ -896,7 +896,12 @@ bool SharesWord(const std::string& a, const std::string& b) {
         for (char c : s + " ") {
             if (isalpha((unsigned char)c)) cur += char(tolower((unsigned char)c));
             else {
-                if (cur.size() >= 5) w.push_back(cur);
+                // Not the level designers' state prefixes: 05K names its spots "No Memory ...", "Lost ...", "Reset
+                // ..." (2026-11-29: a search for "No Memory Alice Closet Door" took "No Memory Big Room Door 02A").
+                static const char* kStop[] = {"memory", "reset", "hokami", "watch", "first", "floor", "second"};
+                bool stop = std::find_if(std::begin(kStop), std::end(kStop), [&](const char* s) { return cur == s; }) !=
+                            std::end(kStop);
+                if (cur.size() >= 5 && !stop) w.push_back(cur);
                 cur.clear();
             }
         }
