@@ -213,6 +213,7 @@ std::vector<world::Vec3> g_via;
 size_t g_viaIdx = 0;
 bool g_viaTried = false, g_inVia = false;
 DWORD g_viaMoveAt = 0;
+world::Vec3 g_viaFrom{};  // where the stairs route began
 
 bool g_probing = false;
 DWORD g_probeArmed = 0, g_probeAt = 0;
@@ -425,6 +426,15 @@ void NextVia(DWORD now, const char* why) {
     }
     g_inVia = false;
     g_alt = 0;
+    // A route that never moved the player was not the way (05K, 2026-11-29: Kara inside a storeroom with its door
+    // closed; every waypoint had no path, and the door search was then skipped as "after a stairs route"): the
+    // ordinary ladder (approach points, door search) applies.
+    world::Pose me;
+    if (world::PlayerPose(me) && std::hypot(me.pos.x - g_viaFrom.x, me.pos.z - g_viaFrom.z) < 1.0f &&
+        std::fabs(me.pos.y - g_viaFrom.y) < 0.5f) {
+        LOG("autowalk: the stairs route did not move the player; dropping it");
+        g_via.clear();
+    }
     LOG("autowalk: stairs waypoints done (%s); walking to the target again", why);
     if (!Resubmit(g_walkTarget, now)) Stop("restart failed", "walk_failed");
 }
@@ -565,6 +575,7 @@ void Frame(void*) {
         g_viaTried = true;  // once per walk; without stairs zones the approach points come next
         g_via = StairsChain(p.pos, g_walkTarget);
         g_viaIdx = 0;
+        g_viaFrom = p.pos;
         if (!g_via.empty()) {
             const auto& v = g_via[0];
             LOG("autowalk: no path to another storey; stairs waypoint 1/%zu (%.2f, %.2f, %.2f)", g_via.size(), v.x,
