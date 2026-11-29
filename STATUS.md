@@ -46,8 +46,8 @@ built, NOT verified (the 05K objectives tutorial showed only once, after a long 
 THOUGHTS_01C_TUTO_RECONSTRUCTCAMERA_PC (no reconstruction support) and THOUGHTS_0801M_ALARMMP_PC (chapter not
 reached). Also verified this session: Enter on a just-announced prompt that hid (Kara turned) searches for it and
 performs it (05K plate, one Enter); a look hint after a walk keeps the walk target ("keeping focus 'Luther'").
-Prompts themselves still name mouse gestures ("gira el ratón en sentido horario") while Enter / arrows perform
-them: ask the user whether to word them with the mod keys too.
+Prompts no longer name the mouse (user: "Mouse is a no go"): "COGER (Reset Plate), pulsa Intro para girar en
+sentido horario", "MIRAR (...), flecha arriba" (verified, SPA); all 25 languages; TRANSLATING.md rule.
 
 **Built, NOT verified** (deployed at the end; test next session in 05K): a look hint ("mantén Q para mirar")
 performed by Enter after a walk keeps the walk target, and is not taken again in its place for 60 s (it hijacked
