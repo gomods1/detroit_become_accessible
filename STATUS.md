@@ -65,6 +65,28 @@ disappeared after use; Alice is behind "Door Alice Closet Door" (-4.79, 7.6, -6.
 had no prompt without memories. Walkthrough: recover memories (coat rack, mirror, Alice's book, fireplace, TV, door
 peephole, pipe, RA9...) before the timer, then find Alice, escape.
 
+**Later in session 15 (verified in game, SPA)**
+- Objectives tutorial spoken as the mod line ("Pulsa O para oír tus objetivos y, si hay una cuenta atrás, el tiempo
+  que queda..."), not the mouse instruction. O reads the countdown also while the timer movie stays up ("6 minutos 8
+  segundos" ... "46 segundos"). Enter performs "pulsa Intro para girar..." rotations. Near-door step opened the
+  storeroom's corridor door. "The stairs route did not move the player; dropping it" lets the door search run.
+- 05K memories: recovered by holding Q (the game's look key) on the look hint near the object: whisky glass (living
+  room table), coat rack (hall corner) - each advances Kara's name (30 % -> 40 %). No memory from: the "No Memory
+  Pipe" OBSERVAR (plays the pipe clip, no memory), RA9 OBSERVAR (Kara stares at the scrawl until its exit prompt
+  "OBSERVAR, flecha arriba"; the countdown pauses meanwhile), fireplace COMPROBAR (clip mIFSleptSquat: depends on
+  03K), front door ABRIR (Kara stands at the closed door). Flowchart memory nodes (MENU_FLOWCHART_05K_*): DOORHOLE,
+  ALICEBOOK, COATRACK, WHISKY, CRACKPIPE, MONSTERSCELL, TABLET, TRAY, FIREPLACE, RA9, TV; then SAWENOUGHMEMORIES ->
+  SEARCHFORALICE. Three runs ran out of time (0-2 memories): mostly lost walking between closed storeroom doors.
+- Tools: tools/playtest/route_05k_memory.sh (CONTINUAR -> memory phase, ~4 min, player keys + dev select),
+  look_at.sh (walk, search, hold Q on the look hint, perform the exit prompt).
+- Saves: still the 05K "obey" state (no chapter end was saved: runs stopped before it).
+
+**Next for 05K (in order)**: (1) a room/door planner for houses: room zones ("Storage", "Zlatko's room", "Corridor +
+Stairs", "Hall", "Basement"...) as nodes, engine door points ("No Memory Store Door 01B" = AL PASILLO,
+"... 04A" = AL TALLER...) as edges between the two rooms nearest their sides; a walk with no path plans the door
+sequence and opens each door in turn (today's door detour handles one door at a time and wastes ~45 s per wrong
+door); (2) then play the memory phase to SAWENOUGHMEMORIES and the escape (hide / bathroom android / bear / chase).
+
 **Open (session 15)**
 1. Verify the built-not-verified items above (05K replay: restore saves as described).
 2. Actions view entry "COGER (Reset Plate)" made the search walk to "Reset Hokami Window Front" (wrong anchor).
