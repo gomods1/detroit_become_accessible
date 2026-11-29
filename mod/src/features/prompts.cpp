@@ -75,6 +75,9 @@ DWORD g_selectedAt = 0;
 // walk target is still pending (03C: "LEER (Magazine)" announced at Fowler's door; Enter searched the door again).
 void* g_announced = nullptr;
 DWORD g_announcedAt = 0;
+// Its text and key: the prompt slot is released soon after it hides (05K: "COGER (Reset Plate)" hidden and gone
+// 1 s after it was said).
+std::string g_announcedSpoken, g_announcedKey;
 constexpr DWORD kAnnouncedMs = 8000;
 // When Enter last performed a look-at hint. 05K (2026-11-29): "hold Q to look" is redrawn wherever Kara stops; Enter
 // took it instead of the plate / tray she had walked to, again and again. A look done lately is not taken again in
@@ -632,6 +635,8 @@ void Announce(const PendingShow& ps) {
     if (!IsLookHint(p) && p.type != kTypeFight && !keepOther) {
         g_announced = ps.movie;
         g_announcedAt = now;
+        g_announcedSpoken = line;
+        g_announcedKey = p.key;
     }
     speech::SayEvent(line);
 }
@@ -1579,16 +1584,16 @@ void PerformCurrent() {
                                    g_focusName.c_str());
                 g_focusAt = 0;
                 g_search.active = false;
-            } else if (an != g_prompts.end() && !an->second.ended && !IsLookHint(an->second) &&
-                       GetTickCount() - g_announcedAt < kAnnouncedMs) {
+            } else if ((an == g_prompts.end() || (!an->second.ended && !IsLookHint(an->second))) &&
+                       !g_announcedSpoken.empty() && GetTickCount() - g_announcedAt < kAnnouncedMs) {
                 // Announced, then hidden as the player turned (05K, 2026-11-29: "COGER (Reset Plate)" shown on the
                 // way to Luther, gone once Kara faced him; Enter searched around Luther). Search for that action.
                 world::Interaction act;
-                if (ActionFor(an->second.key, act, true) || AnchorNamed(an->second.spoken, act)) {
-                    LOG("perform: '%s' just announced but hidden; searching for it", an->second.spoken.c_str());
-                    std::string k = an->second.key;
+                if (ActionFor(g_announcedKey, act, true) || AnchorNamed(g_announcedSpoken, act)) {
+                    LOG("perform: '%s' just announced but hidden; searching for it", g_announcedSpoken.c_str());
+                    std::string k = g_announcedKey;
                     g_focusKey = k.size() > 1 && k[0] == '$' ? k.substr(1) : k;
-                    g_focusName = act.name.empty() ? an->second.spoken : PrettyName(act.name);
+                    g_focusName = act.name.empty() ? g_announcedSpoken : PrettyName(act.name);
                     g_focusPos = act.pos;
                     g_focusAt = GetTickCount();
                     g_search = {};

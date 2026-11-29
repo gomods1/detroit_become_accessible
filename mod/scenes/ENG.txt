@@ -275,3 +275,36 @@ SEQ:0501K_sFindAliceCellDark/RUNAWAY_2=Kara turns away from them toward the cell
 SEQ:0501K_sFlashbackCell/mTerrorFlasback_2=A flash of memory, grainy and broken: Alice in her striped jumper beside Kara.
 SEQ:0501K_sNoMemoryFirstFlashGen/mGen=Close on Kara's blank face as scrambled symbols flicker across her vision.
 SEQ:0501K_sFindAliceDarkCellUturn/Movie=Kara stands at the cell door, one hand against it, and looks back at the half-naked android woman standing in the dark.
+# 05K reset branch (observed in shots/capture/05K, 2026-11-29)
+# The living room
+SEQ:0501K_sResetLutherOrders/mLutherTalk=The living room by firelight: Luther crouches at the hearth beside a worn red sofa; a wooden box and a tall glass stand on a side table.
+SEQ:0501K_sResetPlate/mtakePlate=Kara walks to the fireplace, where Luther stands holding a poker. On the low table lie a tray of snacks, a cigar box and a yellow ashtray.
+SEQ:0501K_sHokamiTriptych/mHokami=Against the panelled wall, a sideboard holds a dark bust, small skulls, two lamps and a painted folding triptych of religious icons.
+SEQ:0501K_sResetHokamiWindowFront/mHokami=Luther kneels on one knee before the blazing hearth, tending the fire, as Kara walks past behind him.
+SEQ:0501K_sNoMemoryWhiskyGlass/mHokami=Luther kneels at the fire. On the low table before the red sofa: the tray of snacks, a cigar box, a yellow ashtray and a small metal cup.
+SEQ:0501K_sNoMemoryWhiskyGlass/Cam_ICO=Close on the cigar box and the small metal cup at the edge of the table.
+SEQ:0501K_sNoMemoryWhiskyGlass/mFlashback_2=A memory breaks through in streaks of static: Zlatko, bearded, sits on the sofa with his arms spread along its back.
+# The tray for Zlatko
+SEQ:0501K_sHokamiOstrich/mHokami=Carrying the tray, Kara climbs the grand staircase: red patterned carpet, a twisted wooden newel post, stained-glass windows above the landing.
+SEQ:0501K_sResetZlatkoAtWork/mPutDown=With the tray, Kara walks into Zlatko's workshop: red metal trolleys, cables hanging from the ceiling, bright work lamps. Zlatko, in his dark red shirt, works at a bench.
+SEQ:0501K_sHokamiWorkshopTable/mHokami=Zlatko looks up from his bench. Nearby, a female android lies on a table under hanging bags of blue fluid, and an android with its body stripped open stands by a boarded-up window.
+SEQ:0501K_sHokamiWorkshopTable/Cam_ICO=Close on the android on the table: long brown hair, eyes closed, a cable plugged into her neck, her temple ring glowing blue. A case of tools lies beside her.
+SEQ:0501K_sResetWorkshopTray/mPutTray=Kara sets the tray of crisps, cookies and a doughnut down on Zlatko's workbench, beside a serrated knife.
+SEQ:0501K_sResetWorkshopTray/mVideoFlashback=A flash of memory, grainy and pixelated: someone in a grey top sets a plate of pasta on a table beside a glass; a smaller figure in a dark red top sits at the table.
+SEQ:0501K_sResetWorkshopTray/mBackToReality=Back in the workshop: close on Zlatko's bearded face, grinning as he leans in. Kara stands watching him.
+# The torso
+SEQ:0501K_sResetWorkshopBust/TakeBust=On the workshop floor sits the torso of a female android: shaved head, no arms, metal sockets at the shoulders, cut off at the waist. Kara stands over it.
+SEQ:0501K_sResetMissionForLuther/ZLATKO_CALL_LUTHER=Kara lifts the torso and holds it against her; its shaved head comes level with her face.
+SEQ:0501K_sResetMissionForLuther/BRINGTORSO=Kara carries the torso through the dim workshop toward a panelled door.
+SEQ:0501K_sStoreRoomBust/mLeaveBustReset=In a dim storeroom, Kara holds the torso by a table where a severed arm lies; another armless torso and a grey android head rest nearby.
+SEQ:0501K_sNoMemoryRA9/mStart=In the gloom of the storeroom, Kara faces a table where a bald, armless android torso lies beside a grey android head; more android bodies lie on tables behind.
+# Exploring the house for memories
+SEQ:0501K_sNoMemoryPipe/mCrystalPipe=At a sideboard against peeling wooden panelling, a pale android with a wrapped head beside her, Kara picks up a makeshift pipe: a small jar wrapped in foil with a metal tube in its side.
+SEQ:0501K_sNoMemoryPipe/mVideo=A flash of white, then a grainy memory: someone hunched in the dark, hands working at a small vial.
+SEQ:0501K_sNoMemoryPipe/PUZZLE MEMORY VCOURTE_3=Kara turns the pipe in her hands, then puts it back on the sideboard.
+SEQ:0501K_sNoMemoryHallMirror/mHallMirror=Kara crosses the entrance hall, past thick twisted wooden pillars and a round table with a glass-shaded lamp; a small mirror hangs on the far wall.
+SEQ:0501K_sNoMemoryTalkLuther/mHokami=On the landing, Luther stands by a doorway in the wood-panelled corridor. Kara walks past him along the banister.
+SEQ:0501K_sNoMemoryAlice/mHokami=At the end of a corridor, Kara stops before a closed door of weathered dark wood, then turns away.
+# Out of time
+SEQ:0501K_sNoMemoryGameOver/mIF_Workshop_Upstairs=Close on Kara's face in the lamplight of the hall; she lowers her eyes, then closes them.
+SEQ:0501K_sNoMemoryGameOver/mStart=In the workshop, Luther walks in past a red trolley with Alice at his side. Then Alice stands beside Kara.

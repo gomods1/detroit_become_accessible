@@ -32,8 +32,8 @@ translate only what was added since the last pass, appending to the file).
    CZE `_few` (2..4), base for the rest; CRO `_one` (n%10=1, n%100!=11), `_few` (as RUS), base for the rest;
    ARA `_zero`, `_two`, `_few` (n%100 in 3..10), `_many` (n%100 in 11..99), base for the rest. Add the variants the
    grammar needs, right after the base key, for the keys that take a count: distance_m, walk_short,
-   analysis_start, select_view, marker_count, prec_routes, flow_unlocked (count {1}, list {2}). Languages without
-   plural inflection after numerals (JPN KOR CHI SCH TUR HUN) can make `_1` equal to the base form.
+   analysis_start, select_view, marker_count, prec_routes, flow_unlocked (count {1}, list {2}), minutes,
+   seconds. Languages without plural inflection after numerals (JPN KOR CHI SCH TUR HUN) can make `_1` equal to the base form.
 6. Scene descriptions are observed facts: translate faithfully, add nothing, drop nothing. Keys contain `*`, `@`,
    `SEQ:`, `VID:` and `[chapter]` lines: copy them exactly.
 7. Files are UTF-8 without BOM, LF line endings.
