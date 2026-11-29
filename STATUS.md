@@ -29,10 +29,33 @@ played before sequence logging (01C 01MB 02C 03M, and 01KB-03K captures) show "-
   as new events (VID:VID: keys in 05M / 06MA indexes); patterns now skip them.
 - 06MA North/Josh/Simon description re-anchored on Josh's welcome line ("North." is too short: 1 anchor of 25).
 
-**Open (session 14)**: descriptions are text-checked only, none heard in game yet (next: replay 05K / 06MA with
-capture.py and listen). Doubtful timings flagged by the drafting agents: 05K TRACKER_V2_2 (its own frames black),
-05C HankShelterWritings / HankShelterPause (Hank's clips that happened to show Connor), 06MA Lucy's rod (fires
-10-20 s before the rod appears).
+**Timing audit (all 191 descriptions that fire in the captures)**: each checked against the frames from its fire
+time on (agents, scratch tool audit.py). 33 reworded or re-anchored, 3 dropped (05C Hank background clips, 05M
+N02SUCCESSN2), all re-localised in 24 languages. Root cause of most early-chapter misfires fixed in
+tools/scenes.py anchors: text owners are now counted over ALL languages (the runtime matches any language: a Czech
+"No?!" fired 02K's dinner description on Kara's "¡No!"), and chapter scopes no longer admit texts shared with
+other scenes of the same chapter ("It's all your fault!" fired Alice's death description during the dinner);
+variants of one line (PC / FA takes, WAKEUP / WAKEUPSEC) may share. 03K Kara wake-up and 05K Zlatko chit-chat
+now anchor (they never fired). 02K dinner rage split: RAGE01V2 (table) and RAGE02 (Todd goes after Alice).
+
+**Verified in game (2026-11-29, SPA)**: 06MA replayed from chapter select: opening @06MA, Josh welcome (re-anchored
+subtitle), SEQ IntroJericho DISILLUSIONED / CONT, objective SETTLEIN: all fired at their moment and were spoken
+in order. Two chapter-load bugs found and fixed (build 20261129-045509): (1) a finished chapter replayed from
+chapter select said only its title (the flowchart states give the last reached state, "endPlan"): the focused
+checkpoint ("Var: 06MA_start" in the focus class) now decides (scenes::NoteCheckpoint), cleared by the next
+states (CONTINUAR); (2) chapters with alternative openings: 04K starts at startInMotel / startParkingLot /
+startInSquat, so its motel text is now "@04K:startInMotel" (title + description, verified) and "@04K" is the
+title only. Also: chapter titles are cut at "。" too (CJK resumes spoke the whole opening).
+
+**Open (session 14)**
+1. SAVE: CONTINUAR loaded 01C (pissOffDaniel) after I restored Default-cv1-sv7 from a copy taken while the game
+   ran. The checkpoint saves live in a SECOND folder, Checkpoints-cv1-sv7 (Checkpoint.qdsav last written 01:12,
+   before the tests: untouched). Chapter saves were identical before / after the tests; only Options.qdsav
+   differs. Now in place: the Options the game wrote after the tests (saves/session14_after_tests); the CONTINUAR
+   check with it was blocked by NVDA's add-on store window holding the foreground. Copies: saves/
+   session14_before_test_05K_reset, session14_after_tests, session14_checkpoints_folder, session14_options_variants.
+2. SEQ:sMWhereAreYouGoing/WAITME01 (04K Connor at the reception) not heard yet (needs 04K played to Connor).
+3. Unverified 04K SEQ keys (above); 05M StrangeShape (no second figure in the 2 s samples).
 
 ## SESSION 13 (2026-11-28/29) - 05C and 06MA done blind, 05K in progress; all 25 languages; follow mode
 

@@ -19,5 +19,7 @@ void Observe(const std::string& text);
 uint64_t Hash(const std::string& utf8);
 // The chapter code of the loaded level ("01KB"), empty before the first load.
 std::string Chapter();
+// A flowchart checkpoint got the focus in the chapter menu ("06MA_start"): a level loaded from it starts there.
+void NoteCheckpoint(const std::string& var);
 
 }  // namespace dbha::scenes

@@ -20,19 +20,20 @@ X0101K_ALICE_BOOK_PC_X01KKARA_TITLE=Kara drži knjigu: ilustriranu Alisu u zemlj
 @02K=Olujna noć. Nad Toddovom oronulom kućom pada noć; Kara poslužuje Todda i njegovu kćer Alice.
 
 # 02K Olujna noć (opaženo u shots/capture/02K, 2026-11-27)
-X0201K_DINNER_ANDROIDS_*=Večera: na stolu dva tanjura špageta. Todd se znoji i uznemiren je; Alice je pokraj njega.
-X0201K_DINNER_GOWILD_*=Todd gubi kontrolu. Nadvija se nad Alice, viče i poseže za njom; ona mu se izmiče.
+X0201K_DINNER_ANDROIDS_*=Večera. Todd sjedi za stolom, znojan i uznemiren; Kara stoji kraj prozora i čeka.
+X0201K_DINNER_GOWILD_PC_X02KDAD_RAGE01V2=Todd za stolom gubi kontrolu i bjesni nad tanjurima špageta; Kara stoji pokraj njega.
+X0201K_DINNER_GOWILD_PC_X02KDAD_RAGE02=Todd se okomi na Alice. Stane točno pred nju, viče i pokušava je zgrabiti; ona mu se izmiče.
 X0201K_TODD_FIGHT_*=Todd se okomljuje na Karu. Udara je šakom; iz nosa i usta curi joj plava krv, a on je hvata za grlo.
-X0201K_TIMEOUT_ALICEDEAD_*=Prekasno. U Aliceinoj sobi Todd stoji nad Alice, koja nepomično leži, i stavlja joj ruku na lice.
+X0201K_TIMEOUT_ALICEDEAD_*=Prekasno. Kroz odškrinuta vrata sobe Alice vide se prazan krevet i mala ružičasta svjetiljka. Todd unosi mlohavu Alice, polaže je na krevet i stavlja joj ruku na lice.
 X0201K_RUNAWAY_MAINDOOR_PC_X02KDAD_TODD=Ulazna vrata. Kara se petlja s lancem na vratima, a Alice se privija uz nju.
 X0201K_RUNAWAY_SUCCESS_*=Autobus. Alice ulazi i ide prolazom između sjedala, a Kara joj drži ruku na ramenu. Todd, koji je ostao na kiši, viče za njima.
 [02K]
 THOUGHTS_0201K_RUN=Hodnik na katu. Kara, izudaranog lica s plavim mrljama, vodi Alice za ruku prema stubama.
-X0201K_INTRO_DINNER_*=Todd leži izvaljen na kauču u polumračnom dnevnom boravku, zabačene glave i otvorenih usta; po stoliću su razbacani crveni kristali i limenka spreja. Kara stoji pokraj njega. Alice promatra.
-THOUGHTS_0201K_DONTMOVE=Predvorje u podnožju stuba, mračno i umrljano. Kara stoji nepomično, ruku sklopljenih iza leđa, kako joj je naređeno. Ako krene prema stubama, pred njom se diže crveni zid: svjetleće trake upozorenja i naredba koja se ponavlja i trza od smetnji. To je njezino programiranje.
-THOUGHTS_0201K_GOTOALICE=Crveni zid puca i rasprsne se u vrtlog crvenih krhotina. Kara stoji u predvorju, oslobođena naredbe.
+X0201K_INTRO_DINNER_PC_X02KKARA_KARAV2=Polumračni dnevni boravak. Kara se naginje nad Todda, koji leži izvaljen, zabačene glave i otvorenih usta; kraj njegove ruke stoji limenka spreja.
+THOUGHTS_0201K_DONTMOVE=Todd izbliza izdaje naredbu. Zatim predvorje u podnožju stuba, mračno i umrljano: Kara stoji nepomično, sklopljenih ruku, kako joj je naređeno. Ako krene prema stubama, pred njom se diže crveni zid: svjetleće trake upozorenja i naredba koja se ponavlja i trza od smetnji. To je njezino programiranje.
+THOUGHTS_0201K_GOTOALICE=Kara se probila kroz crveni zid. Stoji u predvorju u podnožju stuba, oslobođena naredbe.
 THOUGHTS_0201K_REASONTODD=Karin vid postaje siv i proziran: dnevni boravak pojavljuje se kao sken ocrtan svjetlom, a u zraku lebde izmjerene vrijednosti.
-X0201K_TIMEOUT_ALICEDEAD_*|THOUGHTS_0201K_OVERFENCE=Kara leži slomljena na mokrom travnjaku ispred kuće, na kiši. Unutra su vrata Aliceine sobe odškrinuta, a iza njih prazan krevet i mala ružičasta svjetiljka. Toddovo lice u sjeni. Niz Karino lice klizi suza, usta su joj umrljana plavim.
+X0201K_TIMEOUT_ALICEDEAD_*|THOUGHTS_0201K_OVERFENCE=Prekasno. Kroz odškrinuta vrata sobe Alice vide se prazan krevet i mala ružičasta svjetiljka. Todd unosi mlohavu Alice i polaže je na krevet. Vani na kiši Kara leži slomljena na mokrom travnjaku; niz lice joj klizi suza, a usta su joj umrljana plavim.
 THOUGHTS_0201K_TAKEBUS=Vani, na kiši. Kara i Alice trče ulicom pokraj osvijetljenog reklamnog panoa. Na stanici stoji autobus s natpisom 53 Downtown, upaljenih svjetala.
 []
 # 02M Slomljen (opaženo u shots/capture/02M, 2026-11-28)
@@ -40,9 +41,9 @@ THOUGHTS_0201K_TAKEBUS=Vani, na kiši. Kara i Alice trče ulicom pokraj osvijetl
 X0201M_INTRO_ARRIVAL_VO_X02MHOUSEALARMVOICE_WELCOMEKCH=Carlovo predvorje: tamna drvena obloga, zidne svjetiljke, sag od zebrine kože i veliko oslikano platno kraj stubišta. Markus gura unutra Carla u kolicima, starog slikara u tamnom kaputu i šarenom prugastom šalu.
 X0201M_WORKSHOP_LEO_PC_X02MCARL_STOP=Atelje: zidovi od opeke, police pune boja i smotanih platna. Mladić u tamnoj kožnoj jakni prekapa po slikama na radnom stolu. To je Leo.
 X0201M_WORKSHOP_LEO_PC_X02MMARKUSINT_HEARTATTACK=Carl se hvata za prsa i klone u invalidskim kolicima. Markus se naginje nad njega, svjetlo na sljepoočnici mu je crveno, a niz lice mu teku suze.
-X0201M_WORKSHOP_LEO_PC_X02MLEO_SHOT=Među Carlovim policama s knjigama stoje dva policajca s pištoljima uperenima u Markusa. Leo se okreće prema njima.
+X0201M_WORKSHOP_LEO_PC_X02MLEO_CARLDIE=Među Carlovim policama s knjigama stoje dva policajca s pištoljima uperenima u Markusa. Leo se okreće prema njima.
 [02M]
-THOUGHTS_0201M_BREAKPART01=Leo je oborio Markusa na pod. Markusov vid postaje siv, a između njega i Lea stoji crveni zid od traka upozorenja, preko kojeg treperi naredba da se ne brani. Svaki korak naprijed upire se o taj zid.
+THOUGHTS_0201M_BREAKPART01=Leo se izruguje Markusu u lice, a Markusove sumnje bljeskaju kao riječi. Zatim je Markus na sve četiri, vid mu je siv, a između njega i Lea diže se crveni zid od traka upozorenja, preko kojeg treperi naredba da se ne brani. Svaki korak naprijed upire se o taj zid.
 []
 # 03K Bjegunci (opaženo u shots/capture/03K, 2026-11-28)
 @03K=Bjegunci. Noć i kiša nad Detroitom. Kara i Alice autobusom su stigle do posljednje stanice.
@@ -52,9 +53,9 @@ X0301K_BUS_INTRO_PC_X03KKARA_WAKEUP=Krupni kadar Karina lica, prsten na sljepoo�
 X0301K_BUS_SHELTER_PC_X03KKARA_BUSSHELTER02=Prazna noćna ulica između mračnih stambenih blokova, iz tla se diže para. Ondje stoji Kara u sivoj uniformi androida, a plavi trokut na prsima joj svijetli.
 X0302K_LAVOMATIC_CLOTH_PC_X03KALICE_NOTOURS=Kara otvara perilicu i vadi tuđu odjeću. Mladić s crvenom kapom ne podiže glavu; Alice uplašeno gleda Karu.
 [03K]
-THOUGHTS_0301K_FINDSHELTER=Mokar ugao ulice noću ispod ceste na stupovima: neon kafića s organskom kavom, praonica rublja, zatvoreni izlozi. Kara stoji u uniformi androida, a pokraj nje Alice.
+THOUGHTS_0301K_FINDSHELTER=Mokar, pust ugao ulice noću: neon kafića s organskom kavom, zatvoreni izlozi, para se diže s ceste. Ondje stoji Kara u uniformi androida.
 THOUGHTS_0301K_DISCREET=Muškarac je zadubljen u tablet. Odjeća mu leži na sjedalu pokraj njega, Kari nadohvat ruke.
-THOUGHTS_0301K_LAVOBRING=Stražnja prostorija praonice: tirkizne plastične stolice uz blijedozeleni zid i metalni stol. Alice ondje sjedi i čeka.
+THOUGHTS_0301K_LAVOBRING=Kara vadi odjeću iz perilice. Alice čeka u stražnjoj prostoriji, među tirkiznim plastičnim stolicama uz blijedozeleni zid.
 THOUGHTS_0301K_LAVOSUCCESS=Kara se presvukla: tamna jakna s kapuljačom i tamna kapa sada skrivaju njezinu uniformu androida.
 []
 # 03C Čekanje Hanka (opaženo u shots/capture/03C, 2026-11-28)
@@ -64,13 +65,14 @@ X0302C_HANK_PARTNER_PC_X03CHANK_DESK=Nasuprot Hankovu stolu nalazi se slobodan s
 X0302C_HANK_PARTNER2_PC_X03CHANK_FILE=Hank, pogrbljen nad zaslonom iza kutije krafni O'Mansley, ne podiže pogled.
 [03C]
 THOUGHTS_031C_BRIEFING=Kroz stakleni zid ureda kapetana Fowlera: Fowler sjedi za stolom ispred zidnog zaslona s kartama i fotografijama; Hank se naginje nad stol i pokazuje na njega.
-THOUGHTS_0301C_JOINHANK=Hank sjedi zavaljen za svojim neurednim stolom, prekriženih ruku, okrenut od Connora.
+THOUGHTS_0301C_JOINHANK=Connor stoji kraj Hankova stola, pokraj staklene pregrade s pribodenim bilješkama.
 []
 # 04K U bijegu (opaženo u shots/capture/04K, 2026-11-28)
-@04K=U bijegu. Soba 28 u motelu: zidovi obloženi drvom, mali televizor, svjetiljka s crvenim postoljem. Kara, u sivoj košulji s uzorkom, bdije nad Alice dok se budi.
+@04K=U bijegu.
+@04K:startInMotel=Soba 28 u motelu: zidovi obloženi drvom, mali televizor, svjetiljka s crvenim postoljem. Kara, u sivoj košulji s uzorkom, bdije nad Alice dok se budi.
 X0401K_MOTEL_WAKEUP_PC_X04KKARA_SORRY=Krupni kadar Karina lica, prsten na sljepoočnici je plav. Alice se uspravlja u krevetu.
 X0401K_MOTEL_COMPLIMENT_PC_X04KALICE_COMPLIMENT=Kara sada ima kratko ošišanu kosu, a svjetleći prsten izrezala je oštricom iz sljepoočnice: ništa je više ne odaje kao androida.
-X0401K_MOTEL_RECEPTION_PC_X04KHANK_AX400=Recepcija motela noću. Hank, u kožnoj jakni, stoji za pultom nasuprot upravitelju; Connor čeka kraj staklenih vrata, a vani je policajac.
+X0401K_MOTEL_RECEPTION_PC_X04KHANK_AX400=Recepcija motela. Hank, u kožnoj jakni, stoji kod pulta nasuprot upravitelju.
 X0401K_MOTEL_RECEPTION_PC_X04KCONNOR_AX400=Connor podiže otvoreni dlan pred oči upravitelja, starijeg muškarca sijede brade sa šiltericom s natpisom We Shall Rise.
 [04K]
 THOUGHTS_0401K_HAIRCOLOR=U zrcalu kupaonice Karin odraz, kratko ošišane kose. Svaka boja koju odabere pojavljuje se na njezinoj kosi u zrcalu.
@@ -88,18 +90,17 @@ SEQ:0401K_sCHGameOver/LOST_3=Connor se zaustavlja na kiši: trag je izgubljen. H
 SEQ:0401K_sSCPeopleMover/mPeopleMover_NEW=U automatskom vlaku, u crveno-bijelom vagonu. Kara se drži za šipku; Alice se privija uz nju.
 SEQ:0401K_sSCPeopleMover/mPeopleMover_finish=Alice, u crnoj podstavljenoj jakni i sa šalom, suznih očiju, naslanja se na Karu.
 # 05M Jericho (opaženo u shots/capture/05M, 2026-11-28)
-@05M=Jericho. Noćna stanica podzemne željeznice: rub perona obrubljen žutim svjetlima, zasloni i natpisi „Odjeljak za androide”. Markus, u tamnom kaputu, vozi se u odjeljku za androide, držeći se jednom rukom za šipku.
+@05M=Jericho. U vagonu podzemne željeznice zaslon prikazuje vijest o androidu CyberLifea koji pomaže policiji. Natpis glasi „Odjeljak za androide”, a ondje stoje zbijeni androidi u uniformama.
 @05M:continueTrail=Iza ograde: otpad i parkiralište pod noćnim nebom, uz tamni zid od opeke hrđaju izgorjeli automobili.
 VID:1920x1080_197f_b9384e4d=Kroz smetnje bljesne sjećanje: lice oštećenog androida u mraku.
-SEQ:0501M_sTrainIntro/WatchHand=Na peronu Markus gleda malu crvenu karticu na otvorenom dlanu.
+SEQ:0501M_sTrainIntro/WatchHand=Na peronu Markus stoji uz žuti rub, stisnute šake uz bok.
 SEQ:0501M_sTrainIntro/SOUND_Start_Watch=Simbol ispunjava Markusov pogled: crveni mural s likom, a u središtu crveni krug s dvije strelice, jednom prema gore, drugom prema dolje.
-SEQ:0501M_sTrainLeaveStation/Start=Vlak odlazi. Markus stoji na peronu ispod natpisa „Zabranjeno za androide”. Dalje je hala stanice: bijele pločice, veliki mural na zidu, a na podu kraj klupe sjedi beskućnik u žutoj jakni s crvenom kapom.
+SEQ:0501M_sTrainLeaveStation/Start=Iza Markusa vlak odlazi. On ostaje nepomičan uz žuti rub perona.
 SEQ:0501M_sPushDumpster2/Pull01_4=Na otpadu, ispod jesenskog stabla, Markus hvata plavi kontejner za smeće; dalje, uz zid od opeke, stoje zahrđale crvene bačve i olupina automobila.
 SEQ:0501M_sClimParkingCarRoof/Climb_2=Kontejner sada stoji uz visok zid od crvene opeke, ispod zgrade prekrivene crno-bijelim grafitima. Markus se penje prema krovu.
 SEQ:0501M_sPreconstruct2/N01SUCCESSN1=Rekonstrukcija: prozirni Markus iscrtan svjetlećim linijama penje se uz zid od opeke prema izbočini.
-SEQ:0501M_sPreconstruct2/N02SUCCESSN2=Rekonstrukcija: svjetleći lik stiže do ruba krova na drugoj strani.
 SEQ:0501M_sPreconstruct2/Climb=Markus sada zaista prolazi isplaniranu rutu: uz zid, ruka na rubu krova i preko procjepa.
-SEQ:0501M_sPreconstruct3/mStart=Markus gleda uvis prema visokoj napuštenoj zgradi od opeke: razbijeni prozori, metalne požarne stube i izblijedjela oslikana reklama radionice za popravke. Put prema gore treba isplanirati.
+SEQ:0501M_sPreconstruct3/mStart=Markus gleda uvis prema visokoj napuštenoj zgradi od opeke s tamnim prozorima i rupom probijenom u zidu. Put prema gore treba isplanirati.
 SEQ:0501M_sPreconstruct3/N01_Fail=Rekonstrukcija: svjetleći lik penje se na zahrđalu tendu.
 SEQ:0501M_sPreconstruct3/N01_Succ=Rekonstrukcija: svjetleći lik penje se na metalni kontejner uz zid.
 SEQ:0501M_sPreconstruct3/N02_Fail=Rekonstrukcija: lik skače prema olabavljenoj cijevi na zidu.
@@ -109,7 +110,7 @@ SEQ:0501M_sPreconstruct3/Parkour_Ending=Markus sada zaista prolazi rutu, s konte
 SEQ:0501M_sJerichoBoat/DiscoverBoat=Zahrđala slova na tamnom trupu tvore natpis JERICHO. Markus izlazi iz korova na večernje svjetlo: preko vode leži golemi napušteni teretni brod, do kojeg vodi zahrđali rešetkasti pješački most.
 SEQ:0501M_sGeorgeRousseFindOut/Start=Markus povlači olabavljene daske zakucane preko otvora u zidu.
 SEQ:0501M_sTryOnCatWalk/Start_2=Markus stiže do zahrđalog pješačkog mosta koji vodi prema brodu.
-SEQ:0501M_sFoundWayOnCrane/Start=S kraja kraka dizalice Markus gleda ravno dolje, na otvoreno grotlo na palubi broda duboko ispod sebe.
+SEQ:0501M_sFoundWayOnCrane/Start=Pogled s velike visine: Markus stoji na kraju kraka dizalice, iznad otvorenog grotla na palubi broda duboko dolje.
 SEQ:0501M_sBoatFallingEnterV2/Intro_ARM=Markus se spušta u tamu unutrašnjosti broda.
 SEQ:0501M_sStrangeShape/sStrangeShape=U snopu baterijske svjetiljke neki lik nestaje niz mračni hodnik.
 SEQ:0501M_sBoatEndCollapsing/CamSys_Collapse=Zahrđala pješačka staza popušta pod Markusom.
@@ -122,7 +123,7 @@ SEQ:0501M_sMarkusHandQrReminder/WatchHand=U hali stanice obloženoj pločicama M
 # 05M Jericho – grafiti u hali stanice, krovovi i zid radionice (opaženo u shots/capture/05M, 2026-11-29)
 # Hala stanice
 SEQ:0501M_sShowR2/Movie_2=Markus prilazi velikom muralu u hali stanice: golemom liku naslikanom crveno i crno na zidu od pločica; nedaleko na podu sjedi beskućnik.
-SEQ:0501M_sMPARQrCodeTag01/Mpar_Part01_3=U mraku Markus podiže ruku prema zidu, a zatim stoji tik uz crveni mural, gdje je ispod lika naslikan velik bijeli krug.
+SEQ:0501M_sMPARQrCodeTag01/Mpar_Part01_3=Markus stoji tik uz crveni mural, gdje je ispod lika naslikan velik bijeli krug.
 # Krovovi
 SEQ:0501M_sPreconstruct2/N02_TEST=Druga dionica, u sivom: jedan svjetleći obris Markusa visi na metalnoj cijevi iznad uličice između dvaju krovova, drugi stoji uz zid skladišta od opeke.
 SEQ:0501M_sPreconstruct2/ConfirmPath=Ruta je postavljena: svjetleći obris Markusa podiže ruke prema dugom napuštenom skladištu pod oblačnim nebom, a iza skladišta uzdiže se dizalica.
@@ -154,29 +155,29 @@ SEQ:0501M_sGeorgeRousseFindOut/End=Daske popuštaju i u zidu zatvorenom daskama 
 SEQ:0501M_sHokamiOnConveyorDest/Hokami=Markus stoji na niskom zlatnom suncu u podnožju zahrđalog čeličnog tornja s vitlom, uz zid od opeke i žičanu ogradu.
 SEQ:0501M_sHokamiOnConveyorDest/Cam_ICO=Pogled s pješačkog mosta: završava iskrivljenom olupinom slomljenih dasaka i zahrđalih šipki koja visi iznad popločenog keja dolje.
 SEQ:0501M_sPreconstructBoat01/Run=Markus stoji ispod zahrđale platforme sa spremnicima, ograđenim prolazima i stubama sa zelenom ogradom, uz zid od opeke na večernjem suncu.
-SEQ:0501M_sPreconstructBoat01/Run_2=Markus je gore na platformi; iznad njega se uzdižu čelične stube, a dalje se vidi svijetli trup broda s narančastim čamcima za spašavanje.
+SEQ:0501M_sPreconstructBoat01/Run_2=Markus je gore na platformi; iznad njega se uzdižu čelične stube.
 SEQ:0501M_sWalkOnCraneLadder/Run=Na čeličnom odmorištu u zalazak sunca Markus stiže do zahrđalih ljestava koje vode uz bok dizalice. Iza njega su silosi i krov skladišta.
 # Unutar broda
 SEQ:0501M_sBoatFallingEnterV2/brakout=U prigušenom zelenkastom mraku unutar trupa Markus se drži za zahrđale ljestve i povlači se gore.
 SEQ:0501M_sOpenCrewCorridorDoor1/OpenDoor=Na kraju uskog mračnog hodnika Markus hvata polugu teških žutih pregradnih vrata ispod zelenog znaka za nuždu.
 SEQ:0501M_sBoatTakeFlashlight/OpenLocker=U mračnom hodniku Markus otvara uzak zidni ormarić; unutra nešto metalno zasvjetluca.
-SEQ:0501M_sBoatTakeFlashlight/TakeFlashlight=Markus drži dugu crnu metalnu baterijsku svjetiljku. Njezin snop ubrzo osvjetljava hrđom išarane zidove hodnika i mokar pod.
+SEQ:0501M_sBoatTakeFlashlight/Fx_2=Markus drži dugu crnu metalnu baterijsku svjetiljku, još neupaljenu.
 SEQ:0501M_sOpenCrewCorridorDoor2/LockedDoor=U snopu svjetiljke Markus okreće kolo žutih pregradnih vrata; ne otvaraju se.
 SEQ:0501M_sBoatLockedDoor05/LockedDoor=Markus, tamna silueta u snopu vlastite svjetiljke, pokušava s drugim vratima; ostaju zatvorena.
 SEQ:0501M_sBoatLockedDoor/LockedDoor=Markus gura oljuštena žuta vrata kabine; ne popuštaju.
 SEQ:0501M_sBoatJumpHole/Jump=S podignutom svjetiljkom Markus stoji pred prostorijom zatrpanom slomljenim daskama i srušenim gredama.
 SEQ:0501M_sBoatLockedDoor06/LockedDoor=Markus hvata crno kolo još jednih žutih vrata; ne da se okrenuti.
-SEQ:0501M_sBoatEnterMachinery/OpenDoor=Markus okreće kolo vrata i ulazi u golemu mračnu strojarnicu: u snopu svjetiljke ograde, pješačke staze i glomazni strojevi.
+SEQ:0501M_sBoatEnterMachinery/OpenDoor=Snop Markusove svjetiljke pada na zid išaran hrđom pokraj žutih vrata s kolom.
 SEQ:0501M_sBoatEnd/GetUp=Markus leži licem prema dolje na mokrom metalnom podu, a pokraj njegove ruke leži upaljena svjetiljka.
 SEQ:0501M_sBoatEnd/GetUp2=Gotovo u potpunom mraku Markus se podiže na koljena, jednom rukom na ogradi od cijevi.
 
 # 05C Gnijezdo (opaženo u shots/c05_open.png i shots/capture/05C, 2026-11-28; sekvence pogona su 0301C_*)
-@05C=Gnijezdo. Kišna noć u Detroitu. Uz rub pločnika, ispred jarko osvijetljene zalogajnice na uglu, gdje nekoliko ljudi stoji za pultom, parkiran je taman automobil.
+@05C=Gnijezdo. Kišna noć u Detroitu. Uz rub pločnika parkiran je taman automobil, ispred jarko osvijetljenog food trucka pod neonskim natpisom CHICKEN. Kod pulta stoji nekoliko ljudi.
 SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/IntroCarEND=U parkiranom automobilu Connor sjedi iza bočnog prozora niz koji se slijeva kiša i gleda van.
 SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/MPAR_OutOfCar=Vani se kiša slijeva niz taman automobil. Iza njega dvojica muškaraca u tamnim jaknama stoje za osvijetljenim pultom štanda s hranom.
 SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=Hank se okrene i ugleda Connora kako stoji tik iza njega na kiši, mokra lica.
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=Connor se pridružuje Hanku za okruglim stolom za stajanje ispred kamioneta s hranom. Hank, u iznošenoj kožnoj jakni, pije iz papirnate čaše, a pred njim je otvorena kutija s burgerom.
-SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=Bljesak sjećanja u blijedoj bijeloj izmaglici: Connorovo lice izbliza, na terasi iz talačke krize.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=Mrak, a zatim bljesak sjećanja koji se trza od smetnji: prijestupnik s krova drži pištolj i steže djevojčicu koja vrišti. Zatim Connorovo lice izbliza, okupano blijedom bjelinom.
 SEQ:0501C_sShelterIntro/INTRO=Stara stambena zgrada. Connor stoji nepomično u rešetkastom dizalu, bezizražajna lica, a LED na sljepoočnici svijetli plavo.
 # 05C Gnijezdo – kamionet s hranom i stambena zgrada (opaženo u shots/capture/05C, 2026-11-29)
 # Kamionet s hranom
@@ -189,12 +190,10 @@ SEQ:0501C_sShelterDoorSmash/mSTART=Polumračan hodnik s ispucalim, oljuštenim z
 SEQ:0501C_sShelterDoorSmash/mKNOCK_2=Connor kuca šakom na izgrebena vrata. Hank čeka pokraj njega, namrgođen.
 SEQ:0501C_sHankShelterBreakIn02/mStart=Hank prvi ulazi u stan: potpuno mračan hodnik, odozgo pada snop blijede svjetlosti, na kraju oljuštena bijela vrata. Connor ide za njim.
 [05C]
-THOUGHTS_0501C_INVESTIGATE=Stan je zapušten: zidovi išarani natpisima, smeće na podu. U jednoj sobi deseci golubova gužvaju se na podu oko prevrnutog kaveza i stare komode.
+THOUGHTS_0501C_INVESTIGATE=Unutra je stan zapušten i gotovo potpuno mračan: ispucali zidovi s kojih se ljušti boja i prljav pod.
 []
-SEQ:0501C_sShelterCardIdReticule/mStart=Golubovi prhnu s komode kad Connor posegne za nečim što na njoj leži.
+SEQ:0501C_sShelterCardIdReticule/mStart=Soba puna golubova: deseci ih se gužvaju na podu oko prevrnutog kaveza i stare komode. Prhnu uvis kad Connor posegne za nečim što leži na komodi.
 SEQ:0501C_sShelterCardIdReticule/mCyc=Connor drži vozačku dozvolu savezne države Michigan s fotografijom mladića tamne kose. Sken je označava crveno: lažna isprava.
-SEQ:0501C_sHankShelterWritings/mAction=U mračnom hodniku Connor podiže ruku prema zidu prekrivenom našaranim natpisima.
-SEQ:0501C_sHankShelterPause/mAction=Gola soba s oljuštenim bijelim vratima i lamelnim vratašcima ormara, kroz koja prodire svjetlo. Hank stoji u polumraku blizu Connora.
 SEQ:0501C_sShelterSeedBoxes/mStart=Connor poseže pokraj goluba prema polici i skida kutiju hrane za ptice s otisnutim papigama i voćem.
 SEQ:0501C_sShelterGameover/START=U sobi s malom policom za knjige Hank se okreće prema Connoru.
 SEQ:0501C_sShelterGameover/LEAVE=Krupni kadar Connorova nepomična lica. Hank se okreće od njega, a Connor ga promatra preko ramena.
@@ -213,10 +212,10 @@ SEQ:0601M_sBarrelFire04/CONDITION=Hladna bačva za ulje, crvena od hrđe, stoji 
 # Lucyin kutak
 SEQ:0601M_sLucy/SHOWME_2=Lucy stoji kraj niskog sanduka za sjedenje među visećim kabelima: ženski android tamne puti u poderanoj, čađavoj haljini, a oko nje u zraku lebde iskre.
 SEQ:0601M_sLucy/LOTOFBLOOD=Markus sjedi na sanduku. Krupni kadar njegove gole podlaktice kroz poderani rukav košulje.
-X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_LOTOFBLOOD01=Lucy uzima metalnu šipku užarena vrha i pruža je prema Markusu.
-SEQ:0601M_sLucy/DRINK_2=Markus pije iz boce; na plavoj naljepnici piše CyberLife.
-SEQ:0601M_sLucy/PYTHIE_1=Lucy stoji tik pred Markusom, koji sjedi, s kabelima omotanima oko glave. On podiže pogled prema njoj.
-X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_PYTHIE02=Krupni kadar Lucyina lica zatvorenih očiju: od trepavica se spuštaju tamne pruge, a obraz joj prekriva mreža sitnih pukotina.
+X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_LOTOFBLOOD01=Krupni kadar Lucyina lica. Zatim pruža prema Markusu, koji sjedi, metalnu šipku čiji vrh žari crveno.
+SEQ:0601M_sLucy/DRINK_2=Markus drži pred sobom bocu thiriuma; na plavoj naljepnici piše CyberLife.
+SEQ:0601M_sLucy/PYTHIE_1=Krupni kadar Markusa koji sjedi i gleda prema gore. Lucy stoji tik pred njim, s kabelima omotanima oko glave.
+X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_PYTHIE02=Krupni kadar Lucyina lica: iz tamnih, staklastih očiju spuštaju se crne pruge, a obraz joj prekriva mreža sitnih pukotina.
 # North
 SEQ:0601M_sHereIsMarla/TONORTH=Markus prilazi North u mračnom kutu potpalublja; iza njih u metalnom sanduku gori mala vatra.
 SEQ:0601M_sHereIsMarla/CONT=Krupni kadar Northina lica na pozadini hrđavocrvenog zida: smeđe oči, tamna kosa začešljana unatrag, prsten na sljepoočnici svijetli plavo.
@@ -227,13 +226,13 @@ SEQ:0601M_sCyberlifeCratesEmpty/ANALYZE=Krupni kadar bočne strane praznog sandu
 # Ženski android na samrti
 SEQ:0601M_sDyingWoman/DYING=Krupni kadar ženskog androida na samrti: siva, prljava koža i pruge plavog thiriuma koje joj se iz očiju slijevaju niz obraze.
 # Simon među sanducima
-SEQ:0601M_sCouncil/mStart=Markus pronalazi Simona među naslaganim bijelim sanducima s natpisom CyberLife. Dok razgovaraju, North i Josh stoje u blizini.
+SEQ:0601M_sCouncil/mStart=Markus pronalazi Simona kako stoji među naslaganim bijelim sanducima s natpisom CyberLife.
 
 # 05K Zlatko – Zlatkova kuća (opaženo u shots/capture/05K, 2026-11-29)
 @05K=Zlatko. Noć. Kara, u tamnocrvenoj kapi i zelenoj jakni s kapuljačom, sa suzama na obrazima, drži Aliceino lice u dlanovima.
 # Ispred kapije i ulaznih vrata
 SEQ:0501K_sIntroPortal/EMPTY_2=Kroz rešetke visoke željezne kapije obrasle suhim granama Kara i Alice zure u mračno imanje.
-SEQ:0501K_sIntroDoor/mStart=Na vrhu zarasle staze i izlizanih kamenih stuba Kara i Alice, držeći se za ruke, stoje pred visokim dvokrilnim vratima od tamnog, izvjetrenog drva.
+SEQ:0501K_sIntroDoor/mStart=Kara i Alice, držeći se za ruke, stoje na ispucalom kamenom trijemu pred visokim dvokrilnim vratima od tamnog, izvjetrenog drva.
 X0501K_ZLAKTO_MEET_PC_X05KZLATKO_MEET=Vrata se odškrinu i na Karu proviri krupan muškarac guste brade i duge, tamne kose zalizane unatrag. To je Zlatko.
 # U kući
 SEQ:0501K_sMeetComeIn/mStart=Raskošno, sumorno predvorje: široko rezbareno drveno stubište, izblijedjele tapete s uzorkom i svjetiljka koja svijetli na malom okruglom stoliću.
@@ -261,7 +260,7 @@ SEQ:0501K_sMeetRollercoaster/KARA BREAK=Krakovi stroja stisnu Kari zapešća i r
 SEQ:0501K_sMeetRollercoaster/SUB=Kara, prikovana u stroju, viče, lica izobličena od straha.
 SEQ:0501K_sMeetRollercoaster/RESET PART 1=Zlatko stoji sam pred visećim plastičnim zastorima i promatra Karu.
 SEQ:0501K_sMeetRollercoaster/mGUIReset Display=Karin vid zamućuje se u sive oblike: počinje resetiranje memorije.
-SEQ:0501K_sMeetRollercoaster/TRACKER_V2_2=Karinim zamućenim očima, spuštenima prema platformi: Alice je točno ispred nje, lica sasvim blizu, i gleda je odozdo.
+SEQ:0501K_sMeetRollercoaster/TRACKER_V2_2=Mrak, a zatim, Karinim zamućenim očima spuštenima prema platformi: točno pred njom pojavljuje se lice Alice, sasvim blizu, i gleda je odozdo.
 SEQ:0501K_sTrapped/VARIABLE ICO=Kara je sama, i dalje stegnuta u stroju, pred umrljanim zidom od opeke, zahrđalom cijevi i kantom na stolu. S njezine desne strane visi plastični zastor.
 SEQ:0501K_sTrapped/Et_la_qui_voila=Kara podiže pogled: tik iznad nje sa stroja vise debeli kabeli, jedan sa zelenim prugama, drugi žuto-crni. Ruka joj se napinje prema njima.
 SEQ:0501K_sTrapped/mCable03Fail_3=Ruka ne dosegne: zadržava je metalni obruč na zapešću.
@@ -271,7 +270,7 @@ SEQ:0501K_sResetCell02Hokami/mLook=Kara hoda prolazom uz ćelije, pokraj poderan
 SEQ:0501K_sResetCell03Hokami/mLook=Kara zaviruje u mračnu ćeliju: cijevi ispod stropa i stara bačva u polumraku.
 SEQ:0501K_sFindAliceCellCome/COME=Kara staje kod ćelije s drvenim rešetkama i povlači stari željezni zasun.
 SEQ:0501K_sFindAliceCellDark/DARK=U mračnoj ćeliji Karino lice jedva osvjetljava jedna jedina svjetleća cijev na zidu.
-SEQ:0501K_sFindAliceCellDark/DARK_DialReset=Iz mraka izlazi android bez kože: siva ljuštura, svjetleće narančaste oči, plavi prsten na sljepoočnici. Iza njega ženski android pokazuje rastrgana leđa.
+SEQ:0501K_sFindAliceCellDark/DARK_DialReset=Pokraj Kare iz mraka izlazi android bez kože: siva ljuštura, svjetleće narančaste oči, plavi prsten na sljepoočnici.
 SEQ:0501K_sFindAliceCellDark/RUNAWAY_2=Kara se okreće od njih prema vratima ćelije, nepomična lica.
 SEQ:0501K_sFlashbackCell/mTerrorFlasback_2=Bljesak sjećanja, zrnat i isprekidan: Alice u prugastom džemperu pokraj Kare.
 SEQ:0501K_sNoMemoryFirstFlashGen/mGen=Krupni kadar Karina praznog lica dok joj pred očima trepere izmiješani simboli.

@@ -20,7 +20,7 @@ Chapters played before sequence logging (session 9) show "-": replay them with c
 | 02AK | Crossroads - Kara | no | 0 | 0 | - | - | - |
 | 02AM | Crossroads - Markus | no | 0 | 0 | - | - | - |
 | 02C | Partners | done | 0 | 0 | - | - | - |
-| 02K | Stormy Night | done | 2171 | 14 | 0201K | 0 / 68 | 0 |
+| 02K | Stormy Night | done | 2171 | 15 | 0201K | 0 / 68 | 0 |
 | 02M | Broken | done | 421 | 6 | 0201M | 0 / 18 | 0 |
 | 03A | Night Of The Soul | no | 0 | 0 | - | - | - |
 | 03A_CONNOR | Night Of The Soul - Connor | no | 0 | 0 | - | - | - |
@@ -36,10 +36,10 @@ Chapters played before sequence logging (session 9) show "-": replay them with c
 | 04AMA | Battle For Detroit - Markus Revolution | no | 0 | 0 | - | - | - |
 | 04AMB | Battle For Detroit - Markus Demonstration | no | 0 | 0 | - | - | - |
 | 04C | The Interrogation | no | 0 | 0 | - | - | - |
-| 04K | On The Run | done | 952 | 16 | 0401K | 4 / 122 | 3 |
-| 05C | The Nest | partial | 999 | 22 | 0301C 0501C | 31 / 140 | 23 |
+| 04K | On The Run | done | 952 | 17 | 0401K | 4 / 122 | 3 |
+| 05C | The Nest | partial | 999 | 20 | 0301C 0501C | 31 / 140 | 25 |
 | 05K | Zlatko | partial | 1741 | 41 | 0501K | 29 / 194 | 3 |
-| 05M | Jericho | done | 2785 | 68 | 0501M | 36 / 73 | 3 |
+| 05M | Jericho | done | 2785 | 67 | 0501M | 36 / 73 | 3 |
 | 06CA | Russian Roulette | no | 0 | 0 | - | - | - |
 | 06CB | The Eden Club | no | 0 | 0 | - | - | - |
 | 06MA | Time To Decide | done | 1024 | 22 | 0503M 0601M | 11 / 203 | 3 |
@@ -79,8 +79,8 @@ No sequence of these engine chapter codes was ever logged, so their GUI chapter 
 ## Seen, not described (write descriptions from shots/capture)
 
 - 04K `0401K_sAndCleaner01` (clips: CYC)
-- 04K `0401K_sAndGraphCleaner01` (clips: CYC)
-- 04K `0401K_sMIntro` (clips: CONDITION, INTRO_BED, INTRO_COMMUNE, mTestReplaceGun)
+- 04K `0401K_sAndGraphCleaner01` (clips: CYC, CYC_2, IDLE, TRANSITION01, TRANSITION02)
+- 04K `0401K_sMIntro` (clips: BEDCYC, BEDSTOP, CONDITION, INTRO_BED, INTRO_COMMUNE, mAliceCyc, mTestReplaceGun, smooth)
 - 05C `0501C_sHankFallenChairDialog` (clips: REVEAL)
 - 05C `0501C_sHankShelterBathroom` (clips: mAction, mFinish, mGoto, mSWITCH)
 - 05C `0501C_sHankShelterBooks` (clips: mAction, mFinish, mGoto, mSWITCH)
@@ -93,6 +93,7 @@ No sequence of these engine chapter codes was ever logged, so their GUI chapter 
 - 05C `0501C_sHankShelterGetInDialog` (clips: SECURE)
 - 05C `0501C_sHankShelterJacket` (clips: mAction, mFinish, mGoto, mSWITCH)
 - 05C `0501C_sHankShelterJacketDialog` (clips: mStart)
+- 05C `0501C_sHankShelterPause` (clips: mAction, mFinish, mGoto, mSWITCH)
 - 05C `0501C_sHankShelterPauseDialog` (clips: mDIALOG)
 - 05C `0501C_sHankShelterPoster` (clips: mAction, mFinish, mGoto, mSWITCH)
 - 05C `0501C_sHankShelterSeeds` (clips: mAction, mFinish, mGoto, mSWITCH)
@@ -102,6 +103,7 @@ No sequence of these engine chapter codes was ever logged, so their GUI chapter 
 - 05C `0501C_sHankShelterToilets` (clips: mAction, mFinish, mGoto, mSWITCH)
 - 05C `0501C_sHankShelterWindow` (clips: mAction, mFinish, mGoto, mSWITCH)
 - 05C `0501C_sHankShelterWindowDialog` (clips: mStart)
+- 05C `0501C_sHankShelterWritings` (clips: mAction, mFinish, mGoto, mSWITCH)
 - 05C `0501C_sShelterCardIDDialog` (clips: ANALYZE)
 - 05C `0501C_sShelterCorridorDialog` (clips: CHITCHAT)
 - 05K `0501K_sFindAliceCellHelp` (clips: HELP)

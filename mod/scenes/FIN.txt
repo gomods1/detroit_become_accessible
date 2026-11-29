@@ -20,19 +20,20 @@ X0101K_ALICE_BOOK_PC_X01KKARA_TITLE=Kara pitelee kirjaa: kuvitettu Liisa Ihmemaa
 @02K=Myrskyinen yö. Yö laskeutuu Toddin rapistuneen talon ylle, jossa Kara palvelee Toddia ja tämän tytärtä Alicea.
 
 # 02K Myrskyinen yö (havaittu: shots/capture/02K, 2026-11-27)
-X0201K_DINNER_ANDROIDS_*=Päivällinen: kaksi lautasellista spagettia pöydällä. Todd hikoilee ja on kiihtynyt; Alice istuu hänen vieressään.
-X0201K_DINNER_GOWILD_*=Todd menettää malttinsa. Hän seisoo huutaen Alicen yllä ja kurottaa tarttumaan tähän; Alice vetäytyy kauemmas.
+X0201K_DINNER_ANDROIDS_*=Päivällinen. Todd istuu pöydässä hikisenä ja kiihtyneenä; Kara seisoo odottamassa ikkunan vieressä.
+X0201K_DINNER_GOWILD_PC_X02KDAD_RAGE01V2=Todd menettää malttinsa ruokapöydässä ja raivoaa spagettilautasten yllä; Kara seisoo hänen vieressään.
+X0201K_DINNER_GOWILD_PC_X02KDAD_RAGE02=Todd käy Alicen kimppuun. Hän asettuu huutaen tytön eteen ja yrittää tarttua tähän; Alice vetäytyy hänestä irti.
 X0201K_TODD_FIGHT_*=Todd käy Karan kimppuun. Hänen nyrkkinsä iskee Karaan; sinistä verta valuu Karan nenästä ja suusta, ja Todd tarttuu häntä kurkusta.
-X0201K_TIMEOUT_ALICEDEAD_*=Liian myöhään. Alicen huoneessa Alice makaa liikkumatta. Todd seisoo hänen yllään ja laskee kätensä tytön kasvoille.
+X0201K_TIMEOUT_ALICEDEAD_*=Liian myöhään. Alicen huoneen raollaan olevasta ovesta näkyy tyhjä sänky ja pieni vaaleanpunainen lamppu. Todd kantaa velton Alicen sisään, laskee hänet sängylle ja asettaa kätensä tytön kasvoille.
 X0201K_RUNAWAY_MAINDOOR_PC_X02KDAD_TODD=Ulko-ovi. Kara kamppailee ketjulukon kanssa, ja Alice painautuu tiukasti häntä vasten.
 X0201K_RUNAWAY_SUCCESS_*=Bussi. Alice nousee kyytiin ja kävelee istuinten välistä käytävää, Karan käsi hänen olallaan. Sateeseen jäänyt Todd huutaa heidän peräänsä.
 [02K]
 THOUGHTS_0201K_RUN=Yläkerran käytävä. Kara, kasvot ruhjeilla ja sinisen tahrimina, taluttaa Alicea kädestä kohti portaita.
-X0201K_INTRO_DINNER_*=Todd makaa lysähtäneenä sohvalla hämärässä olohuoneessa, pää takakenossa ja suu auki; sohvapöydällä lojuu punaisia kiteitä ja aerosolipurkki. Kara seisoo hänen vieressään. Alice katsoo vierestä.
-THOUGHTS_0201K_DONTMOVE=Eteinen portaiden juurella, pimeä ja tahrainen. Kara seisoo paikallaan kädet selän takana, kuten on käsketty. Jos hän liikkuu portaita kohti, hänen eteensä nousee punainen muuri: hehkuvia varoitusraitoja ja käsky, toistuvana ja särisevänä. Se on hänen ohjelmointinsa.
-THOUGHTS_0201K_GOTOALICE=Punainen muuri halkeaa ja hajoaa punaisten sirpaleiden myrskyksi. Kara seisoo eteisessä vapaana käskystä.
+X0201K_INTRO_DINNER_PC_X02KKARA_KARAV2=Hämärä olohuone. Kara kumartuu Toddin ylle, joka retkottaa lysähtäneenä pää takakenossa ja suu auki; hänen kätensä vieressä on aerosolipurkki.
+THOUGHTS_0201K_DONTMOVE=Todd antaa käskyn läheltä. Sitten eteinen portaiden juurella, pimeä ja tahrainen: Kara seisoo paikallaan kädet ristissä, kuten on käsketty. Jos hän liikkuu portaita kohti, hänen eteensä nousee punainen muuri: hehkuvia varoitusraitoja ja käsky, toistuvana ja säröilevänä. Se on hänen ohjelmointinsa.
+THOUGHTS_0201K_GOTOALICE=Kara on murtautunut punaisen muurin läpi. Hän seisoo eteisessä portaiden juurella vapaana käskystä.
 THOUGHTS_0201K_REASONTODD=Karan näkymä muuttuu harmaaksi ja läpikuultavaksi: olohuone näkyy valoviivoin piirrettynä skannauksena, ja mittoja leijuu ilmassa.
-X0201K_TIMEOUT_ALICEDEAD_*|THOUGHTS_0201K_OVERFENCE=Kara makaa rikkinäisenä märällä nurmikolla talon edessä sateessa. Sisällä Alicen huoneen ovi on raollaan, ja sen takana näkyy tyhjä sänky ja pieni vaaleanpunainen lamppu. Toddin kasvot varjossa. Kyynel valuu Karan poskelle, hänen suunsa on sinisen tahrima.
+X0201K_TIMEOUT_ALICEDEAD_*|THOUGHTS_0201K_OVERFENCE=Liian myöhään. Alicen huoneen raollaan olevasta ovesta näkyy tyhjä sänky ja pieni vaaleanpunainen lamppu. Todd kantaa velton Alicen sisään ja laskee hänet sängylle. Ulkona sateessa Kara makaa rikkinäisenä märällä nurmikolla; kyynel valuu hänen kasvoillaan, ja hänen suussaan on sinisiä juovia.
 THOUGHTS_0201K_TAKEBUS=Ulkona sateessa. Kara ja Alice juoksevat katua pitkin valaistun mainostaulun ohi. Bussi, jonka kyltissä lukee 53 Downtown, seisoo pysäkillä valot päällä.
 []
 # 02M Rikki (havaittu: shots/capture/02M, 2026-11-28)
@@ -40,9 +41,9 @@ THOUGHTS_0201K_TAKEBUS=Ulkona sateessa. Kara ja Alice juoksevat katua pitkin val
 X0201M_INTRO_ARRIVAL_VO_X02MHOUSEALARMVOICE_WELCOMEKCH=Carlin eteisaula: tummaa puupaneelia, seinävalaisimia, seepran taljasta tehty matto ja suuri maalattu kangas portaiden vieressä. Markus työntää Carlin sisään pyörätuolissa; vanhalla taidemaalarilla on tumma takki ja värikäs raidallinen kaulaliina.
 X0201M_WORKSHOP_LEO_PC_X02MCARL_STOP=Ateljee: tiiliseinät ja hyllyt täynnä maaleja ja rullalle käärittyjä kankaita. Nuori mies tummassa nahkatakissa penkoo työpöydällä olevia maalauksia: Leo.
 X0201M_WORKSHOP_LEO_PC_X02MMARKUSINT_HEARTATTACK=Carl tarttuu rintaansa ja lysähtää pyörätuolissaan. Markus kumartuu hänen ylleen, ohimon valo punaisena, ja kyyneleet valuvat hänen kasvoillaan.
-X0201M_WORKSHOP_LEO_PC_X02MLEO_SHOT=Kaksi poliisia seisoo Carlin kirjahyllyjen välissä pistoolit Markukseen suunnattuina. Leo kääntyy heitä kohti.
+X0201M_WORKSHOP_LEO_PC_X02MLEO_CARLDIE=Kaksi poliisia seisoo Carlin kirjahyllyjen välissä pistoolit Markukseen suunnattuina. Leo kääntyy heitä kohti.
 [02M]
-THOUGHTS_0201M_BREAKPART01=Leo on tönäissyt Markuksen maahan. Markuksen näkymä muuttuu harmaaksi, ja hänen ja Leon välissä seisoo punainen varoitusraitojen muuri, jonka poikki käsky olla puolustautumatta särisee. Jokainen askel eteenpäin on taistelua sitä vastaan.
+THOUGHTS_0201M_BREAKPART01=Leo pilkkaa Markusta kasvotusten, ja Markuksen epäilykset välähtävät esiin sanoina. Sitten Markus on nelinkontin, hänen näkymänsä harmaa, ja hänen ja Leon väliin nousee punainen varoitusraitojen muuri, jonka poikki käsky olla puolustautumatta säröilee. Jokainen askel eteenpäin on taistelua sitä vastaan.
 []
 # 03K Karkulaiset (havaittu: shots/capture/03K, 2026-11-28)
 @03K=Karkulaiset. Yö ja sade Detroitin yllä. Kara ja Alice ovat matkustaneet bussilla päätepysäkille.
@@ -52,9 +53,9 @@ X0301K_BUS_INTRO_PC_X03KKARA_WAKEUP=Lähikuva Karan kasvoista, ohimon rengas heh
 X0301K_BUS_SHELTER_PC_X03KKARA_BUSSHELTER02=Tyhjä katu yöllä tummien kerrostalojen välissä, maasta nousee höyryä. Kara seisoo siellä harmaassa androidiunivormussaan, ja rinnassa hehkuu sininen kolmio.
 X0302K_LAVOMATIC_CLOTH_PC_X03KALICE_NOTOURS=Kara avaa koneen ja vetää sieltä vieraan ihmisen vaatteita. Punalakkinen nuori mies pitää päänsä painuksissa; Alice tuijottaa Karaa peloissaan.
 [03K]
-THOUGHTS_0301K_FINDSHELTER=Märkä kadunkulma yöllä pylväiden varassa kulkevan ylikulkutien alla: luomukahvilan neonvalot, itsepalvelupesula, suljettuja liikkeitä. Kara seisoo androidiunivormussaan, Alice vierellään.
+THOUGHTS_0301K_FINDSHELTER=Märkä, autio kadunkulma yöllä: luomukahvilan neonvalot, suljettuja liikkeitä, kadulta nousevaa höyryä. Kara seisoo siellä androidiunivormussaan.
 THOUGHTS_0301K_DISCREET=Mies on uppoutunut tablettiinsa. Hänen vaatteensa ovat tuolilla hänen vieressään, Karan ulottuvilla.
-THOUGHTS_0301K_LAVOBRING=Itsepalvelupesulan takahuone: turkooseja muovituoleja vaaleanvihreää seinää vasten ja metallipöytä. Alice istuu siellä odottamassa.
+THOUGHTS_0301K_LAVOBRING=Kara nostaa vaatteet koneesta. Alice odottaa takahuoneessa turkoosien muovituolien keskellä vaaleanvihreää seinää vasten.
 THOUGHTS_0301K_LAVOSUCCESS=Kara on vaihtanut vaatteet: tumma hupputakki ja tumma lippalakki peittävät nyt hänen androidiunivormunsa.
 []
 # 03C Poliisityötä (havaittu: shots/capture/03C, 2026-11-28)
@@ -64,13 +65,14 @@ X0302C_HANK_PARTNER_PC_X03CHANK_DESK=Vapaa työpöytä on Hankin pöytää vasta
 X0302C_HANK_PARTNER2_PC_X03CHANK_FILE=Hank, kumarassa näyttönsä ääressä O'Mansleyn donitsilaatikon takana, ei nosta katsettaan.
 [03C]
 THOUGHTS_031C_BRIEFING=Ylikomisario Fowlerin toimiston lasiseinän läpi: Fowler istuu pöytänsä ääressä karttoja ja valokuvia näyttävän seinänäytön edessä; Hank nojaa pöydän yli ja osoittaa sitä.
-THOUGHTS_0301C_JOINHANK=Hank istuu lysähtäneenä sotkuisen työpöytänsä ääressä kädet ristissä, selkä Connoriin päin.
+THOUGHTS_0301C_JOINHANK=Connor seisoo Hankin työpöydän vieressä lasiseinän luona, johon on kiinnitetty muistilappuja.
 []
 # 04K Pakosalla (havaittu: shots/capture/04K, 2026-11-28)
-@04K=Pakosalla. Motellin huone 28: puupaneloidut seinät, pieni televisio ja punajalkainen lamppu. Kara harmaassa kuviollisessa paidassa valvoo heräävää Alicea.
+@04K=Pakosalla.
+@04K:startInMotel=Motellin huone 28: puupaneloidut seinät, pieni televisio ja punajalkainen lamppu. Kara harmaassa kuviollisessa paidassa valvoo heräävää Alicea.
 X0401K_MOTEL_WAKEUP_PC_X04KKARA_SORRY=Lähikuva Karan kasvoista, ohimon rengas sinisenä. Alice nousee istumaan sängyssä.
 X0401K_MOTEL_COMPLIMENT_PC_X04KALICE_COMPLIMENT=Karan hiukset on nyt leikattu lyhyiksi, ja hän on leikannut hehkuvan renkaan ohimostaan terällä: mikään ei enää paljasta häntä androidiksi.
-X0401K_MOTEL_RECEPTION_PC_X04KHANK_AX400=Motellin vastaanotto yöllä. Hank seisoo nahkatakissaan tiskin ääressä johtajaa vastapäätä; Connor odottaa lasioven luona, ja ulkona on poliisi.
+X0401K_MOTEL_RECEPTION_PC_X04KHANK_AX400=Motellin vastaanotto. Hank seisoo nahkatakissaan tiskillä johtajaa vastapäätä.
 X0401K_MOTEL_RECEPTION_PC_X04KCONNOR_AX400=Connor nostaa avoimen kämmenensä johtajan silmien eteen. Johtaja on vanhempi, harmaapartainen mies, jonka lippalakissa lukee We Shall Rise.
 [04K]
 THOUGHTS_0401K_HAIRCOLOR=Kylpyhuoneen peilissä näkyy Karan kuva: hiukset lyhyiksi leikattuina. Jokainen väri, jonka hän valitsee, ilmestyy peilissä hänen hiuksiinsa.
@@ -88,18 +90,17 @@ SEQ:0401K_sCHGameOver/LOST_3=Connor pysähtyy sateeseen: jälki on kadonnut. Han
 SEQ:0401K_sSCPeopleMover/mPeopleMover_NEW=Automaattijunan kyydissä, punavalkoisessa vaunussa. Kara pitää kiinni tangosta; Alice pysyy tiiviisti hänen vierellään.
 SEQ:0401K_sSCPeopleMover/mPeopleMover_finish=Alice, yllään musta toppatakki ja kaulaliina, silmät kosteina, nojaa Karaan.
 # 05M Jericho (havaittu: shots/capture/05M, 2026-11-28)
-@05M=Jericho. Metroasema yöllä, laituria reunustavat keltaiset valot, näytöt ja kyltit, joissa lukee "Androidiosasto". Markus tummassa takissa matkustaa androidiosastossa, toinen käsi tangossa.
+@05M=Jericho. Metrojunan näytöllä pyörii uutisraportti CyberLifen androidista, joka avustaa poliisia. Kyltissä lukee "Androidiosasto", ja siellä seisoo univormupukuisia androideja tiiviisti ahdettuina.
 @05M:continueTrail=Aidan takana: romuttamo ja parkkipaikka yötaivaan alla, ja palaneita autoja ruostumassa tummaa tiilimuuria vasten.
 VID:1920x1080_197f_b9384e4d=Muisto välähtää kohinan läpi: vahingoittuneen androidin kasvot pimeässä.
-SEQ:0501M_sTrainIntro/WatchHand=Laiturilla Markus katsoo pientä punaista korttia avoimessa kämmenessään.
+SEQ:0501M_sTrainIntro/WatchHand=Laiturilla Markus seisoo keltaisen reunan luona, käsi suljettuna kylkensä vieressä.
 SEQ:0501M_sTrainIntro/SOUND_Start_Watch=Symboli täyttää Markuksen näkymän: punainen seinämaalaus hahmosta ja sen keskellä punainen ympyrä, jossa on kaksi nuolta, toinen ylöspäin ja toinen alaspäin.
-SEQ:0501M_sTrainLeaveStation/Start=Juna lähtee. Markus seisoo laiturilla kyltin "Ei androideja" alla. Sen takana on asemahalli: valkoiset laatat, suuri seinämaalaus ja keltatakkinen, punalakkinen koditon mies istumassa lattialla penkin vieressä.
+SEQ:0501M_sTrainLeaveStation/Start=Markuksen takana juna lähtee liikkeelle. Hän pysyy liikkumatta laiturin keltaisella reunalla.
 SEQ:0501M_sPushDumpster2/Pull01_4=Romuttamolla syksyisen puun alla Markus tarttuu siniseen jäteastiaan; sen takana tiilimuuria vasten on ruosteisia punaisia tynnyreitä ja autonromu.
 SEQ:0501M_sClimParkingCarRoof/Climb_2=Jäteastia on nyt korkeaa punatiilistä muuria vasten, mustavalkoisten graffitien peittämän rakennuksen alla. Markus kiipeää kohti kattoa.
 SEQ:0501M_sPreconstruct2/N01SUCCESSN1=Esikatselu: läpikuultava, hehkuvin viivoin piirretty Markus kiipeää tiiliseinää ylös ulokkeelle.
-SEQ:0501M_sPreconstruct2/N02SUCCESSN2=Esikatselu: hehkuva hahmo saavuttaa vastapäisen katon reunan.
 SEQ:0501M_sPreconstruct2/Climb=Markus kulkee suunnitellun reitin nyt oikeasti: seinää ylös, käsi katon reunalle ja raon yli.
-SEQ:0501M_sPreconstruct3/mStart=Markus katsoo ylös korkeaa, rapistunutta tiilirakennusta: rikkinäisiä ikkunoita, metallisia paloportaita ja haalistunut maalattu korjaamon mainos. Reitti ylös on suunniteltava.
+SEQ:0501M_sPreconstruct3/mStart=Markus katsoo ylös korkeaa, rapistunutta tiilirakennusta, jossa on tummat ikkunat ja seinän läpi lyöty reikä. Reitti ylös on suunniteltava.
 SEQ:0501M_sPreconstruct3/N01_Fail=Esikatselu: hehkuva hahmo kiipeää ruosteisen markiisin päälle.
 SEQ:0501M_sPreconstruct3/N01_Succ=Esikatselu: hehkuva hahmo kiipeää seinän vieressä olevan metallikontin päälle.
 SEQ:0501M_sPreconstruct3/N02_Fail=Esikatselu: hahmo hyppää seinässä olevaa irtonaista putkea kohti.
@@ -109,7 +110,7 @@ SEQ:0501M_sPreconstruct3/Parkour_Ending=Markus kulkee reitin nyt oikeasti, konti
 SEQ:0501M_sJerichoBoat/DiscoverBoat=Ruosteiset kirjaimet tummassa rungossa muodostavat sanan JERICHO. Markus astuu rikkaruohojen läpi illan valoon: veden toisella puolella on valtava, rapistunut rahtilaiva, jonne pääsee ruosteista ristikkosiltaa pitkin.
 SEQ:0501M_sGeorgeRousseFindOut/Start=Markus kiskoo irtonaisia lankkuja, jotka on naulattu muurissa olevan aukon eteen.
 SEQ:0501M_sTryOnCatWalk/Start_2=Markus saapuu ruosteiselle kävelysillalle, joka johtaa kohti laivaa.
-SEQ:0501M_sFoundWayOnCrane/Start=Nosturin puomin päästä Markus katsoo suoraan alas laivan kannella olevaan avoimeen luukkuun kaukana alhaalla.
+SEQ:0501M_sFoundWayOnCrane/Start=Korkealta nähtynä Markus seisoo nosturin puomin päässä, laivan kannen avoimen luukun yllä kaukana alhaalla.
 SEQ:0501M_sBoatFallingEnterV2/Intro_ARM=Markus pudottautuu laivan sisäiseen pimeyteen.
 SEQ:0501M_sStrangeShape/sStrangeShape=Taskulampun valokeilassa hahmo livahtaa pois pimeää käytävää pitkin.
 SEQ:0501M_sBoatEndCollapsing/CamSys_Collapse=Ruosteinen kulkusilta pettää Markuksen alla.
@@ -122,7 +123,7 @@ SEQ:0501M_sMarkusHandQrReminder/WatchHand=Laatoitetussa asemahallissa Markus sei
 # 05M Jericho – asemahallin graffiti, katot ja korjaamon seinä (havaittu: shots/capture/05M, 2026-11-29)
 # Asemahalli
 SEQ:0501M_sShowR2/Movie_2=Markus kävelee asemahallin suuren seinämaalauksen luo: laatoitettuun seinään on maalattu punamusta jättiläishahmo, ja koditon mies istuu lähellä lattialla.
-SEQ:0501M_sMPARQrCodeTag01/Mpar_Part01_3=Pimeässä Markus nostaa kätensä kohti seinää. Sitten hän seisoo aivan punaisen seinämaalauksen edessä; hahmon alle on maalattu suuri valkoinen ympyrä.
+SEQ:0501M_sMPARQrCodeTag01/Mpar_Part01_3=Markus seisoo aivan punaisen seinämaalauksen edessä; hahmon alle on maalattu suuri valkoinen ympyrä.
 # Katot
 SEQ:0501M_sPreconstruct2/N02_TEST=Toinen osuus harmaana: yksi Markuksen hehkuvista ääriviivoista roikkuu metalliputkessa kahden katon välisen kujan yllä, toinen seisoo varaston tiiliseinän vieressä.
 SEQ:0501M_sPreconstruct2/ConfirmPath=Reitti on valmis: Markuksen hehkuva ääriviiva nostaa kätensä kohti pitkää, rapistunutta varastorakennusta pilvisen taivaan alla. Taempana kohoaa nosturi.
@@ -154,29 +155,29 @@ SEQ:0501M_sGeorgeRousseFindOut/End=Lankut irtoavat, ja laudoitettuun seinään j
 SEQ:0501M_sHokamiOnConveyorDest/Hokami=Markus seisoo matalassa kultaisessa auringonvalossa ruosteisen terästornin juurella, tornissa on vintturi. Taustalla on tiilimuuri ja verkkoaita.
 SEQ:0501M_sHokamiOnConveyorDest/Cam_ICO=Näkymä kävelysillalta: se päättyy vääntyneeseen kasaan katkenneita lankkuja ja ruosteisia tankoja, jotka roikkuvat mukulakivisen laiturin yllä.
 SEQ:0501M_sPreconstructBoat01/Run=Markus seisoo ruosteisen tasanteen alla, jolla on säiliöitä, aidattuja kulkuteitä ja vihreäkaiteiset portaat. Vieressä on tiilimuuri ilta-auringossa.
-SEQ:0501M_sPreconstructBoat01/Run_2=Markus on ylhäällä tasanteella; hänen yllään nousevat teräsportaat, ja taempana näkyy laivan vaalea runko oransseine pelastusveneineen.
+SEQ:0501M_sPreconstructBoat01/Run_2=Markus on ylhäällä tasanteella; hänen yllään nousevat teräsportaat.
 SEQ:0501M_sWalkOnCraneLadder/Run=Auringonlaskun aikaan Markus saapuu teräksisellä tasanteella ruosteisille tikkaille, jotka nousevat nosturin kylkeä. Hänen takanaan on siiloja ja varaston katto.
 # Laivan sisällä
 SEQ:0501M_sBoatFallingEnterV2/brakout=Rungon sisällä vihertävässä hämärässä Markus roikkuu ruosteisissa tikkaissa ja vetää itsensä ylös.
 SEQ:0501M_sOpenCrewCorridorDoor1/OpenDoor=Kapean, pimeän käytävän päässä Markus tarttuu raskaan keltaisen laipiooven vipuun vihreän hätäkyltin alla.
 SEQ:0501M_sBoatTakeFlashlight/OpenLocker=Pimeässä käytävässä Markus avaa kapean seinäkaapin; sisällä kiiltää jotain metallista.
-SEQ:0501M_sBoatTakeFlashlight/TakeFlashlight=Markuksella on kädessään pitkä musta metallinen taskulamppu. Pian sen valokeila valaisee käytävän ruosteen juovittamat seinät ja märän lattian.
+SEQ:0501M_sBoatTakeFlashlight/Fx_2=Markuksella on kädessään pitkä musta metallinen taskulamppu, jota ei ole vielä sytytetty.
 SEQ:0501M_sOpenCrewCorridorDoor2/LockedDoor=Taskulampun valossa Markus kääntää keltaisen laipiooven käsipyörää; ovi ei aukea.
 SEQ:0501M_sBoatLockedDoor05/LockedDoor=Markus, tumma siluetti oman taskulamppunsa valoa vasten, kokeilee toista ovea; se pysyy kiinni.
 SEQ:0501M_sBoatLockedDoor/LockedDoor=Markus työntää hilseilevää keltaista hytin ovea; se pysyy kiinni.
 SEQ:0501M_sBoatJumpHole/Jump=Taskulamppu koholla Markus seisoo huoneen edessä, joka on täynnä katkenneita lankkuja ja pudonneita palkkeja.
 SEQ:0501M_sBoatLockedDoor06/LockedDoor=Markus tarttuu toisen keltaisen oven mustaan käsipyörään; se ei käänny.
-SEQ:0501M_sBoatEnterMachinery/OpenDoor=Markus kääntää oven käsipyörää ja astuu valtavaan, pimeään konesaliin: taskulampun valossa näkyy kaiteita, kulkusiltoja ja massiivisia koneita.
+SEQ:0501M_sBoatEnterMachinery/OpenDoor=Markuksen taskulampun valokeila osuu ruosteen juovittamaan seinään keltaisen, käsipyörällä varustetun oven vieressä.
 SEQ:0501M_sBoatEnd/GetUp=Markus makaa kasvot alaspäin märällä metallilattialla, ja palava taskulamppu on hänen kätensä vieressä.
 SEQ:0501M_sBoatEnd/GetUp2=Lähes pimeässä Markus nousee polvilleen, toinen käsi putkikaiteella.
 
 # 05C Pesä (havaittu: shots/c05_open.png ja shots/capture/05C, 2026-11-28; pelimoottorin jaksot ovat 0301C_*)
-@05C=Pesä. Sateinen yö Detroitissa. Tumma auto on pysäköity jalkakäytävän reunaan kirkkaasti valaistun kulmaruokakojun eteen, jonka tiskillä seisoo muutama ihminen.
+@05C=Pesä. Sateinen yö Detroitissa. Tumma auto on pysäköity jalkakäytävän reunaan kirkkaasti valaistun ruoka-auton eteen, jonka yllä loistaa CHICKEN-neonkyltti; tiskillä seisoo muutama ihminen.
 SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/IntroCarEND=Pysäköidyn auton sisällä Connor istuu sateen juovittaman sivuikkunan takana ja katsoo ulos.
 SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/MPAR_OutOfCar=Ulkona sade valuu tumman auton pintaa pitkin. Sen takana kaksi tummatakkista miestä seisoo ruokakojun valaistun tiskin ääressä.
 SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=Hank kääntyy ja huomaa Connorin seisovan aivan hänen takanaan sateessa, kasvot märkinä.
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=Connor liittyy Hankin seuraan pyöreän seisomapöydän ääreen ruoka-auton edustalle. Hank juo kuluneessa nahkatakissaan paperimukista, hampurilaisrasia auki edessään.
-SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=Muistonvälähdys kalpeassa valkoisessa usvassa: Connorin kasvot lähikuvassa panttivankikohtauksen terassilla.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=Pimeää, sitten säröilevä muistonvälähdys: katolla ollut poikkeava androidi pitää asetta ja puristaa kirkuvaa pikkutyttöä. Sitten Connorin kasvot lähikuvassa kalpean valkoisen valon huuhtomina.
 SEQ:0501C_sShelterIntro/INTRO=Vanha kerrostalo. Connor seisoo liikkumatta häkkihississä ilmeettömänä, ja hänen ohimonsa LED hehkuu sinisenä.
 # 05C Pesä – ruoka-auto ja kerrostalo (havaittu: shots/capture/05C, 2026-11-29)
 # Ruoka-auto
@@ -189,12 +190,10 @@ SEQ:0501C_sShelterDoorSmash/mSTART=Hämärä käytävä, jossa on halkeilleet, h
 SEQ:0501C_sShelterDoorSmash/mKNOCK_2=Connor koputtaa nyrkillään naarmuuntuneeseen oveen. Hank odottaa hänen vieressään otsa rypyssä.
 SEQ:0501C_sHankShelterBreakIn02/mStart=Hank menee ensimmäisenä asuntoon: pilkkopimeä eteinen, ylhäältä kalpea valokiila ja perällä hilseilevä valkoinen ovi. Connor seuraa häntä.
 [05C]
-THOUGHTS_0501C_INVESTIGATE=Asunto on rapistunut: seinät täynnä kirjoitusta, lattialla roskaa. Yhdessä huoneessa kymmenet kyyhkyset tungeksivat lattialla kaatuneen linnunhäkin ja vanhan lipaston ympärillä.
+THOUGHTS_0501C_INVESTIGATE=Sisällä asunto on rapistunut ja lähes pilkkopimeä: halkeilleet, hilseilevät seinät ja likainen lattia.
 []
-SEQ:0501C_sShelterCardIdReticule/mStart=Kyyhkyset lehahtavat lentoon lipastolta, kun Connor kurottaa kohti jotain, mikä on sen päällä.
+SEQ:0501C_sShelterCardIdReticule/mStart=Kyyhkysiä täynnä oleva huone: kymmenet tungeksivat lattialla kaatuneen linnunhäkin ja vanhan lipaston ympärillä. Ne lehahtavat lentoon, kun Connor kurottaa kohti jotain, mikä on lipaston päällä.
 SEQ:0501C_sShelterCardIdReticule/mCyc=Connorin kädessä on Michiganin ajokortti, jossa on tummahiuksisen nuoren miehen kuva. Skannaus leimaa sen punaisella: väärennetty ajokortti.
-SEQ:0501C_sHankShelterWritings/mAction=Pimeässä käytävässä Connor nostaa kätensä kohti seinää, joka on täynnä raapustettuja kirjaimia.
-SEQ:0501C_sHankShelterPause/mAction=Paljas huone, jossa on hilseileviä valkoisia ovia ja säleikköovisia kaappeja; säleiden välistä siivilöityy valoa. Hank seisoo hämärässä Connorin lähellä.
 SEQ:0501C_sShelterSeedBoxes/mStart=Connor kurottaa kyyhkysen ohi hyllylle ja ottaa alas linnunsiemenlaatikon, jonka kyljessä on papukaijoja ja hedelmiä.
 SEQ:0501C_sShelterGameover/START=Huoneessa, jossa on pieni kirjahylly, Hank kääntyy Connoriin päin.
 SEQ:0501C_sShelterGameover/LEAVE=Lähikuva Connorin liikkumattomista kasvoista. Hank kääntää hänelle selkänsä, ja Connor katsoo häntä olkansa yli.
@@ -213,10 +212,10 @@ SEQ:0601M_sBarrelFire04/CONDITION=Kylmä öljytynnyri, punaiseksi ruostunut, sei
 # Lucyn soppi
 SEQ:0601M_sLucy/SHOWME_2=Lucy seisoo matalan laatikkoistuimen vieressä roikkuvien kaapeleiden keskellä: tummaihoinen androidi repeytyneessä, nokisessa mekossa. Hänen ympärillään leijuu ilmassa kipinöitä.
 SEQ:0601M_sLucy/LOTOFBLOOD=Markus istuu laatikon päällä. Lähikuva hänen paljaasta kyynärvarrestaan paidan repeytyneen hihan läpi.
-X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_LOTOFBLOOD01=Lucy ottaa metallitangon, jonka kärki hehkuu punaisena kuumuudesta, ja ojentaa sitä Markusta kohti.
-SEQ:0601M_sLucy/DRINK_2=Markus juo pullosta; sen sinisessä etiketissä lukee CyberLife.
-SEQ:0601M_sLucy/PYTHIE_1=Lucy seisoo aivan istuvan Markuksen edessä, kaapeleita kiedottuna päänsä ympärille. Markus katsoo ylös häneen.
-X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_PYTHIE02=Lähikuva Lucyn kasvoista, silmät kiinni: ripsistä valuu alas tummia juovia, ja poskea halkoo hienojen säröjen verkko.
+X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_LOTOFBLOOD01=Lähikuva Lucyn kasvoista. Sitten hän ojentaa istuvaa Markusta kohti metallitankoa, jonka kärki hehkuu punaisena kuumuudesta.
+SEQ:0601M_sLucy/DRINK_2=Markus pitää thiriumpulloa edessään; sen sinisessä etiketissä lukee CyberLife.
+SEQ:0601M_sLucy/PYTHIE_1=Lähikuva istuvasta Markuksesta, joka katsoo ylös. Lucy seisoo aivan hänen edessään, kaapeleita kiedottuna päänsä ympärille.
+X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_PYTHIE02=Lähikuva Lucyn kasvoista: hänen tummista, lasimaisista silmistään valuu alas mustia juovia, ja poskea halkoo hienojen säröjen verkko.
 # North
 SEQ:0601M_sHereIsMarla/TONORTH=Markus kävelee Northin luo ruuman pimeään nurkkaan; heidän takanaan palaa pieni tuli metallilaatikossa.
 SEQ:0601M_sHereIsMarla/CONT=Lähikuva Northin kasvoista ruosteenpunaista seinää vasten: ruskeat silmät, taakse sidotut tummat hiukset, ohimon rengas hehkuu sinisenä.
@@ -227,13 +226,13 @@ SEQ:0601M_sCyberlifeCratesEmpty/ANALYZE=Lähikuva tyhjän laatikon kyljestä tas
 # Kuoleva androidi
 SEQ:0601M_sDyingWoman/DYING=Lähikuva kuolevasta naisandroidista: harmaa, likainen iho, ja silmistä valuu sinistä thiriumia pitkin poskia.
 # Simon laatikoiden keskellä
-SEQ:0601M_sCouncil/mStart=Markus löytää Simonin pinottujen valkoisten CyberLife-laatikoiden keskeltä. North ja Josh seisovat lähellä heidän puhuessaan.
+SEQ:0601M_sCouncil/mStart=Markus löytää Simonin, joka seisoo pinottujen valkoisten laatikoiden keskellä; niihin on leimattu CyberLife.
 
 # 05K Zlatko – Zlatkon talo (havaittu: shots/capture/05K, 2026-11-29)
 @05K=Zlatko. Yö. Karan poskilla on kyyneliä, kun hän ottaa Alicen kasvot käsiinsä. Hänellä on tummanpunainen pipo ja vihreä hupputakki.
 # Portin ja ulko-oven edessä
 SEQ:0501K_sIntroPortal/EMPTY_2=Kara ja Alice kurkistavat korkean rautaportin kaltereiden läpi pimeälle pihalle. Porttiin on kietoutunut kuolleita oksia.
-SEQ:0501K_sIntroDoor/mStart=Kara ja Alice ovat nousseet umpeen kasvanutta polkua ja kuluneita kiviportaita. Nyt he seisovat käsi kädessä korkeiden pariovien edessä, jotka ovat tummaa, säänpieksemää puuta.
+SEQ:0501K_sIntroDoor/mStart=Kara ja Alice seisovat käsi kädessä halkeilleella kivikuistilla korkeiden pariovien edessä, jotka ovat tummaa, säänpieksemää puuta.
 X0501K_ZLAKTO_MEET_PC_X05KZLATKO_MEET=Ovi raottuu: raosta katsoo Karaa tanakka mies, jolla on tuuhea parta ja pitkät, tummat, taakse kammatut hiukset. Zlatko.
 # Talon sisällä
 SEQ:0501K_sMeetComeIn/mStart=Mahtipontinen, synkkä eteisaula: leveät veistetyt puuportaat, haalistunut kuviollinen tapetti ja lamppu, joka hehkuu pienellä pyöreällä pöydällä.
@@ -261,7 +260,7 @@ SEQ:0501K_sMeetRollercoaster/KARA BREAK=Koneen käsivarret puristavat Karan rant
 SEQ:0501K_sMeetRollercoaster/SUB=Koneeseen kiinnitetty Kara huutaa kasvot pelosta vääntyneinä.
 SEQ:0501K_sMeetRollercoaster/RESET PART 1=Zlatko seisoo yksin roikkuvien muovikalvojen edessä ja katsoo Karaa.
 SEQ:0501K_sMeetRollercoaster/mGUIReset Display=Karan näkymä sumenee harmaiksi muodoiksi, kun muistin nollaus alkaa.
-SEQ:0501K_sMeetRollercoaster/TRACKER_V2_2=Karan sumein silmin, katse alas tasoa kohti: Alice on aivan hänen edessään, kasvot lähellä, ja katsoo ylös häneen.
+SEQ:0501K_sMeetRollercoaster/TRACKER_V2_2=Pimeää, ja sitten Karan sumeiden, alas tasoa kohti kallistuneiden silmien läpi Alicen kasvot ilmestyvät aivan hänen eteensä, lähelle; Alice katsoo ylös häneen.
 SEQ:0501K_sTrapped/VARIABLE ICO=Kara on yksin, yhä koneen puristuksessa. Hänen edessään ovat tahrainen tiiliseinä, ruosteinen putki ja ämpäri pöydällä. Oikealla roikkuu muovikalvo.
 SEQ:0501K_sTrapped/Et_la_qui_voila=Kara katsoo ylös: aivan hänen yläpuolellaan koneesta roikkuu paksuja kaapeleita, yksi vihreäraitainen, toinen keltamusta. Hänen kätensä kurottaa niitä kohti.
 SEQ:0501K_sTrapped/mCable03Fail_3=Käsi ei yllä: ranteen metallirengas pidättää sitä.
@@ -271,7 +270,7 @@ SEQ:0501K_sResetCell02Hokami/mLook=Kara kävelee sellikäytävää pitkin; kalte
 SEQ:0501K_sResetCell03Hokami/mLook=Kara kurkistaa pimeään selliin: katon rajassa putkia ja hämärässä vanha tynnyri.
 SEQ:0501K_sFindAliceCellCome/COME=Kara pysähtyy puukaltereisen sellin kohdalle ja vetää sen vanhan rautasalvan auki.
 SEQ:0501K_sFindAliceCellDark/DARK=Pimeässä sellissä on seinällä vain yksi loisteputki, ja se valaisee Karan kasvoja tuskin lainkaan.
-SEQ:0501K_sFindAliceCellDark/DARK_DialReset=Pimeydestä tulee esiin androidi, jolta on riisuttu iho: harmaa kuori, hehkuvat oranssit silmät ja sininen rengas ohimossa. Hänen takanaan naisandroidi näyttää auki revittyä selkäänsä.
+SEQ:0501K_sFindAliceCellDark/DARK_DialReset=Karan vierelle tulee pimeydestä androidi, jolta on riisuttu iho: harmaa kuori, hehkuvat oranssit silmät ja sininen rengas ohimossa.
 SEQ:0501K_sFindAliceCellDark/RUNAWAY_2=Kara kääntyy heistä poispäin sellin ovea kohti, kasvot liikkumattomina.
 SEQ:0501K_sFlashbackCell/mTerrorFlasback_2=Muistonvälähdys, rakeinen ja katkonainen: Alice raidallisessa neulepuserossaan Karan vieressä.
 SEQ:0501K_sNoMemoryFirstFlashGen/mGen=Lähikuva Karan ilmeettömistä kasvoista, kun sekavia symboleja välkkyy hänen näkökentässään.

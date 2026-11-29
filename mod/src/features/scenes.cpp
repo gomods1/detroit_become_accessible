@@ -2,6 +2,7 @@
 
 #include <windows.h>
 
+#include <algorithm>
 #include <cstdio>
 #include <map>
 #include <mutex>
@@ -43,6 +44,9 @@ std::set<std::string> g_seen;   // anchor keys whose text appeared since the las
 std::string g_chapter, g_pendingChapter;
 // The last flowchart state reached in the loading chapter ("continueTrail"): a checkpoint inside the chapter.
 std::string g_pendingState;
+// The checkpoint focused in the chapter menu's flowchart since its states were sent ("06MA_start"). The states
+// only say how far the story went (a finished chapter's last state), not which checkpoint the player loads.
+std::string g_chosenCheckpoint;
 std::set<std::string> g_seqLogged;  // sequence/movie pairs logged since the last load (authoring list)
 
 std::vector<std::string> ReadLines(const std::wstring& path) {
@@ -137,9 +141,21 @@ void Fire(const std::string& key, const char* why) {
     speech::SayEvent(d);
 }
 
+// The chapter title: the opening description's first sentence ("On the Run. Room 28..."; CJK end it with a full-width
+// stop and no space: "逃亡。モーテルの…", which ". " missed, so a resume spoke the whole opening, 2026-11-29).
+std::string TitleOf(const std::string& d) {
+    size_t cut = d.size();
+    for (const char* stop : {". ", "\xE3\x80\x82", "\xEF\xBC\x8E"}) {
+        size_t i = d.find(stop);
+        if (i != std::string::npos) cut = std::min(cut, i);
+    }
+    return d.substr(0, cut);
+}
+
 // A chapter loaded at its start: its opening description ("@05M"). Loaded at a checkpoint further on (the last
 // reached flowchart state is not "start"): "@05M:<state>" describes where the player resumes; without one, only the
-// chapter's title (the opening description's first sentence) - the opening scene is long past.
+// chapter's title (the opening description's first sentence) - the opening scene is long past. Chapters with
+// alternative openings (04K: startInMotel / startParkingLot / startInSquat) describe each as "@04K:<state>".
 void FireChapter(const std::string& ch) {
     std::string state, title;
     bool hasResume = false;
@@ -148,12 +164,16 @@ void FireChapter(const std::string& ch) {
         EnsureLoaded();
         state = g_pendingState;
         g_pendingState.clear();
+        // Chapter select: the checkpoint the player picked, not the chapter's last reached state (06MA replayed
+        // from its start said only its title, 2026-11-29).
+        if (g_chosenCheckpoint.rfind(ch + "_", 0) == 0) state = g_chosenCheckpoint.substr(ch.size() + 1);
+        g_chosenCheckpoint.clear();
         if (state.empty() || state == "start") {
             title.clear();
         } else {
             hasResume = g_desc.count("@" + ch + ":" + state) != 0;
             auto it = g_desc.find("@" + ch);
-            if (it != g_desc.end()) title = it->second.substr(0, it->second.find(". "));
+            if (it != g_desc.end()) title = TitleOf(it->second);
         }
     }
     if (state.empty() || state == "start") return Fire("@" + ch, "chapter");
@@ -218,6 +238,7 @@ void OnTrace(void*, const gfx::Value* a, unsigned n) {
             std::lock_guard lk(g_mu);
             g_pendingChapter = ch;
             g_pendingState = last;
+            g_chosenCheckpoint.clear();  // CONTINUAR sends states too: a checkpoint browsed before does not apply
             g_loading = true;
             g_loadFired.clear();
             fresh = !ch.empty() && ch != g_chapter;
@@ -371,6 +392,11 @@ void Observe(const std::string& t) {
         g_listing = objectiveParts > 1;
     }
     for (auto& k : keys) Fire(k, "text");
+}
+
+void NoteCheckpoint(const std::string& var) {
+    std::lock_guard lk(g_mu);
+    g_chosenCheckpoint = var;
 }
 
 std::string Chapter() {

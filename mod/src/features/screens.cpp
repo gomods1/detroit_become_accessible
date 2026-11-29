@@ -667,6 +667,12 @@ void SpeakFocus(const gfx::Value& c, void* movie) {
     static int dumps = 0;
     if (dumps++ < 40) gfx::DumpTree(c);
     LOG("focus: %s '%s'", cls.c_str(), line.c_str());
+    // Flowchart checkpoints: "Flowchart Component of type checkpoint - Var: 06MA_start (ID: 1)".
+    if (size_t v = cls.find("of type checkpoint - Var: "); v != std::string::npos) {
+        std::string var = cls.substr(v + 26);
+        var = var.substr(0, var.find(' '));
+        if (!var.empty()) scenes::NoteCheckpoint(var);
+    }
     DWORD now = GetTickCount();
     bool same = c.data == g_lastFocusObj && line == g_lastFocusText && now - g_lastFocusTick < 1000;
     g_lastFocusObj = c.data;

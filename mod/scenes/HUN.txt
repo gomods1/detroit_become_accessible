@@ -20,19 +20,20 @@ X0101K_ALICE_BOOK_PC_X01KKARA_TITLE=Kara a kezében tartja a könyvet: az Alice 
 @02K=Viharos éjszaka. Leszáll az éj Todd lepusztult házára, ahol Kara Toddot és a lányát, Alice-t szolgálja ki.
 
 # 02K Viharos éjszaka (megfigyelve: shots/capture/02K, 2026-11-27)
-X0201K_DINNER_ANDROIDS_*=Vacsora: két tányér spagetti az asztalon. Todd izzad és feldúlt; Alice mellette ül.
-X0201K_DINNER_GOWILD_*=Todd elveszíti az önuralmát. Kiabálva Alice fölé tornyosul, és utána kap; a lány elhúzódik tőle.
+X0201K_DINNER_ANDROIDS_*=Vacsora. Todd az asztalnál ül, izzad és feldúlt; Kara az ablaknál áll és vár.
+X0201K_DINNER_GOWILD_PC_X02KDAD_RAGE01V2=Todd elveszíti az önuralmát a vacsoraasztalnál, a spagettis tányérok fölött dühöng; Kara mellette áll.
+X0201K_DINNER_GOWILD_PC_X02KDAD_RAGE02=Todd Alice-re támad. Kiabálva elé áll, és megpróbálja megragadni; a lány elhúzódik tőle.
 X0201K_TODD_FIGHT_*=Todd Karának esik. Lesújt rá az öklével; Kara orrából és szájából kék vér folyik, Todd pedig a torkánál fogva megragadja.
-X0201K_TIMEOUT_ALICEDEAD_*=Túl késő. Alice szobájában Todd a mozdulatlanul fekvő Alice fölött áll, és a kezét az arcára teszi.
+X0201K_TIMEOUT_ALICEDEAD_*=Túl késő. Alice szobájának résnyire nyitott ajtaján át: egy üres ágy és egy kis rózsaszín lámpa. Todd behozza az ernyedt Alice-t, lefekteti az ágyra, és a kezét az arcára teszi.
 X0201K_RUNAWAY_MAINDOOR_PC_X02KDAD_TODD=A bejárati ajtó. Kara a láncos zárral bajlódik, Alice szorosan hozzásimul.
 X0201K_RUNAWAY_SUCCESS_*=A busz. Alice felszáll, és végigmegy az ülések közötti folyosón, a vállán Kara kezével. Hátul, az esőben Todd utánuk kiabál.
 [02K]
 THOUGHTS_0201K_RUN=Az emeleti folyosó. Kara, zúzódásos, kékkel csíkozott arccal, kézen fogva vezeti Alice-t a lépcső felé.
-X0201K_INTRO_DINNER_*=Todd elterülve fekszik a kanapén a félhomályos nappaliban, hátravetett fejjel, nyitott szájjal; a dohányzóasztalon vörös kristályok és egy aeroszolos flakon hever. Kara mellette áll. Alice figyel.
-THOUGHTS_0201K_DONTMOVE=Az előszoba a lépcső aljában, sötét és foltos. Kara mozdulatlanul áll, kezét a háta mögött összekulcsolva, ahogy megparancsolták neki. Ha a lépcső felé indul, vörös fal emelkedik elé: világító figyelmeztető csíkok és a parancs, ismételve és torzulva. Ez a programozása.
-THOUGHTS_0201K_GOTOALICE=A vörös fal megreped, és vörös szilánkok záporává robban szét. Kara az előszobában áll, megszabadulva a parancstól.
+X0201K_INTRO_DINNER_PC_X02KKARA_KARAV2=A félhomályos nappali. Kara az ernyedten elterült Todd fölé hajol: Todd feje hátravetve, a szája nyitva; a keze mellett egy aeroszolos flakon áll.
+THOUGHTS_0201K_DONTMOVE=Todd közelről kiadja a parancsot. Aztán az előszoba a lépcső aljában, sötét és foltos: Kara mozdulatlanul áll, összekulcsolt kézzel, ahogy megparancsolták neki. Ha a lépcső felé indul, vörös fal emelkedik elé: világító figyelmeztető csíkok és a parancs, ismételve és torzulva. Ez a programozása.
+THOUGHTS_0201K_GOTOALICE=Kara áttörte a vörös falat. Az előszobában áll a lépcső aljában, megszabadulva a parancstól.
 THOUGHTS_0201K_REASONTODD=Kara látása szürkévé és átlátszóvá válik: a nappali fénnyel körvonalazott letapogatásként jelenik meg, a levegőben lebegő mérésekkel.
-X0201K_TIMEOUT_ALICEDEAD_*|THOUGHTS_0201K_OVERFENCE=Kara összetörve fekszik a ház előtti nedves gyepen, az esőben. Bent Alice szobájának ajtaja résnyire nyitva áll egy üres ágyra és egy kis rózsaszín lámpára. Todd arca árnyékban. Egy könnycsepp gördül le Kara arcán, szája kékkel csíkozott.
+X0201K_TIMEOUT_ALICEDEAD_*|THOUGHTS_0201K_OVERFENCE=Túl késő. Alice szobájának résnyire nyitott ajtaján át: egy üres ágy és egy kis rózsaszín lámpa. Todd behozza az ernyedt Alice-t, és lefekteti az ágyra. Kint az esőben Kara összetörve fekszik a nedves gyepen; egy könnycsepp gördül le az arcán, a szája kékkel csíkozott.
 THOUGHTS_0201K_TAKEBUS=Kint, az esőben. Kara és Alice egy kivilágított óriásplakát mellett fut végig az utcán. A megállóban egy 53 Downtown feliratú busz áll, égő lámpákkal.
 []
 # 02M Megtörve (megfigyelve: shots/capture/02M, 2026-11-28)
@@ -40,9 +41,9 @@ THOUGHTS_0201K_TAKEBUS=Kint, az esőben. Kara és Alice egy kivilágított óri�
 X0201M_INTRO_ARRIVAL_VO_X02MHOUSEALARMVOICE_WELCOMEKCH=Carl előszobája: sötét faburkolat, fali lámpák, zebrabőr szőnyeg és egy nagy festett vászon a lépcső mellett. Markus betolja Carlt; az idős festő sötét kabátot és színes csíkos sálat visel.
 X0201M_WORKSHOP_LEO_PC_X02MCARL_STOP=A műterem: téglafalak, festékkel és feltekert vásznakkal zsúfolt polcok. Egy sötét bőrdzsekis fiatalember turkál a festmények között egy munkaasztalon: Leo.
 X0201M_WORKSHOP_LEO_PC_X02MMARKUSINT_HEARTATTACK=Carl a mellkasához kap, és összeroskad a kerekesszékében. Markus fölé hajol; a halántékán a fény vörös, arcán könnyek folynak.
-X0201M_WORKSHOP_LEO_PC_X02MLEO_SHOT=Két rendőr áll Carl könyvespolcai között, pisztolyukat Markusra szegezik. Leo feléjük fordul.
+X0201M_WORKSHOP_LEO_PC_X02MLEO_CARLDIE=Két rendőr áll Carl könyvespolcai között, pisztolyukat Markusra szegezik. Leo feléjük fordul.
 [02M]
-THOUGHTS_0201M_BREAKPART01=Leo a földre lökte Markust. Markus látása szürkévé válik, és közte és Leo között vörös fal áll figyelmeztető csíkokból, rajta villódzik a parancs, hogy ne védekezzen. Minden előrelépés nekifeszül.
+THOUGHTS_0201M_BREAKPART01=Leo szemtől szemben gúnyolja Markust, és Markus kételyei szavakként villannak fel. Aztán Markus négykézláb van, a látása szürke, és közte és Leo között figyelmeztető csíkokból álló vörös fal emelkedik, rajta torzulva villódzik a parancs, hogy ne védekezzen. Minden előrelépés nekifeszül.
 []
 # 03K Szökevények (megfigyelve: shots/capture/03K, 2026-11-28)
 @03K=Szökevények. Éjszaka és eső Detroit fölött. Kara és Alice a busszal a végállomásig utaztak.
@@ -52,9 +53,9 @@ X0301K_BUS_INTRO_PC_X03KKARA_WAKEUP=Közeli Kara arcáról, a halántékán a gy
 X0301K_BUS_SHELTER_PC_X03KKARA_BUSSHELTER02=Egy üres utca éjjel, sötét toronyházak között, a földből gőz száll fel. Kara ott áll szürke androidegyenruhájában, mellkasán világít a kék háromszög.
 X0302K_LAVOMATIC_CLOTH_PC_X03KALICE_NOTOURS=Kara kinyit egy gépet, és kiveszi belőle egy idegen ruháit. A piros sapkás fiatalember nem emeli fel a fejét; Alice ijedten bámul Karára.
 [03K]
-THOUGHTS_0301K_FINDSHELTER=Nedves utcasarok éjjel, egy oszlopokon álló felüljáró alatt: egy bio kávézó neonja, egy mosoda, zárt kirakatok. Kara androidegyenruhájában áll, mellette Alice.
+THOUGHTS_0301K_FINDSHELTER=Nedves, néptelen utcasarok éjjel: egy bio kávézó neonja, zárt kirakatok, gőz száll fel az úttestből. Kara ott áll androidegyenruhájában.
 THOUGHTS_0301K_DISCREET=A férfi elmerül a táblagépében. A ruhái mellette hevernek az ülésen, Kara keze ügyében.
-THOUGHTS_0301K_LAVOBRING=A mosoda hátsó helyisége: türkiz műanyag ülések egy halványzöld fal mentén és egy fémasztal. Alice ott ül és vár.
+THOUGHTS_0301K_LAVOBRING=Kara kiveszi a ruhákat a gépből. Alice a hátsó helyiségben vár, türkiz műanyag ülések között egy halványzöld fal mentén.
 THOUGHTS_0301K_LAVOSUCCESS=Kara átöltözött: egy sötét kapucnis dzseki és egy sötét sapka takarja most az androidegyenruháját.
 []
 # 03C Várakozás Hankre (megfigyelve: shots/capture/03C, 2026-11-28)
@@ -64,13 +65,14 @@ X0302C_HANK_PARTNER_PC_X03CHANK_DESK=A szabad íróasztal Hankével szemben áll
 X0302C_HANK_PARTNER2_PC_X03CHANK_FILE=Hank a képernyője fölé görnyedve, egy doboz O'Mansley fánk mögött, fel sem néz.
 [03C]
 THOUGHTS_031C_BRIEFING=Fowler százados irodájának üvegfalán át: Fowler az íróasztalánál ül, mögötte térképekkel és fotókkal teli falikijelző; Hank az asztal fölé hajol, és rámutat.
-THOUGHTS_0301C_JOINHANK=Hank lerogyva ül zsúfolt íróasztalánál, karba tett kézzel, Connornak háttal.
+THOUGHTS_0301C_JOINHANK=Connor Hank íróasztala mellett áll, egy cetlikkel teletűzdelt üveg válaszfal mellett.
 []
 # 04K Menekülés közben (megfigyelve: shots/capture/04K, 2026-11-28)
-@04K=Menekülés közben. A motel 28-as szobája: faburkolatú falak, egy kis televízió, egy piros talpú lámpa. Kara, szürke mintás ingben, Alice fölött virraszt, ahogy a lány felébred.
+@04K=Menekülés közben.
+@04K:startInMotel=A motel 28-as szobája: faburkolatú falak, egy kis televízió, egy piros talpú lámpa. Kara, szürke mintás ingben, Alice fölött virraszt, ahogy a lány felébred.
 X0401K_MOTEL_WAKEUP_PC_X04KKARA_SORRY=Közeli Kara arcáról, a halántékán a gyűrű kék. Alice felül az ágyban.
 X0401K_MOTEL_COMPLIMENT_PC_X04KALICE_COMPLIMENT=Kara haja most rövid, és egy pengével kivágta a világító gyűrűt a halántékából: már semmi sem árulja el, hogy android.
-X0401K_MOTEL_RECEPTION_PC_X04KHANK_AX400=A motel recepciója éjjel. Hank bőrdzsekijében a pultnál áll, szemben a vezetővel; Connor az üvegajtónál vár, kint egy rendőr áll.
+X0401K_MOTEL_RECEPTION_PC_X04KHANK_AX400=A motel recepciója. Hank bőrdzsekijében a pultnál áll, szemben a vezetővel.
 X0401K_MOTEL_RECEPTION_PC_X04KCONNOR_AX400=Connor nyitott tenyerét a vezető szeme elé emeli: ősz szakállú, idősebb férfi, a sapkáján We Shall Rise felirat.
 [04K]
 THOUGHTS_0401K_HAIRCOLOR=A fürdőszobai tükörben Kara tükörképe, rövidre vágott hajjal. Minden szín, amelyet választ, megjelenik a haján a tükörben.
@@ -88,18 +90,17 @@ SEQ:0401K_sCHGameOver/LOST_3=Connor megáll az esőben: elvesztette a nyomot. Ha
 SEQ:0401K_sSCPeopleMover/mPeopleMover_NEW=Egy önvezető vonat fedélzetén, piros-fehér kocsiban. Kara egy kapaszkodórúdba kapaszkodik; Alice szorosan mellette marad.
 SEQ:0401K_sSCPeopleMover/mPeopleMover_finish=Alice, fekete steppelt dzsekiben és sálban, könnyes szemmel Karához dől.
 # 05M Jericho (megfigyelve: shots/capture/05M, 2026-11-28)
-@05M=Jericho. Egy metróállomás éjjel; a peront sárga fények szegélyezik, képernyők és „Androidrészleg” feliratú táblák. Markus, sötét kabátban, az androidrészlegben utazik, egyik kezével egy rúdba kapaszkodva.
+@05M=Jericho. Egy metrószerelvény belsejében egy képernyőn híradás megy egy CyberLife-androidról, amely a rendőrségnek segít. Egy tábla felirata: Androidrészleg; ott egyenruhás androidok állnak szorosan összezsúfolódva.
 @05M:continueTrail=A kerítésen túl: autóroncstelep és parkoló az éjszakai ég alatt, kiégett autók rozsdásodnak egy sötét téglafalnak dőlve.
 VID:1920x1080_197f_b9384e4d=Egy emlék villódzik át a zajon: egy sérült android arca a sötétben.
-SEQ:0501M_sTrainIntro/WatchHand=A peronon Markus egy kis piros kártyát néz a nyitott tenyerében.
+SEQ:0501M_sTrainIntro/WatchHand=A peronon Markus a sárga szegélynél áll, oldala mellett összezárt kézzel.
 SEQ:0501M_sTrainIntro/SOUND_Start_Watch=A szimbólum betölti Markus látóterét: egy vörös falfestmény egy alakkal, közepén vörös kör, benne két nyíl, az egyik felfelé, a másik lefelé mutat.
-SEQ:0501M_sTrainLeaveStation/Start=A vonat elindul. Markus a peronon áll egy „Androidoknak tilos” tábla alatt. Mögötte az állomás csarnoka: fehér csempék, egy nagy falfestmény, és egy sárga dzsekis, piros sapkás hajléktalan férfi ül a földön egy pad mellett.
+SEQ:0501M_sTrainLeaveStation/Start=Markus mögött elindul a vonat. Ő mozdulatlanul áll a peron sárga szegélyénél.
 SEQ:0501M_sPushDumpster2/Pull01_4=Az autóroncstelepen, egy őszi fa alatt Markus megragad egy kék konténert; mögötte rozsdás piros hordók és egy autóroncs állnak a téglafalnál.
 SEQ:0501M_sClimParkingCarRoof/Climb_2=A konténer most egy magas, vörös téglafalnak támasztva áll, egy fekete-fehér graffitikkel borított épület alatt. Markus felmászik a tető felé.
 SEQ:0501M_sPreconstruct2/N01SUCCESSN1=Előnézet: egy világító vonalakkal rajzolt, átlátszó Markus felmászik a téglafalon egy párkány felé.
-SEQ:0501M_sPreconstruct2/N02SUCCESSN2=Előnézet: a világító alak eléri a túlsó tető szélét.
 SEQ:0501M_sPreconstruct2/Climb=Markus élesben is végigcsinálja a megtervezett útvonalat: fel a falon, egy kéz a tető szélén, és át a résen.
-SEQ:0501M_sPreconstruct3/mStart=Markus felnéz egy magas, elhagyatott téglaépületre: betört ablakok, fém tűzlépcsők és egy javítóműhely kifakult, festett reklámja. Meg kell tervezni a feljutást.
+SEQ:0501M_sPreconstruct3/mStart=Markus felnéz egy magas, elhagyatott téglaépületre: sötét ablakok, a falán egy betört lyuk. Meg kell tervezni a feljutást.
 SEQ:0501M_sPreconstruct3/N01_Fail=Előnézet: a világító alak felmászik egy rozsdás előtetőre.
 SEQ:0501M_sPreconstruct3/N01_Succ=Előnézet: a világító alak felmászik egy falnak támasztott fémkonténerre.
 SEQ:0501M_sPreconstruct3/N02_Fail=Előnézet: az alak egy laza csőért ugrik a falon.
@@ -109,7 +110,7 @@ SEQ:0501M_sPreconstruct3/Parkour_Ending=Markus élesben is végigcsinálja az ú
 SEQ:0501M_sJerichoBoat/DiscoverBoat=Egy sötét hajótesten rozsdás betűk: JERICHO. Markus kilép a gaz közül az esti fénybe: a víz túloldalán egy hatalmas, elhagyatott teherhajó, amelyhez egy rozsdás rácsos gyaloghíd vezet.
 SEQ:0501M_sGeorgeRousseFindOut/Start=Markus meghúzza a falban lévő rést eltakaró, odaszögelt laza deszkákat.
 SEQ:0501M_sTryOnCatWalk/Start_2=Markus eléri a rozsdás gyaloghidat, amely a hajó felé vezet.
-SEQ:0501M_sFoundWayOnCrane/Start=A darukar végéről Markus egyenesen lenéz egy nyitott fedélzeti nyílásra, mélyen alatta a hajón.
+SEQ:0501M_sFoundWayOnCrane/Start=Magasról nézve: Markus a darukar végén áll, mélyen alatta a hajó fedélzetén egy nyitott nyílás.
 SEQ:0501M_sBoatFallingEnterV2/Intro_ARM=Markus leugrik a hajó belsejének sötétjébe.
 SEQ:0501M_sStrangeShape/sStrangeShape=A zseblámpa fényében egy alak elsurran a sötét folyosón.
 SEQ:0501M_sBoatEndCollapsing/CamSys_Collapse=A rozsdás járóhíd beszakad Markus alatt.
@@ -122,7 +123,7 @@ SEQ:0501M_sMarkusHandQrReminder/WatchHand=A csempés állomáscsarnokban Markus,
 # 05M Jericho - graffiti az állomáscsarnokban, háztetők és a javítóműhely fala (megfigyelve: shots/capture/05M, 2026-11-29)
 # Állomáscsarnok
 SEQ:0501M_sShowR2/Movie_2=Markus odamegy az állomáscsarnok nagy falfestményéhez: egy hatalmas alakhoz, amelyet vörössel és feketével festettek a csempefalra; a hajléktalan a közelben ül a földön.
-SEQ:0501M_sMPARQrCodeTag01/Mpar_Part01_3=A sötétben Markus a fal felé emeli a kezét, aztán közvetlenül a vörös falfestmény előtt áll meg, ahol az alak alá egy nagy fehér kört festettek.
+SEQ:0501M_sMPARQrCodeTag01/Mpar_Part01_3=Markus közvetlenül a vörös falfestmény előtt áll, ahol az alak alá egy nagy fehér kört festettek.
 # Háztetők
 SEQ:0501M_sPreconstruct2/N02_TEST=Második szakasz, szürkében: Markus egyik világító körvonala egy fémcsövön lóg a két tető közötti sikátor fölött, egy másik a raktár téglafalánál áll.
 SEQ:0501M_sPreconstruct2/ConfirmPath=Az útvonal kész: Markus világító körvonala egy hosszú, elhagyatott raktár felé emeli a karját a felhős ég alatt; mögötte egy daru magasodik.
@@ -154,29 +155,29 @@ SEQ:0501M_sGeorgeRousseFindOut/End=A deszkák leválnak, és keskeny rés nyíli
 SEQ:0501M_sHokamiOnConveyorDest/Hokami=Markus a lemenő nap aranyló fényében áll egy rozsdás, csörlős acéltorony tövében, egy téglafal és egy drótkerítés előtt.
 SEQ:0501M_sHokamiOnConveyorDest/Cam_ICO=Kilátás a gyaloghídról: a híd törött deszkák és rozsdás rudak kicsavart roncsában végződik, amely a lenti macskaköves rakpart fölött lóg.
 SEQ:0501M_sPreconstructBoat01/Run=Markus egy tartályokkal, korlátos járdákkal és zöld korlátú lépcsőkkel teli rozsdás platform alatt áll, egy téglafal mellett, az esti napfényben.
-SEQ:0501M_sPreconstructBoat01/Run_2=Markus fent van a platformon; fölötte acéllépcső kapaszkodik felfelé, mögötte a hajó világos teste, narancssárga mentőcsónakokkal.
+SEQ:0501M_sPreconstructBoat01/Run_2=Markus fent van a platformon; fölötte acéllépcső kapaszkodik felfelé.
 SEQ:0501M_sWalkOnCraneLadder/Run=Egy acélpihenőn, naplementében Markus egy rozsdás létrához ér a daru oldalán. Mögötte silók és egy raktár teteje magasodik.
 # A hajó belsejében
 SEQ:0501M_sBoatFallingEnterV2/brakout=A hajótest zöldes homályában Markus egy rozsdás létrába kapaszkodik, és felhúzza magát.
 SEQ:0501M_sOpenCrewCorridorDoor1/OpenDoor=Egy keskeny, sötét folyosó végén, egy zöld vészjelző tábla alatt Markus megragadja egy nehéz, sárga vízzáró ajtó karját.
 SEQ:0501M_sBoatTakeFlashlight/OpenLocker=A sötét folyosón Markus kinyit egy keskeny faliszekrényt; bent valami fémes csillan.
-SEQ:0501M_sBoatTakeFlashlight/TakeFlashlight=Markus egy hosszú, fekete fém zseblámpát tart. Fénye hamarosan megvilágítja a folyosó rozsdacsíkos falait és nedves padlóját.
+SEQ:0501M_sBoatTakeFlashlight/Fx_2=Markus egy hosszú, fekete fém zseblámpát tart, amely még nem világít.
 SEQ:0501M_sOpenCrewCorridorDoor2/LockedDoor=A zseblámpa fényében Markus elfordítja egy sárga vízzáró ajtó kerekét; az ajtó nem nyílik.
 SEQ:0501M_sBoatLockedDoor05/LockedDoor=Markus, saját zseblámpája fényében sötét sziluettként, egy másik ajtóval próbálkozik; az is zárva marad.
 SEQ:0501M_sBoatLockedDoor/LockedDoor=Markus nekifeszül egy hámló festékű sárga kabinajtónak; zárva marad.
 SEQ:0501M_sBoatJumpHole/Jump=Felemelt zseblámpával Markus egy törött deszkákkal és lezuhant gerendákkal eltorlaszolt helyiség előtt áll.
 SEQ:0501M_sBoatLockedDoor06/LockedDoor=Markus megmarkolja egy újabb sárga ajtó fekete kerekét; nem fordul el.
-SEQ:0501M_sBoatEnterMachinery/OpenDoor=Markus elfordítja egy ajtó kerekét, és belép egy hatalmas, sötét gépterembe: a zseblámpa fényében korlátok, járóhidak és tömör gépóriások.
+SEQ:0501M_sBoatEnterMachinery/OpenDoor=Markus zseblámpájának fénye egy rozsdacsíkos falra esik, egy sárga, kézikerekes ajtó mellett.
 SEQ:0501M_sBoatEnd/GetUp=Markus arccal lefelé fekszik a nedves fémpadlón, keze mellett ott hever az égő zseblámpa.
 SEQ:0501M_sBoatEnd/GetUp2=Szinte teljes sötétben Markus feltérdel, egyik kezével egy csőkorlátba kapaszkodva.
 
 # 05C A fészek (megfigyelve: shots/c05_open.png és shots/capture/05C, 2026-11-28; a motor jelenetei 0301C_*)
-@05C=A fészek. Esős éjszaka Detroitban. Egy sötét autó parkol a járdaszegélynél egy erősen kivilágított sarki büfé előtt, ahol néhány ember áll a pultnál.
+@05C=A fészek. Esős éjszaka Detroitban. Egy sötét autó parkol a járdaszegélynél egy „Chicken” feliratú neonreklám alatt álló, erősen kivilágított büfékocsi előtt, amelynek pultjánál néhány ember áll.
 SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/IntroCarEND=A parkoló autóban Connor ül az esőcsíkos oldalablak mögött, és kifelé néz.
 SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/MPAR_OutOfCar=Kint az eső patakokban folyik le a sötét autóról. Mögötte két sötét dzsekis férfi áll a büfé kivilágított pultjánál.
 SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=Hank megfordul, és Connort látja közvetlenül maga mögött állni az esőben, nedves arccal.
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=Connor csatlakozik Hankhez egy kerek állóasztalnál a büfékocsi előtt. Hank kopott bőrdzsekijében egy papírpohárból iszik, előtte nyitva a hamburgeres doboza.
-SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=Egy emlék villan fel halvány, fehér ködben: Connor arca közelről, a túszejtés teraszán.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=Sötétség, aztán egy torzuló, villódzó emlékkép: a tetőről ismert deviáns android pisztolyt tart, és a sikoltozó kislányt szorítja magához. Aztán Connor arca közelről, halvány fehérségbe burkolva.
 SEQ:0501C_sShelterIntro/INTRO=Egy régi bérház. Connor mozdulatlanul áll egy rácsos liftben, kifejezéstelen arccal, a halántékán a LED kéken világít.
 # 05C A fészek - a büfékocsi és a bérház (megfigyelve: shots/capture/05C, 2026-11-29)
 # Büfékocsi
@@ -189,12 +190,10 @@ SEQ:0501C_sShelterDoorSmash/mSTART=Félhomályos folyosó repedezett, hámló fa
 SEQ:0501C_sShelterDoorSmash/mKNOCK_2=Connor ököllel bekopog a karcos ajtón. Hank összeráncolt homlokkal vár mellette.
 SEQ:0501C_sHankShelterBreakIn02/mStart=Hank lép be elsőként a lakásba: koromsötét előszoba, felülről beeső halvány fénysáv, a túlsó végén hámló fehér ajtó. Connor mögötte jön.
 [05C]
-THOUGHTS_0501C_INVESTIGATE=A lakás lepusztult: a falak teleírva, a padlón szemét. Az egyik szobában galambok tucatjai tolonganak a padlón egy felborult madárkalitka és egy régi komód körül.
+THOUGHTS_0501C_INVESTIGATE=Bent a lakás lepusztult és szinte koromsötét: repedezett, hámló falak és mocskos padló.
 []
-SEQ:0501C_sShelterCardIdReticule/mStart=Galambok rebbennek fel a komódról, ahogy Connor a rajta heverő valamiért nyúl.
+SEQ:0501C_sShelterCardIdReticule/mStart=Egy galambokkal teli szoba: tucatnyi galamb tolong a padlón egy felborult madárkalitka és egy régi komód körül. Felrebbennek, amikor Connor a komódon heverő valamiért nyúl.
 SEQ:0501C_sShelterCardIdReticule/mCyc=Connor egy michigani jogosítványt tart a kezében, rajta egy sötét hajú fiatalember fényképe. A letapogatás pirossal bélyegzi meg: hamis igazolvány.
-SEQ:0501C_sHankShelterWritings/mAction=Egy sötét folyosón Connor egy firkált betűkkel borított fal felé emeli a kezét.
-SEQ:0501C_sHankShelterPause/mAction=Csupasz szoba hámló fehér ajtókkal és zsalus szekrényajtókkal, a lécek között beszűrődik a fény. Hank Connor közelében áll a homályban.
 SEQ:0501C_sShelterSeedBoxes/mStart=Connor egy galamb mellett egy polcra nyúl, és levesz egy doboz madáreleséget, rajta papagájok és gyümölcsök képe.
 SEQ:0501C_sShelterGameover/START=Egy kis könyvespolcos szobában Hank Connor felé fordul.
 SEQ:0501C_sShelterGameover/LEAVE=Közeli Connor mozdulatlan arcáról. Hank elfordul tőle, Connor a válla fölött figyeli.
@@ -213,10 +212,10 @@ SEQ:0601M_sBarrelFire04/CONDITION=Egy kihűlt, vörösre rozsdásodott olajoshor
 # Lucy zugában
 SEQ:0601M_sLucy/SHOWME_2=Lucy egy alacsony, ülőhelyként használt láda mellett áll a lelógó kábelek között: sötét bőrű android, szakadt, kormos ruhában, körülötte parázs száll a levegőben.
 SEQ:0601M_sLucy/LOTOFBLOOD=Markus leül a ládára. Közeli csupasz alkarjáról, az inge szakadt ujján át.
-X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_LOTOFBLOOD01=Lucy felvesz egy fémrudat, amelynek a vége vörösen izzik, és Markus felé nyújtja.
-SEQ:0601M_sLucy/DRINK_2=Markus iszik az üvegből; a kék címkén a CyberLife felirat áll.
-SEQ:0601M_sLucy/PYTHIE_1=Lucy közvetlenül az ülő Markus előtt áll, a fejére kábelek tekerednek. Markus felnéz rá.
-X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_PYTHIE02=Közeli Lucy arcáról, csukott szemmel: a szempillái alól sötét csíkok futnak le, az arcát finom repedések hálózzák be.
+X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_LOTOFBLOOD01=Közeli Lucy arcáról. Aztán egy fémrudat nyújt az ülő Markus felé; a vége vörösen izzik.
+SEQ:0601M_sLucy/DRINK_2=Markus maga elé tartja a thiriumos üveget; a kék címkén a CyberLife felirat áll.
+SEQ:0601M_sLucy/PYTHIE_1=Közeli az ülő Markusról, aki felnéz. Lucy közvetlenül előtte áll, a fejére kábelek tekerednek.
+X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_PYTHIE02=Közeli Lucy arcáról: sötét, üveges szeméből fekete csíkok futnak le, az arcát finom repedések hálózzák be.
 # North
 SEQ:0601M_sHereIsMarla/TONORTH=Markus odamegy Northhoz a raktér egyik sötét sarkában; mögöttük kis tűz ég egy fémládában.
 SEQ:0601M_sHereIsMarla/CONT=Közeli North arcáról egy rozsdavörös fal előtt: barna szem, hátrafogott sötét haj, a halántékán kéken világít a gyűrű.
@@ -227,13 +226,13 @@ SEQ:0601M_sCyberlifeCratesEmpty/ANALYZE=Közeli az üres láda oldaláról a zse
 # A haldokló android
 SEQ:0601M_sDyingWoman/DYING=Közeli egy haldokló női androidról: szürke, mocskos bőr, a szeméből kék thiriumcsíkok folynak le az arcán.
 # Simon a ládák között
-SEQ:0601M_sCouncil/mStart=Markus rátalál Simonra az egymásra rakott, CyberLife-feliratú fehér ládák között. Amíg beszélnek, North és Josh a közelben áll.
+SEQ:0601M_sCouncil/mStart=Markus rátalál Simonra, aki az egymásra rakott, CyberLife-feliratú fehér ládák között áll.
 
 # 05K Zlatko - Zlatko háza (megfigyelve: shots/capture/05K, 2026-11-29)
 @05K=Zlatko. Éjszaka. Kara sötétvörös sapkában és zöld kapucnis dzsekiben, könnyes arccal a két tenyerébe fogja Alice arcát.
 # A kapu előtt és a bejárati ajtó
 SEQ:0501K_sIntroPortal/EMPTY_2=Kara és Alice egy elszáradt ágakkal benőtt, magas vaskapu rácsai között benéz a túloldali sötét birtokra.
-SEQ:0501K_sIntroDoor/mStart=Egy benőtt ösvény és kopott kőlépcsők tetején Kara és Alice kéz a kézben áll egy magas, sötét, viharvert fából készült kétszárnyú ajtó előtt.
+SEQ:0501K_sIntroDoor/mStart=Kara és Alice kéz a kézben áll egy repedezett kőtornácon, egy magas, sötét, viharvert fából készült kétszárnyú ajtó előtt.
 X0501K_ZLAKTO_MEET_PC_X05KZLATKO_MEET=Az ajtó résnyire kinyílik: egy termetes, dús szakállú férfi néz ki Karára, hosszú, sötét haja hátrafésülve. Zlatko.
 # A házban
 SEQ:0501K_sMeetComeIn/mStart=Tágas, komor előcsarnok: széles, faragott falépcső, kifakult mintás tapéta, egy kis kerek asztalon égő lámpa.
@@ -261,7 +260,7 @@ SEQ:0501K_sMeetRollercoaster/KARA BREAK=A gép karjai Kara csuklójára zárulna
 SEQ:0501K_sMeetRollercoaster/SUB=A gépbe szorított Kara kiabál, arcát eltorzítja a félelem.
 SEQ:0501K_sMeetRollercoaster/RESET PART 1=Zlatko egyedül áll a lelógó műanyag fóliák előtt, és Karát figyeli.
 SEQ:0501K_sMeetRollercoaster/mGUIReset Display=Kara látása szürke foltokká mosódik, ahogy megkezdődik a memóriája törlése.
-SEQ:0501K_sMeetRollercoaster/TRACKER_V2_2=Kara elmosódott szemével, lefelé, a platform felé billenve: Alice közvetlenül előtte van, az arca egészen közel, és felnéz rá.
+SEQ:0501K_sMeetRollercoaster/TRACKER_V2_2=Sötétség, aztán Kara elmosódott, a platform felé lebillenő látómezejében feltűnik Alice arca közvetlenül előtte, egészen közel; felnéz rá.
 SEQ:0501K_sTrapped/VARIABLE ICO=Kara egyedül van, még mindig a gépbe szorítva, szemben a foltos téglafallal, a rozsdás csővel és az asztalon álló vödörrel. Tőle jobbra egy műanyag fólia lóg.
 SEQ:0501K_sTrapped/Et_la_qui_voila=Kara felnéz: közvetlenül fölötte vastag kábelek lógnak a gépről, az egyik zöld csíkos, a másik sárga-fekete. A keze feléjük nyújtózkodik.
 SEQ:0501K_sTrapped/mCable03Fail_3=A keze nem éri el: a csuklóján lévő fémbilincs visszatartja.
@@ -271,7 +270,7 @@ SEQ:0501K_sResetCell02Hokami/mLook=Kara végigmegy a cellák folyosóján, egy r
 SEQ:0501K_sResetCell03Hokami/mLook=Kara benéz egy sötét cellába: csövek a mennyezet alatt és egy régi hordó a homályban.
 SEQ:0501K_sFindAliceCellCome/COME=Kara megáll egy fa rácsos cellánál, és elhúzza a régi vasreteszt.
 SEQ:0501K_sFindAliceCellDark/DARK=A sötét cellában Kara arcát alig világítja meg a falon egyetlen fénycső.
-SEQ:0501K_sFindAliceCellDark/DARK_DialReset=A sötétből egy bőrétől megfosztott android lép elő: szürke burok, narancssárgán izzó szemek, kék gyűrű a halántékán. Mögötte egy női android felszakított hátát mutatja.
+SEQ:0501K_sFindAliceCellDark/DARK_DialReset=Kara mellett a sötétből előbukkan egy bőrétől megfosztott android: szürke burok, narancssárgán izzó szemek, kék gyűrű a halántékán.
 SEQ:0501K_sFindAliceCellDark/RUNAWAY_2=Kara elfordul tőlük a cellaajtó felé, arca mozdulatlan.
 SEQ:0501K_sFlashbackCell/mTerrorFlasback_2=Egy szemcsés, töredezett emlék villan fel: Alice csíkos pulóverében, Kara mellett.
 SEQ:0501K_sNoMemoryFirstFlashGen/mGen=Közeli Kara kifejezéstelen arcáról, miközben összekuszált jelek villódznak a látóterében.

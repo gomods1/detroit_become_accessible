@@ -75,7 +75,7 @@ checked by `python -I tools/validate_lang.py` (all 25 languages present since se
 - TaskStop on a background shell loop does not kill its children: playtest loops kept relaunching the game over each
   other. After stopping one, kill leftover `sh tools/playtest/...` processes (ps -ef | grep playtest).
 - NVDA add-on update dialogs can take the foreground (keys.py: "game not in front"); close them with WM_COMMAND on
-  their No/Cerrar button (ids 5104 / 5001), nothing else.
+  their No button (id 5104) only: 5001 opened the add-on store on 2026-11-29 (see below).
 - deploy.ps1 fails while the game runs (dinput8.dll in use): stop the game first, or the old build stays.
 - **Movie affinity (rule for all AS3 code)**: touch a Scaleform movie's objects only while that movie runs on this
   thread (uiframe::Current: its Advance, its ExternalInterface calls, its destructor). The game runs movies' AS3 on
@@ -93,5 +93,12 @@ checked by `python -I tools/validate_lang.py` (all 25 languages present since se
   write SEQ keys exactly as the mod logs them ("scenes: sequence ..."), never from re/story_sequences.txt names.
 - Story coverage (what was played / described / never seen): `python -I tools/coverage.py` -> COVERAGE.md;
   update tools/played.txt when a chapter is played.
+- Saves are TWO folders under ...\R\INTER_3: Default-cv1-sv7 (chapters, flowchart, Options) and Checkpoints-cv1-sv7
+  (Checkpoint.qdsav = CONTINUAR). Back up both, with the game closed (a copy taken while it runs restored to
+  CONTINUAR -> 01C). Steam Cloud syncs them (userdata\1023540908\1222140\remotecache.vdf).
+- Build with VS 2022 vcvars (C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat):
+  mod/build is configured for MSVC 14.44; VS 18's vcvars gives STL1001 errors. Then cmake --build mod/build.
+- NVDA "Actualizaciones de complementos disponibles": WM_COMMAND 5001 opened the add-on STORE (2026-11-29), which
+  ignores WM_CLOSE / IDCANCEL / Escape from outside: ask the user to close NVDA windows.
 - Chapter select only lists finished chapters: an unfinished chapter's earlier checkpoints cannot be reloaded;
   CONTINUAR resumes at the last flowchart state.

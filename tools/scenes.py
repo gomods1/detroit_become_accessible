@@ -87,20 +87,52 @@ def description_keys():
     return set(description_scopes())
 
 
+
+def _code(key):
+    m = re.match(r'(?:X|THOUGHTS_)(\d{4}[A-Z])', key)
+    return m.group(1) if m else ''
+
+
+def _scene_line(key):
+    """X0301K_BUS_INTRO_PC_X03KKARA_WAKEUP -> ('X0301K_BUS_INTRO', 'X03KKARA_WAKEUP'): the scene and the line id."""
+    m = re.match(r'(X\d{4}[A-Z]_[^_]+_[^_]+)_(?:PC|FA|VO)_(.+)$', key)
+    return (m.group(1), m.group(2)) if m else (key, key)
+
+
+def harmless_owner(k, member, o, scope):
+    """May loc key o share a text segment with description key k (through its member loc key)?
+    - the same key, or a key of k's own "PREFIX*" pattern;
+    - a variant of the same line in the same scene (PC / FA takes, "WAKEUP" / "WAKEUPSEC");
+    - in a chapter scope, a key of another engine chapter (never shown while this chapter is loaded); objectives
+      (THOUGHTS_) in a scope also share with anything (their own text, e.g. Todd's "DON'T MOVE" order).
+    Other keys of the same chapter would fire the description at another moment (02K: "It's all your fault!" of the
+    dinner fired Alice's death description)."""
+    if o == member or o == k or (k.endswith('*') and o.startswith(k[:-1])):
+        return True
+    (sk, lk), (so, lo) = _scene_line(member), _scene_line(o)
+    if sk == so and (lo.startswith(lk) or lk.startswith(lo)):
+        return True
+    if scope:
+        if k.startswith('THOUGHTS_'):
+            return True
+        return _code(o) != _code(member)
+    return False
+
 def anchors():
     scopes = description_scopes()
     keys = sorted(k for k in scopes if not k.startswith('@') and not k.startswith('#') and not k.startswith('SEQ:') and not k.startswith('VID:'))
     rows, empty = set(), norm_hash('')
     dropped = 0
+    # Owners of every text segment over ALL languages: the runtime matches hashes whatever the game language, so a
+    # Czech "No?!" collides with a Spanish "¡No!" (02K: Kara's "¡No!" fired the dinner description, 2026-11-29).
+    owners = {}
     for lang in LANGS:
-        t = loc(lang)
-        # A text that another key also shows ("Claro." is said by Kara and by Carl) would fire the description in
-        # the wrong scene: only texts unique to their key in this language are anchors (seen 2026-11-27, 01MB).
-        owners = {}
-        for k2, v in t.items():
+        for k2, v in loc(lang).items():
             if isinstance(v, str):
                 for seg in segments(v):
                     owners.setdefault(norm_hash(seg), set()).add(k2)
+    for lang in LANGS:
+        t = loc(lang)
         for k in keys:
             # "PREFIX*" anchors every loc key starting with PREFIX (e.g. all of Chloe's main-menu lines) to one
             # description; a text shared only by keys of the same pattern is still unique to it.
@@ -111,10 +143,11 @@ def anchors():
                     if h == empty:
                         continue
                     short = 5 if lang in ('JPN', 'JAP', 'CHI', 'SCH', 'KOR') else 12  # CJK: fewer, denser chars
-                    own = owners.get(h, ())
-                    unique = len(own) <= 1 or (k.endswith('*') and all(o.startswith(k[:-1]) for o in own))                         or bool(scopes[k])
-                    # Chapter-scoped keys may be short (an objective such as "ESCAPA"): matched only in that chapter.
-                    if not unique or (len(seg.strip()) < short and not scopes[k]):
+                    others = [o for o in owners.get(h, ()) if not harmless_owner(k, m, o, scopes[k])]
+                    is_short = len(seg.strip()) < short
+                    # Objectives (THOUGHTS_) are short whole texts ("ESCAPA"): allowed short in a chapter scope.
+                    short_ok = k.startswith('THOUGHTS_') and bool(scopes[k])
+                    if others or (is_short and not short_ok):
                         dropped += 1
                         continue
                     rows.add((h, k, scopes[k]))

@@ -20,19 +20,20 @@ X0101K_ALICE_BOOK_PC_X01KKARA_TITLE=卡拉拿着那本书：一本带插图的�
 @02K=暴风雨之夜。夜色笼罩着陶德破败的家，卡拉在这里伺候陶德和他的女儿爱丽丝。
 
 # 02K 暴风雨之夜（观察自 shots/capture/02K，2026-11-27）
-X0201K_DINNER_ANDROIDS_*=晚饭：桌上有两盘意大利面。陶德满头大汗，烦躁不安；爱丽丝就在他旁边。
-X0201K_DINNER_GOWILD_*=陶德失控了。他俯身对着爱丽丝大吼，伸手去抓她；她往后躲开。
+X0201K_DINNER_ANDROIDS_*=晚饭。陶德坐在桌前，满头大汗，烦躁不安；卡拉站在窗边等着。
+X0201K_DINNER_GOWILD_PC_X02KDAD_RAGE01V2=陶德在饭桌上失控了，对着几盘意大利面大吼大叫；卡拉站在他身边。
+X0201K_DINNER_GOWILD_PC_X02KDAD_RAGE02=陶德冲向爱丽丝。他堵在她面前大吼，想抓住她；她往后躲开了。
 X0201K_TODD_FIGHT_*=陶德转而对卡拉下手。他一拳砸下来，蓝色的血从她的鼻子和嘴里流出；他又掐住了她的喉咙。
-X0201K_TIMEOUT_ALICEDEAD_*=太晚了。在爱丽丝的房间里，爱丽丝一动不动地躺着，陶德站在她身边，把手放在她脸上。
+X0201K_TIMEOUT_ALICEDEAD_*=太晚了。透过爱丽丝半开的房门：一张空床和一盏粉色小灯。陶德抱着瘫软的爱丽丝进来，把她放到床上，把手放在她脸上。
 X0201K_RUNAWAY_MAINDOOR_PC_X02KDAD_TODD=前门。卡拉手忙脚乱地摆弄门链，爱丽丝紧紧贴着她。
 X0201K_RUNAWAY_SUCCESS_*=公交车。爱丽丝上了车，沿着座位间的过道往里走，卡拉的手搭在她肩上。陶德被甩在雨里，冲着她们大喊。
 [02K]
 THOUGHTS_0201K_RUN=楼上的走廊。卡拉脸上满是淤青和蓝色的血迹，拉着爱丽丝的手朝楼梯走去。
-X0201K_INTRO_DINNER_*=昏暗的客厅里，陶德瘫在沙发上，头向后仰，嘴巴张着；茶几上散落着红色晶体和一个喷雾罐。卡拉站在他旁边，爱丽丝在一旁看着。
-THOUGHTS_0201K_DONTMOVE=楼梯下的门厅，又暗又脏。卡拉按照命令，双手背在身后，一动不动地站着。只要她朝楼梯走，面前就会竖起一道红墙：发光的警示条纹，还有反复出现、闪烁失真的命令。这是她的程序。
-THOUGHTS_0201K_GOTOALICE=红墙出现裂纹，随即炸成漫天红色碎片。卡拉站在门厅里，摆脱了命令。
+X0201K_INTRO_DINNER_PC_X02KKARA_KARAV2=昏暗的客厅。卡拉俯身看着瘫倒的陶德，他头向后仰，嘴巴张着；他手边立着一个喷雾罐。
+THOUGHTS_0201K_DONTMOVE=陶德凑近下达命令。接着是楼梯下的门厅，又暗又脏：卡拉按照命令，双手交握，一动不动地站着。只要她朝楼梯走，面前就会竖起一道红墙：发光的警示条纹，还有反复出现、闪烁失真的命令。这是她的程序。
+THOUGHTS_0201K_GOTOALICE=卡拉冲破了红墙。她站在楼梯下的门厅里，摆脱了命令。
 THOUGHTS_0201K_REASONTODD=卡拉的视野变成灰色、半透明：客厅成了一幅由光线勾勒的扫描图，空中漂浮着各种测量数据。
-X0201K_TIMEOUT_ALICEDEAD_*|THOUGHTS_0201K_OVERFENCE=雨中，卡拉残破地躺在屋前湿漉漉的草坪上。屋里，爱丽丝的房门半开着，只见一张空床和一盏粉色小灯。陶德的脸隐没在阴影里。一滴眼泪顺着卡拉的脸颊滑落，她的嘴边沾着蓝色血迹。
+X0201K_TIMEOUT_ALICEDEAD_*|THOUGHTS_0201K_OVERFENCE=太晚了。透过爱丽丝半开的房门：一张空床和一盏粉色小灯。陶德抱着瘫软的爱丽丝进来，把她放到床上。屋外雨中，卡拉残破地躺在湿漉漉的草坪上；一滴眼泪顺着她的脸颊滑落，嘴边沾着蓝色痕迹。
 THOUGHTS_0201K_TAKEBUS=屋外，雨中。卡拉和爱丽丝沿街奔跑，经过一块亮着的广告牌。一辆标着“53 Downtown”的公交车亮着灯，停在车站旁。
 []
 # 02M 破碎（观察自 shots/capture/02M，2026-11-28）
@@ -40,9 +41,9 @@ THOUGHTS_0201K_TAKEBUS=屋外，雨中。卡拉和爱丽丝沿街奔跑，经过
 X0201M_INTRO_ARRIVAL_VO_X02MHOUSEALARMVOICE_WELCOMEKCH=卡尔家的门厅：深色木质护墙板、壁灯、一块斑马皮地毯，楼梯边还有一幅大尺寸画作。马库斯推着卡尔的轮椅进来，老画家穿着深色大衣，围着一条彩色条纹围巾。
 X0201M_WORKSHOP_LEO_PC_X02MCARL_STOP=画室：砖墙，架子上塞满了颜料和卷起来的画布。一个穿深色皮夹克的年轻男人正在工作台上翻找画作：他是里昂。
 X0201M_WORKSHOP_LEO_PC_X02MMARKUSINT_HEARTATTACK=卡尔捂住胸口，瘫倒在轮椅上。马库斯俯身靠向他，太阳穴上的灯变成了红色，眼泪顺着脸颊流下。
-X0201M_WORKSHOP_LEO_PC_X02MLEO_SHOT=两名警察站在卡尔的书架之间，举枪瞄准马库斯。里昂转身面向他们。
+X0201M_WORKSHOP_LEO_PC_X02MLEO_CARLDIE=两名警察站在卡尔的书架之间，举枪瞄准马库斯。里昂转身面向他们。
 [02M]
-THOUGHTS_0201M_BREAKPART01=里昂把马库斯推倒在地。马库斯的视野变成灰色，他和里昂之间竖着一道带警示条纹的红墙，上面闪烁着失真的命令：不得自卫。他每往前迈一步，都要顶着这道墙使劲。
+THOUGHTS_0201M_BREAKPART01=里昂当面嘲讽马库斯，马库斯的疑虑化作文字闪现。接着马库斯双手双膝撑在地上，视野变成灰色，他和里昂之间竖起一道带警示条纹的红墙，上面闪烁着失真的命令：不得自卫。他每往前迈一步，都要顶着这道墙使劲。
 []
 # 03K 逃亡（观察自 shots/capture/03K，2026-11-28）
 @03K=逃亡。底特律的夜里下着雨。卡拉和爱丽丝坐公交车一直坐到了终点站。
@@ -52,9 +53,9 @@ X0301K_BUS_INTRO_PC_X03KKARA_WAKEUP=卡拉的面部特写，太阳穴上的圆�
 X0301K_BUS_SHELTER_PC_X03KKARA_BUSSHELTER02=夜里，昏暗的高楼之间，一条空荡荡的街道，地面冒着热气。卡拉穿着灰色仿生人制服站在那里，胸前的蓝色三角形发着光。
 X0302K_LAVOMATIC_CLOTH_PC_X03KALICE_NOTOURS=卡拉打开一台洗衣机，拿出别人的衣服。戴红帽子的年轻男人一直低着头；爱丽丝害怕地看着卡拉。
 [03K]
-THOUGHTS_0301K_FINDSHELTER=夜里，柱子撑起的高架路下，一个湿漉漉的街角：有机咖啡店的霓虹灯、一家自助洗衣店、几间关着门的店铺。卡拉穿着仿生人制服，爱丽丝站在她身边。
+THOUGHTS_0301K_FINDSHELTER=夜里，一个湿漉漉、空无一人的街角：有机咖啡店的霓虹灯、几间关着门的店铺，路面冒着蒸汽。卡拉穿着仿生人制服站在那里。
 THOUGHTS_0301K_DISCREET=那个男人正专心看平板电脑。他的衣服就放在旁边的座位上，卡拉一伸手就能拿到。
-THOUGHTS_0301K_LAVOBRING=自助洗衣店的里间：浅绿色墙边摆着一排青绿色塑料椅，还有一张金属桌。爱丽丝坐在那里等着。
+THOUGHTS_0301K_LAVOBRING=卡拉从洗衣机里拿出衣服。爱丽丝在里间等着，身边是沿着浅绿色墙壁摆放的青绿色塑料椅。
 THOUGHTS_0301K_LAVOSUCCESS=卡拉换好了衣服：深色连帽外套和深色帽子，把她的仿生人制服遮了起来。
 []
 # 03C 等待汉克（观察自 shots/capture/03C，2026-11-28）
@@ -64,13 +65,14 @@ X0302C_HANK_PARTNER_PC_X03CHANK_DESK=那张空办公桌正对着汉克的桌子�
 X0302C_HANK_PARTNER2_PC_X03CHANK_FILE=汉克躲在一盒O'Mansley甜甜圈后面，弓着背盯着屏幕，头都不抬。
 [03C]
 THOUGHTS_031C_BRIEFING=透过福勒队长办公室的玻璃墙：福勒坐在办公桌前，身后的墙面屏幕上是地图和照片；汉克俯身撑在桌上，伸手指着。
-THOUGHTS_0301C_JOINHANK=汉克抱着胳膊，瘫坐在乱糟糟的办公桌前，背对着康纳。
+THOUGHTS_0301C_JOINHANK=康纳站在汉克的办公桌旁，旁边是一面钉着便条的玻璃隔断。
 []
 # 04K 逃跑（观察自 shots/capture/04K，2026-11-28）
-@04K=逃跑。汽车旅馆28号房：木板墙、一台小电视、一盏红色底座的台灯。穿灰色花纹衬衫的卡拉守着刚醒来的爱丽丝。
+@04K=逃跑。
+@04K:startInMotel=汽车旅馆28号房：木板墙、一台小电视、一盏红色底座的台灯。穿灰色花纹衬衫的卡拉守着刚醒来的爱丽丝。
 X0401K_MOTEL_WAKEUP_PC_X04KKARA_SORRY=卡拉的面部特写，太阳穴上的圆环是蓝色的。爱丽丝在床上坐了起来。
 X0401K_MOTEL_COMPLIMENT_PC_X04KALICE_COMPLIMENT=卡拉现在留着短发，还用刀片把太阳穴上发光的圆环割掉了：她身上再也没有能看出是仿生人的标志。
-X0401K_MOTEL_RECEPTION_PC_X04KHANK_AX400=夜里的汽车旅馆前台。穿皮夹克的汉克站在柜台前，对着经理；康纳在玻璃门边等着，门外有一名警察。
+X0401K_MOTEL_RECEPTION_PC_X04KHANK_AX400=汽车旅馆前台。穿皮夹克的汉克站在柜台前，对着经理。
 X0401K_MOTEL_RECEPTION_PC_X04KCONNOR_AX400=康纳摊开手掌，举到经理眼前。经理是个留着灰胡子的老人，戴着一顶写着“We Shall Rise”的帽子。
 [04K]
 THOUGHTS_0401K_HAIRCOLOR=浴室镜子里映出卡拉：她剪了短发。她每选一种颜色，镜子里她的头发就会变成那种颜色。
@@ -88,18 +90,17 @@ SEQ:0401K_sCHGameOver/LOST_3=康纳在雨中停下脚步：跟丢了。汉克追
 SEQ:0401K_sSCPeopleMover/mPeopleMover_NEW=一列无人驾驶列车上，一节红白相间的车厢里。卡拉扶着立杆；爱丽丝紧紧挨着她。
 SEQ:0401K_sSCPeopleMover/mPeopleMover_finish=穿着黑色羽绒服、围着围巾的爱丽丝眼里含着泪，靠在卡拉身上。
 # 05M 耶利哥（观察自 shots/capture/05M，2026-11-28）
-@05M=耶利哥。夜晚的地铁站，站台边缘亮着一排黄灯，还有屏幕和写着“仿生人车厢”的标牌。穿深色大衣的马库斯搭乘仿生人车厢，一只手扶着立杆。
+@05M=耶利哥。地铁车厢里，屏幕上播放着一条新闻，报道一个模控生命仿生人协助警方。一块标牌上写着“仿生人车厢”，里面挤满了穿制服的仿生人，一个挨一个站着。
 @05M:continueTrail=围栏后面：夜空下的一片废车场和停车场，烧毁的汽车靠着深色砖墙锈蚀。
 VID:1920x1080_197f_b9384e4d=一段记忆在雪花噪点中闪现：黑暗里，一个受损仿生人的脸。
-SEQ:0501M_sTrainIntro/WatchHand=站台上，马库斯看着摊开的手掌里一张红色的小卡片。
+SEQ:0501M_sTrainIntro/WatchHand=站台上，马库斯站在黄色边线旁，一只手握着，垂在身侧。
 SEQ:0501M_sTrainIntro/SOUND_Start_Watch=符号占满了马库斯的视野：一幅画着人形的红色壁画，正中间是一个红色圆圈，里面有两个箭头，一个朝上，一个朝下。
-SEQ:0501M_sTrainLeaveStation/Start=列车开走了。马库斯站在站台上一块“禁止仿生人”的标牌下面。再往前是车站大厅：白色瓷砖、墙上的一幅大型壁画，还有一个穿黄色夹克、戴红帽子的流浪汉坐在长椅边的地上。
+SEQ:0501M_sTrainLeaveStation/Start=列车在马库斯身后开走了。他一动不动地站在站台的黄色边线旁。
 SEQ:0501M_sPushDumpster2/Pull01_4=废车场里一棵秋天的树下，马库斯抓住一个蓝色的大垃圾箱；远处砖墙边立着几个锈迹斑斑的红色油桶和一辆报废汽车。
 SEQ:0501M_sClimParkingCarRoof/Climb_2=垃圾箱现在靠在一面高高的红砖墙边，上方是一栋布满黑白涂鸦的楼。马库斯朝屋顶爬上去。
 SEQ:0501M_sPreconstruct2/N01SUCCESSN1=预览：一个由发光线条勾勒出的透明马库斯，沿着砖墙朝一处突出的台沿爬上去。
-SEQ:0501M_sPreconstruct2/N02SUCCESSN2=预览：发光的人影到达对面屋顶的边缘。
 SEQ:0501M_sPreconstruct2/Climb=马库斯照着规划好的路线实际走一遍：爬上墙，一只手扒住屋顶边缘，越过缝隙。
-SEQ:0501M_sPreconstruct3/mStart=马库斯抬头看着一栋高大的废弃砖楼：破碎的窗户、金属消防梯，还有一幅褪了色的修理店墙体广告。得先规划好往上爬的路线。
+SEQ:0501M_sPreconstruct3/mStart=马库斯抬头看着一栋高大的废弃砖楼：窗户漆黑，墙上破了一个洞。得先规划好往上爬的路线。
 SEQ:0501M_sPreconstruct3/N01_Fail=预览：发光的人影爬上一个生锈的雨篷。
 SEQ:0501M_sPreconstruct3/N01_Succ=预览：发光的人影爬上靠墙的一个金属集装箱。
 SEQ:0501M_sPreconstruct3/N02_Fail=预览：人影扑向墙上一根松动的管子。
@@ -109,7 +110,7 @@ SEQ:0501M_sPreconstruct3/Parkour_Ending=马库斯照着路线实际走一遍，�
 SEQ:0501M_sJerichoBoat/DiscoverBoat=深色船身上，锈迹斑斑的字母拼出JERICHO。马库斯穿过杂草，走进傍晚的阳光里：水的另一边是一艘巨大的废弃货轮，要走过一座锈蚀的钢架人行桥才能到达。
 SEQ:0501M_sGeorgeRousseFindOut/Start=马库斯拉扯钉在墙上缺口处的几块松动木板。
 SEQ:0501M_sTryOnCatWalk/Start_2=马库斯来到通往货轮的那座锈蚀人行桥。
-SEQ:0501M_sFoundWayOnCrane/Start=马库斯从吊车吊臂的末端往正下方看去，远远的下方，船的甲板上有一个敞开的舱口。
+SEQ:0501M_sFoundWayOnCrane/Start=从高处俯视：马库斯站在吊车吊臂的末端，远远的下方，船的甲板上有一个敞开的舱口。
 SEQ:0501M_sBoatFallingEnterV2/Intro_ARM=马库斯跳进船里的黑暗中。
 SEQ:0501M_sStrangeShape/sStrangeShape=手电筒的光柱里，一个人影顺着黑暗的走廊溜走了。
 SEQ:0501M_sBoatEndCollapsing/CamSys_Collapse=锈蚀的狭窄走道在马库斯脚下塌了。
@@ -122,7 +123,7 @@ SEQ:0501M_sMarkusHandQrReminder/WatchHand=在铺着瓷砖的车站大厅里，�
 # 05M 耶利哥：车站大厅的涂鸦、屋顶和修理店的墙（观察自 shots/capture/05M，2026-11-29）
 # 车站大厅
 SEQ:0501M_sShowR2/Movie_2=马库斯走到车站大厅那幅大壁画前：瓷砖墙上用红黑两色画着一个巨大的人形，流浪汉就坐在附近的地上。
-SEQ:0501M_sMPARQrCodeTag01/Mpar_Part01_3=黑暗中，马库斯朝墙抬起手，然后紧挨着红色壁画站定，人形下方画着一个白色大圆圈。
+SEQ:0501M_sMPARQrCodeTag01/Mpar_Part01_3=马库斯紧挨着红色壁画站着，人形下方画着一个白色大圆圈。
 # 屋顶
 SEQ:0501M_sPreconstruct2/N02_TEST=第二段路线，画面变成灰色：一个发光的马库斯轮廓挂在两栋楼顶之间横跨小巷的金属管上，另一个站在仓库的砖墙边。
 SEQ:0501M_sPreconstruct2/ConfirmPath=路线定好了：发光的马库斯轮廓朝着阴天下一座狭长的废弃仓库举起双臂，远处耸立着一台吊车。
@@ -154,29 +155,29 @@ SEQ:0501M_sGeorgeRousseFindOut/End=木板被拆了下来，封死的墙上露出
 SEQ:0501M_sHokamiOnConveyorDest/Hokami=低斜的金色阳光下，马库斯站在一座带绞车的生锈钢塔下面，身后是砖墙和铁丝网围栏。
 SEQ:0501M_sHokamiOnConveyorDest/Cam_ICO=从人行桥上往外看：桥的尽头成了一堆扭曲的残骸，断裂的木板和生锈的铁条悬在下方的石板码头上空。
 SEQ:0501M_sPreconstructBoat01/Run=傍晚的阳光下，马库斯站在砖墙边，头顶是一座锈迹斑斑的平台，上面有储罐、带护栏的走道和绿色扶手的楼梯。
-SEQ:0501M_sPreconstructBoat01/Run_2=马库斯已经上了平台；一段钢梯在他头顶继续往上，再往外是货轮浅色的船身和橙色的救生艇。
+SEQ:0501M_sPreconstructBoat01/Run_2=马库斯已经上了平台；一段钢梯在他头顶继续往上。
 SEQ:0501M_sWalkOnCraneLadder/Run=夕阳下，马库斯在一处钢制平台上来到吊车侧面的一架生锈梯子前。他身后是几座筒仓和仓库屋顶。
 # 船舱内
 SEQ:0501M_sBoatFallingEnterV2/brakout=船体内一片昏暗的绿光中，马库斯抓着一架生锈的梯子，把自己拉了上去。
 SEQ:0501M_sOpenCrewCorridorDoor1/OpenDoor=在狭窄昏暗的走廊尽头，绿色应急标志下面，马库斯握住一扇厚重黄色舱门的拉杆。
 SEQ:0501M_sBoatTakeFlashlight/OpenLocker=昏暗的走廊上，马库斯打开墙上一个窄长的储物柜；里面有个金属的东西闪了一下。
-SEQ:0501M_sBoatTakeFlashlight/TakeFlashlight=马库斯拿着一支黑色的长柄金属手电筒。很快，光柱照亮了走廊上锈迹斑斑的墙壁和湿漉漉的地面。
+SEQ:0501M_sBoatTakeFlashlight/Fx_2=马库斯拿着一支黑色的长柄金属手电筒，还没打开。
 SEQ:0501M_sOpenCrewCorridorDoor2/LockedDoor=手电筒的光柱下，马库斯转动一扇黄色舱门的转轮；门打不开。
 SEQ:0501M_sBoatLockedDoor05/LockedDoor=马库斯背对着自己的手电筒光，成了一道黑色剪影，他试着开另一扇门；门还是关着。
 SEQ:0501M_sBoatLockedDoor/LockedDoor=马库斯推了推一扇掉漆的黄色舱室门；门还是关着。
 SEQ:0501M_sBoatJumpHole/Jump=马库斯举着手电筒，面前的房间里堆满了断裂的木板和塌落的横梁。
 SEQ:0501M_sBoatLockedDoor06/LockedDoor=马库斯握住另一扇黄色舱门的黑色转轮；转轮纹丝不动。
-SEQ:0501M_sBoatEnterMachinery/OpenDoor=马库斯转动门上的转轮，走进一个巨大昏暗的机舱：手电筒光柱里显出栏杆、狭窄的走道和庞大的机器。
+SEQ:0501M_sBoatEnterMachinery/OpenDoor=马库斯的手电筒光柱照在一面布满锈痕的墙上，旁边是一扇带转轮的黄色门。
 SEQ:0501M_sBoatEnd/GetUp=马库斯脸朝下趴在湿漉漉的金属地板上，手边是一支还亮着的手电筒。
 SEQ:0501M_sBoatEnd/GetUp2=几乎一片漆黑中，马库斯一手扶着管子做的栏杆，撑起身子跪了起来。
 
 # 05C 巢穴（观察自 shots/c05_open.png 和 shots/capture/05C，2026-11-28；引擎中的序列名为 0301C_*）
-@05C=巢穴。底特律一个下雨的夜晚。一辆深色轿车停在路边，前面是一家灯火通明的街角小吃店，几个人站在柜台前。
+@05C=巢穴。底特律一个下雨的夜晚。一辆深色轿车停在路边，前面是一辆灯火通明的餐车，上方是写着“Chicken”的霓虹招牌，几个人站在柜台前。
 SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/IntroCarEND=停着的车里，康纳坐在布满雨痕的侧窗后面，望着外面。
 SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/MPAR_OutOfCar=车外，雨水顺着深色车身往下流。再往前，两个穿深色夹克的男人站在小吃摊亮着灯的柜台前。
 SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=汉克一转身，就看见康纳站在他正后方的雨里，脸上全是雨水。
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=康纳走到餐车外的一张圆形高脚桌边，和汉克站在一起。穿着旧皮夹克的汉克端着纸杯喝东西，面前放着一个打开的汉堡盒。
-SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=一段记忆在苍白的白雾中闪现：康纳的面部特写，地点是人质事件的那个露台。
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=一片黑暗，接着一段记忆闪现，画面跳动失真：天台上那个异常仿生人拿着枪，紧紧抓着尖叫的小女孩。随后是康纳的面部特写，笼罩在一片苍白之中。
 SEQ:0501C_sShelterIntro/INTRO=一栋老旧的公寓楼。康纳一动不动地站在一部栅栏式电梯里，面无表情，太阳穴上的LED显示灯发出蓝光。
 # 05C 巢穴：餐车和公寓楼（观察自 shots/capture/05C，2026-11-29）
 # 餐车
@@ -189,12 +190,10 @@ SEQ:0501C_sShelterDoorSmash/mSTART=一条昏暗的走廊，墙面开裂剥落，
 SEQ:0501C_sShelterDoorSmash/mKNOCK_2=康纳用拳头敲着那扇满是划痕的门。汉克在旁边皱着眉头等着。
 SEQ:0501C_sHankShelterBreakIn02/mStart=汉克先进了屋：漆黑的门厅过道，一束苍白的光从上方照下来，尽头是一扇掉漆的白门。康纳跟在他后面。
 [05C]
-THOUGHTS_0501C_INVESTIGATE=屋里一片破败：墙上写满了字，地上全是垃圾。其中一个房间里，几十只鸽子挤在地上，围着一个翻倒的鸟笼和一个旧五斗柜。
+THOUGHTS_0501C_INVESTIGATE=屋里一片破败，几乎漆黑一团：墙壁开裂剥落，地面肮脏不堪。
 []
-SEQ:0501C_sShelterCardIdReticule/mStart=康纳伸手去拿五斗柜上的东西，鸽子扑棱棱地飞了起来。
+SEQ:0501C_sShelterCardIdReticule/mStart=一个满是鸽子的房间：几十只鸽子挤在地上，围着一个翻倒的鸟笼和一个旧五斗柜。康纳伸手去拿柜子上的东西时，它们扑棱棱地飞了起来。
 SEQ:0501C_sShelterCardIdReticule/mCyc=康纳拿着一张密歇根州驾照，上面是一个黑发年轻男人的照片。他的扫描用红字标出：假证件。
-SEQ:0501C_sHankShelterWritings/mAction=在一条昏暗的走廊里，康纳朝一面写满潦草字迹的墙抬起手。
-SEQ:0501C_sHankShelterPause/mAction=一个空荡荡的房间，有几扇掉漆的白门和百叶式的柜门，光线从叶片间透进来。汉克站在昏暗里，离康纳不远。
 SEQ:0501C_sShelterSeedBoxes/mStart=康纳越过一只鸽子，伸手从架子上取下一盒鸟食，盒子上印着鹦鹉和水果。
 SEQ:0501C_sShelterGameover/START=在一个放着小书架的房间里，汉克转过身面对康纳。
 SEQ:0501C_sShelterGameover/LEAVE=康纳毫无表情的面部特写。汉克转身背对他，康纳越过肩膀看着他。
@@ -213,10 +212,10 @@ SEQ:0601M_sBarrelFire04/CONDITION=一个锈得发红的冰冷油桶立在满是�
 # 露西的角落
 SEQ:0601M_sLucy/SHOWME_2=露西站在垂下的线缆之间，旁边有一个当座位用的矮箱子。她是一个深色皮肤的仿生人，穿着一条破烂、沾满煤灰的裙子，周围的空气里飘着火星。
 SEQ:0601M_sLucy/LOTOFBLOOD=马库斯坐在箱子上。特写他从破衬衫袖子里露出的小臂。
-X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_LOTOFBLOOD01=露西拿起一根尖端烧得通红的金属棒，递向马库斯。
-SEQ:0601M_sLucy/DRINK_2=马库斯拿起瓶子喝；蓝色标签上写着模控生命。
-SEQ:0601M_sLucy/PYTHIE_1=露西站在坐着的马库斯跟前，头上缠着线缆。马库斯抬头看着她。
-X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_PYTHIE02=露西闭着眼睛的面部特写：深色的痕迹从睫毛往下淌，脸颊上布满蛛网似的细小裂纹。
+X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_LOTOFBLOOD01=露西的面部特写。接着她把一根尖端烧得通红的金属棒递向坐着的马库斯。
+SEQ:0601M_sLucy/DRINK_2=马库斯把那瓶釱拿在面前；蓝色标签上写着模控生命。
+SEQ:0601M_sLucy/PYTHIE_1=坐着的马库斯的特写，他抬着头。露西紧挨着站在他面前，头上缠着线缆。
+X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_PYTHIE02=露西的面部特写：黑色的痕迹从她深色、玻璃般的眼睛里往下淌，脸颊上布满蛛网似的细小裂纹。
 # 诺丝
 SEQ:0601M_sHereIsMarla/TONORTH=马库斯走向货舱昏暗角落里的诺丝；他们身后，一个金属箱里烧着一小堆火。
 SEQ:0601M_sHereIsMarla/CONT=诺丝的面部特写，背后是一面铁锈红的墙：棕色眼睛，深色头发往后扎起，太阳穴上的圆环发着蓝光。
@@ -227,13 +226,13 @@ SEQ:0601M_sCyberlifeCratesEmpty/ANALYZE=手电筒光柱下，空箱侧面的特�
 # 垂死的仿生人
 SEQ:0601M_sDyingWoman/DYING=一个垂死的女性仿生人的特写：皮肤灰暗肮脏，蓝色的釱从她眼中流出，顺着脸颊留下一道道痕迹。
 # 箱子堆里的西蒙
-SEQ:0601M_sCouncil/mStart=马库斯在一堆印着模控生命字样的白色箱子中间找到西蒙。两人说话时，诺丝和乔希就站在旁边。
+SEQ:0601M_sCouncil/mStart=马库斯找到了西蒙，他站在一堆印着模控生命字样的白色箱子中间。
 
 # 05K 兹拉科：兹拉科的家（观察自 shots/capture/05K，2026-11-29）
 @05K=兹拉科。夜晚。戴着暗红色毛线帽、穿着绿色连帽外套的卡拉脸上挂着泪，双手捧着爱丽丝的脸。
 # 大门外和正门
 SEQ:0501K_sIntroPortal/EMPTY_2=隔着一道缠满枯枝的高大铁门栏杆，卡拉和爱丽丝朝里面漆黑的院子张望。
-SEQ:0501K_sIntroDoor/mStart=沿着杂草丛生的小路走上磨旧的石阶，卡拉和爱丽丝手拉着手，站在一扇饱经风雨的深色木质高大双开门前。
+SEQ:0501K_sIntroDoor/mStart=卡拉和爱丽丝手拉着手，站在开裂的石头门廊上，面前是一扇饱经风雨的深色木质高大双开门。
 X0501K_ZLAKTO_MEET_PC_X05KZLATKO_MEET=门开了一条缝：一个胡子浓密、长长的黑发往后梳的壮汉往外打量着卡拉。他就是兹拉科。
 # 屋内
 SEQ:0501K_sMeetComeIn/mStart=宽敞而阴森的门厅：一道宽大的雕花木楼梯，褪色的花纹墙纸，一张小圆桌上亮着一盏灯。
@@ -261,7 +260,7 @@ SEQ:0501K_sMeetRollercoaster/KARA BREAK=机器的手臂夹住卡拉的手腕，�
 SEQ:0501K_sMeetRollercoaster/SUB=被固定在机器里的卡拉大喊，脸因恐惧而扭曲。
 SEQ:0501K_sMeetRollercoaster/RESET PART 1=兹拉科独自站在垂挂的塑料布前，看着卡拉。
 SEQ:0501K_sMeetRollercoaster/mGUIReset Display=记忆重置开始，卡拉的视野模糊成一团团灰色的形状。
-SEQ:0501K_sMeetRollercoaster/TRACKER_V2_2=透过卡拉模糊的眼睛，视线斜着朝下看向平台：爱丽丝就在她正前方，脸凑得很近，仰头看着她。
+SEQ:0501K_sMeetRollercoaster/TRACKER_V2_2=一片黑暗，随后透过卡拉模糊、斜着朝下看向平台的眼睛，爱丽丝的脸出现在她正前方，凑得很近，仰头看着她。
 SEQ:0501K_sTrapped/VARIABLE ICO=卡拉独自一人，仍被固定在机器里，面对着污迹斑斑的砖墙、生锈的管子和桌上的水桶。她右边垂着一块塑料布。
 SEQ:0501K_sTrapped/Et_la_qui_voila=卡拉抬头往上看：机器上的粗线缆就垂在她头顶上方，一根是绿色条纹，一根是黄黑相间。她拼命把手伸向它们。
 SEQ:0501K_sTrapped/mCable03Fail_3=她的手够不着：手腕上的金属铐环把它拽住了。
@@ -271,7 +270,7 @@ SEQ:0501K_sResetCell02Hokami/mLook=卡拉顺着牢房通道往前走，经过一
 SEQ:0501K_sResetCell03Hokami/mLook=卡拉朝一间黑暗的牢房里看：天花板下有几根管子，暗处有一只旧桶。
 SEQ:0501K_sFindAliceCellCome/COME=卡拉在一间木栅栏牢房前停下，拉开老旧的铁门闩。
 SEQ:0501K_sFindAliceCellDark/DARK=黑暗的牢房里，只有墙上一根灯管勉强照亮卡拉的脸。
-SEQ:0501K_sFindAliceCellDark/DARK_DialReset=一个被剥掉皮肤的仿生人从黑暗中走出来：灰色外壳、发着橙光的眼睛，太阳穴上有一圈蓝色圆环。在他身后，一个女性仿生人的后背被撕开了。
+SEQ:0501K_sFindAliceCellDark/DARK_DialReset=卡拉身边，一个被剥掉皮肤的仿生人从黑暗中出现：灰色外壳、发着橙光的眼睛，太阳穴上有一圈蓝色圆环。
 SEQ:0501K_sFindAliceCellDark/RUNAWAY_2=卡拉转身背对他们，走向牢门，脸上依旧毫无表情。
 SEQ:0501K_sFlashbackCell/mTerrorFlasback_2=一段记忆闪过，画面粗糙、断断续续：穿着条纹毛衣的爱丽丝在卡拉身边。
 SEQ:0501K_sNoMemoryFirstFlashGen/mGen=卡拉毫无表情的面部特写，一串杂乱的符号在她的视野里闪烁。

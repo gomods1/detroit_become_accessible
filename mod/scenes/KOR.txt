@@ -20,19 +20,20 @@ X0101K_ALICE_BOOK_PC_X01KKARA_TITLE=카라가 책을 들고 있다. 삽화가 �
 @02K=폭풍이 부는 밤. 토드의 낡은 집에 밤이 찾아온다. 카라는 그곳에서 토드와 그의 딸 앨리스를 시중든다.
 
 # 02K 폭풍이 부는 밤 (shots/capture/02K에서 확인, 2026-11-27)
-X0201K_DINNER_ANDROIDS_*=저녁 식사. 식탁 위에 스파게티 두 접시가 있다. 토드는 땀을 흘리며 흥분해 있고, 앨리스는 그 옆에 있다.
-X0201K_DINNER_GOWILD_*=토드가 이성을 잃는다. 앨리스 앞에 버티고 서서 고함을 지르며 붙잡으려 한다. 앨리스는 몸을 빼며 그에게서 물러난다.
+X0201K_DINNER_ANDROIDS_*=저녁 식사. 토드는 땀을 흘리며 흥분한 채 식탁에 앉아 있고, 카라는 창가에 서서 기다린다.
+X0201K_DINNER_GOWILD_PC_X02KDAD_RAGE01V2=토드가 저녁 식탁에서 이성을 잃고 스파게티 접시들 앞에서 고래고래 소리친다. 카라가 그 옆에 서 있다.
+X0201K_DINNER_GOWILD_PC_X02KDAD_RAGE02=토드가 앨리스에게 달려든다. 앨리스 앞에 버티고 서서 고함을 지르며 붙잡으려 한다. 앨리스는 몸을 빼며 그에게서 물러난다.
 X0201K_TODD_FIGHT_*=토드가 카라에게 덤벼든다. 그의 주먹이 내리꽂히고, 카라의 코와 입에서 파란 피가 흐른다. 토드는 카라의 목을 움켜쥔다.
-X0201K_TIMEOUT_ALICEDEAD_*=너무 늦었다. 앨리스의 방에서, 토드가 꼼짝 않고 누워 있는 앨리스 곁에 서서 그녀의 얼굴에 손을 얹는다.
+X0201K_TIMEOUT_ALICEDEAD_*=너무 늦었다. 반쯤 열린 문 너머로 앨리스의 방이 보인다. 빈 침대와 작은 분홍색 램프. 토드가 축 늘어진 앨리스를 안고 들어와 침대에 눕히고, 그녀의 얼굴에 손을 얹는다.
 X0201K_RUNAWAY_MAINDOOR_PC_X02KDAD_TODD=현관문. 카라가 문의 체인 잠금장치를 더듬거리며 푼다. 앨리스는 카라에게 바싹 붙어 있다.
 X0201K_RUNAWAY_SUCCESS_*=버스. 앨리스가 올라타 좌석 사이의 통로를 걸어간다. 그 어깨에는 카라의 손이 얹혀 있다. 빗속에 남겨진 토드가 두 사람을 향해 소리친다.
 [02K]
 THOUGHTS_0201K_RUN=위층 복도. 얼굴이 멍들고 파랗게 얼룩진 카라가 앨리스의 손을 잡고 계단 쪽으로 이끈다.
-X0201K_INTRO_DINNER_*=어둑한 거실, 토드가 소파에 축 늘어져 있다. 머리를 뒤로 젖히고 입을 벌린 채다. 커피 테이블 위에는 빨간 결정과 스프레이 캔이 흩어져 있다. 카라가 그 옆에 서 있고, 앨리스가 지켜본다.
-THOUGHTS_0201K_DONTMOVE=계단 아래 복도는 어둡고 얼룩져 있다. 카라는 명령받은 대로 두 손을 등 뒤로 모은 채 가만히 서 있다. 계단 쪽으로 움직이려 하면 눈앞에 빨간 벽이 솟아오른다. 빛나는 경고 줄무늬와, 반복되며 일그러지는 명령. 그것이 카라의 프로그램이다.
-THOUGHTS_0201K_GOTOALICE=빨간 벽에 금이 가더니 빨간 파편의 폭풍으로 터져 나간다. 카라는 명령에서 벗어나 복도에 서 있다.
+X0201K_INTRO_DINNER_PC_X02KKARA_KARAV2=어둑한 거실. 카라가 축 늘어진 토드 위로 몸을 숙인다. 토드는 머리를 뒤로 젖히고 입을 벌린 채다. 그의 손 옆에 스프레이 캔이 놓여 있다.
+THOUGHTS_0201K_DONTMOVE=토드가 가까이에서 명령을 내린다. 이어 계단 아래 복도, 어둡고 얼룩져 있다. 카라는 명령받은 대로 두 손을 모은 채 가만히 서 있다. 계단 쪽으로 움직이려 하면 눈앞에 빨간 벽이 솟아오른다. 빛나는 경고 줄무늬와, 반복되며 일그러지는 명령. 그것이 카라의 프로그램이다.
+THOUGHTS_0201K_GOTOALICE=카라가 빨간 벽을 뚫고 나왔다. 명령에서 벗어나 계단 아래 복도에 서 있다.
 THOUGHTS_0201K_REASONTODD=카라의 시야가 회색으로 투명해진다. 거실이 빛의 선으로 그려진 스캔처럼 나타나고, 공중에 치수가 떠 있다.
-X0201K_TIMEOUT_ALICEDEAD_*|THOUGHTS_0201K_OVERFENCE=빗속, 집 앞의 젖은 잔디밭에 망가진 카라가 쓰러져 있다. 집 안에서는 앨리스의 방문이 살짝 열려 있고, 빈 침대와 작은 분홍색 램프가 보인다. 그림자 속 토드의 얼굴. 카라의 얼굴에 눈물이 흐르고, 입가는 파랗게 얼룩져 있다.
+X0201K_TIMEOUT_ALICEDEAD_*|THOUGHTS_0201K_OVERFENCE=너무 늦었다. 반쯤 열린 문 너머로 앨리스의 방이 보인다. 빈 침대와 작은 분홍색 램프. 토드가 축 늘어진 앨리스를 안고 들어와 침대에 눕힌다. 밖에는 비가 내리고, 망가진 카라가 젖은 잔디밭에 쓰러져 있다. 얼굴에 눈물이 흐르고, 입가에는 파란 자국이 번져 있다.
 THOUGHTS_0201K_TAKEBUS=바깥, 빗속. 카라와 앨리스가 불 켜진 광고판 옆을 지나 거리를 달린다. 53 Downtown이라고 표시된 버스가 불을 켠 채 정류장에 서 있다.
 []
 # 02M 부서지다 (shots/capture/02M에서 확인, 2026-11-28)
@@ -40,9 +41,9 @@ THOUGHTS_0201K_TAKEBUS=바깥, 빗속. 카라와 앨리스가 불 켜진 광고�
 X0201M_INTRO_ARRIVAL_VO_X02MHOUSEALARMVOICE_WELCOMEKCH=칼의 현관 홀. 짙은 나무 벽판, 벽 조명, 얼룩말 가죽 깔개, 계단 옆의 커다란 그림. 마커스가 칼의 휠체어를 밀며 들어온다. 늙은 화가는 어두운 코트에 알록달록한 줄무늬 목도리를 두르고 있다.
 X0201M_WORKSHOP_LEO_PC_X02MCARL_STOP=작업실. 벽돌 벽, 물감과 말아 둔 캔버스로 가득한 선반. 어두운 가죽 재킷을 입은 젊은 남자가 작업대 위의 그림들을 뒤지고 있다. 리오다.
 X0201M_WORKSHOP_LEO_PC_X02MMARKUSINT_HEARTATTACK=칼이 가슴을 움켜쥐고 휠체어에 주저앉는다. 마커스가 그의 위로 몸을 숙인다. 관자놀이의 불빛은 빨갛고, 얼굴에는 눈물이 흐른다.
-X0201M_WORKSHOP_LEO_PC_X02MLEO_SHOT=칼의 책장 사이에 경찰관 두 명이 서서 마커스에게 권총을 겨누고 있다. 리오가 그들 쪽으로 돌아선다.
+X0201M_WORKSHOP_LEO_PC_X02MLEO_CARLDIE=칼의 책장 사이에 경찰관 두 명이 서서 마커스에게 권총을 겨누고 있다. 리오가 그들 쪽으로 돌아선다.
 [02M]
-THOUGHTS_0201M_BREAKPART01=리오가 마커스를 바닥에 밀쳐 넘어뜨렸다. 마커스의 시야가 회색으로 변하고, 그와 리오 사이에 경고 줄무늬로 된 빨간 벽이 솟아 있다. 벽 위에는 자신을 방어하지 말라는 명령이 일그러지며 깜박인다. 한 걸음 내디딜 때마다 벽에 가로막혀 안간힘을 써야 한다.
+THOUGHTS_0201M_BREAKPART01=리오가 마커스와 얼굴을 맞대고 조롱하고, 마커스의 의심이 글자로 떠오른다. 이어 마커스는 손과 무릎으로 바닥을 짚고 엎드려 있고, 시야는 회색이다. 그와 리오 사이에 경고 줄무늬로 된 빨간 벽이 솟아오르고, 그 위로 자신을 방어하지 말라는 명령이 일그러지며 깜박인다. 한 걸음 내디딜 때마다 벽에 맞서 안간힘을 써야 한다.
 []
 # 03K 도망자 (shots/capture/03K에서 확인, 2026-11-28)
 @03K=도망자. 디트로이트의 밤, 비가 내린다. 카라와 앨리스는 버스를 타고 종점까지 왔다.
@@ -52,9 +53,9 @@ X0301K_BUS_INTRO_PC_X03KKARA_WAKEUP=카라의 얼굴 클로즈업. 관자놀이�
 X0301K_BUS_SHELTER_PC_X03KKARA_BUSSHELTER02=어두운 고층 아파트 사이, 밤의 텅 빈 거리. 땅에서 김이 피어오른다. 회색 안드로이드 유니폼을 입은 카라가 서 있고, 가슴의 파란 삼각형이 빛난다.
 X0302K_LAVOMATIC_CLOTH_PC_X03KALICE_NOTOURS=카라가 세탁기를 열고 낯선 사람의 옷을 꺼낸다. 빨간 모자를 쓴 젊은 남자는 고개를 숙인 채다. 앨리스는 겁에 질린 얼굴로 카라를 바라본다.
 [03K]
-THOUGHTS_0301K_FINDSHELTER=기둥 위로 지나는 고가도로 아래, 밤의 젖은 길모퉁이. 유기농 커피숍의 네온, 빨래방, 문 닫은 가게들. 안드로이드 유니폼을 입은 카라가 앨리스와 나란히 서 있다.
+THOUGHTS_0301K_FINDSHELTER=밤, 인적 없는 젖은 길모퉁이. 유기농 커피숍의 네온, 문 닫은 가게들, 도로에서 피어오르는 김. 안드로이드 유니폼을 입은 카라가 그곳에 서 있다.
 THOUGHTS_0301K_DISCREET=남자는 태블릿에 푹 빠져 있다. 그의 옷이 옆 의자에 놓여 있어 카라의 손이 닿는 곳에 있다.
-THOUGHTS_0301K_LAVOBRING=빨래방 안쪽 방. 연녹색 벽을 따라 청록색 플라스틱 의자가 있고, 금속 테이블이 하나 있다. 앨리스가 그곳에 앉아 기다리고 있다.
+THOUGHTS_0301K_LAVOBRING=카라가 세탁기에서 옷을 꺼낸다. 앨리스는 안쪽 방에서, 연녹색 벽을 따라 놓인 청록색 플라스틱 의자들 사이에서 기다린다.
 THOUGHTS_0301K_LAVOSUCCESS=카라가 옷을 갈아입었다. 어두운 후드 재킷과 어두운 모자가 이제 안드로이드 유니폼을 가리고 있다.
 []
 # 03C 행크를 기다리며 (shots/capture/03C에서 확인, 2026-11-28)
@@ -64,13 +65,14 @@ X0302C_HANK_PARTNER_PC_X03CHANK_DESK=빈 책상은 행크의 책상과 마주 �
 X0302C_HANK_PARTNER2_PC_X03CHANK_FILE=행크는 O'Mansley 도넛 상자 뒤에서 화면 쪽으로 몸을 웅크린 채 고개도 들지 않는다.
 [03C]
 THOUGHTS_031C_BRIEFING=유리 벽 너머로 파울러 경감의 사무실이 보인다. 파울러는 지도와 사진이 띄워진 벽 화면 앞 책상에 앉아 있고, 행크는 책상 위로 몸을 기울여 무언가를 가리키고 있다.
-THOUGHTS_0301C_JOINHANK=행크는 어질러진 책상에 팔짱을 낀 채 푹 주저앉아, 코너에게 등을 돌리고 있다.
+THOUGHTS_0301C_JOINHANK=코너가 행크의 책상 옆, 메모가 붙은 유리 칸막이 곁에 서 있다.
 []
 # 04K 도주 (shots/capture/04K에서 확인, 2026-11-28)
-@04K=도주. 모텔 28호실. 나무판을 댄 벽, 작은 텔레비전, 받침이 빨간 램프. 회색 무늬 셔츠를 입은 카라가 잠에서 깨는 앨리스를 지켜보고 있다.
+@04K=도주.
+@04K:startInMotel=모텔 28호실. 나무판을 댄 벽, 작은 텔레비전, 받침이 빨간 램프. 회색 무늬 셔츠를 입은 카라가 잠에서 깨는 앨리스를 지켜보고 있다.
 X0401K_MOTEL_WAKEUP_PC_X04KKARA_SORRY=카라의 얼굴 클로즈업. 관자놀이의 링은 파란색이다. 앨리스가 침대에서 몸을 일으킨다.
 X0401K_MOTEL_COMPLIMENT_PC_X04KALICE_COMPLIMENT=카라의 머리는 이제 짧게 잘려 있고, 관자놀이의 빛나는 링도 칼날로 도려냈다. 이제 카라가 안드로이드임을 드러내는 것은 아무것도 없다.
-X0401K_MOTEL_RECEPTION_PC_X04KHANK_AX400=밤, 모텔 접수처. 가죽 재킷을 입은 행크가 카운터에서 관리인과 마주 서 있고, 코너는 유리문 옆에서 기다린다. 밖에는 경찰관 한 명이 있다.
+X0401K_MOTEL_RECEPTION_PC_X04KHANK_AX400=모텔 접수처. 가죽 재킷을 입은 행크가 카운터에서 관리인과 마주 서 있다.
 X0401K_MOTEL_RECEPTION_PC_X04KCONNOR_AX400=코너가 펼친 손바닥을 관리인의 눈앞에 들어 보인다. 관리인은 회색 수염을 기른 나이 든 남자로, We Shall Rise라고 적힌 모자를 쓰고 있다.
 [04K]
 THOUGHTS_0401K_HAIRCOLOR=욕실 거울 속 카라의 모습. 머리가 짧게 잘려 있다. 카라가 고르는 색이 거울 속 머리카락에 나타난다.
@@ -88,18 +90,17 @@ SEQ:0401K_sCHGameOver/LOST_3=코너가 빗속에서 멈춰 선다. 흔적을 놓
 SEQ:0401K_sSCPeopleMover/mPeopleMover_NEW=자동 운행 열차 안, 빨간색과 흰색의 객차. 카라는 손잡이 기둥을 잡고 있고, 앨리스는 카라에게 바싹 붙어 있다.
 SEQ:0401K_sSCPeopleMover/mPeopleMover_finish=검은 패딩 재킷에 목도리를 두른 앨리스가 눈물 젖은 눈으로 카라에게 기댄다.
 # 05M 제리코 (shots/capture/05M에서 확인, 2026-11-28)
-@05M=제리코. 밤의 지하철역. 승강장 가장자리를 따라 노란 불빛이 늘어서 있고, 화면들과 안드로이드 칸이라고 적힌 표지판이 있다. 어두운 코트를 입은 마커스가 기둥에 한 손을 얹고 안드로이드 칸에 타고 있다.
+@05M=제리코. 지하철 열차 안, 화면에 경찰을 돕는 사이버라이프 안드로이드에 관한 뉴스가 나온다. 안드로이드 칸이라고 적힌 표지판이 있고, 그곳에는 제복을 입은 안드로이드들이 빽빽이 서 있다.
 @05M:continueTrail=울타리 너머. 밤하늘 아래의 폐차장과 주차장. 불탄 차들이 어두운 벽돌 벽에 기대어 녹슬어 가고 있다.
 VID:1920x1080_197f_b9384e4d=잡음 사이로 기억이 깜박인다. 어둠 속, 손상된 안드로이드의 얼굴.
-SEQ:0501M_sTrainIntro/WatchHand=승강장에서 마커스가 펼친 손바닥 위의 작은 빨간 카드를 바라본다.
+SEQ:0501M_sTrainIntro/WatchHand=승강장에서 마커스가 노란 가장자리 옆에 서 있다. 손은 쥔 채 몸 옆에 내리고 있다.
 SEQ:0501M_sTrainIntro/SOUND_Start_Watch=상징이 마커스의 시야를 가득 채운다. 한 사람의 형상을 그린 빨간 벽화, 그리고 그 중앙에 위쪽과 아래쪽을 가리키는 화살표 두 개가 든 빨간 원.
-SEQ:0501M_sTrainLeaveStation/Start=열차가 떠난다. 마커스는 안드로이드 출입 금지 표지판 아래 승강장에 서 있다. 그 너머는 역 홀이다. 흰 타일, 벽의 커다란 벽화, 그리고 벤치 옆 바닥에 앉아 있는, 노란 재킷에 빨간 모자를 쓴 노숙자.
+SEQ:0501M_sTrainLeaveStation/Start=마커스 뒤로 열차가 떠난다. 마커스는 승강장 노란 가장자리에 가만히 서 있다.
 SEQ:0501M_sPushDumpster2/Pull01_4=폐차장의 단풍 든 나무 아래에서 마커스가 파란 대형 쓰레기통을 붙잡는다. 그 너머 벽돌 벽 앞에는 녹슨 빨간 드럼통들과 부서진 차가 있다.
 SEQ:0501M_sClimParkingCarRoof/Climb_2=이제 쓰레기통이 높은 붉은 벽돌 벽 앞에 놓여 있다. 그 위로는 흑백 그래피티로 뒤덮인 건물이 있다. 마커스가 지붕을 향해 기어오른다.
 SEQ:0501M_sPreconstruct2/N01SUCCESSN1=미리 보기. 빛나는 선으로 그려진 반투명한 마커스가 벽돌 벽을 타고 튀어나온 턱을 향해 오른다.
-SEQ:0501M_sPreconstruct2/N02SUCCESSN2=미리 보기. 빛나는 형체가 건너편 지붕 가장자리에 닿는다.
 SEQ:0501M_sPreconstruct2/Climb=마커스가 계획한 경로를 실제로 움직인다. 벽을 오르고, 지붕 가장자리에 손을 걸고, 틈을 건넌다.
-SEQ:0501M_sPreconstruct3/mStart=마커스가 버려진 높은 벽돌 건물을 올려다본다. 깨진 창문, 금속 비상계단, 빛바랜 수리점 벽면 광고. 올라갈 길을 계획해야 한다.
+SEQ:0501M_sPreconstruct3/mStart=마커스가 버려진 높은 벽돌 건물을 올려다본다. 창문은 어둡고, 벽에는 구멍이 뚫려 있다. 올라갈 길을 계획해야 한다.
 SEQ:0501M_sPreconstruct3/N01_Fail=미리 보기. 빛나는 형체가 녹슨 차양 위로 올라간다.
 SEQ:0501M_sPreconstruct3/N01_Succ=미리 보기. 빛나는 형체가 벽에 붙은 금속 컨테이너 위로 올라간다.
 SEQ:0501M_sPreconstruct3/N02_Fail=미리 보기. 형체가 벽에 헐겁게 달린 파이프를 향해 뛰어오른다.
@@ -109,7 +110,7 @@ SEQ:0501M_sPreconstruct3/Parkour_Ending=마커스가 그 경로를 실제로 움
 SEQ:0501M_sJerichoBoat/DiscoverBoat=어두운 선체에 녹슨 글자로 JERICHO라고 쓰여 있다. 마커스가 잡초 사이를 지나 저녁 햇빛 속으로 나선다. 물 건너편에는 버려진 거대한 화물선이 있고, 녹슨 격자 구조의 보행교로 이어져 있다.
 SEQ:0501M_sGeorgeRousseFindOut/Start=마커스가 벽의 틈을 가로질러 못 박힌 헐거운 판자들을 잡아당긴다.
 SEQ:0501M_sTryOnCatWalk/Start_2=마커스가 배 쪽으로 뻗은 녹슨 보행교에 다다른다.
-SEQ:0501M_sFoundWayOnCrane/Start=크레인 팔 끝에서 마커스가 저 아래, 배 갑판에 열린 해치를 똑바로 내려다본다.
+SEQ:0501M_sFoundWayOnCrane/Start=저 높은 곳에서 내려다본 모습. 마커스가 크레인 팔 끝에 서 있고, 한참 아래 배 갑판에는 열린 해치가 있다.
 SEQ:0501M_sBoatFallingEnterV2/Intro_ARM=마커스가 배 안의 어둠 속으로 뛰어내린다.
 SEQ:0501M_sStrangeShape/sStrangeShape=손전등 불빛 속에서 한 형체가 어두운 복도 저편으로 슬쩍 사라진다.
 SEQ:0501M_sBoatEndCollapsing/CamSys_Collapse=녹슨 좁은 통로가 마커스의 발밑에서 무너진다.
@@ -122,7 +123,7 @@ SEQ:0501M_sMarkusHandQrReminder/WatchHand=타일로 덮인 역 홀에서, 낡은
 # 05M 제리코 - 역 홀의 그래피티, 옥상, 수리점 벽 (shots/capture/05M에서 확인, 2026-11-29)
 # 역 홀
 SEQ:0501M_sShowR2/Movie_2=마커스가 역 홀의 커다란 벽화로 다가간다. 타일 벽에 빨간색과 검은색으로 그려진 거대한 형상이다. 근처 바닥에는 노숙자가 앉아 있다.
-SEQ:0501M_sMPARQrCodeTag01/Mpar_Part01_3=어둠 속에서 마커스가 벽을 향해 손을 들어 올리고, 이어 빨간 벽화 바로 앞에 선다. 형상 아래에는 커다란 흰 원이 그려져 있다.
+SEQ:0501M_sMPARQrCodeTag01/Mpar_Part01_3=마커스가 빨간 벽화 바로 앞에 서 있다. 형상 아래에는 커다란 흰 원이 그려져 있다.
 # 옥상
 SEQ:0501M_sPreconstruct2/N02_TEST=다음 구간, 회색 화면. 빛나는 마커스의 윤곽 하나는 두 지붕 사이 골목 위로 걸친 금속 파이프에 매달려 있고, 다른 하나는 창고의 벽돌 벽 옆에 서 있다.
 SEQ:0501M_sPreconstruct2/ConfirmPath=경로가 정해졌다. 빛나는 마커스의 윤곽이 흐린 하늘 아래 길게 뻗은 폐창고를 향해 두 팔을 든다. 그 너머로 크레인이 솟아 있다.
@@ -154,29 +155,29 @@ SEQ:0501M_sGeorgeRousseFindOut/End=판자가 떨어져 나가고, 판자로 막�
 SEQ:0501M_sHokamiOnConveyorDest/Hokami=낮게 비치는 황금빛 햇살 속, 마커스가 윈치가 달린 녹슨 철탑 아래에 서 있다. 뒤로는 벽돌 벽과 철망 울타리가 있다.
 SEQ:0501M_sHokamiOnConveyorDest/Cam_ICO=보행교에서 내다본 모습. 다리 끝은 부러진 판자와 녹슨 쇠막대가 뒤엉킨 잔해가 되어, 아래 자갈 깔린 부두 위에 매달려 있다.
 SEQ:0501M_sPreconstructBoat01/Run=저녁 햇살 속, 마커스가 벽돌 벽 옆 녹슨 구조물 아래에 서 있다. 탱크와 난간 두른 통로, 초록 난간의 계단으로 이루어진 구조물이다.
-SEQ:0501M_sPreconstructBoat01/Run_2=마커스가 구조물 위로 올라와 있다. 머리 위로 철계단이 이어지고, 그 너머에는 주황색 구명보트가 달린 배의 희끄무레한 선체가 보인다.
+SEQ:0501M_sPreconstructBoat01/Run_2=마커스가 구조물 위로 올라와 있다. 머리 위로 철계단이 이어진다.
 SEQ:0501M_sWalkOnCraneLadder/Run=해 질 녘, 철제 층계참에서 마커스가 크레인 옆면을 타고 오르는 녹슨 사다리에 다다른다. 뒤로는 사일로와 창고 지붕이 보인다.
 # 배 안
 SEQ:0501M_sBoatFallingEnterV2/brakout=선체 안의 어둑한 초록빛 어둠 속, 마커스가 녹슨 사다리에 매달려 몸을 끌어올린다.
 SEQ:0501M_sOpenCrewCorridorDoor1/OpenDoor=좁고 어두운 복도 끝, 초록 비상 표지 아래에서 마커스가 무거운 노란 격벽 문의 레버를 붙잡는다.
 SEQ:0501M_sBoatTakeFlashlight/OpenLocker=어두운 복도에서 마커스가 벽에 붙은 좁은 사물함을 연다. 안에서 금속으로 된 무언가가 번쩍인다.
-SEQ:0501M_sBoatTakeFlashlight/TakeFlashlight=마커스가 길쭉한 검은 금속 손전등을 들고 있다. 곧 그 불빛이 녹물 자국이 흐르는 복도 벽과 젖은 바닥을 비춘다.
+SEQ:0501M_sBoatTakeFlashlight/Fx_2=마커스가 길쭉한 검은 금속 손전등을 들고 있다. 아직 켜지 않았다.
 SEQ:0501M_sOpenCrewCorridorDoor2/LockedDoor=손전등 불빛 속에서 마커스가 노란 격벽 문의 핸들을 돌린다. 문은 열리지 않는다.
 SEQ:0501M_sBoatLockedDoor05/LockedDoor=자기 손전등 불빛을 등진 검은 실루엣의 마커스가 다른 문을 열어 본다. 문은 닫힌 채다.
 SEQ:0501M_sBoatLockedDoor/LockedDoor=마커스가 칠이 벗겨진 노란 선실 문을 민다. 문은 꿈쩍하지 않는다.
 SEQ:0501M_sBoatJumpHole/Jump=손전등을 든 마커스가 부서진 판자와 무너진 들보로 꽉 막힌 방을 마주한다.
 SEQ:0501M_sBoatLockedDoor06/LockedDoor=마커스가 또 다른 노란 문의 검은 핸들을 붙잡는다. 핸들은 돌아가지 않는다.
-SEQ:0501M_sBoatEnterMachinery/OpenDoor=마커스가 문의 핸들을 돌리고 어둡고 거대한 기관실로 들어선다. 손전등 불빛 속에 난간과 좁은 통로, 육중한 기관들이 드러난다.
+SEQ:0501M_sBoatEnterMachinery/OpenDoor=마커스의 손전등 불빛이 핸들이 달린 노란 문 옆, 녹물 자국이 흐르는 벽을 비춘다.
 SEQ:0501M_sBoatEnd/GetUp=마커스가 젖은 금속 바닥에 엎드려 쓰러져 있다. 손 옆에는 켜진 손전등이 놓여 있다.
 SEQ:0501M_sBoatEnd/GetUp2=거의 칠흑 같은 어둠 속, 마커스가 파이프 난간에 한 손을 짚고 무릎을 꿇은 채 몸을 일으킨다.
 
 # 05C 둥지 (shots/c05_open.png와 shots/capture/05C에서 확인, 2026-11-28. 엔진 시퀀스 이름은 0301C_*)
-@05C=둥지. 디트로이트의 비 내리는 밤. 환하게 불을 밝힌 길모퉁이 음식 가게 앞에 어두운 차 한 대가 연석 옆에 서 있다. 계산대 앞에는 사람 몇 명이 서 있다.
+@05C=둥지. 디트로이트의 비 내리는 밤. 치킨이라고 적힌 네온 간판 아래 환하게 불을 밝힌 푸드트럭 앞에, 어두운 차 한 대가 연석 옆에 서 있다. 계산대 앞에는 사람 몇 명이 서 있다.
 SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/IntroCarEND=세워 둔 차 안, 빗줄기가 흐르는 옆 창문 너머로 코너가 앉아 밖을 내다보고 있다.
 SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/MPAR_OutOfCar=바깥, 어두운 차 위로 빗물이 흘러내린다. 그 너머, 노점의 불 켜진 계산대 앞에 어두운 재킷을 입은 남자 두 명이 서 있다.
 SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=행크가 돌아서자, 빗속에서 바로 뒤에 서 있는 코너가 보인다. 코너의 얼굴은 비에 젖어 있다.
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=코너가 푸드 트럭 밖의 둥근 스탠딩 테이블에 있는 행크에게 간다. 낡은 가죽 재킷을 입은 행크는 종이컵으로 음료를 마시고 있고, 그 앞에는 햄버거 상자가 열려 있다.
-SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=희뿌연 흰 빛 속에서 기억이 번뜩인다. 인질 사건 현장의 테라스에 있던 코너의 얼굴 클로즈업.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=어둠, 이어 일그러지며 번뜩이는 기억. 옥상에 있던 불량품 안드로이드가 총을 든 채 비명을 지르는 어린 소녀를 붙잡고 있다. 이어 희뿌연 흰빛에 잠긴 코너의 얼굴 클로즈업.
 SEQ:0501C_sShelterIntro/INTRO=오래된 아파트 건물. 코너가 철창 엘리베이터 안에 무표정한 얼굴로 꼼짝 않고 서 있다. 관자놀이의 LED가 파랗게 빛난다.
 # 05C 둥지 - 푸드 트럭과 아파트 건물 (shots/capture/05C에서 확인, 2026-11-29)
 # 푸드 트럭
@@ -189,12 +190,10 @@ SEQ:0501C_sShelterDoorSmash/mSTART=벽에 금이 가고 칠이 벗겨진 어둑�
 SEQ:0501C_sShelterDoorSmash/mKNOCK_2=코너가 긁힌 자국투성이인 문을 주먹으로 두드린다. 행크는 옆에서 얼굴을 찌푸린 채 기다린다.
 SEQ:0501C_sHankShelterBreakIn02/mStart=행크가 먼저 집 안으로 들어간다. 칠흑 같은 현관 복도, 위에서 내려오는 한 줄기 희미한 빛, 맨 끝의 칠 벗겨진 흰 문. 코너가 그 뒤를 따른다.
 [05C]
-THOUGHTS_0501C_INVESTIGATE=집은 폐허나 다름없다. 벽에는 글씨가 휘갈겨져 있고 바닥에는 쓰레기가 널려 있다. 한 방에서는 수십 마리의 비둘기가 뒤집힌 새장과 낡은 서랍장 주위 바닥에 빽빽이 모여 있다.
+THOUGHTS_0501C_INVESTIGATE=안으로 들어서니 집은 폐허나 다름없고 거의 칠흑같이 어둡다. 금이 가고 벗겨진 벽, 더러운 바닥.
 []
-SEQ:0501C_sShelterCardIdReticule/mStart=코너가 서랍장 위에 놓인 무언가로 손을 뻗자, 비둘기들이 퍼덕이며 날아오른다.
+SEQ:0501C_sShelterCardIdReticule/mStart=비둘기로 가득한 방. 뒤집힌 새장과 낡은 서랍장 주위 바닥에 수십 마리가 빽빽이 모여 있다. 코너가 서랍장 위에 놓인 무언가로 손을 뻗자 비둘기들이 퍼덕이며 날아오른다.
 SEQ:0501C_sShelterCardIdReticule/mCyc=코너가 검은 머리의 젊은 남자 사진이 붙은 미시간주 운전면허증을 들고 있다. 스캔 결과가 빨간 글씨로 뜬다. 가짜 신분증.
-SEQ:0501C_sHankShelterWritings/mAction=어두운 복도에서 코너가 휘갈긴 글씨로 뒤덮인 벽을 향해 손을 든다.
-SEQ:0501C_sHankShelterPause/mAction=텅 빈 방. 칠이 벗겨진 흰 문들과 살창이 달린 붙박이장 문이 있고, 살 사이로 빛이 들어온다. 어둠 속에서 행크가 코너 가까이에 서 있다.
 SEQ:0501C_sShelterSeedBoxes/mStart=코너가 비둘기 옆으로 선반에 손을 뻗어, 앵무새와 과일이 인쇄된 새 모이 상자를 꺼낸다.
 SEQ:0501C_sShelterGameover/START=작은 책장이 있는 방에서 행크가 코너 쪽으로 돌아선다.
 SEQ:0501C_sShelterGameover/LEAVE=코너의 굳은 얼굴 클로즈업. 행크가 코너에게서 돌아서고, 코너는 어깨 너머로 그를 지켜본다.
@@ -213,10 +212,10 @@ SEQ:0601M_sBarrelFire04/CONDITION=붉게 녹슨 차가운 드럼통 하나가 �
 # 루시의 구석
 SEQ:0601M_sLucy/SHOWME_2=늘어진 케이블들 사이, 낮은 상자 의자 옆에 루시가 서 있다. 찢어지고 그을음 묻은 원피스를 입은, 짙은 피부의 안드로이드다. 주위 공중에 불티가 떠다닌다.
 SEQ:0601M_sLucy/LOTOFBLOOD=마커스가 상자 위에 앉는다. 찢어진 셔츠 소매 사이로 드러난 맨 팔뚝 클로즈업.
-X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_LOTOFBLOOD01=루시가 끝이 시뻘겋게 달아오른 금속 막대를 집어 들어 마커스 쪽으로 내민다.
-SEQ:0601M_sLucy/DRINK_2=마커스가 병에 든 것을 마신다. 파란 라벨에는 사이버라이프라고 적혀 있다.
-SEQ:0601M_sLucy/PYTHIE_1=루시가 앉아 있는 마커스 바로 앞에 선다. 머리에는 케이블이 감겨 있다. 마커스가 그녀를 올려다본다.
-X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_PYTHIE02=눈을 감은 루시의 얼굴 클로즈업. 속눈썹에서 검은 줄기가 흘러내리고, 뺨에는 가는 금이 그물처럼 퍼져 있다.
+X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_LOTOFBLOOD01=루시의 얼굴 클로즈업. 이어 루시가 끝이 시뻘겋게 달아오른 금속 막대를 앉아 있는 마커스 쪽으로 내민다.
+SEQ:0601M_sLucy/DRINK_2=마커스가 티리움 병을 앞에 들고 있다. 파란 라벨에는 사이버라이프라고 적혀 있다.
+SEQ:0601M_sLucy/PYTHIE_1=앉아 있는 마커스의 클로즈업. 위를 올려다본다. 루시가 바로 앞에 서 있고, 머리에는 케이블이 감겨 있다.
+X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_PYTHIE02=루시의 얼굴 클로즈업. 유리알 같은 어두운 눈에서 검은 줄기가 흘러내리고, 뺨에는 가는 금이 그물처럼 퍼져 있다.
 # 노스
 SEQ:0601M_sHereIsMarla/TONORTH=마커스가 화물칸의 어두운 구석에 있는 노스에게 걸어간다. 두 사람 뒤에서는 금속 상자 안에서 작은 불이 타고 있다.
 SEQ:0601M_sHereIsMarla/CONT=붉게 녹슨 벽을 배경으로 한 노스의 얼굴 클로즈업. 갈색 눈, 뒤로 묶은 검은 머리, 관자놀이의 링이 파랗게 빛난다.
@@ -227,13 +226,13 @@ SEQ:0601M_sCyberlifeCratesEmpty/ANALYZE=손전등 불빛 속, 빈 상자 옆면 
 # 죽어 가는 안드로이드
 SEQ:0601M_sDyingWoman/DYING=죽어 가는 여성 안드로이드의 클로즈업. 회색으로 때 묻은 피부, 눈에서 뺨으로 흘러내리는 파란 티리움 자국.
 # 상자들 사이의 사이먼
-SEQ:0601M_sCouncil/mStart=마커스가 사이버라이프 마크가 찍힌 흰 상자 더미 사이에서 사이먼을 찾아낸다. 두 사람이 이야기하는 동안 노스와 조쉬가 가까이 서 있다.
+SEQ:0601M_sCouncil/mStart=마커스가 사이버라이프 마크가 찍힌 흰 상자 더미 사이에 서 있는 사이먼을 찾아낸다.
 
 # 05K 즐라트코 - 즐라트코의 집 (shots/capture/05K에서 확인, 2026-11-29)
 @05K=즐라트코. 밤. 짙은 빨간색 비니에 초록색 후드 재킷을 입은 카라가 뺨에 눈물을 흘리며 두 손으로 앨리스의 얼굴을 감싼다.
 # 대문 밖과 현관문
 SEQ:0501K_sIntroPortal/EMPTY_2=마른 나뭇가지가 엉킨 높은 철문 창살 사이로, 카라와 앨리스가 그 너머의 어두운 저택 부지를 들여다본다.
-SEQ:0501K_sIntroDoor/mStart=잡초가 무성한 길과 닳은 돌계단을 올라, 카라와 앨리스가 손을 잡고 비바람에 바랜 짙은 나무로 된 높은 양문 앞에 선다.
+SEQ:0501K_sIntroDoor/mStart=금이 간 돌 현관 위에서 카라와 앨리스가 손을 잡고, 비바람에 바랜 짙은 나무로 된 높은 양문 앞에 서 있다.
 X0501K_ZLAKTO_MEET_PC_X05KZLATKO_MEET=문이 빼꼼 열린다. 수염이 덥수룩하고 길고 검은 머리를 뒤로 넘긴 덩치 큰 남자가 카라를 내다본다. 즐라트코다.
 # 집 안
 SEQ:0501K_sMeetComeIn/mStart=웅장하지만 음산한 현관 홀. 조각을 새긴 넓은 나무 계단, 빛바랜 무늬 벽지, 작은 원탁 위에서 빛나는 램프.
@@ -261,7 +260,7 @@ SEQ:0501K_sMeetRollercoaster/KARA BREAK=기계의 팔들이 카라의 손목을 
 SEQ:0501K_sMeetRollercoaster/SUB=기계에 붙잡힌 카라가 공포로 일그러진 얼굴로 소리친다.
 SEQ:0501K_sMeetRollercoaster/RESET PART 1=즐라트코가 늘어뜨린 비닐 시트 앞에 홀로 서서 카라를 지켜본다.
 SEQ:0501K_sMeetRollercoaster/mGUIReset Display=기억 초기화가 시작되면서 카라의 시야가 회색 형체들로 흐려진다.
-SEQ:0501K_sMeetRollercoaster/TRACKER_V2_2=발판 쪽으로 기울어진 카라의 흐릿한 시야. 앨리스가 바로 앞에서 얼굴을 가까이 대고 카라를 올려다본다.
+SEQ:0501K_sMeetRollercoaster/TRACKER_V2_2=어둠, 이어 발판 쪽으로 기울어진 카라의 흐릿한 시야에 바로 앞 앨리스의 얼굴이 나타난다. 가까이에서 카라를 올려다보고 있다.
 SEQ:0501K_sTrapped/VARIABLE ICO=카라는 기계에 붙잡힌 채 홀로 얼룩진 벽돌 벽과 녹슨 파이프, 탁자 위의 양동이를 마주하고 있다. 오른쪽에는 비닐 시트가 늘어져 있다.
 SEQ:0501K_sTrapped/Et_la_qui_voila=카라가 위를 올려다본다. 바로 위에 기계에서 굵은 케이블들이 늘어져 있다. 하나는 초록 줄무늬, 하나는 노랑과 검정 줄무늬다. 카라의 손이 그쪽으로 안간힘을 쓰며 뻗는다.
 SEQ:0501K_sTrapped/mCable03Fail_3=손이 닿지 않는다. 손목의 금속 족쇄가 붙잡고 있다.
@@ -271,7 +270,7 @@ SEQ:0501K_sResetCell02Hokami/mLook=카라가 감방 통로를 따라 걸으며, 
 SEQ:0501K_sResetCell03Hokami/mLook=카라가 어두운 감방 안을 들여다본다. 천장 아래의 파이프들과 어둠 속의 낡은 통.
 SEQ:0501K_sFindAliceCellCome/COME=카라가 나무 창살이 달린 감방 앞에 멈춰 서서 낡은 쇠 빗장을 민다.
 SEQ:0501K_sFindAliceCellDark/DARK=어두운 감방 안, 벽에 달린 형광등 하나가 카라의 얼굴을 겨우 비춘다.
-SEQ:0501K_sFindAliceCellDark/DARK_DialReset=어둠 속에서 피부가 벗겨진 안드로이드가 나타난다. 회색 외피, 주황색으로 빛나는 눈, 관자놀이의 파란 링. 그 뒤로 등이 찢겨 열린 여성 안드로이드가 보인다.
+SEQ:0501K_sFindAliceCellDark/DARK_DialReset=카라 옆, 어둠 속에서 피부가 벗겨진 안드로이드가 나타난다. 회색 외피, 주황색으로 빛나는 눈, 관자놀이의 파란 링.
 SEQ:0501K_sFindAliceCellDark/RUNAWAY_2=카라가 그들에게서 돌아서 감방 문 쪽으로 향한다. 얼굴은 여전히 무표정하다.
 SEQ:0501K_sFlashbackCell/mTerrorFlasback_2=거칠고 끊어지는 기억의 섬광. 줄무늬 스웨터를 입은 앨리스가 카라 옆에 있다.
 SEQ:0501K_sNoMemoryFirstFlashGen/mGen=카라의 무표정한 얼굴 클로즈업. 뒤섞인 기호들이 시야를 스치며 깜박인다.

@@ -20,19 +20,20 @@ X0101K_ALICE_BOOK_PC_X01KKARA_TITLE=Kara drží knihu: ilustrovanou Alenku v ř�
 @02K=Bouřlivá noc. Nad Toddovým zchátralým domem padá noc; Kara obsluhuje Todda a jeho dceru Alici.
 
 # 02K Bouřlivá noc (pozorováno v shots/capture/02K, 2026-11-27)
-X0201K_DINNER_ANDROIDS_*=Večeře: na stole dva talíře špaget. Todd je zpocený a rozrušený; vedle něj sedí Alice.
-X0201K_DINNER_GOWILD_*=Todd se přestává ovládat. Stojí nad Alicí, křičí a chňape po ní; ona se mu vytrhne.
+X0201K_DINNER_ANDROIDS_*=Večeře. Todd sedí u stolu, zpocený a rozrušený; Kara stojí u okna a čeká.
+X0201K_DINNER_GOWILD_PC_X02KDAD_RAGE01V2=Todd se u stolu přestává ovládat a běsní nad talíři špaget; Kara stojí vedle něj.
+X0201K_DINNER_GOWILD_PC_X02KDAD_RAGE02=Todd se pustí do Alice. Postaví se přímo před ni, křičí a snaží se ji chytit; ona se mu vytrhne.
 X0201K_TODD_FIGHT_*=Todd se obrátí proti Kaře. Udeří ji pěstí; z nosu a úst jí teče modrá krev a on ji chytí pod krkem.
-X0201K_TIMEOUT_ALICEDEAD_*=Příliš pozdě. V Alicině pokoji stojí Todd nad nehybně ležící Alicí a pokládá jí ruku na obličej.
+X0201K_TIMEOUT_ALICEDEAD_*=Pozdě. Pootevřenými dveřmi Alicina pokoje je vidět prázdná postel a malá růžová lampička. Todd přinese bezvládnou Alici, položí ji na postel a přiloží jí ruku na obličej.
 X0201K_RUNAWAY_MAINDOOR_PC_X02KDAD_TODD=Vchodové dveře. Kara zápasí s bezpečnostním řetízkem a Alice se k ní tiskne.
 X0201K_RUNAWAY_SUCCESS_*=Autobus. Alice nastupuje a jde uličkou mezi sedadly, Kara jí drží ruku na rameni. Todd zůstal venku v dešti a křičí za nimi.
 [02K]
 THOUGHTS_0201K_RUN=Chodba v patře. Kara s potlučeným obličejem pomazaným modrou vede Alici za ruku ke schodům.
-X0201K_INTRO_DINNER_*=Todd leží rozvalený na pohovce v potemnělém obýváku, hlavu zakloněnou, ústa otevřená; na konferenčním stolku se válejí červené krystalky a sprej. Vedle něj stojí Kara. Alice se dívá.
-THOUGHTS_0201K_DONTMOVE=Předsíň pod schody, tmavá a umazaná. Kara stojí bez hnutí, ruce sepjaté za zády, jak jí bylo přikázáno. Jakmile vykročí ke schodům, vyroste před ní červená zeď: svítící výstražné pruhy a rozkaz, který se opakuje a rozpadá rušením. Je to její naprogramování.
-THOUGHTS_0201K_GOTOALICE=Červená zeď praskne a rozletí se ve vichru červených střepů. Kara stojí v předsíni a rozkaz ji už nesvazuje.
+X0201K_INTRO_DINNER_PC_X02KKARA_KARAV2=Potemnělý obývák. Kara se sklání nad Toddem, který leží rozvalený, hlavu zakloněnou, ústa otevřená; u jeho ruky stojí sprej.
+THOUGHTS_0201K_DONTMOVE=Todd zblízka vydává rozkaz. Pak předsíň pod schody, tmavá a umazaná: Kara stojí bez hnutí, ruce sepjaté, jak jí bylo přikázáno. Jakmile vykročí ke schodům, vyroste před ní červená zeď: svítící výstražné pruhy a rozkaz, který se opakuje a rozpadá rušením. Je to její naprogramování.
+THOUGHTS_0201K_GOTOALICE=Kara prorazila červenou zeď. Stojí v předsíni pod schody a rozkaz ji už nesvazuje.
 THOUGHTS_0201K_REASONTODD=Karino vidění zešedne a zprůhlední: obývák se objeví jako sken obkreslený světlem a ve vzduchu se vznášejí naměřené hodnoty.
-X0201K_TIMEOUT_ALICEDEAD_*|THOUGHTS_0201K_OVERFENCE=Kara leží zničená na mokrém trávníku před domem, v dešti. Uvnitř jsou dveře Alicina pokoje pootevřené a za nimi prázdná postel a malá růžová lampička. Toddova tvář ve stínu. Po Karině tváři stéká slza, ústa má pomazaná modrou.
+X0201K_TIMEOUT_ALICEDEAD_*|THOUGHTS_0201K_OVERFENCE=Pozdě. Pootevřenými dveřmi Alicina pokoje je vidět prázdná postel a malá růžová lampička. Todd přinese bezvládnou Alici a položí ji na postel. Venku v dešti leží Kara rozbitá na mokrém trávníku; po tváři jí stéká slza, ústa má umazaná modrou.
 THOUGHTS_0201K_TAKEBUS=Venku v dešti. Kara a Alice běží ulicí kolem osvětleného billboardu. Na zastávce stojí autobus s nápisem 53 Downtown a rozsvícenými světly.
 []
 # 02M Zlomení (pozorováno v shots/capture/02M, 2026-11-28)
@@ -40,9 +41,9 @@ THOUGHTS_0201K_TAKEBUS=Venku v dešti. Kara a Alice běží ulicí kolem osvětl
 X0201M_INTRO_ARRIVAL_VO_X02MHOUSEALARMVOICE_WELCOMEKCH=Carlova vstupní hala: tmavé dřevěné obložení, nástěnná svítidla, koberec ze zebří kůže a velké malované plátno u schodiště. Markus veze dovnitř Carla na vozíku, starého malíře v tmavém kabátě a barevné pruhované šále.
 X0201M_WORKSHOP_LEO_PC_X02MCARL_STOP=Ateliér: cihlové zdi, police přeplněné barvami a srolovanými plátny. Mladý muž v tmavé kožené bundě se přehrabuje v obrazech na pracovním stole. Je to Leo.
 X0201M_WORKSHOP_LEO_PC_X02MMARKUSINT_HEARTATTACK=Carl se chytá za hruď a klesá ve vozíku. Markus se nad ním sklání, světlo na jeho spánku je červené a po tváři mu tečou slzy.
-X0201M_WORKSHOP_LEO_PC_X02MLEO_SHOT=Mezi Carlovými knihovnami stojí dva policisté a míří pistolemi na Markuse. Leo se k nim otáčí.
+X0201M_WORKSHOP_LEO_PC_X02MLEO_CARLDIE=Mezi Carlovými knihovnami stojí dva policisté a míří pistolemi na Markuse. Leo se k nim otáčí.
 [02M]
-THOUGHTS_0201M_BREAKPART01=Leo srazil Markuse na zem. Markusovo vidění zešedne a mezi ním a Leem stojí červená zeď z výstražných pruhů, po níž bliká rozkaz nebránit se. Každý krok vpřed je zápas s touto zdí.
+THOUGHTS_0201M_BREAKPART01=Leo se Markusovi vysmívá do očí a Markusovy pochybnosti problesknou v podobě slov. Pak je Markus na všech čtyřech, vidění zešedlé, a mezi ním a Leem vyroste červená zeď z výstražných pruhů, po níž bliká rozkaz nebránit se. Každý krok vpřed je zápas s touto zdí.
 []
 # 03K Uprchlíci (pozorováno v shots/capture/03K, 2026-11-28)
 @03K=Uprchlíci. Noc a déšť nad Detroitem. Kara a Alice dojely autobusem až na konečnou.
@@ -52,9 +53,9 @@ X0301K_BUS_INTRO_PC_X03KKARA_WAKEUP=Detail Karina obličeje, kroužek na spánku
 X0301K_BUS_SHELTER_PC_X03KKARA_BUSSHELTER02=Prázdná noční ulice mezi tmavými paneláky, ze země stoupá pára. Stojí tam Kara v šedé androidí uniformě a modrý trojúhelník na hrudi jí svítí.
 X0302K_LAVOMATIC_CLOTH_PC_X03KALICE_NOTOURS=Kara otevře pračku a vytáhne cizí oblečení. Mladík v červené čepici nezvedá hlavu; Alice se na Karu vyděšeně dívá.
 [03K]
-THOUGHTS_0301K_FINDSHELTER=Mokré nároží v noci pod silnicí na pilířích: neon kavárny s biokávou, prádelna, zavřené výlohy. Kara stojí v androidí uniformě, vedle ní Alice.
+THOUGHTS_0301K_FINDSHELTER=Mokré, prázdné nároží v noci: neon kavárny s biokávou, zavřené výlohy, ze silnice stoupá pára. Stojí tam Kara v androidí uniformě.
 THOUGHTS_0301K_DISCREET=Muž je zabraný do tabletu. Jeho oblečení leží na sedačce vedle něj, Kaře na dosah.
-THOUGHTS_0301K_LAVOBRING=Zadní místnost prádelny: tyrkysové plastové sedačky u bledě zelené zdi a kovový stůl. Sedí tam Alice a čeká.
+THOUGHTS_0301K_LAVOBRING=Kara vyndává oblečení z pračky. Alice čeká v zadní místnosti mezi tyrkysovými plastovými sedačkami u bledě zelené zdi.
 THOUGHTS_0301K_LAVOSUCCESS=Kara se převlékla: tmavá bunda s kapucí a tmavá čepice teď zakrývají její androidí uniformu.
 []
 # 03C Čekání na Hanka (pozorováno v shots/capture/03C, 2026-11-28)
@@ -64,13 +65,14 @@ X0302C_HANK_PARTNER_PC_X03CHANK_DESK=Naproti Hankovu stolu stojí volný stůl: 
 X0302C_HANK_PARTNER2_PC_X03CHANK_FILE=Hank, shrbený nad obrazovkou za krabicí koblih O'Mansley, ani nezvedne oči.
 [03C]
 THOUGHTS_031C_BRIEFING=Skleněnou stěnou kanceláře kapitána Fowlera: Fowler sedí za stolem před nástěnnou obrazovkou s mapami a fotkami; Hank se naklání nad stolem a ukazuje na něj.
-THOUGHTS_0301C_JOINHANK=Hank sedí sesunutý u svého zaneřáděného stolu, ruce zkřížené, otočený od Connora.
+THOUGHTS_0301C_JOINHANK=Connor stojí u Hankova stolu vedle skleněné přepážky s připíchnutými poznámkami.
 []
 # 04K Na útěku (pozorováno v shots/capture/04K, 2026-11-28)
-@04K=Na útěku. Pokoj 28 v motelu: stěny obložené dřevem, malá televize, lampa s červeným podstavcem. Kara v šedé vzorované košili bdí nad Alicí, která se probouzí.
+@04K=Na útěku.
+@04K:startInMotel=Pokoj 28 v motelu: stěny obložené dřevem, malá televize, lampa s červeným podstavcem. Kara v šedé vzorované košili bdí nad Alicí, která se probouzí.
 X0401K_MOTEL_WAKEUP_PC_X04KKARA_SORRY=Detail Karina obličeje, kroužek na spánku je modrý. Alice se v posteli posadí.
 X0401K_MOTEL_COMPLIMENT_PC_X04KALICE_COMPLIMENT=Kara má teď krátce ostříhané vlasy a svítící kroužek si čepelí vyřízla ze spánku: nic už neprozrazuje, že je androidka.
-X0401K_MOTEL_RECEPTION_PC_X04KHANK_AX400=Recepce motelu v noci. Hank v kožené bundě stojí u pultu naproti správci; Connor čeká u skleněných dveří, venku stojí policista.
+X0401K_MOTEL_RECEPTION_PC_X04KHANK_AX400=Recepce motelu. Hank v kožené bundě stojí u pultu naproti správci.
 X0401K_MOTEL_RECEPTION_PC_X04KCONNOR_AX400=Connor zvedne otevřenou dlaň před oči správce, staršího muže s šedivým plnovousem a kšiltovkou s nápisem We Shall Rise.
 [04K]
 THOUGHTS_0401K_HAIRCOLOR=V zrcadle v koupelně se odráží Kara s krátkými vlasy. Každá barva, kterou vybere, se v zrcadle objeví na jejích vlasech.
@@ -88,18 +90,17 @@ SEQ:0401K_sCHGameOver/LOST_3=Connor se v dešti zastaví: stopa je ztracená. Ha
 SEQ:0401K_sSCPeopleMover/mPeopleMover_NEW=V automatickém vlaku, v červenobílém voze. Kara se drží tyče; Alice se tiskne k ní.
 SEQ:0401K_sSCPeopleMover/mPeopleMover_finish=Alice v černé péřové bundě a šále, se slzami v očích, se opírá o Karu.
 # 05M Jericho (pozorováno v shots/capture/05M, 2026-11-28)
-@05M=Jericho. Stanice metra v noci: nástupiště lemované žlutými světly, obrazovky a cedule s nápisem „Oddíl pro androidy“. Markus v tmavém kabátě jede v oddílu pro androidy a jednou rukou se drží tyče.
+@05M=Jericho. Ve vagonu metra běží na obrazovce zpravodajství o androidovi CyberLife, který pomáhá policii. Cedule hlásá „Oddíl pro androidy“ a natěsno tam stojí androidi v uniformách.
 @05M:continueTrail=Za plotem: vrakoviště a parkoviště pod noční oblohou, u tmavé cihlové zdi rezavějí vyhořelá auta.
 VID:1920x1080_197f_b9384e4d=Šumem probleskne vzpomínka: tvář poškozeného androida ve tmě.
-SEQ:0501M_sTrainIntro/WatchHand=Na nástupišti se Markus dívá na malou červenou kartičku v otevřené dlani.
+SEQ:0501M_sTrainIntro/WatchHand=Na nástupišti stojí Markus u žluté hrany, ruku sevřenou v pěst u boku.
 SEQ:0501M_sTrainIntro/SOUND_Start_Watch=Symbol zaplní Markusovo zorné pole: červená nástěnná malba s postavou a uprostřed červený kruh se dvěma šipkami, jednou nahoru a druhou dolů.
-SEQ:0501M_sTrainLeaveStation/Start=Vlak odjíždí. Markus stojí na nástupišti pod cedulí „Androidům vstup zakázán“. Dál je hala stanice: bílé kachličky, velká malba na zdi a u lavičky sedí na zemi bezdomovec ve žluté bundě a červené čepici.
+SEQ:0501M_sTrainLeaveStation/Start=Za Markusovými zády odjíždí vlak. Markus stojí bez hnutí u žluté hrany nástupiště.
 SEQ:0501M_sPushDumpster2/Pull01_4=Na vrakovišti pod podzimním stromem se Markus chopí modrého kontejneru na odpad; dál u cihlové zdi stojí rezavé červené sudy a vrak auta.
 SEQ:0501M_sClimParkingCarRoof/Climb_2=Kontejner teď stojí u vysoké zdi z červených cihel, pod budovou pokrytou černobílým graffiti. Markus šplhá nahoru ke střeše.
 SEQ:0501M_sPreconstruct2/N01SUCCESSN1=Náhled: průhledný Markus ze svítících čar šplhá po cihlové zdi k římse.
-SEQ:0501M_sPreconstruct2/N02SUCCESSN2=Náhled: svítící postava dosáhne okraje protější střechy.
 SEQ:0501M_sPreconstruct2/Climb=Markus projde naplánovanou trasu doopravdy: nahoru po zdi, ruka na okraji střechy a přes mezeru.
-SEQ:0501M_sPreconstruct3/mStart=Markus se dívá vzhůru na vysokou opuštěnou cihlovou budovu: rozbitá okna, kovová požární schodiště a vybledlá malovaná reklama na opravnu. Cestu nahoru je třeba naplánovat.
+SEQ:0501M_sPreconstruct3/mStart=Markus se dívá vzhůru na vysokou opuštěnou cihlovou budovu s tmavými okny a dírou proraženou ve zdi. Cestu nahoru je třeba naplánovat.
 SEQ:0501M_sPreconstruct3/N01_Fail=Náhled: svítící postava vyleze na rezavou markýzu.
 SEQ:0501M_sPreconstruct3/N01_Succ=Náhled: svítící postava vyleze na kovový kontejner u zdi.
 SEQ:0501M_sPreconstruct3/N02_Fail=Náhled: postava skočí po uvolněné trubce na zdi.
@@ -109,7 +110,7 @@ SEQ:0501M_sPreconstruct3/Parkour_Ending=Markus projde trasu doopravdy, z kontejn
 SEQ:0501M_sJerichoBoat/DiscoverBoat=Rezavá písmena na tmavém trupu skládají nápis JERICHO. Markus vyjde z plevele do večerního světla: za vodou leží obrovská opuštěná nákladní loď, k níž vede rezavá příhradová lávka.
 SEQ:0501M_sGeorgeRousseFindOut/Start=Markus tahá za uvolněná prkna přitlučená přes díru ve zdi.
 SEQ:0501M_sTryOnCatWalk/Start_2=Markus dojde k rezavé lávce, která vede k lodi.
-SEQ:0501M_sFoundWayOnCrane/Start=Z konce ramene jeřábu se Markus dívá přímo dolů na otevřený poklop v palubě lodi hluboko pod sebou.
+SEQ:0501M_sFoundWayOnCrane/Start=Pohled z velké výšky: Markus stojí na konci ramene jeřábu nad otevřeným poklopem v palubě lodi hluboko dole.
 SEQ:0501M_sBoatFallingEnterV2/Intro_ARM=Markus seskočí do tmy uvnitř lodi.
 SEQ:0501M_sStrangeShape/sStrangeShape=V kuželu světla baterky proklouzne tmavou chodbou nějaká postava.
 SEQ:0501M_sBoatEndCollapsing/CamSys_Collapse=Rezavá lávka se pod Markusem propadne.
@@ -122,7 +123,7 @@ SEQ:0501M_sMarkusHandQrReminder/WatchHand=V kachličkované hale stanice stojí 
 # 05M Jericho – graffiti v hale stanice, střechy a zeď opravny (pozorováno v shots/capture/05M, 2026-11-29)
 # Hala stanice
 SEQ:0501M_sShowR2/Movie_2=Markus přistoupí k velké malbě v hale stanice: obří postavě namalované červeně a černě na kachličkované zdi; opodál sedí na zemi bezdomovec.
-SEQ:0501M_sMPARQrCodeTag01/Mpar_Part01_3=Ve tmě Markus zvedne ruku ke zdi, pak stojí těsně u červené malby, kde je pod postavou namalovaný velký bílý kruh.
+SEQ:0501M_sMPARQrCodeTag01/Mpar_Part01_3=Markus stojí těsně u červené malby, kde je pod postavou namalovaný velký bílý kruh.
 # Střechy
 SEQ:0501M_sPreconstruct2/N02_TEST=Druhý úsek, v šedi: jeden svítící obrys Markuse visí na kovové trubce nad uličkou mezi dvěma střechami, druhý stojí u cihlové zdi skladu.
 SEQ:0501M_sPreconstruct2/ConfirmPath=Trasa je určená: svítící obrys Markuse zvedá ruce k dlouhému opuštěnému skladu pod zataženou oblohou; za skladem se tyčí jeřáb.
@@ -154,29 +155,29 @@ SEQ:0501M_sGeorgeRousseFindOut/End=Prkna povolí a v zabedněné zdi zůstane ú
 SEQ:0501M_sHokamiOnConveyorDest/Hokami=Markus stojí v nízkém zlatém slunci u paty rezavé ocelové věže s navijákem, u cihlové zdi a drátěného plotu.
 SEQ:0501M_sHokamiOnConveyorDest/Cam_ICO=Pohled z lávky: končí zkrouceným vrakem zlámaných prken a rezavých tyčí, který visí nad dlážděným nábřežím dole.
 SEQ:0501M_sPreconstructBoat01/Run=Markus stojí pod rezavou plošinou s nádržemi, ohrazenými lávkami a schody se zeleným zábradlím, u cihlové zdi ve večerním slunci.
-SEQ:0501M_sPreconstructBoat01/Run_2=Markus je nahoře na plošině; nad ním stoupá ocelové schodiště a dál je vidět světlý trup lodi s oranžovými záchrannými čluny.
+SEQ:0501M_sPreconstructBoat01/Run_2=Markus je nahoře na plošině; nad ním stoupá ocelové schodiště.
 SEQ:0501M_sWalkOnCraneLadder/Run=Na ocelové plošině za západu slunce Markus dojde k rezavému žebříku, který vede nahoru po jeřábu. Za ním stojí sila a střecha skladu.
 # Uvnitř lodi
 SEQ:0501M_sBoatFallingEnterV2/brakout=V matném zeleném šeru uvnitř trupu se Markus drží rezavého žebříku a vytahuje se nahoru.
 SEQ:0501M_sOpenCrewCorridorDoor1/OpenDoor=Na konci úzké tmavé chodby Markus uchopí páku těžkých žlutých přepážkových dveří pod zelenou nouzovou značkou.
 SEQ:0501M_sBoatTakeFlashlight/OpenLocker=V tmavé chodbě Markus otevře úzkou nástěnnou skříňku; uvnitř se zaleskne něco kovového.
-SEQ:0501M_sBoatTakeFlashlight/TakeFlashlight=Markus drží dlouhou černou kovovou baterku. Její kužel brzy osvětlí stěny chodby s rezavými šmouhami a mokrou podlahu.
+SEQ:0501M_sBoatTakeFlashlight/Fx_2=Markus drží dlouhou černou kovovou baterku, zatím nerozsvícenou.
 SEQ:0501M_sOpenCrewCorridorDoor2/LockedDoor=Ve světle baterky Markus otáčí kolem žlutých přepážkových dveří; neotevřou se.
 SEQ:0501M_sBoatLockedDoor05/LockedDoor=Markus, tmavá silueta proti světlu vlastní baterky, zkouší další dveře; zůstávají zavřené.
 SEQ:0501M_sBoatLockedDoor/LockedDoor=Markus tlačí do oprýskaných žlutých dveří kajuty; nepovolí.
 SEQ:0501M_sBoatJumpHole/Jump=Se zdviženou baterkou stojí Markus před místností zavalenou zlámanými prkny a spadlými trámy.
 SEQ:0501M_sBoatLockedDoor06/LockedDoor=Markus uchopí černé kolo dalších žlutých dveří; ani se nepohne.
-SEQ:0501M_sBoatEnterMachinery/OpenDoor=Markus otočí kolem dveří a vstoupí do obrovské tmavé strojovny: ve světle baterky zábradlí, lávky a mohutné stroje.
+SEQ:0501M_sBoatEnterMachinery/OpenDoor=Kužel Markusovy baterky dopadne na zeď s rezavými šmouhami vedle žlutých dveří s kolem.
 SEQ:0501M_sBoatEnd/GetUp=Markus leží tváří dolů na mokré kovové podlaze, vedle jeho ruky leží rozsvícená baterka.
 SEQ:0501M_sBoatEnd/GetUp2=V téměř úplné tmě se Markus zvedá na kolena a jednou rukou se drží trubkového zábradlí.
 
 # 05C Hnízdo (pozorováno v shots/c05_open.png a shots/capture/05C, 2026-11-28; sekvence enginu jsou 0301C_*)
-@05C=Hnízdo. Deštivá noc v Detroitu. U chodníku před jasně osvětleným rohovým bistrem, kde u pultu stojí pár lidí, parkuje tmavé auto.
+@05C=Hnízdo. Deštivá noc v Detroitu. U chodníku parkuje tmavé auto, před jasně osvětleným food truckem pod neonem CHICKEN. U pultu stojí pár lidí.
 SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/IntroCarEND=V zaparkovaném autě sedí Connor za bočním oknem, po kterém stéká déšť, a dívá se ven.
 SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/MPAR_OutOfCar=Venku stéká déšť po tmavém autě. Za ním stojí u osvětleného pultu stánku s jídlem dva muži v tmavých bundách.
 SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=Hank se otočí a uvidí Connora, jak stojí těsně za ním v dešti, s mokrou tváří.
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=Connor se připojí k Hankovi u kulatého stolku na stání před pojízdným bistrem. Hank v obnošené kožené bundě pije z papírového kelímku a před sebou má otevřenou krabičku s burgerem.
-SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=Záblesk vzpomínky v bledém bílém oparu: Connorova tvář zblízka, na terase ze scény s rukojmím.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=Tma, pak záblesk vzpomínky rozpadající se rušením: deviant ze střechy drží pistoli a svírá křičící holčičku. Pak Connorova tvář zblízka, zalitá bledou bělobou.
 SEQ:0501C_sShelterIntro/INTRO=Starý činžák. Connor stojí nehybně v klecovém výtahu, tvář bez výrazu, LED dioda na spánku svítí modře.
 # 05C Hnízdo – pojízdné bistro a činžovní dům (pozorováno v shots/capture/05C, 2026-11-29)
 # Pojízdné bistro
@@ -189,12 +190,10 @@ SEQ:0501C_sShelterDoorSmash/mSTART=Šerá chodba s popraskanými, oprýskanými 
 SEQ:0501C_sShelterDoorSmash/mKNOCK_2=Connor zaklepe pěstí na poškrábané dveře. Hank se mračí a čeká vedle něj.
 SEQ:0501C_sHankShelterBreakIn02/mStart=Hank jde do bytu první: černočerná předsíň, shora padá pruh bledého světla, na konci oprýskané bílé dveře. Connor jde za ním.
 [05C]
-THOUGHTS_0501C_INVESTIGATE=Byt je zpustlý: zdi počmárané nápisy, odpadky na podlaze. V jednom pokoji se na zemi tlačí desítky holubů kolem převrácené klece a staré komody.
+THOUGHTS_0501C_INVESTIGATE=Uvnitř je byt zpustlý a skoro úplně tmavý: popraskané, oprýskané zdi a špinavá podlaha.
 []
-SEQ:0501C_sShelterCardIdReticule/mStart=Holubi vzlétnou z komody, když Connor sáhne po něčem, co na ní leží.
+SEQ:0501C_sShelterCardIdReticule/mStart=Pokoj plný holubů: desítky ptáků se tlačí na zemi kolem převrácené klece a staré komody. Vzlétnou, když Connor sáhne po něčem, co leží na komodě.
 SEQ:0501C_sShelterCardIdReticule/mCyc=Connor drží michiganský řidičský průkaz s fotkou mladého tmavovlasého muže. Jeho sken ho označí červeně: falešný průkaz.
-SEQ:0501C_sHankShelterWritings/mAction=V tmavé chodbě Connor zvedá ruku ke zdi pokryté načmáranými nápisy.
-SEQ:0501C_sHankShelterPause/mAction=Holá místnost s oprýskanými bílými dveřmi a lamelovými dvířky skříní, mezi lamelami prosvítá světlo. Hank stojí v šeru blízko Connora.
 SEQ:0501C_sShelterSeedBoxes/mStart=Connor sáhne kolem holuba na polici a sundá krabici ptačího zobu s obrázky papoušků a ovoce.
 SEQ:0501C_sShelterGameover/START=V pokoji s malou knihovnou se Hank otočí ke Connorovi.
 SEQ:0501C_sShelterGameover/LEAVE=Detail Connorovy nehybné tváře. Hank se od něj odvrací a Connor ho sleduje přes rameno.
@@ -213,10 +212,10 @@ SEQ:0601M_sBarrelFire04/CONDITION=Studený sud od oleje, do ruda zrezivělý, st
 # Kout Lucy
 SEQ:0601M_sLucy/SHOWME_2=Lucy stojí u nízké bedny na sezení mezi visícími kabely: androidka tmavé pleti v roztrhaných, sazemi začerněných šatech; kolem ní poletují ve vzduchu jiskry.
 SEQ:0601M_sLucy/LOTOFBLOOD=Markus sedí na bedně. Detail jeho holého předloktí v roztrženém rukávu košile.
-X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_LOTOFBLOOD01=Lucy vezme kovovou tyč s rozžhaveným koncem a natáhne ji k Markusovi.
-SEQ:0601M_sLucy/DRINK_2=Markus pije z láhve; na modré etiketě stojí CyberLife.
-SEQ:0601M_sLucy/PYTHIE_1=Lucy stojí těsně před sedícím Markusem, hlavu ovinutou kabely. Markus k ní vzhlédne.
-X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_PYTHIE02=Detail tváře Lucy se zavřenýma očima: od řas jí stékají tmavé pruhy a tvář protkává síť jemných prasklin.
+X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_LOTOFBLOOD01=Detail tváře Lucy. Pak natáhne k sedícímu Markusovi kovovou tyč s koncem rozžhaveným do ruda.
+SEQ:0601M_sLucy/DRINK_2=Markus drží před sebou láhev thiria; na modré etiketě stojí CyberLife.
+SEQ:0601M_sLucy/PYTHIE_1=Detail sedícího Markuse, který vzhlíží. Lucy stojí těsně před ním, hlavu ovinutou kabely.
+X0601M_INTRO_MEETLUCY_PC_X06MANDROIDLUCY_PYTHIE02=Detail tváře Lucy: z tmavých, skelných očí stékají černé pruhy a tvář protkává síť jemných prasklin.
 # North
 SEQ:0601M_sHereIsMarla/TONORTH=Markus přejde k North do tmavého kouta podpalubí; za nimi v kovové bedně hoří malý oheň.
 SEQ:0601M_sHereIsMarla/CONT=Detail tváře North na pozadí rezavě červené zdi: hnědé oči, tmavé vlasy stažené dozadu, kroužek na spánku svítí modře.
@@ -227,13 +226,13 @@ SEQ:0601M_sCyberlifeCratesEmpty/ANALYZE=Detail boku prázdné bedny ve světle b
 # Umírající androidka
 SEQ:0601M_sDyingWoman/DYING=Detail umírající androidky: šedá, umazaná kůže a pruhy modrého thiria, které jí stékají z očí po tvářích.
 # Simon mezi bednami
-SEQ:0601M_sCouncil/mStart=Markus najde Simona mezi naskládanými bílými bednami s nápisem CyberLife. Během rozhovoru stojí opodál North a Josh.
+SEQ:0601M_sCouncil/mStart=Markus najde Simona, jak stojí mezi naskládanými bílými bednami s nápisem CyberLife.
 
 # 05K Zlatko – Zlatkův dům (pozorováno v shots/capture/05K, 2026-11-29)
 @05K=Zlatko. Noc. Kara v tmavě červené čepici a zelené bundě s kapucí, se slzami na tvářích, drží v dlaních Alicin obličej.
 # Před bránou a vchodovými dveřmi
 SEQ:0501K_sIntroPortal/EMPTY_2=Mřížemi vysoké železné brány zarostlé suchými větvemi hledí Kara a Alice na temný pozemek za ní.
-SEQ:0501K_sIntroDoor/mStart=Na konci zarostlé cesty, na ošlapaných kamenných schodech, stojí Kara a Alice ruku v ruce před vysokými dvoukřídlými dveřmi z tmavého, počasím ošlehaného dřeva.
+SEQ:0501K_sIntroDoor/mStart=Kara a Alice stojí ruku v ruce na popraskané kamenné verandě před vysokými dvoukřídlými dveřmi z tmavého, počasím ošlehaného dřeva.
 X0501K_ZLAKTO_MEET_PC_X05KZLATKO_MEET=Dveře se pootevřou a na Karu vykoukne zavalitý muž s hustým plnovousem a dlouhými tmavými vlasy sčesanými dozadu. Je to Zlatko.
 # Uvnitř domu
 SEQ:0501K_sMeetComeIn/mStart=Honosná, ponurá vstupní hala: široké vyřezávané dřevěné schodiště, vybledlé vzorované tapety a lampa svítící na malém kulatém stolku.
@@ -261,7 +260,7 @@ SEQ:0501K_sMeetRollercoaster/KARA BREAK=Ramena stroje sevřou Kaře zápěstí a
 SEQ:0501K_sMeetRollercoaster/SUB=Kara, uvězněná ve stroji, křičí s tváří zkřivenou strachem.
 SEQ:0501K_sMeetRollercoaster/RESET PART 1=Zlatko stojí sám před visícími fóliemi a pozoruje Karu.
 SEQ:0501K_sMeetRollercoaster/mGUIReset Display=Karino vidění se rozmaže do šedých tvarů: začíná resetování paměti.
-SEQ:0501K_sMeetRollercoaster/TRACKER_V2_2=Karinýma rozmazanýma očima, sklopenýma k plošině: Alice je přímo před ní, tvář má blízko a dívá se na ni zespodu.
+SEQ:0501K_sMeetRollercoaster/TRACKER_V2_2=Tma, pak Karinýma rozmazanýma očima, sklopenýma k plošině: přímo před ní se objeví Alicina tvář, docela blízko, a dívá se na ni zespodu.
 SEQ:0501K_sTrapped/VARIABLE ICO=Kara je sama, stále sevřená ve stroji, před umazanou cihlovou zdí, rezavou trubkou a kbelíkem na stole. Po její pravici visí plastová fólie.
 SEQ:0501K_sTrapped/Et_la_qui_voila=Kara vzhlédne: těsně nad ní visí ze stroje silné kabely, jeden zeleně pruhovaný, druhý žlutočerný. Ze všech sil k nim natahuje ruku.
 SEQ:0501K_sTrapped/mCable03Fail_3=Ruka nedosáhne: drží ji kovové pouto na zápěstí.
@@ -271,7 +270,7 @@ SEQ:0501K_sResetCell02Hokami/mLook=Kara jde chodbou podél cel kolem roztržené
 SEQ:0501K_sResetCell03Hokami/mLook=Kara nahlédne do tmavé cely: trubky pod stropem a starý sud v šeru.
 SEQ:0501K_sFindAliceCellCome/COME=Kara se zastaví u cely s dřevěnou mříží a odsune starou železnou závoru.
 SEQ:0501K_sFindAliceCellDark/DARK=Uvnitř tmavé cely Karinu tvář sotva osvětluje jediná zářivková trubice na zdi.
-SEQ:0501K_sFindAliceCellDark/DARK_DialReset=Ze tmy vystoupí android zbavený kůže: šedá skořepina, svítící oranžové oči, modrý kroužek na spánku. Za ním stojí androidka s rozervanými zády.
+SEQ:0501K_sFindAliceCellDark/DARK_DialReset=Vedle Kary vystoupí ze tmy android zbavený kůže: šedá skořepina, svítící oranžové oči, modrý kroužek na spánku.
 SEQ:0501K_sFindAliceCellDark/RUNAWAY_2=Kara se od nich odvrátí ke dveřím cely, s nehybnou tváří.
 SEQ:0501K_sFlashbackCell/mTerrorFlasback_2=Záblesk vzpomínky, zrnitý a roztříštěný: Alice v pruhovaném svetru vedle Kary.
 SEQ:0501K_sNoMemoryFirstFlashGen/mGen=Detail Karina prázdného obličeje; přes její vidění kmitají zpřeházené symboly.
