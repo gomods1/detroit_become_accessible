@@ -113,3 +113,14 @@ SEQ:0501M_sBoatEnd/Welcome=Karanlıkta, eskimiş üniformalı androidler Markus'
 @05C=Yuva. Detroit'te yağmurlu bir gece. Koyu renk bir araba, birkaç kişinin tezgâhta beklediği, ışıl ışıl aydınlatılmış bir köşe büfesinin önünde kaldırım kenarına park etmiş.
 SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/IntroCarEND=Park etmiş arabanın içinde Connor, yağmurla çizgilenmiş yan camın ardında oturmuş dışarı bakıyor.
 SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/MPAR_OutOfCar=Dışarıda yağmur koyu renk arabanın üzerinden sel gibi akıyor. Arabanın ötesinde, koyu ceketli iki adam büfenin ışıklı tezgâhında duruyor.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=Hank arkasını dönüyor ve Connor'ı yağmurun altında, yüzü ıslak, hemen arkasında dururken buluyor.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=Connor, yemek kamyonunun önündeki yuvarlak bir bar masasında Hank'in yanına geliyor. Eskimiş deri ceketiyle Hank kâğıt bir bardaktan içiyor; hamburger kutusu önünde açık duruyor.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=Soluk beyaz bir pus içinde bir anı parlıyor: rehine olayının yaşandığı terasta, Connor'ın yüzü yakından.
+SEQ:0501C_sShelterIntro/INTRO=Eski bir apartman binası. Connor kafesli bir asansörde kıpırdamadan duruyor; yüzü ifadesiz, şakağındaki LED mavi parlıyor.
+
+# 06MA Karar zamanı
+@06MA=Karar zamanı. Geminin karanlık ambarında, yırtık bir gömlek giymiş Markus bir el fenerini havaya kaldırıyor. Etrafında eskimiş üniformalı androidler duruyor.
+THOUGHTS_0601M_SETTLEIN=Jericho'nun ambarı: kırmızı çizgilerle kaplı paslı duvarlar, zeminde su, loşlukta küçük android grupları.
+SEQ:0601M_sLucy/LUCY=Kalın, oluklu kabloların sarktığı karanlık bir köşe. Lucy orada, gölgelerde bekliyor.
+SEQ:0601M_sLucy/TAKE=Bir el, bir şişe mavi tiriyum uzatıyor.
+SEQ:0601M_sLucy/PYTHIE_2=Lucy açık elini Markus'a doğru uzatıyor.

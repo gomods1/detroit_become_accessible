@@ -113,3 +113,10 @@ SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=O Hank vira-se e dá com o Conno
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=O Connor junta-se ao Hank numa mesa alta redonda em frente à carrinha de comida. O Hank, com o seu casaco de cabedal gasto, bebe de um copo de papel, com a caixa do hambúrguer aberta à sua frente.
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=Um relâmpago de memória numa névoa branca e pálida: a cara do Connor, em grande plano, no terraço da cena da refém.
 SEQ:0501C_sShelterIntro/INTRO=Um velho prédio de apartamentos. O Connor está imóvel num elevador de grade, de rosto inexpressivo, com o LED da têmpora a brilhar azul.
+
+# 06MA Momento decisivo (observado em shots/capture/06MA, 2026-11-28)
+@06MA=Momento decisivo. No porão escuro do navio, o Markus, de camisa rasgada, ergue uma lanterna. À sua volta estão androides de uniformes gastos.
+THOUGHTS_0601M_SETTLEIN=O porão do Jericho: paredes enferrujadas com manchas vermelhas, água no chão, pequenos grupos de androides na penumbra.
+SEQ:0601M_sLucy/LUCY=Um recanto escuro de onde pendem cabos grossos e canelados. A Lucy espera ali, na sombra.
+SEQ:0601M_sLucy/TAKE=Uma mão estende uma garrafa de tírio azul.
+SEQ:0601M_sLucy/PYTHIE_2=A Lucy estende a mão aberta na direção do Markus.

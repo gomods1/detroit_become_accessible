@@ -117,3 +117,10 @@ SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=漢克轉過身，發現康納�
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=康納走到餐車外的一張圓形站立式桌子旁，和漢克站在一起。穿著舊皮夾克的漢克拿著紙杯喝東西，面前放著一個打開的漢堡盒。
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=一段記憶在蒼白的白霧中閃現：康納的臉部特寫，地點是人質事件的那個露台。
 SEQ:0501C_sShelterIntro/INTRO=一棟老舊的公寓大樓。康納一動也不動地站在一部籠式電梯裡，面無表情，太陽穴上的LED顯示燈發出藍光。
+
+# 06MA 抉擇時刻
+@06MA=抉擇時刻。在船上黑暗的貨艙裡，穿著破爛襯衫的馬庫斯舉起手電筒。他周圍站著穿著破舊制服的仿生人。
+THOUGHTS_0601M_SETTLEIN=耶利哥的貨艙：布滿紅色條痕的生鏽牆壁、地上的積水，昏暗中一小群一小群的仿生人。
+SEQ:0601M_sLucy/LUCY=一個掛滿粗大波紋電纜的黑暗角落。露西在陰影中等待著。
+SEQ:0601M_sLucy/TAKE=一隻手遞出一瓶藍色的釱。
+SEQ:0601M_sLucy/PYTHIE_2=露西向馬庫斯伸出張開的手。

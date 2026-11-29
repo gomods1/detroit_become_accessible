@@ -113,3 +113,14 @@ SEQ:0501M_sBoatEnd/Welcome=A sötétben kopott egyenruhás androidok gyűlnek Ma
 @05C=A fészek. Esős éjszaka Detroitban. Egy sötét autó parkol a járdaszegélynél egy erősen kivilágított sarki büfé előtt, ahol néhány ember áll a pultnál.
 SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/IntroCarEND=A parkoló autóban Connor ül az esőcsíkos oldalablak mögött, és kifelé néz.
 SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/MPAR_OutOfCar=Kint az eső patakokban folyik le a sötét autóról. Mögötte két sötét dzsekis férfi áll a büfé kivilágított pultjánál.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=Hank megfordul, és Connort látja közvetlenül maga mögött állni az esőben, nedves arccal.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=Connor csatlakozik Hankhez egy kerek állóasztalnál a büfékocsi előtt. Hank kopott bőrdzsekijében egy papírpohárból iszik, előtte nyitva a hamburgeres doboza.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=Egy emlék villan fel halvány, fehér ködben: Connor arca közelről, a túszejtés teraszán.
+SEQ:0501C_sShelterIntro/INTRO=Egy régi bérház. Connor mozdulatlanul áll egy rácsos liftben, kifejezéstelen arccal, a halántékán a LED kéken világít.
+
+# 06MA Ideje dönteni
+@06MA=Ideje dönteni. A hajó sötét rakterében Markus szakadt ingben egy zseblámpát tart a magasba. Körülötte kopott egyenruhás androidok állnak.
+THOUGHTS_0601M_SETTLEIN=A Jericho raktere: vörös csíkos, rozsdás falak, víz a padlón, kis csoportokban androidok a homályban.
+SEQ:0601M_sLucy/LUCY=Egy sötét zug, ahol vastag, bordázott kábelek lógnak. Lucy ott vár az árnyékban.
+SEQ:0601M_sLucy/TAKE=Egy kéz egy üveg kék thiriumot nyújt.
+SEQ:0601M_sLucy/PYTHIE_2=Lucy kinyújtja nyitott tenyerét Markus felé.

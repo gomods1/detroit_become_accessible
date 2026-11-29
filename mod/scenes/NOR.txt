@@ -113,3 +113,10 @@ SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=Hank snur seg og ser Connor stå
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=Connor slår seg sammen med Hank ved et rundt ståbord utenfor matvogna. Hank, i den slitte skinnjakken sin, drikker av et pappbeger, med burgeresken åpen foran seg.
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=Et glimt av et minne i et blekt, hvitt dis: Connors ansikt i nærbilde, på terrassen fra gisselscenen.
 SEQ:0501C_sShelterIntro/INTRO=En gammel bygård. Connor står urørlig i en gitterheis, med uttrykksløst ansikt og lyset ved tinningen lysende blått.
+
+# 06MA På tide å bestemme seg
+@06MA=På tide å bestemme seg. I det mørke lasterommet på skipet holder Markus, i en istykkerrevet skjorte, opp en lommelykt. Androider i slitte uniformer står rundt ham.
+THOUGHTS_0601M_SETTLEIN=Lasterommet på Jericho: rustne vegger med røde striper, vann på gulvet, små grupper av androider i halvmørket.
+SEQ:0601M_sLucy/LUCY=En mørk krok der tykke, riflete kabler henger ned. Lucy venter der i skyggene.
+SEQ:0601M_sLucy/TAKE=En hånd rekker fram en flaske blått thirium.
+SEQ:0601M_sLucy/PYTHIE_2=Lucy strekker den åpne hånden sin ut mot Markus.

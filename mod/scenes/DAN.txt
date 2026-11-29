@@ -113,3 +113,10 @@ SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=Hank vender sig om og opdager Co
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=Connor slutter sig til Hank ved et rundt ståbord uden for madvognen. Hank, i sin slidte læderjakke, drikker af et papkrus med sin burgeræske åben foran sig.
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=Et glimt af et minde i et blegt, hvidt dis: Connors ansigt i nærbillede på terrassen fra gidselscenen.
 SEQ:0501C_sShelterIntro/INTRO=En gammel etageejendom. Connor står ubevægelig i en gitterelevator med udtryksløst ansigt, og lyset ved hans tinding lyser blåt.
+
+# 06MA Afgørelsens time
+@06MA=Afgørelsens time. I skibets mørke lastrum holder Markus, i en iturevet skjorte, en lommelygte op. Androider i slidte uniformer står omkring ham.
+THOUGHTS_0601M_SETTLEIN=Jerichos lastrum: rustne vægge med røde striber, vand på gulvet, små grupper af androider i halvmørket.
+SEQ:0601M_sLucy/LUCY=En mørk krog, hvor tykke, riflede kabler hænger ned. Lucy venter der i skyggerne.
+SEQ:0601M_sLucy/TAKE=En hånd rækker en flaske blåt thirium frem.
+SEQ:0601M_sLucy/PYTHIE_2=Lucy rækker sin åbne hånd ud mod Markus.

@@ -113,3 +113,10 @@ SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=Hank se retourne et découvre Co
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=Connor rejoint Hank à une table haute ronde devant le food truck. Hank, dans son blouson de cuir usé, boit dans un gobelet en carton, sa boîte de burger ouverte devant lui.
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=Un éclair de souvenir dans un voile blanc et pâle : le visage de Connor, en gros plan, sur la terrasse de la prise d'otage.
 SEQ:0501C_sShelterIntro/INTRO=Un vieil immeuble d'habitation. Connor se tient immobile dans un ascenseur à grille, le visage impassible, la LED de sa tempe brillant en bleu.
+
+# 06MA Mon destin (observé dans shots/capture/06MA, 2026-11-28)
+@06MA=Mon destin. Dans la cale sombre du navire, Markus, la chemise déchirée, lève une lampe torche. Des androïdes en uniformes usés se tiennent autour de lui.
+THOUGHTS_0601M_SETTLEIN=La cale de Jericho : murs rouillés striés de rouge, eau sur le sol, petits groupes d'androïdes dans la pénombre.
+SEQ:0601M_sLucy/LUCY=Un recoin sombre où pendent d'épais câbles annelés. Lucy y attend, dans l'ombre.
+SEQ:0601M_sLucy/TAKE=Une main tend une bouteille de thirium bleu.
+SEQ:0601M_sLucy/PYTHIE_2=Lucy tend sa main ouverte vers Markus.

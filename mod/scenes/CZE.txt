@@ -113,3 +113,14 @@ SEQ:0501M_sBoatEnd/Welcome=Ve tmě se kolem Markuse shromáždí androidi v obno
 @05C=Hnízdo. Deštivá noc v Detroitu. U chodníku před jasně osvětleným rohovým bistrem, kde u pultu stojí pár lidí, parkuje tmavé auto.
 SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/IntroCarEND=V zaparkovaném autě sedí Connor za bočním oknem, po kterém stéká déšť, a dívá se ven.
 SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/MPAR_OutOfCar=Venku stéká déšť po tmavém autě. Za ním stojí u osvětleného pultu stánku s jídlem dva muži v tmavých bundách.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=Hank se otočí a uvidí Connora, jak stojí těsně za ním v dešti, s mokrou tváří.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=Connor se připojí k Hankovi u kulatého stolku na stání před pojízdným občerstvením. Hank v obnošené kožené bundě pije z papírového kelímku a před sebou má otevřenou krabičku s burgerem.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=Záblesk vzpomínky v bledém bílém oparu: Connorova tvář zblízka, na terase, kde se odehrála situace s rukojmím.
+SEQ:0501C_sShelterIntro/INTRO=Starý činžovní dům. Connor stojí nehybně v klecovém výtahu, s bezvýraznou tváří, a LED dioda na jeho spánku svítí modře.
+
+# 06MA Čas rozhodnout (pozorováno v shots/capture/06MA, 2026-11-28)
+@06MA=Čas rozhodnout. V temném podpalubí lodi drží Markus v roztrhané košili baterku. Kolem něj stojí androidi v obnošených uniformách.
+THOUGHTS_0601M_SETTLEIN=Podpalubí Jericha: rezavé stěny s červenými šmouhami, voda na podlaze, malé skupinky androidů v šeru.
+SEQ:0601M_sLucy/LUCY=Tmavý kout, ze kterého visí silné, žebrované kabely. Ve stínu tam čeká Lucy.
+SEQ:0601M_sLucy/TAKE=Ruka podává láhev modrého thiria.
+SEQ:0601M_sLucy/PYTHIE_2=Lucy natahuje otevřenou dlaň k Markusovi.

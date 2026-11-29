@@ -113,3 +113,10 @@ SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=Hank vänder sig om och ser Conn
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=Connor sällar sig till Hank vid ett runt ståbord utanför matvagnen. Hank, i sin slitna skinnjacka, dricker ur en pappmugg med sin hamburgerkartong öppen framför sig.
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=En minnesblixt i ett blekt vitt dis: Connors ansikte i närbild, på terrassen från gisslandramat.
 SEQ:0501C_sShelterIntro/INTRO=Ett gammalt hyreshus. Connor står orörlig i en gallerhiss, med uttryckslöst ansikte och lampan vid tinningen lysande blå.
+
+# 06MA Dags att avgöra
+@06MA=Dags att avgöra. I fartygets mörka lastrum håller Markus, i en sönderriven skjorta, upp en ficklampa. Androider i slitna uniformer står runt honom.
+THOUGHTS_0601M_SETTLEIN=Jerichos lastrum: rostiga väggar med röda strimmor, vatten på golvet, små grupper av androider i halvmörkret.
+SEQ:0601M_sLucy/LUCY=En mörk vrå där tjocka, räfflade kablar hänger ner. Lucy väntar där i skuggorna.
+SEQ:0601M_sLucy/TAKE=En hand räcker fram en flaska blått tirium.
+SEQ:0601M_sLucy/PYTHIE_2=Lucy sträcker ut sin öppna hand mot Markus.

@@ -117,3 +117,10 @@ SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=행크가 돌아서자, 빗속�
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=코너가 푸드 트럭 밖의 둥근 스탠딩 테이블에 있는 행크에게 간다. 낡은 가죽 재킷을 입은 행크는 종이컵으로 음료를 마시고 있고, 그 앞에는 햄버거 상자가 열려 있다.
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=희뿌연 흰 빛 속에서 기억이 번뜩인다. 인질 사건 현장의 테라스에 있던 코너의 얼굴 클로즈업.
 SEQ:0501C_sShelterIntro/INTRO=오래된 아파트 건물. 코너가 철창 엘리베이터 안에 무표정한 얼굴로 꼼짝 않고 서 있다. 관자놀이의 LED가 파랗게 빛난다.
+
+# 06MA 결심의 시간
+@06MA=결심의 시간. 배의 어두운 화물칸에서 찢어진 셔츠를 입은 마커스가 손전등을 들어 올린다. 그의 주위에 낡은 유니폼을 입은 안드로이드들이 서 있다.
+THOUGHTS_0601M_SETTLEIN=제리코의 화물칸. 붉은 줄무늬가 진 녹슨 벽, 바닥에 고인 물, 어둠 속의 작은 안드로이드 무리들.
+SEQ:0601M_sLucy/LUCY=굵고 주름진 케이블들이 매달린 어두운 구석. 루시가 그곳 그림자 속에서 기다리고 있다.
+SEQ:0601M_sLucy/TAKE=한 손이 파란 티리움 병을 내민다.
+SEQ:0601M_sLucy/PYTHIE_2=루시가 펼친 손을 마커스에게 내민다.

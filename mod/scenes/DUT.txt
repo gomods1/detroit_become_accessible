@@ -113,3 +113,10 @@ SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=Hank draait zich om en ziet Conn
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=Connor voegt zich bij Hank aan een ronde statafel bij de foodtruck. Hank, in zijn versleten leren jack, drinkt uit een papieren bekertje, zijn hamburgerdoos open voor zich.
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=Een flits van een herinnering in een bleke witte waas: het gezicht van Connor van dichtbij, op het terras van de gijzeling.
 SEQ:0501C_sShelterIntro/INTRO=Een oud flatgebouw. Connor staat roerloos in een kooilift, zijn gezicht uitdrukkingsloos, het lampje op zijn slaap blauw oplichtend.
+
+# 06MA Tijd om te beslissen
+@06MA=Tijd om te beslissen. In het donkere ruim van het schip houdt Markus, in een gescheurd shirt, een zaklamp omhoog. Om hem heen staan androids in versleten uniformen.
+THOUGHTS_0601M_SETTLEIN=Het ruim van Jericho: roestige wanden met rode strepen, water op de vloer, kleine groepjes androids in het halfdonker.
+SEQ:0601M_sLucy/LUCY=Een donkere hoek waar dikke, geribbelde kabels hangen. Lucy wacht daar in de schaduw.
+SEQ:0601M_sLucy/TAKE=Een hand reikt een fles blauw thirium aan.
+SEQ:0601M_sLucy/PYTHIE_2=Lucy steekt haar open hand uit naar Markus.

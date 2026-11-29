@@ -113,3 +113,14 @@ SEQ:0501M_sBoatEnd/Welcome=W ciemności androidy w znoszonych uniformach otaczaj
 @05C=Gniazdo. Deszczowa noc w Detroit. Ciemny samochód stoi zaparkowany przy krawężniku przed jasno oświetlonym narożnym barem z jedzeniem, gdzie przy ladzie stoi kilka osób.
 SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/IntroCarEND=W zaparkowanym samochodzie Connor siedzi za bocznym oknem zalanym strugami deszczu i patrzy na zewnątrz.
 SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/MPAR_OutOfCar=Na zewnątrz deszcz spływa po ciemnym samochodzie. Za nim dwóch mężczyzn w ciemnych kurtkach stoi przy oświetlonej ladzie budki z jedzeniem.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=Hank odwraca się i widzi Connora stojącego tuż za nim w deszczu, z mokrą twarzą.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=Connor dołącza do Hanka przy okrągłym wysokim stoliku przed foodtruckiem. Hank, w znoszonej skórzanej kurtce, pije z papierowego kubka, a przed nim leży otwarte pudełko z burgerem.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=Błysk wspomnienia w bladej, białej mgle: twarz Connora z bliska, na tarasie, gdzie przetrzymywano zakładniczkę.
+SEQ:0501C_sShelterIntro/INTRO=Stary budynek mieszkalny. Connor stoi nieruchomo w windzie z kratą, z obojętną twarzą, a dioda na jego skroni świeci na niebiesko.
+
+# 06MA Czas decyzji (zaobserwowano w shots/capture/06MA, 2026-11-28)
+@06MA=Czas decyzji. W ciemnej ładowni statku Markus w podartej koszuli unosi latarkę. Wokół niego stoją androidy w znoszonych uniformach.
+THOUGHTS_0601M_SETTLEIN=Ładownia Jerycha: zardzewiałe ściany w czerwonych smugach, woda na podłodze, małe grupki androidów w półmroku.
+SEQ:0601M_sLucy/LUCY=Ciemny zakątek, w którym zwisają grube, karbowane kable. Czeka tam Lucy, w cieniu.
+SEQ:0601M_sLucy/TAKE=Czyjaś dłoń podaje butelkę niebieskiego tyrium.
+SEQ:0601M_sLucy/PYTHIE_2=Lucy wyciąga otwartą dłoń w stronę Markusa.

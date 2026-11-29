@@ -113,3 +113,10 @@ SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=Hank si gira e trova Connor in p
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=Connor raggiunge Hank a un tavolino rotondo alto davanti al furgoncino del cibo. Hank, nel suo giubbotto di pelle consumato, beve da un bicchiere di carta, la scatola dell'hamburger aperta davanti a sé.
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=Un lampo di memoria in una foschia bianca e pallida: il viso di Connor, in primo piano, sulla terrazza della scena dell'ostaggio.
 SEQ:0501C_sShelterIntro/INTRO=Un vecchio condominio. Connor è immobile in un ascensore a gabbia, il viso inespressivo, il LED sulla tempia che brilla di blu.
+
+# 06MA Decisioni (osservato in shots/capture/06MA, 2026-11-28)
+@06MA=Decisioni. Nella stiva buia della nave, Markus, con la camicia strappata, solleva una torcia. Intorno a lui ci sono androidi con uniformi logore.
+THOUGHTS_0601M_SETTLEIN=La stiva di Jericho: pareti arrugginite striate di rosso, acqua sul pavimento, piccoli gruppi di androidi nella penombra.
+SEQ:0601M_sLucy/LUCY=Un angolo buio da cui pendono grossi cavi corrugati. Lucy aspetta lì, nell'ombra.
+SEQ:0601M_sLucy/TAKE=Una mano porge una bottiglia di thirium blu.
+SEQ:0601M_sLucy/PYTHIE_2=Lucy tende la mano aperta verso Markus.

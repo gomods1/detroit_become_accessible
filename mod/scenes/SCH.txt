@@ -117,3 +117,10 @@ SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=汉克转过身，发现康纳�
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=康纳走到餐车外的一张圆形站立式桌子旁，和汉克站在一起。穿着旧皮夹克的汉克拿着纸杯喝东西，面前放着一个打开的汉堡盒。
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=一段记忆在苍白的白雾中闪现：康纳的面部特写，地点是人质事件的那个露台。
 SEQ:0501C_sShelterIntro/INTRO=一栋老旧的公寓楼。康纳一动不动地站在一部笼式电梯里，面无表情，太阳穴上的LED显示灯发出蓝光。
+
+# 06MA 抉择时刻
+@06MA=抉择时刻。在船上黑暗的货舱里，穿着破烂衬衫的马库斯举起手电筒。他周围站着穿着破旧制服的仿生人。
+THOUGHTS_0601M_SETTLEIN=耶利哥的货舱：布满红色条痕的生锈墙壁、地上的积水，昏暗中一小群一小群的仿生人。
+SEQ:0601M_sLucy/LUCY=一个挂满粗大波纹电缆的黑暗角落。露西在阴影中等待着。
+SEQ:0601M_sLucy/TAKE=一只手递出一瓶蓝色的釱。
+SEQ:0601M_sLucy/PYTHIE_2=露西向马库斯伸出张开的手。

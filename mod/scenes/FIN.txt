@@ -113,3 +113,10 @@ SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=Hank kääntyy ja huomaa Connori
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=Connor liittyy Hankin seuraan pyöreän seisomapöydän ääreen ruoka-auton edustalle. Hank juo kuluneessa nahkatakissaan paperimukista, hampurilaisrasia auki edessään.
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=Muistonvälähdys kalpeassa valkoisessa usvassa: Connorin kasvot lähikuvassa panttivankikohtauksen terassilla.
 SEQ:0501C_sShelterIntro/INTRO=Vanha kerrostalo. Connor seisoo liikkumatta häkkihississä ilmeettömänä, ohimon valo hehkuen sinisenä.
+
+# 06MA Aika päättää
+@06MA=Aika päättää. Laivan pimeässä ruumassa Markus, repeytyneessä paidassa, nostaa taskulampun ylös. Hänen ympärillään seisoo kuluneisiin univormuihin pukeutuneita androideja.
+THOUGHTS_0601M_SETTLEIN=Jerichon ruuma: punaisen juovittamat ruosteiset seinät, vettä lattialla, pieniä androidiryhmiä hämärässä.
+SEQ:0601M_sLucy/LUCY=Pimeä soppi, jossa roikkuu paksuja, uurteisia kaapeleita. Lucy odottaa siellä varjoissa.
+SEQ:0601M_sLucy/TAKE=Käsi ojentaa pullon sinistä thiriumia.
+SEQ:0601M_sLucy/PYTHIE_2=Lucy ojentaa avoimen kätensä Markusta kohti.

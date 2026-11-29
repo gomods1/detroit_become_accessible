@@ -113,3 +113,10 @@ SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=Hank dreht sich um und sieht Con
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=Connor gesellt sich zu Hank an einen runden Stehtisch vor dem Imbisswagen. Hank, in seiner abgetragenen Lederjacke, trinkt aus einem Pappbecher, seine Burgerschachtel offen vor sich.
 SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=Ein Erinnerungsblitz in einem blassen weißen Schleier: Connors Gesicht in Nahaufnahme, auf der Terrasse der Geiselnahme.
 SEQ:0501C_sShelterIntro/INTRO=Ein altes Wohnhaus. Connor steht reglos in einem Gitteraufzug, das Gesicht ausdruckslos, das Licht an seiner Schläfe leuchtet blau.
+
+# 06MA Zeit zu entscheiden
+@06MA=Zeit zu entscheiden. Im dunklen Laderaum des Schiffs hält Markus in einem zerrissenen Hemd eine Taschenlampe hoch. Androiden in abgetragenen Uniformen stehen um ihn herum.
+THOUGHTS_0601M_SETTLEIN=Der Laderaum der Jericho: rostige, rot gestreifte Wände, Wasser auf dem Boden, kleine Gruppen von Androiden im Halbdunkel.
+SEQ:0601M_sLucy/LUCY=Eine dunkle Nische, in der dicke, geriffelte Kabel hängen. Dort wartet Lucy im Schatten.
+SEQ:0601M_sLucy/TAKE=Eine Hand hält eine Flasche blaues Thirium hin.
+SEQ:0601M_sLucy/PYTHIE_2=Lucy streckt Markus ihre offene Hand entgegen.

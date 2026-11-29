@@ -113,3 +113,14 @@ SEQ:0501M_sBoatEnd/Welcome=U mraku se androidi u iznošenim uniformama okupljaju
 @05C=Gnijezdo. Kišna noć u Detroitu. Tamni automobil parkiran je uz rub pločnika ispred jarko osvijetljene zalogajnice na uglu, gdje nekoliko ljudi stoji za pultom.
 SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/IntroCarEND=U parkiranom automobilu Connor sjedi iza bočnog prozora niz koji se slijeva kiša i gleda van.
 SEQ:0301C_POLICE_WORKS_SeqIntroFoodTruck/MPAR_OutOfCar=Vani se kiša slijeva niz tamni automobil. Iza njega dvojica muškaraca u tamnim jaknama stoje za osvijetljenim pultom štanda s hranom.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckWait/DISOBEY=Hank se okrene i ugleda Connora kako stoji odmah iza njega na kiši, mokrog lica.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/START=Connor se pridružuje Hanku za okruglim stolom za stajanje ispred kamiona s hranom. Hank, u svojoj iznošenoj kožnoj jakni, pije iz papirnate čaše, a pred njim je otvorena kutija s burgerom.
+SEQ:0301C_POLICE_WORKS_seqFoodTruckDialog/FLASHBACK=Bljesak sjećanja u blijedoj bijeloj izmaglici: Connorovo lice izbliza, na terasi gdje je bila talačka kriza.
+SEQ:0501C_sShelterIntro/INTRO=Stara stambena zgrada. Connor stoji nepomično u rešetkastom dizalu, bezizražajna lica, a LED svjetlo na sljepoočnici svijetli plavo.
+
+# 06MA Vrijeme odluke (opaženo u shots/capture/06MA, 2026-11-28)
+@06MA=Vrijeme odluke. U mračnom skladištu broda Markus, u poderanoj košulji, podiže baterijsku svjetiljku. Oko njega stoje androidi u iznošenim uniformama.
+THOUGHTS_0601M_SETTLEIN=Skladište Jericha: zahrđali zidovi s crvenim prugama, voda na podu, male skupine androida u polumraku.
+SEQ:0601M_sLucy/LUCY=Mračan kutak s kojeg vise debeli, rebrasti kabeli. Ondje u sjeni čeka Lucy.
+SEQ:0601M_sLucy/TAKE=Ruka pruža bocu plavog thiriuma.
+SEQ:0601M_sLucy/PYTHIE_2=Lucy pruža otvorenu ruku prema Markusu.
