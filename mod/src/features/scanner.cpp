@@ -553,8 +553,8 @@ void DumpAll() {
     world::Pose me;
     if (!Scan(me)) return;
     for (auto& it : g_all)
-        LOG("scanner item: cat %d '%s' %.1f m floor %d action '%s'", it.cat, it.name.c_str(), it.dist, it.floor,
-            it.action.c_str());
+        LOG("scanner item: cat %d '%s' %.1f m floor %d action '%s' at (%.2f, %.2f, %.2f)", it.cat, it.name.c_str(),
+            it.dist, it.floor, it.action.c_str(), it.pos.x, it.pos.y, it.pos.z);
 }
 
 namespace {

@@ -998,7 +998,10 @@ void SearchStepLocked() {  // walk to the next search point; g_mu held
     // from the wall by about its height.
     world::Pose me;
     float above = world::PlayerPose(me) ? t.y - me.pos.y : 0.0f;
-    const bool high = above > 2.2f;
+    // Never for a door: a door on another storey is reached by walking up to it (05K, 2026-11-29: "Reset Back Door"
+    // upstairs, searched from the basement floor below it; the go-to pushed Kara through the basement wall and she
+    // fell out of the world).
+    const bool high = above > 2.2f && !g_search.door;
     const float radius = high ? std::clamp(above * 1.2f, 2.5f, 5.0f) : 1.1f;
     if (g_search.attempt <= 0 && g_hasApproach) {
         pt = g_focusApproach;  // the place's own spot to stand on (its script zone)

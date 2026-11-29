@@ -203,6 +203,95 @@ std::string ShortText(float hdist, float dy) {
     return s;
 }
 
+// Path probes while steering. Navmesh gaps the character can walk through: 05K Zlatko's house (2026-11-29), from
+// the head of the basement stairs (-0.67, 3.20, -3.57) the engine found no path to any point of the hall beyond it
+// (a nav blocker, likely "MPWall Stairs"), while from 1.5 m further, (0.54, 3.21, -2.84), the walk to Luther worked.
+// While steering for a walk that had no path, a go-to to the target is tried again every 1.5 m walked; the first
+// one that finds a path ends the steer and becomes the walk. Main thread.
+// Stairs waypoints of the current walk (StairsChain).
+std::vector<world::Vec3> g_via;
+size_t g_viaIdx = 0;
+bool g_viaTried = false, g_inVia = false;
+DWORD g_viaMoveAt = 0;
+
+bool g_probing = false;
+DWORD g_probeArmed = 0, g_probeAt = 0;
+world::Vec3 g_probeFrom{};
+uintptr_t g_probeReq = 0, g_probeLoco = 0;
+int g_probes = 0;
+constexpr int kMaxProbes = 24;
+
+void ArmProbe(const world::Vec3& me) {
+    g_probing = true;
+    g_probeArmed = g_probeAt = GetTickCount();
+    g_probeFrom = me;
+    g_probeReq = g_probeLoco = 0;
+    g_probes = 0;
+}
+
+void EndProbe() {
+    if (g_probeReq) CancelRaw(g_probeLoco, g_probeReq);
+    g_probeReq = g_probeLoco = 0;
+    g_probing = false;
+}
+
+void ProbeTick() {
+    static DWORD last = 0;
+    DWORD now = GetTickCount();
+    if (now - last < 150) return;
+    last = now;
+    // The steer thread sets its flag when it starts: give it a moment.
+    if (!facing::Steering() && now - g_probeArmed > 1500) {
+        EndProbe();
+        return;
+    }
+    world::Pose p;
+    if (!world::PlayerPose(p)) return;
+    if (g_probeReq) {
+        bool err = false, pre = false;
+        int st = StatusRaw(g_probeLoco, g_probeReq, err, pre);
+        if (st < 0 || pre) {
+            g_probeReq = g_probeLoco = 0;
+            return;
+        }
+        if (st == 2 && !err) {  // a path: the walk goes on with this go-to
+            LOG("autowalk: path found after steering (probe %d at (%.2f, %.2f, %.2f))", g_probes, p.pos.x, p.pos.y,
+                p.pos.z);
+            facing::CancelSteer();
+            g_req = g_probeReq;
+            g_loco = g_probeLoco;
+            g_probeReq = g_probeLoco = 0;
+            g_probing = false;
+            g_started = g_lastMove = g_bestAt = now;
+            g_bestDist = 1e9f;
+            g_alt = 0;
+            g_altMoved = false;
+            g_viaTried = true;  // the stairs are behind; a later failure takes the ordinary ladder
+            g_inVia = false;
+            g_via.clear();
+            g_last = g_startPos = p.pos;
+            g_active = true;
+            return;
+        }
+        if (err || st == 3 || st == 0 || now - g_probeAt > 1500) {
+            CancelRaw(g_probeLoco, g_probeReq);  // hands the character back to the steer's keys
+            g_probeReq = g_probeLoco = 0;
+            g_probeFrom = p.pos;
+        }
+        return;
+    }
+    if (g_probes >= kMaxProbes || now - g_probeAt < 1500) return;
+    if (std::hypot(p.pos.x - g_probeFrom.x, p.pos.z - g_probeFrom.z) < 1.5f &&
+        std::fabs(p.pos.y - g_probeFrom.y) < 0.8f)
+        return;
+    uintptr_t ch = PlayerCharacter();
+    int rc = ch ? StartRaw(ch, g_walkTarget.x, g_walkTarget.y, g_walkTarget.z, g_speed, g_probeReq, g_probeLoco) : 10;
+    g_probeAt = now;
+    ++g_probes;
+    LOG("autowalk: steering; path probe %d from (%.2f, %.2f, %.2f): rc %d", g_probes, p.pos.x, p.pos.y, p.pos.z, rc);
+    if (rc) g_probeReq = g_probeLoco = 0;
+}
+
 // No navmesh path although the player has walked there before (stairs refused while leading someone by the hand):
 // steer along the player's own trail.
 bool FollowTrail(const world::Vec3& me) {
@@ -211,7 +300,133 @@ bool FollowTrail(const world::Vec3& me) {
     LOG("autowalk: no path; following the walked trail (%zu points)", via.size());
     if (!g_quiet) speech::Say(text::Mod("walk_trail"));
     facing::SteerVia(via, g_walkTarget);
+    ArmProbe(me);
     return true;
+}
+
+// A point to steer to first, across a navmesh gap near the player: the script-zone shape on the target's storey,
+// 1.5-6 m away, most on the way to the target (05K, 2026-11-29: from the basement stairs' upper flight a straight
+// line toward Luther ran into the stairwell wall; the hall's zone point (0.45, 3.57, -2.17) just past the stair
+// head is the way). Only when the player is near the target's storey.
+bool StepPoint(const world::Vec3& me, world::Vec3& out) {
+    const world::Vec3& t = g_walkTarget;
+    if (std::fabs(t.y - me.y) > 2.2f) return false;
+    float best = 1e9f;
+    for (auto& z : world::Zones())
+        for (auto& s : z.shapes) {
+            if (std::fabs(s.y - t.y) > 0.8f) continue;
+            float d = std::hypot(s.x - me.x, s.z - me.z), toT = std::hypot(t.x - s.x, t.z - s.z);
+            if (d < 1.5f || d > 6.0f || toT > std::hypot(t.x - me.x, t.z - me.z) + 1.0f) continue;
+            if (d + toT < best) best = d + toT, out = s;
+        }
+    return best < 1e8f;
+}
+
+// Straight-line steering toward the walk's target, probing for a path as it goes (ProbeTick). After a stairs route
+// it steers through the stair head first (05K: the go-to stalled at the foot of the upper flight, past the level's
+// "zblocker Stairs (DET-88808)" navmesh blocker on the landing; a step point chosen from there lay behind the
+// stairwell wall).
+void SteerProbing(const world::Vec3& me) {
+    std::vector<world::Vec3> via;
+    world::Vec3 from = me, step;
+    if (!g_via.empty()) {
+        via.push_back(g_via.back());
+        from = g_via.back();
+    }
+    if (StepPoint(from, step)) via.push_back(step);
+    for (auto& v : via) LOG("autowalk: steering by (%.2f, %.2f, %.2f)", v.x, v.y, v.z);
+    facing::SteerVia(via, g_walkTarget);
+    ArmProbe(me);
+}
+
+// Stairs waypoints. The engine's planner gives up on long routes between storeys while every leg of them is
+// walkable (05K Zlatko's house, 2026-11-29: no path from the basement machine to Luther in the living room, nor to
+// the hall; walking to the stairs zones zStairsBasement02 (foot, y 0.71) then zStairsBasement01 (upper flight,
+// y 2.19) and then to the target took Kara up). A walk toward another storey that finds no path first goes through
+// the level's script zones named "...Stairs...", one shape at a time, each a step toward the target's height.
+// (State: g_via... above ProbeTick.)
+std::vector<world::Vec3> StairsChain(const world::Vec3& from, const world::Vec3& to) {
+    std::vector<world::Vec3> pts, storey;  // stairs shapes; every other zone shape on the target's storey
+    for (auto& z : world::Zones()) {
+        std::string l = z.name;
+        for (auto& c : l) c = char(std::tolower(static_cast<unsigned char>(c)));
+        if (l.find("stair") == std::string::npos) {
+            for (auto& sh : z.shapes)
+                if (std::fabs(sh.y - to.y) <= 0.8f) storey.push_back(sh);
+            continue;
+        }
+        pts.insert(pts.end(), z.shapes.begin(), z.shapes.end());
+    }
+    const float dir = to.y > from.y ? 1.0f : -1.0f;
+    const float lo = std::min(from.y, to.y) - 0.6f, hi = std::max(from.y, to.y) + 0.6f;
+    std::vector<bool> used(pts.size());
+    std::vector<world::Vec3> chain;
+    world::Vec3 cur = from;
+    while (chain.size() < 8) {
+        int best = -1;
+        float bd = 1e9f;
+        for (size_t i = 0; i < pts.size(); ++i) {
+            const auto& q = pts[i];
+            // Not the foot of another staircase on the target's storey (05K: a hall stairs zone at y 3.53 had no
+            // path from the basement flight; the stair head below comes after the chain).
+            if (used[i] || q.y < lo || q.y > hi || std::fabs(q.y - to.y) < 0.8f) continue;
+            // The first step may start level with the player (a stairs foot zone); every later one climbs (or
+            // descends) toward the target.
+            float prog = (q.y - cur.y) * dir;
+            if (prog < (chain.empty() ? -0.6f : 0.3f)) continue;
+            float h = std::hypot(q.x - cur.x, q.z - cur.z);
+            if (h > 15.0f) continue;  // another staircase across the level
+            float d = h + std::fabs(q.y - cur.y);
+            if (d < bd) bd = d, best = int(i);
+        }
+        if (best < 0) break;
+        used[best] = true;
+        chain.push_back(pts[best]);
+        cur = pts[best];
+    }
+    // The stair head: the target storey's zone point nearest the last stairs point (05K: "Hall" (-0.48, 3.21,
+    // -4.14) above zStairsBasement01). Past it a navmesh gap may need steering (ProbeTick); from the head the steer
+    // has a clear line into the room.
+    if (!chain.empty() && std::fabs(chain.back().y - to.y) > 0.8f) {
+        float bd = 3.0f;
+        const world::Vec3* head = nullptr;
+        for (auto& q : storey) {
+            float d = std::hypot(q.x - cur.x, q.z - cur.z);
+            if (d < bd) bd = d, head = &q;
+        }
+        if (head) chain.push_back(*head);
+    }
+    return chain;
+}
+
+// Starts a raw go-to for the current walk (a waypoint or the target); false when the engine refused it.
+bool Resubmit(const world::Vec3& a, DWORD now) {
+    uintptr_t ch = PlayerCharacter(), req = 0, loco = 0;
+    int rc = ch ? StartRaw(ch, a.x, a.y, a.z, g_speed, req, loco) : 10;
+    if (rc) return false;
+    g_req = req;
+    g_loco = loco;
+    g_started = g_lastMove = g_bestAt = g_viaMoveAt = now;
+    g_bestDist = 1e9f;
+    g_altMoved = false;
+    return true;
+}
+
+// Next stairs waypoint, or the walk's own target after the last one. Main thread.
+void NextVia(DWORD now, const char* why) {
+    // The previous go-to may still be walking: a request submitted over it waited (Kara stood on the landing).
+    CancelRaw(g_loco, g_req);
+    ++g_viaIdx;
+    if (g_viaIdx < g_via.size()) {
+        const auto& v = g_via[g_viaIdx];
+        LOG("autowalk: stairs waypoint %zu/%zu (%.2f, %.2f, %.2f) after %s", g_viaIdx + 1, g_via.size(), v.x, v.y,
+            v.z, why);
+        if (Resubmit(v, now)) return;
+    }
+    g_inVia = false;
+    g_alt = 0;
+    LOG("autowalk: stairs waypoints done (%s); walking to the target again", why);
+    if (!Resubmit(g_walkTarget, now)) Stop("restart failed", "walk_failed");
 }
 
 void Frame(void*) {
@@ -243,6 +458,7 @@ void Frame(void*) {
         g_pendingStart = g_pendingCancel = false;
     }
     if (cancel && g_active) Stop("cancel", quiet ? nullptr : "walk_cancelled");
+    if ((cancel || start) && g_probing) EndProbe();
     if (start) {
         if (g_active) Stop("restart", nullptr);
         uintptr_t ch = PlayerCharacter();
@@ -260,13 +476,17 @@ void Frame(void*) {
         g_begun = g_started;
         g_bestDist = 1e9f;
         g_alt = 0;
+        g_viaTried = g_inVia = false;
         g_active = true;
         world::Pose p;
         if (world::PlayerPose(p)) g_last = g_startPos = p.pos;
         if (!g_quiet) speech::Say(text::Format("walk_to", name));
         return;
     }
-    if (!g_active) return;
+    if (!g_active) {
+        if (g_probing) ProbeTick();
+        return;
+    }
     static DWORD lastCheck = 0;
     DWORD now = GetTickCount();
     if (now - lastCheck < 150) return;
@@ -275,7 +495,8 @@ void Frame(void*) {
     int st = StatusRaw(g_loco, g_req, err, pre);
     world::Pose p;
     bool moved = false;
-    if (world::PlayerPose(p)) {
+    const bool havePose = world::PlayerPose(p);
+    if (havePose) {
         float dx = p.pos.x - g_last.x, dz = p.pos.z - g_last.z;
         if (dx * dx + dz * dz > 0.01f) {
             moved = true;
@@ -283,6 +504,30 @@ void Frame(void*) {
             g_last = p.pos;
             g_lastMove = now;
         }
+    }
+    // Falling: a go-to can push the character through a wall off the level (05K, 2026-11-29). Nothing walks 3 m
+    // below both its start and its destination; stop driving at once.
+    if (havePose && p.pos.y < std::min(g_startPos.y, g_walkTarget.y) - 3.0f) {
+        LOG("autowalk: player falling (y %.2f, start %.2f, target %.2f)", p.pos.y, g_startPos.y, g_walkTarget.y);
+        g_inVia = false;
+        Stop("falling", "walk_failed");
+        return;
+    }
+    if (g_inVia) {  // on the way through the stairs waypoints (StairsChain)
+        if (moved) g_viaMoveAt = now;
+        const auto& v = g_via[g_viaIdx];
+        if (st < 0) Stop("status crashed", "walk_failed");
+        else if (pre) {
+            g_inVia = false;
+            Stop("preempted", nullptr);
+        }
+        else if (havePose && std::hypot(v.x - p.pos.x, v.z - p.pos.z) < 1.0f && std::fabs(v.y - p.pos.y) < 1.5f)
+            NextVia(now, "reached");
+        else if (err && now - g_started > 1000) NextVia(now, "no path");
+        else if (st == 0 && now - g_started > 500) NextVia(now, "ended");
+        else if (now - g_viaMoveAt > 5000) NextVia(now, "stalled");
+        else if (now - g_started > 30000) NextVia(now, "timeout");
+        return;
     }
     // Walking to an extra approach place (AddApproaches): that place is the destination now.
     const world::Vec3 dest = g_alt >= kAlts ? AltPoint(g_walkTarget, g_alt) : g_walkTarget;
@@ -314,7 +559,21 @@ void Frame(void*) {
         facing::Face(g_hasLook ? g_look : g_walkTarget);  // the target's prompt is drawn only while it is on screen
     }
     else if (pre) Stop("preempted", nullptr);
-    else if (err && g_alt + 1 < kAlts + int(g_extra.size()) && now - g_started > (g_alt ? 350u : 1500u)) {
+    else if (err && !g_viaTried && g_alt == 0 && havePose && std::fabs(g_walkTarget.y - p.pos.y) > 2.2f &&
+             now - g_started > 1500) {
+        g_viaTried = true;  // once per walk; without stairs zones the approach points come next
+        g_via = StairsChain(p.pos, g_walkTarget);
+        g_viaIdx = 0;
+        if (!g_via.empty()) {
+            const auto& v = g_via[0];
+            LOG("autowalk: no path to another storey; stairs waypoint 1/%zu (%.2f, %.2f, %.2f)", g_via.size(), v.x,
+                v.y, v.z);
+            g_inVia = Resubmit(v, now);
+        }
+    }
+    // After a stairs route the target's own spot is fine; the gap is on the way (ProbeTick).
+    else if (err && g_alt + 1 < kAlts + int(g_extra.size()) && g_via.empty() &&
+             now - g_started > (g_alt ? 350u : 1500u)) {
         // Next approach point (the old request is left to the engine: it may still reference it).
         world::Vec3 a = AltPoint(g_walkTarget, ++g_alt);
         uintptr_t ch = PlayerCharacter(), req = 0, loco = 0;
@@ -336,12 +595,14 @@ void Frame(void*) {
         // Another storey: a door is rarely the reason (the stairs are); the walked trail first.
         bool otherStorey = std::fabs(g_walkTarget.y - p.pos.y) > 2.2f;
         if (otherStorey && FollowTrail(p.pos)) return;
+        // After a stairs route: steer on and probe (a navmesh gap at the stair head, 05K); a door search there picked
+        // "Reset Back Door" across the hall and pushed Kara off the level.
         PathErrorHandler h = g_onPathError;
-        if (h && h(g_walkTarget, g_walkName, g_arrive)) return;  // a door on the way is opened first
+        if (g_via.empty() && h && h(g_walkTarget, g_walkName, g_arrive)) return;  // a door on the way first
         if (!otherStorey && FollowTrail(p.pos)) return;
         LOG("autowalk: no door on the way; steering");
         if (!g_quiet) speech::Say(text::Mod("walk_steer"));
-        facing::SteerTo(g_walkTarget);
+        SteerProbing(p.pos);
     }
     else if (st == 0 && now - g_started > 500) {
         float d = tdist;
@@ -357,7 +618,7 @@ void Frame(void*) {
         Stop("failed: steering instead", nullptr);
         if (FollowTrail(p.pos)) return;
         if (!g_quiet) speech::Say(text::Mod("walk_steer"));
-        facing::SteerTo(g_walkTarget);
+        SteerProbing(p.pos);
     }
     // Right below / above a target on another storey and no closer for 4 s: there (05M, 2026-11-28: graffiti high on
     // a wall; Markus paced under it for 100 s, moving all the time, so the standing-still rule never ended the walk).
@@ -378,7 +639,7 @@ void Frame(void*) {
             LOG("autowalk: stuck at the start toward another storey; steering");
             if (FollowTrail(p.pos)) return;
             if (!g_quiet) speech::Say(text::Mod("walk_steer"));
-            facing::SteerTo(g_walkTarget);
+            SteerProbing(p.pos);
             return;
         }
         if (RetryStorey(g_walkTarget.y - p.pos.y)) return;
