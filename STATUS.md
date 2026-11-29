@@ -36,6 +36,19 @@ older than the one to resume (touch -d), see CLAUDE.md.
   the plate (the walk upstairs then works first time).
 - Dev: "dump" logs item positions.
 
+**Tutorials and objectives (user, 2026-11-29: tutorials must teach the mod keys, not the mouse)**: the mod had read
+"MANTÉN PULSADO EL BOTÓN DERECHO DEL RATÓN PARA CONSULTAR TUS OBJETIVOS" verbatim (and the test script held RMB).
+Now: **O** (reserved from the game) holds RMB 3 s so the game's objectives view (objectives, threats, countdown)
+is read - verified ("SIRVE A ZLATKO"); a new **Objectives review buffer** (Ctrl+Left/Right, Ctrl+Up/Down) keeps
+every objective list and countdown readout - verified; 17 loc tutorials teach the mouse, 15 have a `tuto_<loc key>`
+replacement in mod/lang spoken instead of the game text (GLOBAL_TUTORIAL_01 + the key from its QDF_setText) -
+built, NOT verified (the 05K objectives tutorial showed only once, after a long idle); not rewritten yet:
+THOUGHTS_01C_TUTO_RECONSTRUCTCAMERA_PC (no reconstruction support) and THOUGHTS_0801M_ALARMMP_PC (chapter not
+reached). Also verified this session: Enter on a just-announced prompt that hid (Kara turned) searches for it and
+performs it (05K plate, one Enter); a look hint after a walk keeps the walk target ("keeping focus 'Luther'").
+Prompts themselves still name mouse gestures ("gira el ratón en sentido horario") while Enter / arrows perform
+them: ask the user whether to word them with the mod keys too.
+
 **Built, NOT verified** (deployed at the end; test next session in 05K): a look hint ("mantén Q para mirar")
 performed by Enter after a walk keeps the walk target, and is not taken again in its place for 60 s (it hijacked
 Enter at the plate and the tray every time); Enter on a just-announced prompt that has since hidden (Kara turned)
@@ -57,8 +70,8 @@ peephole, pipe, RA9...) before the timer, then find Alice, escape.
 2. Actions view entry "COGER (Reset Plate)" made the search walk to "Reset Hokami Window Front" (wrong anchor).
 3. The Enter / look-hint / search interplay in 05K is still confusing for a player (several Enters needed);
    "Detenido a 5 metros" at the plate before Luther's talk (blocked by the scene, not said why).
-4. Descriptions: 05K reset-branch sequences (agent draft from shots/capture/05K, 07:44-08:3x frames) and their 24
-   translations; new strings glitch_text, minutes, seconds translated by an agent (check validator).
+4. Descriptions: 05K reset-branch (27 SEQ entries) written from shots/capture/05K and translated to 24 languages
+   (validator complete). Translator notes to review: SWE "bål" (torso) may be heard as "bonfire"; ITA "torace".
 5. Timer: only spoken when the game shows it; consider a periodic reminder (each minute) while a countdown runs.
 
 ## SESSION 14 (2026-11-29) - descriptions of every capture, 25 languages; coverage tracking

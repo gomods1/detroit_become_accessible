@@ -11,6 +11,7 @@ player-facing behaviour, so a bug report leads to one file.
 | Tab / Shift+Tab | `preconstruct::Next` > `analysis::NextMarker` > `scanner::Select` | first active mode wins |
 | B | `scanner::WalkToSelected` (people: follow mode) / cancel walk, search, steer, follow | |
 | M | `scanner::FaceSelected` | |
+| O | `screens::ReviewObjectives` | holds RMB 3 s: the game's objectives view (objectives, countdown) is read; also kept in the Objectives buffer |
 | Enter | preconstruct > analysis view > Kara markers > repeat choices > chosen item (`scanner::FocusSelected`) > `prompts::PerformCurrent` | logs `keys: Enter (...)` with the state that decided |
 | Backspace | `preconstruct::Rewind` / leave a selection view | |
 | Arrows | a mouse-direction prompt in that direction | Ctrl+arrows: review buffers (`history`) |
@@ -34,7 +35,8 @@ Menus (`screens::MenuOpen`): every key goes to the game; the mod only speaks foc
 - `preconstruct`: Markus' route preview timeline.
 - `screens`: menus, HUD text watcher (objectives, tutorials, gauges; running percentages throttled).
 - `scenes`: audio descriptions (anchors: subtitles, objectives, SEQ:, VID:, @chapter), objective -> helper.
-- `subtitles`: subtitle history (not spoken by default), tutorial key names.
+- `subtitles`: subtitle history (not spoken by default), tutorial key names, last tutorial loc key (screens speaks
+  `tuto_<key>` mod strings instead of mouse tutorials).
 
 ## Game layer (game/)
 
