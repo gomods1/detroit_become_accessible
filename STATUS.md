@@ -81,6 +81,22 @@ relaunch (game waits at the main menu: "game not in front"). Its buttons all hav
 - Built (175242), not verified: analysis Enter falls through to selection clue spots once every scan target is done;
   props wallet / path. Hint INVESTIGATE=victim.
 
+**End of session 17 (06CB Eden Club in progress)**
+- **Reconstruction assist VERIFIED** (features/reconstruct): MP_TIMELINE_01 {addHighlight id/start/duration/state,
+  setProgress, setHighlightState 'found'}; Enter holds D / A to the next unfound event and holds the left button on its
+  prompt ("LA VICTIMA FUE ESTRANGULADA"); Backspace holds the game's Tab (scan code 0x0F; gesture's label lookup has
+  no "Tab") -> "view closed". Opening it: "RECONSTRUIR. F" needs F held ~1.5 s and often only the 2nd press works,
+  and not while the reticle sits on a clue prompt - NEXT: let Enter in the analysis view hold F when "RECONSTRUIR" is
+  shown and no clue is left.
+- 06CB so far: victim (3 clues + reconstruction), dead Traci (diagnose, analyse, reactivate: GRID prompts "mantén S /
+  Q / E", interrogation choices + "DESACTIVACION INMINENTE" countdown), "BUSCA UN TESTIGO OCULAR ANDROIDE" (helper ->
+  EWitness Android; CONECTAR at EWitness 00 -> "NECESITAS HUELLAS"), then "ENCUENTRA AL SEGUNDO ANDROIDE": the helper
+  chose "Traci M 06" parked at (0, -5, 0) and the search looped "Detenido a 1 metro, abajo" (fixed: entities at the
+  world origin are skipped, built 181xxx, NOT verified). Then the only interaction is slETalkToHank ("1: HABLAR"), and
+  a walk to Hank stops "Detenido a 9 metros" - NEXT: find why (barrier / police tape?), talk to Hank, continue.
+- The "OKA" points (EOKAScreens, EOKAChampagne) are look hints: the search walked around them without a prompt.
+- Hints added: EXAMINETRACI. Saves: none after 06MB (06CB checkpoints in the live save).
+
 **Next (in order)**
 1. Redeploy (game stopped), CONTINUAR -> 0601C Russian Roulette with capture.py running; play it with player keys;
    describe its cinematics (0 descriptions so far).

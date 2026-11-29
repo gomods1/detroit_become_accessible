@@ -759,6 +759,9 @@ bool Scan(world::Pose& me) {
     for (uint32_t cid : {world::kCharacter, world::kScriptObject}) {
         for (auto& e : world::Instances(cid)) {
             if (e.object == self || Noise(e.name)) continue;
+            // Parked at the world origin, not placed in the level yet ("Traci M 06" at (0, -5, 0), "Hank Shirt Ball (3)"
+            // at (0, -3, 0), 06C, 2026-11-29: the objective helper walked Connor to the origin and searched there).
+            if (std::fabs(e.pos.x) < 0.01f && std::fabs(e.pos.z) < 0.01f) continue;
             if (e.pos.x == 0 && e.pos.y == 0 && e.pos.z == 0) continue;  // unplaced entities sit at the origin
             float dx = e.pos.x - me.pos.x, dy = e.pos.y - me.pos.y, dz = e.pos.z - me.pos.z;
             int floor = FloorOf(dy);
