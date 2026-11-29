@@ -25,5 +25,10 @@ std::string RoomOf(const world::Vec3& p);
 std::vector<Door> Plan(const world::Vec3& from, const world::Vec3& to, const std::vector<std::string>& prefer = {});
 // "slNoMemoryStoreDoor01B" -> "NoMemory": the door point's family (its name up to the room / "Door" words).
 std::string Family(const std::string& devName);
+// Where a walk to another storey goes on this storey: the target itself when on the same storey, else the nearest
+// stairs trigger zone shape on the player's storey.
+world::Vec3 GoalOnStorey(const world::Vec3& me, const world::Vec3& target);
+// Dev: logs every door point with the rooms it joins.
+void DumpGraph();
 
 }  // namespace dbha::rooms

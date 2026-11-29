@@ -14,6 +14,7 @@
 #include "core/text.h"
 #include "features/facing.h"
 #include "features/prompts.h"
+#include "features/rooms.h"
 #include "features/trail.h"
 #include "game/uiframe.h"
 
@@ -612,10 +613,15 @@ void Frame(void*) {
         g_pathFailedAt = GetTickCount();
         // Another storey: a door is rarely the reason (the stairs are); the walked trail first.
         bool otherStorey = std::fabs(g_walkTarget.y - p.pos.y) > 2.2f;
+        PathErrorHandler h = g_onPathError;
+        // Closed doors between the player and the stairs come first (the room plan has doors on the way): the
+        // trail runs into them (05K, 2026-11-29: from the big room the trail steer stopped at its closed door).
+        if (otherStorey && g_via.empty() && h && !rooms::Plan(p.pos, rooms::GoalOnStorey(p.pos, g_walkTarget)).empty() &&
+            h(g_walkTarget, g_walkName, g_arrive))
+            return;
         if (otherStorey && FollowTrail(p.pos)) return;
         // After a stairs route: steer on and probe (a navmesh gap at the stair head, 05K); a door search there picked
         // "Reset Back Door" across the hall and pushed Kara off the level.
-        PathErrorHandler h = g_onPathError;
         if (g_via.empty() && h && h(g_walkTarget, g_walkName, g_arrive)) return;  // a door on the way first
         if (!otherStorey && FollowTrail(p.pos)) return;
         LOG("autowalk: no door on the way; steering");

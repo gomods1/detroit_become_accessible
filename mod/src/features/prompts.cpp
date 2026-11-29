@@ -79,6 +79,10 @@ DWORD g_announcedAt = 0;
 // Its text and key: the prompt slot is released soon after it hides (05K: "COGER (Reset Plate)" hidden and gone
 // 1 s after it was said).
 std::string g_announcedSpoken, g_announcedKey;
+// Door prompts announced lately: (target without spaces, when). Their name family is the current phase's doors
+// (rooms::Family, OpenDoorLocked). g_mu.
+std::vector<std::pair<std::string, DWORD>> g_doorTargets;
+bool DoorKey(const std::string& k);
 constexpr DWORD kAnnouncedMs = 8000;
 // When Enter last performed a look-at hint. 05K (2026-11-29): "hold Q to look" is redrawn wherever Kara stops; Enter
 // took it instead of the plate / tray she had walked to, again and again. A look done lately is not taken again in
@@ -641,6 +645,16 @@ void Announce(const PendingShow& ps) {
         g_announcedSpoken = line;
         g_announcedKey = p.key;
     }
+    if (DoorKey(p.key)) {
+        size_t o = line.find(" ("), c = o == std::string::npos ? o : line.find(')', o);
+        if (c != std::string::npos) {
+            std::string dev;
+            for (char ch : line.substr(o + 2, c - o - 2))
+                if (ch != ' ') dev += ch;
+            g_doorTargets.push_back({dev, now});
+            if (g_doorTargets.size() > 32) g_doorTargets.erase(g_doorTargets.begin());
+        }
+    }
     speech::SayEvent(line);
 }
 
@@ -1157,28 +1171,15 @@ bool OpenDoorLocked(const world::Vec3& target, const Resume& resume) {
     // The room plan first (features/rooms): the first door not yet opened on the route through the rooms. A target
     // on another storey: the route to the nearest stairs on this storey.
     {
-        world::Vec3 goal = target;
-        if (std::fabs(target.y - me.pos.y) > 2.2f) {
-            float bd = 1e9f;
-            for (auto& z : world::Zones()) {
-                std::string l = z.name;
-                for (auto& c : l) c = char(tolower((unsigned char)c));
-                if (l.find("stair") == std::string::npos || z.shapes.size() > 3) continue;
-                for (auto& s : z.shapes) {
-                    float d = std::hypot(s.x - me.pos.x, s.z - me.pos.z);
-                    if (std::fabs(s.y - me.pos.y) < 1.6f && d < bd) bd = d, goal = s;
-                }
-            }
-        }
+        const world::Vec3 goal = rooms::GoalOnStorey(me.pos, target);
         // Door families the game offered lately (their prompts were drawn): the current phase's doors.
         std::vector<std::string> prefer;
-        for (auto it = g_seen.rbegin(); it != g_seen.rend(); ++it) {
-            if (!DoorKey(it->key) || now - it->at > 600000) continue;
-            for (auto& a : world::Interactions())
-                if (a.name.rfind("sl", 0) == 0 && std::hypot(a.pos.x - it->pos.x, a.pos.z - it->pos.z) < 0.5f &&
-                    std::find(prefer.begin(), prefer.end(), rooms::Family(a.name)) == prefer.end())
-                    prefer.push_back(rooms::Family(a.name));
+        for (auto it = g_doorTargets.rbegin(); it != g_doorTargets.rend(); ++it) {
+            if (now - it->second > 600000) continue;
+            std::string f = rooms::Family(it->first);
+            if (std::find(prefer.begin(), prefer.end(), f) == prefer.end()) prefer.push_back(f);
         }
+        if (!prefer.empty()) LOG("route: door families seen lately: %s%s", prefer[0].c_str(), prefer.size() > 1 ? "..." : "");
         for (auto& d : rooms::Plan(me.pos, goal, prefer)) {
             if (tried(d.pos)) continue;
             cand = {"GUI_ACTION_OPEN", LabelFor("GUI_ACTION_OPEN"), PrettyName(d.name), d.pos, now};

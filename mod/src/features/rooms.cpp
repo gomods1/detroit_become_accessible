@@ -72,15 +72,20 @@ std::vector<Door> Plan(const world::Vec3& from, const world::Vec3& to, const std
     auto a = Near(shapes, from, 8.0f), b = Near(shapes, to, 8.0f);
     if (a.empty() || b.empty() || a[0].second == b[0].second) return {};
     const std::string start = a[0].second, goal = b[0].second;
-    // Edges: each door point joins its two nearest different rooms (within 4 m).
+    // Edges: a door point joins every room within 2 m of it (else its two nearest within 4 m). Corridors are covered
+    // by several overlapping zones (05K: "Upstairs", "Corridor + StairsBis" at 0.4 / 0.5 m of the big room's door,
+    // "Big room" at 1.6 m): joining only the two nearest linked the corridor to itself.
     std::map<std::string, std::vector<std::pair<std::string, Door>>> adj;
     for (auto& act : world::Interactions()) {
         if (act.name.rfind("sl", 0) != 0 || act.name.find("Door") == std::string::npos) continue;
         auto n = Near(shapes, act.pos, 4.0f);
         if (n.size() < 2) continue;
+        size_t k = 2;
+        while (k < n.size() && n[k].first <= 2.0f) ++k;
         Door d{act.name, act.pos};
-        adj[n[0].second].push_back({n[1].second, d});
-        adj[n[1].second].push_back({n[0].second, d});
+        for (size_t i = 0; i < k; ++i)
+            for (size_t j = 0; j < k; ++j)
+                if (i != j) adj[n[i].second].push_back({n[j].second, d});
     }
     // Preferred families first: breadth-first then takes them when routes are equally short.
     auto rank = [&](const Door& d) {
@@ -115,6 +120,33 @@ std::vector<Door> Plan(const world::Vec3& from, const world::Vec3& to, const std
     for (auto& d : path) names += " '" + d.name + "'";
     LOG("rooms: '%s' -> '%s' through%s", start.c_str(), goal.c_str(), names.c_str());
     return path;
+}
+
+world::Vec3 GoalOnStorey(const world::Vec3& me, const world::Vec3& target) {
+    if (std::fabs(target.y - me.y) <= 2.2f) return target;
+    world::Vec3 goal = target;
+    float bd = 1e9f;
+    for (auto& z : world::Zones()) {
+        std::string l = z.name;
+        for (auto& c : l) c = char(std::tolower(static_cast<unsigned char>(c)));
+        if (l.find("stair") == std::string::npos || z.shapes.size() > 3) continue;
+        for (auto& s : z.shapes) {
+            float d = std::hypot(s.x - me.x, s.z - me.z);
+            if (std::fabs(s.y - me.y) < 1.6f && d < bd) bd = d, goal = s;
+        }
+    }
+    return goal;
+}
+
+void DumpGraph() {
+    auto shapes = Shapes();
+    for (auto& act : world::Interactions()) {
+        if (act.name.rfind("sl", 0) != 0 || act.name.find("Door") == std::string::npos) continue;
+        auto n = Near(shapes, act.pos, 4.0f);
+        std::string rs;
+        for (auto& [d, r] : n) rs += " '" + r + "' " + std::to_string(int(d * 10) / 10.0).substr(0, 3);
+        LOG("rooms: door %s (%.1f, %.1f, %.1f):%s", act.name.c_str(), act.pos.x, act.pos.y, act.pos.z, rs.c_str());
+    }
 }
 
 }  // namespace dbha::rooms

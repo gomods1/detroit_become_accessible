@@ -94,6 +94,7 @@ void DevCommands() {
         world::Vec3 t;
         if (sscanf_s(cmd.c_str() + 5, "%f %f %f", &t.x, &t.y, &t.z) == 3) autowalk::WalkTo(t, "dev point", 1.0f);
     }
+    else if (cmd == "rooms") rooms::DumpGraph();
     else if (cmd.rfind("plan ", 0) == 0) {  // plan x y z: the room / door route from the player (features/rooms)
         world::Vec3 t;
         world::Pose me;
