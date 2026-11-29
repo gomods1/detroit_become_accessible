@@ -67,7 +67,8 @@ std::string Family(const std::string& devName) {
     return n.substr(0, i);
 }
 
-std::vector<Door> Plan(const world::Vec3& from, const world::Vec3& to, const std::vector<std::string>& prefer) {
+std::vector<Door> Plan(const world::Vec3& from, const world::Vec3& to, const std::vector<std::string>& prefer,
+                       const std::vector<std::string>& known) {
     auto shapes = Shapes();
     auto a = Near(shapes, from, 8.0f), b = Near(shapes, to, 8.0f);
     if (a.empty() || b.empty() || a[0].second == b[0].second) return {};
@@ -89,6 +90,9 @@ std::vector<Door> Plan(const world::Vec3& from, const world::Vec3& to, const std
     }
     // Preferred families first: breadth-first then takes them when routes are equally short.
     auto rank = [&](const Door& d) {
+        if (std::find(known.begin(), known.end(), d.name.rfind("sl", 0) == 0 ? d.name.substr(2) : d.name) !=
+            known.end())
+            return -1;
         auto it = std::find(prefer.begin(), prefer.end(), Family(d.name));
         return it == prefer.end() ? int(prefer.size()) : int(it - prefer.begin());
     };

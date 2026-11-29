@@ -22,7 +22,10 @@ std::string RoomOf(const world::Vec3& p);
 // Doors to go through, in order, from `from` to `to`; empty when they are in the same room or no route is known.
 // Level designers keep one set of door points per phase of a chapter (05K: "NoMemory...", "Lost...", "Reset...";
 // only the current phase's doors act): `prefer` lists first words of door names to take first ("NoMemory").
-std::vector<Door> Plan(const world::Vec3& from, const world::Vec3& to, const std::vector<std::string>& prefer = {});
+// `known`: door points whose own prompt was shown lately (names without "sl": "NoMemoryBigRoomDoor01A"); they rank
+// above everything (05K: both "Lost" and "NoMemory" doors open in the memory phase, but not every door of a family).
+std::vector<Door> Plan(const world::Vec3& from, const world::Vec3& to, const std::vector<std::string>& prefer = {},
+                       const std::vector<std::string>& known = {});
 // "slNoMemoryStoreDoor01B" -> "NoMemory": the door point's family (its name up to the room / "Door" words).
 std::string Family(const std::string& devName);
 // Where a walk to another storey goes on this storey: the target itself when on the same storey, else the nearest

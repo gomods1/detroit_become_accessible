@@ -1174,14 +1174,15 @@ bool OpenDoorLocked(const world::Vec3& target, const Resume& resume) {
     {
         const world::Vec3 goal = rooms::GoalOnStorey(me.pos, target);
         // Door families the game offered lately (their prompts were drawn): the current phase's doors.
-        std::vector<std::string> prefer;
+        std::vector<std::string> prefer, known;
         for (auto it = g_doorTargets.rbegin(); it != g_doorTargets.rend(); ++it) {
             if (now - it->second > 600000) continue;
+            if (std::find(known.begin(), known.end(), it->first) == known.end()) known.push_back(it->first);
             std::string f = rooms::Family(it->first);
             if (std::find(prefer.begin(), prefer.end(), f) == prefer.end()) prefer.push_back(f);
         }
         if (!prefer.empty()) LOG("route: door families seen lately: %s%s", prefer[0].c_str(), prefer.size() > 1 ? "..." : "");
-        for (auto& d : rooms::Plan(me.pos, goal, prefer)) {
+        for (auto& d : rooms::Plan(me.pos, goal, prefer, known)) {
             if (tried(d.pos)) continue;
             cand = {"GUI_ACTION_OPEN", LabelFor("GUI_ACTION_OPEN"), PrettyName(d.name), d.pos, now};
             best = &cand;
