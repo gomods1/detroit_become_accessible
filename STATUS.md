@@ -94,7 +94,9 @@ performs any door just announced; (d) downstairs from the big room: built fixes 
 reachable room) not verified. Memories so far per run: books (+TV?) upstairs, whisky + coat rack downstairs; the
 countdown pauses during interactions; never more than ~3 memories in one run yet.
 
-**Next for 05K (in order)**: (0) fix (a)-(d) above; (1) the room/door planner for houses (first version done, see above): room zones ("Storage", "Zlatko's room", "Corridor +
+Later: doors come in pairs (one point per side, "...01A" corridor / "...01B" room): the door search now first stands 1 m from the door on the player's side (built, not verified); door points whose prompt was announced rank first in the plan. Still seen: (e) a door search performs another door prompt "just announced" meanwhile (storeroom 02A instead of the big room door); (f) the corridor is split into overlapping room zones joined only by doors, so routes between corridor zones go through unrelated doors - consider merging room zones whose shapes overlap within 0.6 m when no door point lies between them.
+
+**Next for 05K (in order)**: (0) fix (a)-(f) above; (1) the room/door planner for houses (first version done, see above): room zones ("Storage", "Zlatko's room", "Corridor +
 Stairs", "Hall", "Basement"...) as nodes, engine door points ("No Memory Store Door 01B" = AL PASILLO,
 "... 04A" = AL TALLER...) as edges between the two rooms nearest their sides; a walk with no path plans the door
 sequence and opens each door in turn (today's door detour handles one door at a time and wastes ~45 s per wrong
