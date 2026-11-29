@@ -1192,6 +1192,11 @@ bool OpenDoorLocked(const world::Vec3& target, const Resume& resume) {
         for (auto& d : rooms::Plan(me.pos, goal, prefer, known, g_route.doors)) {
             if (tried(d.pos)) continue;
             cand = {"GUI_ACTION_OPEN", LabelFor("GUI_ACTION_OPEN"), PrettyName(d.name), d.pos, now};
+            // Its prompt as the game last showed it, when seen: "AL PASILLO" said as "ABRIR" (05K, 2026-11-29).
+            for (auto& sn : g_seen)
+                if (DoorKey(sn.key) && !sn.label.empty() && std::hypot(sn.pos.x - d.pos.x, sn.pos.z - d.pos.z) < 0.8f &&
+                    std::fabs(sn.pos.y - d.pos.y) < 2.0f)
+                    cand.key = sn.key, cand.label = sn.label;
             best = &cand;
             bestScore = -1e9f;  // the plan's door wins over the heuristics below
             LOG("route: room plan: door '%s' next", d.name.c_str());
@@ -1593,6 +1598,15 @@ std::vector<std::pair<std::string, std::string>> VisibleActions() {
     return out;
 }
 
+// The player performs a door prompt while a door search runs (Enter on the door just announced, 05K 2026-11-29): the
+// door is what the search wanted, so the walk it interrupted goes on afterwards (it was dropped: Kara stood idle for
+// two minutes of the countdown). g_mu held.
+static void KeepResumeForDoorLocked(const Prompt& p) {
+    if (!g_search.active || !g_search.door || !DoorKey(p.key) || g_resume.at) return;
+    g_resume.at = GetTickCount() + 3000;
+    LOG("perform: door '%s' during a door search; resuming the walk after it", p.spoken.c_str());
+}
+
 void PerformCurrent() {
     // An arrow's direction applies to this press only (an early return must not leave it for a later Enter).
     const double angleOverride = g_angleOverride;
@@ -1662,6 +1676,7 @@ void PerformCurrent() {
                 sel = an;
                 if (g_focusAt) LOG("perform: '%s' just announced; dropping focus '%s'", best->spoken.c_str(),
                                    g_focusName.c_str());
+                KeepResumeForDoorLocked(*best);
                 g_focusAt = 0;
                 g_search.active = false;
             } else if ((an == g_prompts.end() || (!an->second.ended && !IsLookHint(an->second))) &&
@@ -1717,6 +1732,7 @@ void PerformCurrent() {
                 LOG("perform: scripted prompt '%s' after the walk; dropping focus '%s'", best->spoken.c_str(),
                     g_focusName.c_str());
                 sel = g_prompts.find(movie);
+                KeepResumeForDoorLocked(*best);
                 g_focusAt = 0;
                 g_search.active = false;
             }

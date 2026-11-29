@@ -8,7 +8,14 @@ L="/s/steam/steamapps/common/Detroit Become Human/dbh_access/DetroitAccess.log"
 sh tools/playtest/dev.sh select "$1" | grep Spoke | tail -1
 n=$(wc -l < "$L")
 python tools/playtest/keys.py b
-timeout 150 sh -c "until tail -n +$n \"$L\" | grep -q 'autowalk: stop\|steer ended'; do sleep 0.5; done"
+# The walk ends when the player hears it end ("Has llegado", "Detenido a ...") and no door detour or search follows
+# within 4 s (a path error stop is not the end: the door detour takes over).
+k=$n
+for i in 1 2 3 4 5 6; do
+  timeout 150 sh -c "until tail -n +$k \"$L\" | grep -q 'Has llegado\|Detenido a\|Atascado\|search: gave\|steer ended'; do sleep 0.5; done"
+  k=$(wc -l < "$L"); sleep 4
+  tail -n +$k "$L" | grep -q 'route: door handled\|search: attempt\|Caminando hacia' || break
+done
 m=$(wc -l < "$L")
 python tools/playtest/keys.py enter   # search around it: its action or look hint shows once it is on screen
 timeout 90 sh -c "until tail -n +$m \"$L\" | grep -q 'mantén Q para mirar\|perform: .*kind'; do sleep 0.5; done" || echo "  nothing shown"
