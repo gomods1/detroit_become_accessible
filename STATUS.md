@@ -39,6 +39,30 @@ checkpoint is now overwritten by "05K ALICE FOUND"; session 16 had reached enoug
 relaunch (game waits at the main menu: "game not in front"). Its buttons all have id 5001 in this NVDA version (no
 5104); WM_CLOSE did nothing. Close it by hand.
 
+**Later in session 17 (NVDA closed on the user's request; game deployed freely, user rule 2026-11-29)**
+- **06CA Russian Roulette played to its end (60 %, Hank hostile, Amanda neutral)**, saves/session17_06CA_end. Verified:
+  objective helper for chapter codes with a variant letter (KeyInChapter compared the code's LAST letter: every 06CA /
+  06MB / 01KB objective was dropped) -> "Para el objetivo: Amanda, 46 metros"; scanner lists zLaunchDialogue<Name>
+  zones under the name (Amanda is no entity until her talk); hints AMANDA, FINDLIEUTENANT (side window), BATHROOM,
+  HANKCLOTHES (closet hank). Knock / bell / side window / climb in / analysis / wake / shower / shirt (arrows) / clothes
+  all done with Enter, arrows, B.
+- Found and fixed (built, deployed in build 163251, NOT yet verified): objectives.txt anchors were unscoped, so 03C's
+  "CHECK ON HANK" description played in Hank's kitchen (now a THOUGHTS_<5-char chapter> key only fires in its chapter);
+  a flowchart stops walk / search / steer (a photo search kept walking into the next chapter); a go-to that ends short
+  after moving walks on (Connor holding Hank up stopped every metre; holding W worked); analysis aim keeps turning to
+  the side an off-screen clue was first seen (Hank's heart: 60 steps failed, ~2100 counts right brought it in); props
+  shirt / umbrella / ball / bag / crane.
+- 06CA descriptions: 38 SEQ + @06CA in all 25 languages. Not described: the first garden walk talking heads (choices).
+- **06MB Spare Parts (Markus, docks) in progress**: follow mode on the crew works on the ground; the container parkour
+  is slow: "pulsa Espacio" prompts appear only at the right edge, the level's parkour points are numbered in route order
+  ("Parkour Down 01 [41]", "Climb 03b [43]", "Down 02 [44]", "Jump 04 [51]", "Special Jump Moving [53]", "Climb 10b [73]";
+  "...Crew" points are the crew's own), the go-to has no path between container tops ("Sin ruta" -> steer -> "Atascado").
+  Reached the crew's level (y 10) near "Special Jump Big 02 Crew". Hints: INFILTRATE=marla (North's dev name).
+  NEXT: a parkour route assist - B / objective target = the lowest-numbered [NN] point ahead not yet passed; on arrival
+  face along the jump; say "salto" etc. instead of a bare "pulsa Espacio" (the HUD gives no verb: name it from the point
+  name: Climb / Down / Jump). dev "select" said "Nada cerca" for Marla / Simon while they were listed (investigate).
+
+
 **Next (in order)**
 1. Redeploy (game stopped), CONTINUAR -> 0601C Russian Roulette with capture.py running; play it with player keys;
    describe its cinematics (0 descriptions so far).
