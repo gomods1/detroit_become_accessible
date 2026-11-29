@@ -219,6 +219,8 @@ bool NearSame(const std::string& a, const std::string& b) {
 }
 
 std::atomic<DWORD> g_objReviewUntil{0};  // the O key's right-button hold (ReviewObjectives)
+std::string g_lastClock;  // the countdown last said, and when (SpeakNewTexts, UI thread)
+DWORD g_lastClockAt = 0;
 
 // HUD lines spoken lately (any movie): a glitched copy of one of them is not new.
 std::vector<std::pair<DWORD, std::string>> g_recentHud;
@@ -325,6 +327,15 @@ void SpeakNewTexts(const gfx::Value& root, void* movie, const char* why, bool ev
         if (!review)
             std::erase_if(added, [&](const std::string& t) { return g_heardObjectives.count(scenes::Hash(t)) != 0; });
         for (auto& t : now) g_heardObjectives.insert(scenes::Hash(t));
+    }
+    // The timer movie can stay up between two reads: its label is then not new, but the clock is (05K, 2026-11-29: O
+    // showed the view and nothing was said). A clock that changed and was not said in the last 5 s brings it back.
+    if (timer && !clock.empty() && added.empty() && !now.empty() && clock != g_lastClock &&
+        tick - g_lastClockAt > 5000)
+        added.push_back(now.front());
+    if (timer && !clock.empty() && !added.empty()) {
+        g_lastClock = clock;
+        g_lastClockAt = tick;
     }
     if (!silent)
         for (auto& t : added) g_recentHud.emplace_back(tick, t);

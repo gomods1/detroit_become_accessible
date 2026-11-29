@@ -351,7 +351,13 @@ std::vector<world::Vec3> StairsChain(const world::Vec3& from, const world::Vec3&
     for (auto& z : world::Zones()) {
         std::string l = z.name;
         for (auto& c : l) c = char(std::tolower(static_cast<unsigned char>(c)));
-        if (l.find("stair") == std::string::npos) {
+        // Stairs trigger zones ("zStairsMain01", "zStairsBasement02", "zblocker Stairs (DET-88808)": one or two
+        // shapes), not room zones that merely contain the word ("Upstairs", "Corridor + Stairs": many floor shapes;
+        // 05K, 2026-11-29: an "Upstairs" shape next to Kara was taken as the first step down).
+        bool stairs = l.find("stair") != std::string::npos && z.shapes.size() <= 3 &&
+                      l.find("upstairs") == std::string::npos && l.find("downstairs") == std::string::npos &&
+                      l.find("corridor") == std::string::npos;
+        if (!stairs) {
             for (auto& sh : z.shapes)
                 if (std::fabs(sh.y - to.y) <= 0.8f) storey.push_back(sh);
             continue;
