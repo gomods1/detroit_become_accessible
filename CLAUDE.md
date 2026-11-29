@@ -118,3 +118,7 @@ checked by `python -I tools/validate_lang.py` (all 25 languages present since se
   countdowns run; a terminal in front pauses the game (05K timer).
 - Chapter select only lists finished chapters: an unfinished chapter's earlier checkpoints cannot be reloaded;
   CONTINUAR resumes at the last flowchart state.
+- Chapter codes can carry a variant letter ("06CA", "06MB", "01KB"): the character letter is code[2], never the last
+  letter (KeyInChapter dropped every 06CA objective until session 17). Objective keys THOUGHTS_<0601C>_... use it.
+- Tab, Page Up/Down, B, M, O, F1 are hidden from the game (core/difilter). To press the game's own Tab (leave a
+  magazine / reconstruction) use a gesture with scan 0x0F: gesture's label lookup does not know "Tab".
