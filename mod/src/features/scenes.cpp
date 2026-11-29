@@ -361,6 +361,18 @@ uint64_t Hash(const std::string& s) {
     return h;
 }
 
+// Objective keys from objectives.txt have no scope, but chapters reuse texts ("CHECK ON HANK" is 03C's, 04K's and
+// 06C's): a chapter objective (THOUGHTS_0301C_...) counts only in its own chapter (06CA, 2026-11-29: 03C's
+// description of Hank's desk at the police station was spoken in Hank's kitchen). Chapter codes: two digits, the
+// character letter, maybe a variant letter ("06CA"). Tutorials (THOUGHTS_01C_TUTO_...) are shown in any chapter.
+bool ObjectiveHere(const std::string& key) {  // g_mu held
+    if (key.rfind("THOUGHTS_", 0) != 0 || g_chapter.size() < 3) return true;
+    size_t a = 8, b = key.find('_', a + 1);
+    if (b == std::string::npos || b - a - 1 != 5) return true;
+    std::string seg = key.substr(a + 1, 5);  // "0301C"
+    return seg.compare(0, 2, g_chapter, 0, 2) == 0 && seg[4] == g_chapter[2];
+}
+
 void Observe(const std::string& t) {
     if (t.empty()) return;
     // The whole text, and its sentences (the HUD joins several texts with ". ").
@@ -382,7 +394,7 @@ void Observe(const std::string& t) {
             auto [b, e] = g_anchors.equal_range(Hash(p));
             bool objective = false;
             for (auto it = b; it != e; ++it)
-                if (it->second.scope.empty() || it->second.scope == g_chapter) {
+                if ((it->second.scope.empty() && ObjectiveHere(it->second.key)) || it->second.scope == g_chapter) {
                     keys.push_back(it->second.key);
                     objective = objective || it->second.key.rfind("THOUGHTS_", 0) == 0;
                 }

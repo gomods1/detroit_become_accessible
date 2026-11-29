@@ -312,7 +312,9 @@ bool KeyInChapter(const std::string& key, const std::string& chapter) {
     size_t a = key.find('_'), b = a == std::string::npos ? a : key.find('_', a + 1);
     if (b == std::string::npos || chapter.size() < 3) return false;
     std::string seg = key.substr(a + 1, b - a - 1);
-    return seg.size() >= 3 && seg.compare(0, 2, chapter, 0, 2) == 0 && seg.back() == chapter.back();
+    // The chapter code's character letter follows its two digits; a variant letter may come after it ("06CA",
+    // "01KB": comparing the last letter dropped every 06CA objective, "BUSCA A AMANDA", 2026-11-29).
+    return seg.size() >= 3 && seg.compare(0, 2, chapter, 0, 2) == 0 && seg.back() == chapter[2];
 }
 
 // Objectives whose id does not name the thing to go to (THOUGHTS_0401K_BREAKFAST -> the "Go Find Food" spot):
@@ -579,7 +581,9 @@ bool PropName(const std::string& pretty) {
                                    "pigeon", "pigeons", "bird", "fish", "feathers", "debris",
                                    // 05K Zlatko's house: "Coat Kara", "Couch A", "Curtain Basement", "Cable 01Basement",
                                    // "Swing Garden", "Alice Book Living", "Workshop Bust"
-                                   "coat", "couch", "curtain", "cable", "swing", "book", "bust"};
+                                   "coat", "couch", "curtain", "cable", "swing", "book", "bust",
+                                   // 06C Hank's house: "Hank Shirt (3)", "Hank Shirt Ball (3)", "Umbrella 01"
+                                   "shirt", "umbrella", "ball"};
     std::string lower = pretty;
     for (auto& ch : lower) ch = char(std::tolower(static_cast<unsigned char>(ch)));
     if (lower.rfind("empty character", 0) == 0) return true;
@@ -685,6 +689,15 @@ bool Scan(world::Pose& me) {
             bool noise = lower.rfind("zsc", 0) == 0 && z.name.size() > 3 && isupper((unsigned char)z.name[3]);
             for (const char* k : kNoise)
                 if (lower.find(k) != std::string::npos) noise = true;
+            // A zone that starts a talk with someone is where to go to meet them, listed under their name (06C Zen
+            // Garden, 2026-11-29: "zGLaunchDialogueAmanda"; Amanda is no entity until the talk starts, and the
+            // objective "BUSCA A AMANDA" had nothing to walk to).
+            std::string label = Pretty(z.name.substr(1));
+            size_t ld = lower.find("launchdialogue");
+            if (ld != std::string::npos && ld + 14 < z.name.size()) {
+                noise = false;
+                label = Pretty(z.name.substr(ld + 14));
+            }
             if (noise) continue;
             bool dup = false;
             for (auto& it : items)
@@ -694,9 +707,9 @@ bool Scan(world::Pose& me) {
             if (dup) continue;
             float dx = z.center.x - me.pos.x, dy = z.center.y - me.pos.y, dz = z.center.z - me.pos.z;
             float d = std::sqrt(dx * dx + dz * dz);
-            bool wanted = Wanted(Pretty(z.name.substr(1)));
+            bool wanted = Wanted(label);
             if (d > (wanted ? kWantedRange : 40) || (!wanted && std::fabs(dy) > 6)) continue;
-            Item item{Pretty(z.name.substr(1)), d, z.center, 0};
+            Item item{label, d, z.center, 0};
             item.floor = FloorOf(dy);
             item.zone = true;
             items.push_back(item);

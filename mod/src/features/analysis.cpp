@@ -339,6 +339,7 @@ void Run(int job, bool holdScan) {
     }
     // Then centre it on the reticle: screen x right / y up; mouse right turns right, mouse up looks up.
     bool centred = false;
+    int sweep = 0;  // while the target is off screen: the side it was first seen on (keeps turning that way)
     for (int i = 0; i < 60 && g_job == job; ++i) {
         if (!Snapshot(rx, ry, ts)) return;
         const Target* t = nullptr;
@@ -357,6 +358,17 @@ void Run(int job, bool holdScan) {
         float lim = edge ? 200.0f : 40.0f;
         int dx = int(std::lround(std::clamp(ex * 120.0f, -lim, lim)));
         int dy = int(std::lround(std::clamp(-ey * 120.0f, -lim, lim)));
+        // A target behind the view can project onto the other edge as the view turns, and the loop then turns back
+        // and forth (06C Hank's heart, 2026-11-29: clamped at the right edge; 60 steps without bringing it in, while
+        // ~2100 counts right brought it on screen). Off screen, keep turning toward the side it was first seen on.
+        if (edge && std::fabs(t->x) > 0.97f) {
+            if (!sweep) sweep = t->x > 0 ? 1 : -1;
+            dx = sweep * 200;
+        } else if (!edge) {
+            sweep = 0;
+        }
+        if (i % 10 == 0)
+            LOG("analysis: aim step %d target (%.2f, %.2f) reticle (%.2f, %.2f) mouse %d,%d", i, t->x, t->y, rx, ry, dx, dy);
         Mouse(dx, dy);
         Sleep(90);
     }

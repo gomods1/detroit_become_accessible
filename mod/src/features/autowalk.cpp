@@ -181,6 +181,9 @@ bool g_retrying = false;
 constexpr int kStoreyRetries = 3;
 // The walk was retried after a step out of a doorway (once per destination).
 bool g_steppedOut = false;
+// Go-tos the engine ended short after the player moved (resubmitted), and where the current one began.
+int g_shortLegs = 0;
+world::Vec3 g_legFrom{};
 
 // true when the walk is retried later instead of ending.
 bool RetryStorey(float dy) {
@@ -499,7 +502,8 @@ void Frame(void*) {
         g_via.clear();  // a stale route disabled the door search of the next walk (05K storeroom door)
         g_active = true;
         world::Pose p;
-        if (world::PlayerPose(p)) g_last = g_startPos = p.pos;
+        if (world::PlayerPose(p)) g_last = g_startPos = g_legFrom = p.pos;
+        g_shortLegs = 0;
         if (!g_quiet) speech::Say(text::Format("walk_to", name));
         return;
     }
@@ -639,6 +643,13 @@ void Frame(void*) {
         if (d <= std::max(2.0f, g_arrive + 0.3f)) {
             Stop("arrived", "walk_arrived");
             facing::Face(g_hasLook ? g_look : g_walkTarget);
+        } else if (g_shortLegs < 20 && havePose && std::hypot(p.pos.x - g_legFrom.x, p.pos.z - g_legFrom.z) > 0.4f &&
+                   g_alt < kAlts && Resubmit(dest, now)) {
+            // The engine ends some go-tos after a metre while the way goes on (06C, 2026-11-29: Connor holding Hank
+            // up stopped every ~1 m, "Detenido a 4 metros", each B one more step): it moved, so walk on.
+            ++g_shortLegs;
+            g_legFrom = p.pos;
+            LOG("autowalk: ended short after moving; walking on (leg %d)", g_shortLegs);
         } else {
             Stop("ended short", nullptr);
             if (!RetryStorey(g_walkTarget.y - p.pos.y) && !g_quiet) speech::SayEvent(ShortText(hdist, g_walkTarget.y - p.pos.y));

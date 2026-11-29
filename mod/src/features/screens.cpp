@@ -16,6 +16,9 @@
 #include <vector>
 
 #include "core/history.h"
+#include "features/autowalk.h"
+#include "features/facing.h"
+#include "features/prompts.h"
 #include "features/subtitles.h"
 #include "core/log.h"
 #include "core/speech.h"
@@ -650,6 +653,14 @@ void ReadShow() {
         if (st >= 0 && st <= 5 && !line.empty()) line += ". " + text::Mod(("gauge_" + std::to_string(st)).c_str());
     }
     LOG("show: %s '%s'", cls.c_str(), line.c_str());
+    // The chapter is over: nothing the player was walking to or searching for exists any more (06CA, 2026-11-29: a
+    // search for Hank's photo kept walking and steering through the flowchart and into the next chapter's load).
+    if (cls.rfind("MENU_FLOWCHART", 0) == 0 && (autowalk::Active() || prompts::Searching() || facing::Steering())) {
+        LOG("show: chapter end; stopping the walk / search");
+        prompts::CancelSearch();
+        autowalk::Cancel(true);
+        facing::CancelSteer();
+    }
     static int dumps = 0;
     if (dumps++ < 15) gfx::DumpTree(scr, 8);
     if (!line.empty()) speech::SayEvent(line);
