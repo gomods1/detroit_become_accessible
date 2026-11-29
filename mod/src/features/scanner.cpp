@@ -53,6 +53,30 @@ bool Noise(const std::string& name) {
 
 std::string Pretty(const std::string& raw) { return text::DevName(raw); }
 
+// Level names the scanner never lists: dbh_access\scenes\hide.txt, one raw engine name per line ("slEWitness21"),
+// or a prefix ending in '*' ("zEWitnessAndroid*"). For traps a sighted player rules out by looking (06CB: the witness
+// androids that never saw the Traci, decoys among the ones that did) and trigger zones that offer nothing there.
+bool Hidden(const std::string& raw) {
+    static std::vector<std::string> list;
+    static bool loaded = false;
+    if (!loaded) {
+        loaded = true;
+        if (FILE* f = _wfopen((log::Dir() + L"scenes\\hide.txt").c_str(), L"rb")) {
+            char line[256];
+            while (fgets(line, sizeof line, f)) {
+                std::string l = line;
+                while (!l.empty() && (unsigned char)l.back() <= ' ') l.pop_back();
+                if (!l.empty() && l[0] != '#') list.push_back(l);
+            }
+            fclose(f);
+        }
+        LOG("scanner: %zu hidden names", list.size());
+    }
+    for (auto& h : list)
+        if (h.back() == '*' ? raw.compare(0, h.size() - 1, h, 0, h.size() - 1) == 0 : raw == h) return true;
+    return false;
+}
+
 std::string Direction(const world::Pose& me, const world::Vec3& to) {
     float vx = to.x - me.pos.x, vz = to.z - me.pos.z;
     float fwd = vx * me.fx + vz * me.fz;
@@ -134,7 +158,7 @@ std::string Describe(const world::Pose& me, const Item& it) {
     return out;
 }
 
-bool Scan(world::Pose& me);
+bool Scan(world::Pose& me, bool quiet = false);
 
 std::string CategoryName() {
     static const char* k[] = {"cat_places", "cat_people", "cat_objects"};
@@ -367,7 +391,7 @@ bool SuggestFor(std::vector<std::string> keys) {
     }
     if (!wanted.empty()) g_wanted = wanted;
     world::Pose me;
-    if (!Scan(me)) return false;
+    if (!Scan(me, true)) return false;  // no player (a flowchart, a loading screen): an automatic helper stays silent
     for (auto& k : keys) {
         auto h = Hints().find(k);
         if (h == Hints().end()) continue;
@@ -604,10 +628,10 @@ bool PropName(const std::string& pretty) {
     return false;
 }
 
-bool Scan(world::Pose& me) {
+bool Scan(world::Pose& me, bool quiet) {
     uintptr_t self = 0;
     if (!world::PlayerPose(me, &self)) {
-        speech::Say(text::Mod("no_player"));
+        if (!quiet) speech::Say(text::Mod("no_player"));
         return false;
     }
     std::vector<Item> items;
@@ -629,7 +653,7 @@ bool Scan(world::Pose& me) {
     };
     const auto zones = world::Zones();
     for (auto& it : acts) {
-        if (it.name.size() < 3 || it.name.compare(0, 2, "sl") != 0) continue;
+        if (it.name.size() < 3 || it.name.compare(0, 2, "sl") != 0 || Hidden(it.name)) continue;
         std::string n = it.name.substr(2);
         if (n.rfind("A3D", 0) == 0) n = n.substr(3);
         float dx = it.pos.x - me.pos.x, dy = it.pos.y - me.pos.y, dz = it.pos.z - me.pos.z;
@@ -685,7 +709,7 @@ bool Scan(world::Pose& me) {
                                        // "zMeetCapAngleOFF" (script switches of the chapter's state machine)
                                        "gameover", "meet", "enable", "disable", "angle"};
         for (auto& z : zones) {
-            if (z.name.size() < 3 || z.name[0] != 'z') continue;
+            if (z.name.size() < 3 || z.name[0] != 'z' || Hidden(z.name)) continue;
             std::string lower = z.name;
             for (auto& ch : lower) ch = char(std::tolower(static_cast<unsigned char>(ch)));
             // "zSC…" are script controls (04K motel: "zSCForceCaughtMotel", "zSCHideGaugeCoffee",
@@ -758,7 +782,7 @@ bool Scan(world::Pose& me) {
     // People and other characters (the CHARACTER class also holds props such as fish).
     for (uint32_t cid : {world::kCharacter, world::kScriptObject}) {
         for (auto& e : world::Instances(cid)) {
-            if (e.object == self || Noise(e.name)) continue;
+            if (e.object == self || Noise(e.name) || Hidden(e.name)) continue;
             // Parked at the world origin, not placed in the level yet ("Traci M 06" at (0, -5, 0), "Hank Shirt Ball (3)"
             // at (0, -3, 0), 06C, 2026-11-29: the objective helper walked Connor to the origin and searched there).
             if (std::fabs(e.pos.x) < 0.01f && std::fabs(e.pos.z) < 0.01f) continue;

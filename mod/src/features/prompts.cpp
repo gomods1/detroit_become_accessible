@@ -1595,9 +1595,16 @@ void Sweep() {
 }  // namespace
 
 bool PerformDirection(double angle) {
+    // Borrows the selection for the arrow's prompt, then gives the player's own choice back (06CB, 2026-11-29: the
+    // arrow's SONDEAR stayed "chosen" once performed and gone; Enter on the next prompt, "SONDEAR, mantén Q", said
+    // "that action is no longer shown").
+    void* prevSel;
+    std::string prevSpoken, prevKey;
+    DWORD prevAt;
+    void* pick = nullptr;
     {
         std::lock_guard lk(g_mu);
-        void* pick = nullptr;
+        prevSel = g_selected, prevSpoken = g_selectedSpoken, prevKey = g_selectedKey, prevAt = g_selectedAt;
         const Prompt* best = nullptr;
         // Several direction prompts can be drawn at once (a magazine: NEXT right, PAGE 1 down): the one whose
         // direction is the arrow pressed, else the newest.
@@ -1620,6 +1627,13 @@ bool PerformDirection(double angle) {
         LOG("perform: direction %.0f for '%s' (prompt wants %.0f)", angle, best->spoken.c_str(), best->angle);
     }
     PerformCurrent();
+    std::lock_guard lk(g_mu);
+    if (g_selected == pick) {
+        g_selected = prevSel;
+        g_selectedSpoken = prevSpoken;
+        g_selectedKey = prevKey;
+        g_selectedAt = prevAt;
+    }
     return true;
 }
 
@@ -1821,7 +1835,9 @@ void PerformCurrent() {
                 movie = m;
             }
         if (!best) {  // Enter is also the menus' key: stay silent there
-            if (!screens::MenuOpen() && scanner::InActionsView() && !g_sweeping) {
+            // In any scanner view (06CB, 2026-11-29: at the tube after Hank's talk, with Places chosen, Enter said
+            // nothing at all; the tube's prompt showed once Connor looked at it).
+            if (!screens::MenuOpen() && !g_sweeping) {
                 g_sweeping = true;
                 std::thread(Sweep).detach();
             }

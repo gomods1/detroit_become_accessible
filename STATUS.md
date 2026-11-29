@@ -1,5 +1,66 @@
 # STATUS
 
+## SESSION 18 (2026-11-29) - 06CB memory chain: tracking assist verified, decoy witnesses found in the Lua; stage D open
+
+**Story position**: 06CB Eden Club is being REPLAYED from chapter select (checkpoint "ABANDONA LA ESCENA DEL CRIMEN",
+popup answered GUARDAR = the replay becomes the story). Two earlier runs ended "MISIÓN FALLIDA" (Hank's hidden minute
+ran out: 35 %, then the memory countdown: 40 %); the first failure is backed up in saves/session18_06CB_failed (both
+folders, cp -rp). The game was left running mid-chain (stage D, countdown running only while in front); stop it
+freely. 07K not started. Build 20261129-2032xx deployed (all changes below). Log of the first full chain:
+dumps/s18_06CB_tracking_run1.log.
+
+**How 06CB's second half works (measured this session)**
+- After the crime scene a hidden timer runs; at its end "1: CONTINÚA / 2: DÉJALO"; CONTINÚA gives exactly 60 s of game
+  time (game time only runs while the window is in front) with no objective shown. Route: tube "EWitness 00" ->
+  CONECTAR -> "NECESITAS HUELLAS" (THOUGHTS_0601C_NEEDFINGERPRINTS) -> place "ETalk To Hank" appears -> "1: HABLAR"
+  (ends the timer) -> objective EYE is set SILENTLY (no HUD; only O reads it) -> tube -> "1: PREGUNTAR A HANK" (Hank
+  rents the Traci) -> "SONDEAR" (arrow up) -> "SONDEAR, mantén Q" -> hold W -> memory view.
+- Memory view MP_TIMELINE_TRACKING: QDF_OnInitialize twice, QDF_addChunk {iChunkId, fStart, fEnd, iState: 0 locked,
+  2 current, 3 done}, chunk bounds 0 .198 .397 .556 .692 .905 1; an unlabelled hold-LMB prompt over the android who saw
+  the suspect -> QDF_dataFound + "HAS ENCONTRADO LA POSICIÓN..." + where she went (THOUGHTS_0601C_TRACI01..06,
+  BLUEHAIREDTRACI); a witness who never saw her -> QDF_missingData + "EL SOSPECHOSO NO ESTÁ A LA VISTA" (MISSINGDATA).
+  Tab leaves. After the first memory "ESCANEAR" shows her ghost (entity "Traci Blue Hair", ÚLTIMA POSICIÓN); Hank: "only
+  a few minutes"; from stage 3 on a visible countdown "TIEMPO RESTANTE: 59 segundos".
+- Witness androids: interactions slEWitnessNN, one set enabled per stage (stage 1: 01 02 03 21; stage 2: 05-09;
+  stage 3: 10-15 + 22-26). Zone scripts extract/lua zEWitnessAndroidNN (tools/luadis.py -s): the ones with
+  OnTraciSpotted / SwitchToSection handlers carry a time window (SetVariableFloat) inside one chunk: 01 .304-.388,
+  08 .453-.553, 10 .569-.699 (section D), 13 .584-.688 (D), 17 / 18 .765-.82 (E); decoys have none (03 05 06 11 12 14
+  15 16 19-26). VERIFIED: 00, 01, 02, 08 valid; 21 decoy. OPEN: 10 (window inside chunk 3) gave missingData at stage 3
+  after 08 - find out why (the scrub? 13 instead? does 07 / 08 / 09 decide the next one?).
+
+**Done and verified in game**
+- Scanner skips entities parked at the world origin (People 15 -> 8 in the club; "Traci M 06" had walked Connor to the
+  origin, where every go-to then stalled without moving him).
+- features/reconstruct also handles MP_TIMELINE_TRACKING: "Memoria de vídeo. Intro la avanza..." on open; Enter holds D
+  until the prompt is drawn (or the timeline stalls 1.5 s, then A back) and holds the prompt -> found (3 memories);
+  Backspace holds the game's Tab -> view closed. QDF_missingData stops the scrub (seen once).
+- PerformDirection gives the borrowed prompt selection back (Enter on "SONDEAR, mantén Q" right after the arrow had
+  said "Esa acción ya no se muestra").
+- Hints: FINDTRACI / EYE = ewitness 00, NEEDFINGERPRINTS = etalk to hank, TRACI01-04 / MISSINGDATA = ewitness (retries
+  until the next set is enabled, then "Para el objetivo: EWitness (3)"); LASTPOSITION, TRACI05 / 06 = -.
+- scenes/hide.txt (new; scanner Hidden(): raw names or prefix*): decoy witnesses + zEWitnessAndroid* zones. Places then
+  held only "EWitness (2)" / "(3)" and Enter went to a valid one (stages 1-2).
+- Flowchart: Tab reaches the game (world statistics), but the percentages are not spoken.
+
+**Built, not verified**
+- autowalk: a walk that never moved and is not in a doorway steps 1.2 m toward the target and walks again.
+- Enter with nothing drawn looks around from any scanner view (was silent outside the Actions view).
+- The objective helper's scan stays silent with no player (the flowchart said "Posición del jugador desconocida").
+- dev command `pose NAME` (position + facing of matching characters).
+
+**Next (in order)**
+1. Stage 3: why witness 10 showed nothing; fix hide.txt / hints; finish the chain (stage E 17 / 18, TRACI05 "se ocultó
+   en un cuarto", TRACI06 staff door, BLUEBLOOD, SEARCHWAREHOUSE: hints unknown). Drive one witness at a time
+   (tools/playtest/react.sh, new: "PATTERN=>KEYS"; its fixed step order broke when a witness needed no Hank).
+2. Translate tracking_view / tracking_found / tracking_missing / tracking_none / tuto_THOUGHTS_06C_TUTO_MEMORYVIDEO_PC
+   into the 23 other languages (ENG + SPA only so far).
+3. "Tecla: A." is still spoken after the mod's replacement of the memory-video tutorial.
+4. No cue when control returns after a cutscene (the 60 s after CONTINÚA start silently); EYE objective set silently
+   after the Hank talk (player must press O).
+5. B pressed between two search attempts starts a walk instead of cancelling the search.
+6. Flowchart world / friends statistics (Tab) not spoken.
+7. 06CB descriptions (captures in shots/capture/06CB), then 07K.
+
 ## SESSION 17 (2026-11-29) - 05K played to its end (Luther joins); chase described in 25 languages; door-frame unstick built
 
 **Story position**: 05K "Zlatko" FINISHED (39 %, flowchart: Kara and Alice run to the yard -> Zlatko closes on them ->

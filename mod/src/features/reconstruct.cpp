@@ -26,12 +26,22 @@ struct Highlight {
     std::string state;
 };
 
+struct Chunk {
+    float start = 0, end = 0;
+    int state = 0;
+};
+
 std::mutex g_mu;
 void* g_movie = nullptr;  // the timeline movie (g_mu)
 uint32_t g_gen = 0;
 bool g_shown = false;
 std::map<int, Highlight> g_events;  // (g_mu)
 float g_progress = 0;               // (g_mu)
+DWORD g_progressAt = 0;             // when the timeline last moved (g_mu)
+bool g_tracking = false;            // MP_TIMELINE_TRACKING (memory video) rather than MP_TIMELINE_01 (g_mu)
+std::map<int, Chunk> g_chunks;      // tracking: one per android's memory (g_mu)
+bool g_found = false;               // tracking: the suspect's position was found (g_mu)
+bool g_missing = false;             // tracking: this memory never shows the suspect (QDF_missingData) (g_mu)
 std::atomic<int> g_job{0};
 std::atomic<bool> g_busy{false};
 std::atomic<DWORD> g_openedAt{0};
@@ -41,18 +51,34 @@ bool ActiveLocked() { return g_shown && g_movie && uiframe::Generation(g_movie) 
 void OnTrace(void* movie, const gfx::Value* a, unsigned n) {
     if (n < 2) return;
     std::string tag = gfx::ToString(a[1]);
-    if (tag.rfind("MP_TIMELINE_01.", 0) != 0) return;
-    std::string m = tag.substr(15);
+    bool tracking;
+    std::string m;
+    if (tag.rfind("MP_TIMELINE_01.", 0) == 0) tracking = false, m = tag.substr(15);
+    else if (tag.rfind("MP_TIMELINE_TRACKING.", 0) == 0) tracking = true, m = tag.substr(21);
+    else return;
     bool opened = false;
     {
         std::lock_guard lk(g_mu);
-        if (m == "QDF_OnInitialize") {
+        // The tracking view calls QDF_OnInitialize twice (times, then clock hours): one opening.
+        if (m == "QDF_OnInitialize" && !(ActiveLocked() && g_movie == movie)) {
             g_movie = movie;
             g_gen = uiframe::Generation(movie);
+            g_tracking = tracking;
             g_events.clear();
+            g_chunks.clear();
+            g_found = false;
+            g_missing = false;
             g_progress = 0;
+            g_progressAt = GetTickCount();
             g_shown = true;
             opened = true;
+        } else if (m == "QDF_dataFound") {
+            g_found = true;
+            LOG("reconstruct: tracking data found");
+        } else if (m == "QDF_missingData") {
+            // Played to its end without the suspect: "EL SOSPECHOSO NO ESTÁ A LA VISTA. REVISA A OTRO ANDROIDE".
+            g_missing = true;
+            LOG("reconstruct: tracking data missing");
         } else if (m == "QDF_onShow") {
             g_movie = movie;
             g_gen = uiframe::Generation(movie);
@@ -71,8 +97,16 @@ void OnTrace(void* movie, const gfx::Value* a, unsigned n) {
                 int id = int(gfx::GetNumber(d, "id", -1));
                 g_events[id] = h;
                 LOG("reconstruct: event %d at %.3f + %.3f (%s)", id, h.start, h.duration, h.state.c_str());
+            } else if (m == "QDF_addChunk") {
+                Chunk c;
+                c.start = float(gfx::GetNumber(d, "fStart", 0));
+                c.end = float(gfx::GetNumber(d, "fEnd", 0));
+                c.state = int(gfx::GetNumber(d, "iState", 0));
+                g_chunks[int(gfx::GetNumber(d, "iChunkId", -1))] = c;
             } else if (m == "QDF_setProgress") {
-                g_progress = float(gfx::GetNumber(d, "fProgressValue", g_progress));
+                float v = float(gfx::GetNumber(d, "fProgressValue", g_progress));
+                if (v != g_progress) g_progressAt = GetTickCount();
+                g_progress = v;
             } else if (gfx::GetNumber(d, "id", -1) >= 0 && !gfx::GetString(d, "state").empty()) {
                 // Any other call naming an event and a state (found once analysed).
                 int id = int(gfx::GetNumber(d, "id", -1));
@@ -85,13 +119,82 @@ void OnTrace(void* movie, const gfx::Value* a, unsigned n) {
         }
     }
     if (opened) {
-        LOG("reconstruct: view opened");
+        LOG("reconstruct: view opened (%s)", tracking ? "memory tracking" : "reconstruction");
         g_openedAt = GetTickCount();
-        speech::SayEvent(text::Mod("reconstruct_view"));
+        speech::SayEvent(text::Mod(tracking ? "tracking_view" : "reconstruct_view"));
     }
 }
 
+// Holds `key` until a prompt is drawn, the view closes, or the timeline has not moved for 1.5 s (its end, or the
+// end of what this memory lets the player see).
+void HoldUntilPrompt(int job, const char* key) {
+    DWORD t0 = GetTickCount();
+    auto stalled = [t0] {
+        std::lock_guard lk(g_mu);
+        DWORD now = GetTickCount();
+        return now - t0 > 1500 && now - g_progressAt > 1500;
+    };
+    gesture::Spec g;
+    g.kind = gesture::kKey;
+    g.behavior = gesture::kHold;
+    g.key = key;
+    g.maxHoldMs = 30000;
+    auto missing = [] {
+        std::lock_guard lk(g_mu);
+        return g_missing;
+    };
+    g.finished = [job, stalled, missing] {
+        return g_job != job || prompts::AnyVisible() || !Active() || stalled() || missing();
+    };
+    gesture::Perform(g);
+    while (g_job == job && !prompts::AnyVisible() && Active() && !stalled() && !missing() &&
+           GetTickCount() - t0 < 30000)
+        Sleep(30);
+}
+
+bool Missing() {
+    std::lock_guard lk(g_mu);
+    return g_missing;
+}
+
+void RunTracking(int job) {
+    {
+        std::lock_guard lk(g_mu);
+        if (g_found) {
+            speech::Say(text::Mod("tracking_found"));
+            return;
+        }
+        if (g_missing) {
+            speech::Say(text::Mod("tracking_missing"));
+            return;
+        }
+        LOG("reconstruct: tracking from %.3f", g_progress);
+    }
+    if (!prompts::AnyVisible()) HoldUntilPrompt(job, "D");
+    if (Missing()) return;  // the game says so itself
+    if (g_job == job && !prompts::AnyVisible() && Active()) {  // scrubbed past it earlier: look back
+        LOG("reconstruct: no prompt up to the end; going back");
+        HoldUntilPrompt(job, "A");
+    }
+    if (g_job != job) return;
+    {
+        std::lock_guard lk(g_mu);
+        LOG("reconstruct: timeline at %.3f, prompt %d", g_progress, prompts::AnyVisible());
+    }
+    if (prompts::AnyVisible()) prompts::PerformCurrent();
+    else if (Active()) speech::Say(text::Mod("tracking_none"));
+}
+
 void Run(int job) {
+    bool tracking;
+    {
+        std::lock_guard lk(g_mu);
+        tracking = g_tracking;
+    }
+    if (tracking) {
+        RunTracking(job);
+        return;
+    }
     float start = 0, end = 0, now = 0;
     int id = -1;
     {

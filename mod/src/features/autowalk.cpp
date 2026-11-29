@@ -676,12 +676,25 @@ void Frame(void*) {
         // reported walking for 4 s without moving Kara, then every trail-steer detour stayed blocked, "Atascado").
         // Step 1.2 m out of the doorway on her side, then walk again.
         world::Vec3 out;
-        if (!g_steppedOut && std::hypot(p.pos.x - g_startPos.x, p.pos.z - g_startPos.z) < 0.5f &&
-            rooms::StepOut(p.pos, out)) {
+        const bool neverMoved = std::hypot(p.pos.x - g_startPos.x, p.pos.z - g_startPos.z) < 0.5f;
+        if (!g_steppedOut && neverMoved && rooms::StepOut(p.pos, out)) {
             g_steppedOut = true;
             LOG("autowalk: did not move from a doorway; stepping out and walking again");
             facing::Nudge(out, 900);
             g_retryAt = now + 1400;  // a retry (g_retrying) keeps g_steppedOut
+            return;
+        }
+        // Never moved anywhere else: the character stands on a spot the planner cannot leave (06CB, 2026-11-29: after
+        // a walk to an entity parked at the world origin, every go-to "walked" 4 s without moving Connor; 3 m of W
+        // and the same walk worked). Step 1.2 m straight toward the target, then walk again, once per destination.
+        if (!g_steppedOut && neverMoved && hdist > 2.0f) {
+            g_steppedOut = true;
+            world::Vec3 step = p.pos;
+            step.x += tdx / hdist * 1.2f;
+            step.z += tdz / hdist * 1.2f;
+            LOG("autowalk: did not move; stepping 1.2 m toward the target and walking again");
+            facing::Nudge(step, 900);
+            g_retryAt = now + 1400;
             return;
         }
         // Another storey and the walk never got going: the engine's path leads onto something it cannot take (05M,

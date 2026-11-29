@@ -122,3 +122,8 @@ checked by `python -I tools/validate_lang.py` (all 25 languages present since se
   letter (KeyInChapter dropped every 06CA objective until session 17). Objective keys THOUGHTS_<0601C>_... use it.
 - Tab, Page Up/Down, B, M, O, F1 are hidden from the game (core/difilter). To press the game's own Tab (leave a
   magazine / reconstruction) use a gesture with scan 0x0F: gesture's label lookup does not know "Tab".
+- 06CB timers count game time, which only runs while the game window is in front: slow step-by-step keying from the
+  terminal is fine, but anything done in game (walks ~2 s/m in the club) counts. Hank's "one more minute" after
+  CONTINÚA is 60 s with no HUD.
+- Decoys / correct choices are often readable in the level's Lua (extract/lua, tools/luadis.py -s): compare a known
+  good and a known bad object's script before guessing from geometry (06CB witnesses, session 18).

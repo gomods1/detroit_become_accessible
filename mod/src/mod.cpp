@@ -92,6 +92,16 @@ void DevCommands() {
             LOG("act: '%s' label '%s' (%.2f, %.2f, %.2f) %.1f m vis %d inter %d", a.name.c_str(), a.label.c_str(), a.pos.x,
                 a.pos.y, a.pos.z, std::hypot(a.pos.x - me.pos.x, a.pos.z - me.pos.z), a.visible, a.interactive);
     }
+    else if (cmd.rfind("pose ", 0) == 0) {  // pose NAME: position and facing of characters whose name contains NAME
+        std::string part = cmd.substr(5);
+        for (uint32_t cid : {world::kCharacter, world::kScriptObject})
+            for (auto& e : world::Instances(cid)) {
+                world::Pose p;
+                if (e.name.find(part) == std::string::npos || !world::EntityPose(e.object, p)) continue;
+                LOG("pose: '%s' (%.2f, %.2f, %.2f) facing (%.2f, %.2f)", e.name.c_str(), p.pos.x, p.pos.y, p.pos.z, p.fx,
+                    p.fz);
+            }
+    }
     else if (cmd.rfind("walk ", 0) == 0) {  // walk x y z: autowalk to a world point
         world::Vec3 t;
         if (sscanf_s(cmd.c_str() + 5, "%f %f %f", &t.x, &t.y, &t.z) == 3) autowalk::WalkTo(t, "dev point", 1.0f);
