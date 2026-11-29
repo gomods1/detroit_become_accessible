@@ -7,6 +7,7 @@
 #include <cstring>
 
 #include "core/hooks.h"
+#include "core/log.h"
 
 namespace dbha::world {
 namespace {
@@ -96,6 +97,26 @@ bool PlayerPose(Pose& out, uintptr_t* playerEntity) {
     if (!ent) return false;
     if (playerEntity) *playerEntity = ent;
     return EntityPose(ent, out);
+}
+
+void LogPlayers() {
+    uintptr_t gc = P(hooks::Base() + kRvaGameConfig);
+    uintptr_t inst = gc ? P(gc + 0x160) : 0;
+    if (!inst) {
+        LOG("players: no instance");
+        return;
+    }
+    LOG("players: current index %u", U(inst + 0x760));
+    for (uint32_t i = 0; i < 4; ++i) {
+        uintptr_t rec = P(inst + 0x248 + i * 0x150);
+        uintptr_t ent = rec && ((U(rec) >> 21) & 1) ? P(rec + 0x30) : 0;
+        std::string name;
+        if (rec) ReadStr(P(P(rec + 0x20)), name);
+        Pose p;
+        bool ok = ent && EntityPose(ent, p);
+        LOG("players: %u rec %p ent %p '%s' pos %s (%.2f, %.2f, %.2f) node %p", i, (void*)rec, (void*)ent,
+            name.c_str(), ok ? "ok" : "none", p.pos.x, p.pos.y, p.pos.z, (void*)(ent ? NodeOf(ent) : 0));
+    }
 }
 
 std::vector<Interaction> Interactions() {

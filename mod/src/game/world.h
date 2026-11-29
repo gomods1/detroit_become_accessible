@@ -34,6 +34,7 @@ enum ClassId : uint32_t {
 };
 
 bool PlayerPose(Pose& out, uintptr_t* playerEntity = nullptr);
+void LogPlayers();  // dev command "players": the player records the engine holds
 
 // ACTION3D points of interest and prompts (re/NAV_RE.md section 6, verified 2026-11-25): manager *(0x2b43fc0) →
 // contexts (+0x18 array) → groups (+0xb0, next +0x10) → actions (+0x78, next +0x10). The long-lived "sl…" actions

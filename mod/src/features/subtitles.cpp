@@ -19,6 +19,7 @@ namespace dbha::subtitles {
 namespace {
 
 std::atomic<bool> g_speak{false};
+std::atomic<unsigned long> g_lastLineAt{0};
 
 // Tutorials that say "use the following keys" draw the keys as images (GLOBAL_TUTORIAL_01 iPadButton): name them
 // after the tutorial text has been read. 12 = movement keys (KeyboardDisplay.as: Forward/Backward/Left/Right).
@@ -66,6 +67,7 @@ void OnTrace(void*, const gfx::Value* a, unsigned n) {
     for (auto& r : recent)
         if (r.second == line) return;
     recent.emplace_back(now, line);
+    g_lastLineAt = now;
     LOG("subtitle: %s", line.c_str());  // every line (the trace log is capped); tools/playtest/capture.py follows it
     history::Add(history::kSubtitles, line);
     if (g_speak) speech::Say(line);
@@ -75,5 +77,6 @@ void OnTrace(void*, const gfx::Value* a, unsigned n) {
 
 void Init() { as3::On("DBHA_trace", OnTrace); }
 void SetSpeak(bool on) { g_speak = on; }
+unsigned long LastLineAt() { return g_lastLineAt; }
 
 }  // namespace dbha::subtitles

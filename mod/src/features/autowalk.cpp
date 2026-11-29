@@ -56,6 +56,8 @@ F Fn(uintptr_t rva) {
 
 std::mutex g_mu;
 bool g_pendingStart = false, g_pendingCancel = false, g_cancelQuiet = false;
+// A walk that says nothing about its progress (a follow's re-walks: scanner::FollowTick); g_mu / main thread copy.
+bool g_quietNext = false, g_quiet = false;
 world::Vec3 g_target;
 std::string g_name;
 
@@ -191,7 +193,7 @@ void Stop(const char* why, const char* speechKey) {
     if (g_req) CancelRaw(g_loco, g_req);  // only while the locomotion still references our request
     g_req = g_loco = 0;  // the 0x100-byte request is leaked on purpose: the engine may still reference it
     g_active = false;
-    if (speechKey) speech::SayEvent(text::Mod(speechKey));
+    if (speechKey && !g_quiet) speech::SayEvent(text::Mod(speechKey));
 }
 
 // "Stopped 3 m away" (+ ", upstairs" when the target is on another storey).
@@ -207,7 +209,7 @@ bool FollowTrail(const world::Vec3& me) {
     auto via = trail::Route(me, g_walkTarget);
     if (via.empty()) return false;
     LOG("autowalk: no path; following the walked trail (%zu points)", via.size());
-    speech::Say(text::Mod("walk_trail"));
+    if (!g_quiet) speech::Say(text::Mod("walk_trail"));
     facing::SteerVia(via, g_walkTarget);
     return true;
 }
@@ -236,6 +238,7 @@ void Frame(void*) {
             g_look = g_lookNext;
             g_extra = g_extraNext;
             g_hasLook = g_hasLookNext;
+            g_quiet = g_quietNext;
         }
         g_pendingStart = g_pendingCancel = false;
     }
@@ -260,7 +263,7 @@ void Frame(void*) {
         g_active = true;
         world::Pose p;
         if (world::PlayerPose(p)) g_last = g_startPos = p.pos;
-        speech::Say(text::Format("walk_to", name));
+        if (!g_quiet) speech::Say(text::Format("walk_to", name));
         return;
     }
     if (!g_active) return;
@@ -303,7 +306,10 @@ void Frame(void*) {
     if (st < 0) Stop("status crashed", "walk_failed");
     // Approach-point walks (the target itself is off the floor: bed, table) end within 3 m: the engine's snapped
     // spot beside the furniture may not be reachable exactly, and it then paces back and forth (Carl's bed).
-    else if (tdist <= (g_alt && g_altMoved ? std::max(g_arrive, 3.0f) : g_arrive) && now - g_started > 300) {
+    // People standing on the floor: 2 m (05K: Zlatko in a doorway; stopping 3 m away left Kara short of the spot
+    // where his welcome scene starts).
+    else if (tdist <= (g_alt && g_altMoved ? std::max(g_arrive, g_onFloor ? 2.0f : 3.0f) : g_arrive) &&
+             now - g_started > 300) {
         Stop("within 2.5 m", "walk_arrived");
         facing::Face(g_hasLook ? g_look : g_walkTarget);  // the target's prompt is drawn only while it is on screen
     }
@@ -334,7 +340,7 @@ void Frame(void*) {
         if (h && h(g_walkTarget, g_walkName, g_arrive)) return;  // a door on the way is opened first
         if (!otherStorey && FollowTrail(p.pos)) return;
         LOG("autowalk: no door on the way; steering");
-        speech::Say(text::Mod("walk_steer"));
+        if (!g_quiet) speech::Say(text::Mod("walk_steer"));
         facing::SteerTo(g_walkTarget);
     }
     else if (st == 0 && now - g_started > 500) {
@@ -344,20 +350,20 @@ void Frame(void*) {
             facing::Face(g_hasLook ? g_look : g_walkTarget);
         } else {
             Stop("ended short", nullptr);
-            if (!RetryStorey(g_walkTarget.y - p.pos.y)) speech::SayEvent(ShortText(hdist, g_walkTarget.y - p.pos.y));
+            if (!RetryStorey(g_walkTarget.y - p.pos.y) && !g_quiet) speech::SayEvent(ShortText(hdist, g_walkTarget.y - p.pos.y));
         }
     }
     else if (st == 3 && now - g_started > 1500) {  // 3 also = path not ready yet
         Stop("failed: steering instead", nullptr);
         if (FollowTrail(p.pos)) return;
-        speech::Say(text::Mod("walk_steer"));
+        if (!g_quiet) speech::Say(text::Mod("walk_steer"));
         facing::SteerTo(g_walkTarget);
     }
     // Right below / above a target on another storey and no closer for 4 s: there (05M, 2026-11-28: graffiti high on
     // a wall; Markus paced under it for 100 s, moving all the time, so the standing-still rule never ended the walk).
     else if (std::fabs(g_walkTarget.y - p.pos.y) > 2.2f && hdist <= std::max(g_arrive, 2.5f) && now - g_bestAt > 4000) {
         Stop("under / over the target", nullptr);
-        speech::SayEvent(ShortText(hdist, g_walkTarget.y - p.pos.y));
+        if (!g_quiet) speech::SayEvent(ShortText(hdist, g_walkTarget.y - p.pos.y));
         if (!prompts::AnyVisible()) facing::Face(g_hasLook ? g_look : g_walkTarget);
     }
     // Paths detour: 10 s without getting closer ends the walk, except toward another storey (the way to the stairs
@@ -371,12 +377,12 @@ void Frame(void*) {
         if (otherStorey && std::hypot(p.pos.x - g_startPos.x, p.pos.z - g_startPos.z) < 1.0f && hdist < 25.0f) {
             LOG("autowalk: stuck at the start toward another storey; steering");
             if (FollowTrail(p.pos)) return;
-            speech::Say(text::Mod("walk_steer"));
+            if (!g_quiet) speech::Say(text::Mod("walk_steer"));
             facing::SteerTo(g_walkTarget);
             return;
         }
         if (RetryStorey(g_walkTarget.y - p.pos.y)) return;
-        speech::SayEvent(ShortText(hdist, g_walkTarget.y - p.pos.y));
+        if (!g_quiet) speech::SayEvent(ShortText(hdist, g_walkTarget.y - p.pos.y));
         if (!prompts::AnyVisible()) facing::Face(g_hasLook ? g_look : g_walkTarget);  // turning would clear it
     }
 }
@@ -385,10 +391,16 @@ void Frame(void*) {
 
 void Init() { uiframe::On(Frame); }
 
+void QuietNext() {
+    std::lock_guard lk(g_mu);
+    g_quietNext = true;
+}
+
 void WalkTo(const world::Vec3& target, const std::string& name, float arrive, bool onFloor) {
     std::lock_guard lk(g_mu);
     g_onFloorNext = onFloor;
     g_hasLookNext = false;
+    g_quietNext = false;
     g_extraNext.clear();
     if (!g_retrying) g_storeyRetries = 0;  // a new destination
     g_retryAt = 0;

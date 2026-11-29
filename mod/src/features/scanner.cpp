@@ -19,6 +19,7 @@
 #include "features/autowalk.h"
 #include "features/facing.h"
 #include "features/choices.h"
+#include "features/subtitles.h"
 #include "features/prompts.h"
 #include "features/scenes.h"
 #include "game/world.h"
@@ -74,7 +75,18 @@ struct Item {
     bool hasApproach = false;  // a spot to stand on for its prompt (the script zone named after it)
     world::Vec3 approach{};
     std::vector<world::Vec3> approaches;  // every shape of those zones within 8 m, nearest first
+    uintptr_t object = 0;  // characters: the engine entity (followed by WalkToSelected)
 };
+
+// The person B walks after (WalkToSelected). Mod thread.
+struct Follow {
+    uintptr_t object = 0;
+    std::string name;
+    world::Vec3 last{};   // where they were when the last walk started
+    DWORD lastMove = 0;   // when they last moved on
+    DWORD walkEnded = 0;  // when the last walk was seen ended
+};
+Follow g_follow;
 
 // Letters and digits, lower case: "slQrCode03" -> "slqrcode03", "zQRCode03Rainbow - SHARED" -> "zqrcode03rainbowshared".
 std::string Alnum(const std::string& s) {
@@ -217,6 +229,8 @@ void WalkToSelected() {
     // (The walk goes to the place itself even when it has an approach spot: Qr Code 02's prompt shows near the
     // graffiti, not at its zone. The walk stops where the place's prompt is drawn: prompts::Tick.)
     autowalk::WalkTo(it.pos, it.name, arrive, it.cat == 1);
+    g_follow = {};
+    if (it.cat == 1 && it.object) g_follow = {it.object, it.name, it.pos, GetTickCount(), 0};
     // No path to the place itself (05M Qr Code 04, behind a fence): its script zones' spots next; the one on the
     // street side is where EXAMINAR is offered.
     if (!it.approaches.empty()) autowalk::AddApproaches(it.approaches);
@@ -442,7 +456,59 @@ void QueueObjective(const std::string& key) {
     g_objAt = GetTickCount();
 }
 
+void StopFollow() {
+    if (g_follow.object) LOG("follow: stopped by the player");
+    g_follow = {};
+}
+
+namespace {
+void FollowTick() {
+    if (!g_follow.object) return;
+    DWORD now = GetTickCount();
+    if (autowalk::Active() || prompts::Searching()) {
+        g_follow.walkEnded = 0;
+        return;
+    }
+    if (!g_follow.walkEnded) g_follow.walkEnded = now;
+    // A conversation is playing: the scene places the characters (05K: following Zlatko through his welcome speech
+    // fought the scene and spoke "Detenido a 3 metros" over it). Wait until it has been quiet for 6 s.
+    if (now - subtitles::LastLineAt() < 6000) {
+        g_follow.lastMove = now;  // the 30 s patience counts from the end of the talk
+        return;
+    }
+    // Something to do here: the player takes over.
+    if (!prompts::VisibleActions().empty() || choices::AnyShown()) {
+        LOG("follow: '%s' ends (a prompt or choice is shown)", g_follow.name.c_str());
+        g_follow = {};
+        return;
+    }
+    world::Pose them, me;
+    if (!world::EntityPose(g_follow.object, them) || !world::PlayerPose(me)) {
+        g_follow = {};
+        return;
+    }
+    float moved = std::hypot(them.pos.x - g_follow.last.x, them.pos.z - g_follow.last.z);
+    float d = std::hypot(them.pos.x - me.pos.x, them.pos.z - me.pos.z);
+    if (moved > 1.5f) g_follow.lastMove = now;
+    if (now - g_follow.lastMove > 30000) {
+        LOG("follow: '%s' stayed put for 30 s", g_follow.name.c_str());
+        g_follow = {};
+        return;
+    }
+    if (d > 3.0f && moved > 1.5f && now - g_follow.walkEnded > 800) {
+        LOG("follow: '%s' moved %.1f m, %.1f m away: walking after them", g_follow.name.c_str(), moved, d);
+        Follow keep = g_follow;
+        keep.last = them.pos;
+        keep.walkEnded = 0;
+        autowalk::WalkTo(them.pos, keep.name, 1.3f, true);
+        autowalk::QuietNext();  // the first walk was announced; the re-walks talk over no scene
+        g_follow = keep;
+    }
+}
+}  // namespace
+
 void Tick() {
+    FollowTick();
     std::vector<std::string> keys;
     {
         std::lock_guard lk(g_objMu);
@@ -494,10 +560,14 @@ void DumpAll() {
 namespace {
 // The CHARACTER class also holds props and animals: collectible magazines ("Magazine The Nest"), cars ("Hank Car"),
 // doors ("Wardrobe Door"), spare body parts in Jericho ("Arms R (2)", "Leg L 02"), pigeons, placeholders ("Empty
-// Character Hamburger") - observed 05C / 06MA, 2026-11-28. Those are objects, not people.
+// Character Hamburger") - observed 05C / 06MA / 05K, 2026-11-28. Those are objects, not people. (No structural
+// flag found yet; HYPOTHESIS for later: real characters own a locomotion component, kRvaGetLoco with create = 0.)
 bool PropName(const std::string& pretty) {
     static const char* kWords[] = {"magazine", "car", "door", "arms", "arm", "leg", "legs", "head", "torso",
-                                   "pigeon", "pigeons", "bird", "fish", "feathers", "debris"};
+                                   "pigeon", "pigeons", "bird", "fish", "feathers", "debris",
+                                   // 05K Zlatko's house: "Coat Kara", "Couch A", "Curtain Basement", "Cable 01Basement",
+                                   // "Swing Garden", "Alice Book Living", "Workshop Bust"
+                                   "coat", "couch", "curtain", "cable", "swing", "book", "bust"};
     std::string lower = pretty;
     for (auto& ch : lower) ch = char(std::tolower(static_cast<unsigned char>(ch)));
     if (lower.rfind("empty character", 0) == 0) return true;
@@ -550,6 +620,9 @@ bool Scan(world::Pose& me) {
         // Also "OKAMI..." spots (06MA Jericho: "slOKAMIra9Ground", rA9 written on the floor).
         if (item.name.rfind("Hokami ", 0) == 0) item.name = text::Format("look_spot", item.name.substr(7));
         else if (n.rfind("OKAMI", 0) == 0 && n.size() > 5) item.name = text::Format("look_spot", Pretty(n.substr(5)));
+        // 05K Zlatko's house: "slWatchOstrich", "slWatchPoolTable" are look spots too.
+        else if (n.rfind("Watch", 0) == 0 && n.size() > 5 && isupper(static_cast<unsigned char>(n[5])))
+            item.name = text::Format("look_spot", Pretty(n.substr(5)));
         item.floor = FloorOf(dy);
         item.action = actionAt(it.pos);
         if (!item.action.empty()) item.name = prompts::LabelFor(item.action) + ": " + item.name;
@@ -587,7 +660,10 @@ bool Scan(world::Pose& me) {
                                        // script switches (03K street): "zActivateMarketandCarPart", "zTrafficLauncher03",
                                        // "zUTurnBusStop", "zRestartAliceFollowAtExit", "zIncommingGarbageTruck"
                                        "activate", "launcher", "uturn", "restart", "incomming", "incoming",
-                                       "callback"};
+                                       "callback",
+                                       // 05K Zlatko's house: "zGameOverHall", "zMeetDoubtChoice", "zMeetEnableBasementWall",
+                                       // "zMeetCapAngleOFF" (script switches of the chapter's state machine)
+                                       "gameover", "meet", "enable", "disable", "angle"};
         for (auto& z : zones) {
             if (z.name.size() < 3 || z.name[0] != 'z') continue;
             std::string lower = z.name;
@@ -663,6 +739,7 @@ bool Scan(world::Pose& me) {
                 continue;  // < 0.6 m on the same storey: carried (coin, tie)
             Item item{Pretty(e.name), d, e.pos, cid == world::kCharacter && !PropName(Pretty(e.name)) ? 1 : 2};
             item.floor = floor;
+            if (item.cat == 1) item.object = e.object;
             items.push_back(item);
         }
     }

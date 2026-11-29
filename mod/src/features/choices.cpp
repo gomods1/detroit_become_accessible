@@ -186,6 +186,11 @@ void Init() {
     uiframe::On(Frame);
 }
 
+bool AnyShown() {
+    std::lock_guard lk(g_mu);
+    return !VisibleSorted().empty();
+}
+
 bool SpeakCurrent() {
     std::lock_guard lk(g_mu);
     auto v = VisibleSorted();

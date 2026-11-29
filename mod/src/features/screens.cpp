@@ -234,6 +234,27 @@ void SpeakNewTexts(const gfx::Value& root, void* movie, const char* why, bool ev
         return cps == 1;
     };
     if (std::count_if(added.begin(), added.end(), oneLetter) >= 3) std::erase_if(added, oneLetter);
+    // A running percentage ("/ 52%": Zlatko's memory reset gauge, 05K, ticks every second): said in steps of 25
+    // (and at 100), not at every change. The full sentence around it still comes with its own text.
+    {
+        static std::map<void*, int> lastPct;
+        std::erase_if(added, [&](const std::string& t) {
+            std::string c = text::Clean(t);
+            size_t i = 0;
+            while (i < c.size() && (c[i] == '/' || c[i] == ' ')) ++i;
+            size_t d = i;
+            while (d < c.size() && isdigit(static_cast<unsigned char>(c[d]))) ++d;
+            if (d == i || d - i > 3) return false;
+            size_t e = d;
+            while (e < c.size() && c[e] == ' ') ++e;
+            if (e + 1 != c.size() || c[e] != '%') return false;
+            int pct = atoi(c.c_str() + i);
+            auto it = lastPct.find(movie);
+            if (it != lastPct.end() && pct != 100 && std::abs(pct - it->second) < 25) return true;
+            lastPct[movie] = pct;
+            return false;
+        });
+    }
     // The objective list is a new movie each time the game shows it (an objective done or added): say only the lines
     // not heard before, unless the player holds the right button to review the objectives (02M, 2026-11-28).
     if (ClassName(root) == "MP_TASK_LIST") {

@@ -8,7 +8,11 @@ namespace dbha::scanner {
 void Init();
 void NextCategory(int delta);  // PageDown / PageUp: actions (visible prompts) / places / people / objects
 void Select(int delta);    // Tab / Shift+Tab: next / previous item (rescans first if there is none)
-void WalkToSelected();     // autowalk to the selected item
+// Autowalk to the selected item. A person is followed: walked after again whenever they move on (05K: Zlatko leads
+// Kara through the house, waiting a few metres ahead), until a prompt or choice shows, the player stops the walk,
+// or the person stays put for 30 s.
+void WalkToSelected();
+void StopFollow();  // B / W A S D stopped the walk
 void FaceSelected();       // turn the camera toward the selected item
 // Development (dbh_access\dev_cmd.txt): select the first item of any category whose name contains `part`
 // (case-insensitive) as if the player had cycled to it; log every item of every category.

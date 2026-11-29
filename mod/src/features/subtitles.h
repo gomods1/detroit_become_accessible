@@ -6,5 +6,6 @@ namespace dbha::subtitles {
 
 void Init();
 void SetSpeak(bool on);
+unsigned long LastLineAt();  // GetTickCount of the last subtitle line (0: none yet); any thread
 
 }  // namespace dbha::subtitles

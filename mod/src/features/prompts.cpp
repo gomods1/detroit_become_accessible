@@ -1167,6 +1167,13 @@ bool OpenDoorLocked(const world::Vec3& target, const Resume& resume) {
 bool OnPathError(const world::Vec3& target, const std::string& name, float arrive) {
     std::lock_guard lk(g_mu);
     if (g_search.active && g_search.door) return false;  // the door itself is out of reach
+    // The destination is a door: it is what to reach, not something to open on the way (05K, 2026-11-28: "Intro
+    // Door" of Zlatko's house detoured to "Door Hall Main Entrance" behind it and never took its LLAMAR).
+    const std::string& dest = g_search.active ? g_focusName : name;
+    if (dest.find("Door") != std::string::npos || dest.find("door") != std::string::npos) {
+        LOG("route: no path to the door '%s' itself: no detour", dest.c_str());
+        return false;
+    }
     Resume r{g_focusKey, g_focusName, g_focusPos, 0, !g_search.active, arrive, target, name};
     return OpenDoorLocked(g_search.active ? g_focusPos : target, r);
 }

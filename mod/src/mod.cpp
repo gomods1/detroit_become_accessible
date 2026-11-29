@@ -81,6 +81,7 @@ void DevCommands() {
     LOG("dev: %s", cmd.c_str());
     if (cmd.rfind("select ", 0) == 0) scanner::SelectMatching(cmd.substr(7));
     else if (cmd == "dump") scanner::DumpAll();
+    else if (cmd == "players") world::LogPlayers();
     else if (cmd == "acts") {  // every ACTION3D interaction point / action the engine holds now
         world::Pose me;
         world::PlayerPose(me);
@@ -147,6 +148,7 @@ void Tick() {
             autowalk::Cancel();
             prompts::CancelSearch();
             facing::CancelSteer();  // a search may be steering in a straight line
+            scanner::StopFollow();
         }
         else if (facing::Steering()) facing::CancelSteer();
         else scanner::WalkToSelected();
@@ -221,9 +223,12 @@ void Tick() {
             if (input::PressedEdge(k)) return true;
         return false;
     };
-    if ((autowalk::Active() || prompts::Searching()) && !facing::Steering() && moved()) {
-        autowalk::Cancel();
-        prompts::CancelSearch();
+    if (!facing::Steering() && moved()) {
+        if (autowalk::Active() || prompts::Searching()) {
+            autowalk::Cancel();
+            prompts::CancelSearch();
+        }
+        scanner::StopFollow();  // also between two of a follow's walks
     }
 }
 
