@@ -1054,7 +1054,14 @@ void SearchStepLocked() {  // walk to the next search point; g_mu held
     // fell out of the world).
     const bool high = above > 2.2f && !g_search.door;
     const float radius = high ? std::clamp(above * 1.2f, 2.5f, 5.0f) : 1.1f;
-    if (g_search.attempt <= 0 && g_hasApproach) {
+    if (g_search.attempt <= 0 && g_search.door && std::hypot(t.x - me.pos.x, t.z - me.pos.z) > 1.2f) {
+        // A door has a point on each side ("...Door 01A" in the corridor, "...01B" in the room); the one chosen may
+        // be behind the closed door (05K, 2026-11-29: from inside the big room the corridor-side point had no path).
+        // First stand 1 m from it on the player's side, at the player's height.
+        float dx = me.pos.x - t.x, dz = me.pos.z - t.z, len = std::hypot(dx, dz);
+        pt = {t.x + dx / len, me.pos.y, t.z + dz / len};
+        arrive = 0.6f;
+    } else if (g_search.attempt <= 0 && g_hasApproach) {
         pt = g_focusApproach;  // the place's own spot to stand on (its script zone)
     } else if (g_search.attempt > 0 || high) {
         // Sides relative to the first approach: the near side, left, right, far side, `radius` from the target.
