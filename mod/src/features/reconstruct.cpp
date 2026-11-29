@@ -1,0 +1,169 @@
+#include "features/reconstruct.h"
+
+#include <windows.h>
+
+#include <atomic>
+#include <cmath>
+#include <map>
+#include <mutex>
+#include <string>
+#include <thread>
+
+#include "core/log.h"
+#include "core/speech.h"
+#include "core/text.h"
+#include "features/gesture.h"
+#include "features/prompts.h"
+#include "game/as3bridge.h"
+#include "game/gfx.h"
+#include "game/uiframe.h"
+
+namespace dbha::reconstruct {
+namespace {
+
+struct Highlight {
+    float start = 0, duration = 0;
+    std::string state;
+};
+
+std::mutex g_mu;
+void* g_movie = nullptr;  // the timeline movie (g_mu)
+uint32_t g_gen = 0;
+bool g_shown = false;
+std::map<int, Highlight> g_events;  // (g_mu)
+float g_progress = 0;               // (g_mu)
+std::atomic<int> g_job{0};
+std::atomic<bool> g_busy{false};
+std::atomic<DWORD> g_openedAt{0};
+
+bool ActiveLocked() { return g_shown && g_movie && uiframe::Generation(g_movie) == g_gen; }
+
+void OnTrace(void* movie, const gfx::Value* a, unsigned n) {
+    if (n < 2) return;
+    std::string tag = gfx::ToString(a[1]);
+    if (tag.rfind("MP_TIMELINE_01.", 0) != 0) return;
+    std::string m = tag.substr(15);
+    bool opened = false;
+    {
+        std::lock_guard lk(g_mu);
+        if (m == "QDF_OnInitialize") {
+            g_movie = movie;
+            g_gen = uiframe::Generation(movie);
+            g_events.clear();
+            g_progress = 0;
+            g_shown = true;
+            opened = true;
+        } else if (m == "QDF_onShow") {
+            g_movie = movie;
+            g_gen = uiframe::Generation(movie);
+            g_shown = true;
+        } else if (m == "QDF_onHide") {
+            g_shown = false;
+            LOG("reconstruct: view closed");
+        }
+        if (n >= 3 && gfx::IsObject(a[2])) {
+            const gfx::Value& d = a[2];
+            if (m == "QDF_addHighlight") {
+                Highlight h;
+                h.start = float(gfx::GetNumber(d, "start", 0));
+                h.duration = float(gfx::GetNumber(d, "duration", 0));
+                h.state = gfx::GetString(d, "state");
+                int id = int(gfx::GetNumber(d, "id", -1));
+                g_events[id] = h;
+                LOG("reconstruct: event %d at %.3f + %.3f (%s)", id, h.start, h.duration, h.state.c_str());
+            } else if (m == "QDF_setProgress") {
+                g_progress = float(gfx::GetNumber(d, "fProgressValue", g_progress));
+            } else if (gfx::GetNumber(d, "id", -1) >= 0 && !gfx::GetString(d, "state").empty()) {
+                // Any other call naming an event and a state (found once analysed).
+                int id = int(gfx::GetNumber(d, "id", -1));
+                auto it = g_events.find(id);
+                if (it != g_events.end()) {
+                    it->second.state = gfx::GetString(d, "state");
+                    LOG("reconstruct: event %d now '%s' (%s)", id, it->second.state.c_str(), m.c_str());
+                }
+            }
+        }
+    }
+    if (opened) {
+        LOG("reconstruct: view opened");
+        g_openedAt = GetTickCount();
+        speech::SayEvent(text::Mod("reconstruct_view"));
+    }
+}
+
+void Run(int job) {
+    float start = 0, end = 0, now = 0;
+    int id = -1;
+    {
+        std::lock_guard lk(g_mu);
+        for (auto& [i, h] : g_events)
+            if (h.state != "found") {
+                id = i, start = h.start, end = h.start + h.duration;
+                break;
+            }
+        now = g_progress;
+    }
+    if (id < 0) {
+        speech::Say(text::Mod("reconstruct_none"));
+        return;
+    }
+    auto inside = [start, end] {  // by value: the gesture thread may call it after Run returns
+        std::lock_guard lk(g_mu);
+        float margin = (end - start) * 0.2f;
+        return g_progress >= start + margin && g_progress <= end - margin;
+    };
+    if (!inside()) {
+        std::string key = now < start ? "D" : "A";
+        LOG("reconstruct: event %d (%.3f..%.3f), timeline at %.3f: holding %s", id, start, end, now, key.c_str());
+        gesture::Spec g;
+        g.kind = gesture::kKey;
+        g.behavior = gesture::kHold;
+        g.key = key;
+        g.maxHoldMs = 15000;
+        g.finished = [job, inside] { return g_job != job || inside() || prompts::AnyVisible() || !Active(); };
+        gesture::Perform(g);
+        DWORD t0 = GetTickCount();
+        while (g_job == job && !inside() && !prompts::AnyVisible() && Active() && GetTickCount() - t0 < 15000)
+            Sleep(30);
+    }
+    Sleep(700);  // the event's prompt is drawn a moment after the timeline stops in its span
+    if (g_job != job) return;
+    {
+        std::lock_guard lk(g_mu);
+        LOG("reconstruct: timeline at %.3f, prompt %d", g_progress, prompts::AnyVisible());
+    }
+    if (prompts::AnyVisible()) prompts::PerformCurrent();
+}
+
+}  // namespace
+
+void Init() { as3::On("DBHA_trace", OnTrace); }
+
+bool Active() {
+    std::lock_guard lk(g_mu);
+    return ActiveLocked();
+}
+
+void Enter() {
+    if (g_busy.exchange(true)) return;
+    int job = ++g_job;
+    std::thread([job] {
+        Run(job);
+        g_busy = false;
+    }).detach();
+}
+
+void Leave() {
+    ++g_job;
+    LOG("reconstruct: leaving (Tab)");
+    gesture::Spec g;
+    g.kind = gesture::kKey;
+    g.behavior = gesture::kHold;  // a tap did not close it (06CB, 2026-11-29): held until the view is gone, max 2 s
+    g.key = "Tab";
+    g.scan = 0x0F;  // DIK_TAB: the label lookup knows only the game's localized key names
+    g.maxHoldMs = 2000;
+    g.finished = [] { return !Active(); };
+    gesture::Perform(g);
+}
+
+}  // namespace dbha::reconstruct

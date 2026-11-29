@@ -16,6 +16,7 @@
 #include "features/facing.h"
 #include "features/analysis.h"
 #include "features/preconstruct.h"
+#include "features/reconstruct.h"
 #include "features/choices.h"
 #include "features/subtitles.h"
 #include "core/history.h"
@@ -55,6 +56,7 @@ void Init() {
     subtitles::Init();
     analysis::Init();
     preconstruct::Init();
+    reconstruct::Init();
     scenes::Init();
     difilter::SetGate([] { return !screens::MenuOpen(); });
 }
@@ -179,6 +181,7 @@ void Tick() {
     // In a preconstruction it rewinds the timeline instead.
     if (input::Pressed(VK_BACK)) {
         if (preconstruct::Active()) preconstruct::Rewind();
+        else if (reconstruct::Active()) reconstruct::Leave();
         else if (analysis::SelectionView()) analysis::RequestLeave();
     }
     // Virtual keyboard: Enter performs the chosen / current prompt's gesture (drag, rotation, hold, mash, key).
@@ -186,6 +189,7 @@ void Tick() {
         LOG("keys: Enter (precon %d/%d, analysis %d, markers %d, prompt %d)", preconstruct::HasRoutes(),
             preconstruct::Active(), analysis::Active(), analysis::MarkerMode(), prompts::AnyVisible());
         if (preconstruct::HasRoutes() || (preconstruct::Active() && !prompts::AnyVisible())) preconstruct::Enter();
+        else if (reconstruct::Active() && !prompts::AnyVisible()) reconstruct::Enter();
         else if (analysis::Active()) analysis::AnalyzeNext();
         else if (analysis::MarkerMode() && prompts::VisibleActions().empty()) analysis::NextMarker(1);
         // A choice on screen and no prompt: the scene waits for a number key; Enter repeats the choices instead of
