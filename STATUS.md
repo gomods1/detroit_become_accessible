@@ -1,5 +1,65 @@
 # STATUS
 
+## SESSION 13 (2026-11-28/29) - 05C and 06MA done blind, 05K in progress; all 25 languages; follow mode
+
+**Story position**: 05K "Zlatko" (Kara), branch "Kara is reset" (state obeyYourNewMaster, CONTINUAR resumes there):
+Kara in the basement after the memory reset, objective "SIRVE A ZLATKO. REÚNETE CON LUTHER EN EL SALÓN".
+**BLOCKED**: the engine finds no path from the basement to the living room (every walk to Luther fails; door detours
+to "Door Basement Workshop" / "Reset Front Door" show no prompt); W by hand moved Kara 5 m, then she stopped at a
+wall corner facing "MPWall Stairs". Next: find the basement stairs (zones / locators near (-2, 0.2, -6); an MPWall
+is Kara's mind-palace wall), then the reset branch (walkthrough, powerpyx zlatko-walkthrough-100): living room ->
+Luther -> tray from the coffee table to Zlatko's workshop upstairs -> android torso to the storage room -> recover
+memories by examining objects (coat rack, mirror, Alice's book, fireplace, TV, door peephole, any basement cell...)
+before the timer -> find Alice (small room at the end of the upper corridor) -> escape (hide, bathroom android,
+storage room bear) -> back door. The successful escape from the machine (not achieved this time): look down-left
+(red cart: hold + push up) and up-right (GREEN cable, not yellow: mash, then the quick "pulsa D" press). I pulled the
+yellow cable, then missed the 1 s follow-up "pulsa D" (my test loop's reaction, not the mod), so Kara was reset.
+Chapters this session: 05C "El nido" ended in the branch "Rupert not found" (25%: Hank's timed stay/leave choice
+defaulted while I was still on the fridge; clues done: fake ID, bird seed); 06MA "Hora de decidir" COMPLETED blind
+(70%: intro choices, North talk, fire barrel, Lucy, empty crate -> CyberLife address, plan with Simon); 05K
+started. Chapter order after 06MA here: 05K.
+
+**Verified in game this session**
+- Talk options "HABLAR" (X0000X_SYSTEM_CHOICEGROUP_PC_CHOICE_TALKTO): the game's lookup answers
+  "[LOCALIZATION_ERROR]"; game/loc treats that as unknown and the drawn text is used.
+- People list without props: magazines, body parts, cars, doors, pigeons, coats, couches, curtains, cables, books
+  (scanner PropName word list; HYPOTHESIS for a structural test: real characters own a locomotion component).
+- Zone noise of 05K's state machine filtered ("Game Over Hall", "Meet Doubt Choice"...).
+- A door that is itself the destination is not detoured around (05K Intro Door: LLAMAR found and performed).
+- Follow mode: B on a person keeps walking after them when they move on (Kara trailed Zlatko from the hall to the
+  basement with one B); ends on a prompt / choice, B, W A S D, or 30 s without movement.
+- Objective helper: new objectives inside an objective summary are taken ("SIGUE A ZLATKO" -> Zlatko); objectives
+  that arrive during a walk are kept for after it (built; the 06MA "PROPONLE UN PLAN A SIMON" case was the reason).
+- Descriptions fire: 05C food truck intro (2) and 06MA chapter / settle-in / Lucy (3). Translations of all
+  descriptions and strings in 24 languages (validator), heard only in SPA so far.
+- Enter logs why it did what it did ("keys: Enter (precon, analysis, markers, prompt)"; ignored / menu cases).
+
+**Built, NOT verified**: follow pauses while dialogue plays (6 s after the last subtitle) and its re-walks are
+silent; people reached within 2 m through approach points; outer 2.5 m approach ring; running percentages said in
+steps of 25 (Zlatko's reset gauge spoke "/ 52%" every second); "Watch..."/"OKAMI..." look spots; hints
+THOUGHTS_0501C_LASTSUSPECT=door knock, THOUGHTS_0501K_ENTERMACHINE=meet platform; walks stop only for shown
+choices (was: hidden NPC talk options set their text and cancelled the walk to Lucy).
+
+**Open (session 13)**
+1. 05K basement navigation (above). Two Enters in 05C did nothing and logged nothing (before the Enter logging):
+   watch for "keys: Enter ignored".
+2. Timed investigation (05C) and short QTE windows: the game's timers are tight for a listener; consider the
+   game's own difficulty / speech brevity, never auto-perform (QTE policy).
+3. Corrupted text spoken as is: "M# #@m3*5 &a@.r+" (Kara's "MY NAME IS KARA" glitch, THOUGHTS_0501K_MYNAMEISKARA05);
+   the helper then chose "Coat Kara" for it (needs a no-target rule for these thoughts).
+4. Relationship HUD comes as two events ("NORTH. sube", "NEUTRAL"; "ALICE", "CONFIANZA"): join them.
+5. Scripted short prompts not performable later remain in the Actions list (05C "ESCANEAR (Target Hank)" after the
+   scripted moment): stale labelled actions.
+6. Walk end messages during cinematics ("Atascado" as Lucy's scene started).
+7. 05C chase / rooftop (CHASEGHOST route choices) and the attic never reached (branch skipped): replay 05C when its
+   flowchart checkpoints are available.
+8. Descriptions still needed: 05K (all), 05C apartment, 06MA conversations; key names in some translations need a
+   native check (HUN/TUR Page Up..., ARA Shift, SWE Enter); French AZERTY (W A S D named as is).
+
+**Tools this session**: tools/validate_lang.py (+ --missing CODE), tools/TRANSLATING.md (rules for translators),
+tools/playtest/watch.py (follow the log like a listening player; stops on choices / prompts), mod/src/MAP.md (which
+module owns which key / behaviour), dev command "players".
+
 ## SESSION 12 (2026-11-28) - 05M "Jericho" COMPLETED blind (75%); 05C "El nido" started
 
 **Story position**: 05C "El nido" (Connor), its first seconds: Hank at a street food stand in the rain, first prompt

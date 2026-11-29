@@ -55,6 +55,9 @@ shots/, build output) out; `.gitattributes` stores files byte-exact (`* -text`: 
 - Prism: `C:\Users\Nitropc\code\libs\prism` (x64 dll fine — game is x64).
 - Reusable native code: `..\gta_sa\core\src` (speech/Prism wrapper, log, buffers, input, loc, settings, help, hook).
 
+Source map (which module owns which key / behaviour): `mod/src/MAP.md`. Translations: `tools/TRANSLATING.md`,
+checked by `python -I tools/validate_lang.py` (all 25 languages present since session 13).
+
 ## Pitfalls met
 
 - The game installs **no** Scaleform ExternalInterface handler (MovieImpl+0x248 null); the mod installs its own.
@@ -83,3 +86,8 @@ shots/, build output) out; `.gitattributes` stores files byte-exact (`* -text`: 
   by cross-movie access from frame callbacks (see movie affinity above), fixed session 10 (30/30 clean loads).
   Re-measure after any AS3-touching change: tools/playtest/crashloop_vanilla.sh 10 (CONTINUAR) and crashloop.sh. Never edit a .sh script while it runs
   (sh reads it as it goes): restart the loop instead.
+- Line endings: files keep the ending the repo stores (`git ls-files --eol`; analysis/prompts/scanner.cpp are CRLF,
+  the rest LF). Python edit scripts: read/write bytes and restore the ending; never `sed -i` an insert into a CRLF
+  file. A mixed working tree makes `git diff` show whole-file rewrites.
+- Chapter select only lists finished chapters: an unfinished chapter's earlier checkpoints cannot be reloaded;
+  CONTINUAR resumes at the last flowchart state.

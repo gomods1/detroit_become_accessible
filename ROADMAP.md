@@ -17,7 +17,7 @@ Items are ticked `[x]` only when verified in the running game (template rule 14/
 - [x] Build gate on exe sha256 (2026-11-24)
 - [x] Prism speech: "Detroit Access loaded" spoken at startup (NVDA, 2026-11-24)
 - [x] Per-frame hook on the UI thread (MovieImpl::Advance, 2026-11-25); key reading via window proc still TODO
-- [ ] Mod string table with 25 languages scaffolded; follows game language
+- [~] Mod string table in all 25 languages (session 13, validator); follows game language - heard in SPA only
 
 - [x] AS3 bridge: load-time ABC patch + own ExternalInterface handler, DBHA_focus received (2026-11-24)
 - [x] Read focused component text (ObjectInterface GetMember/Invoke) (2026-11-25)
@@ -68,14 +68,14 @@ authored from tools/playtest/capture.py screenshots + subtitle logs (observed, n
 - [~] Videos (TV channels, screens): Bink fingerprints, VID:<id> keys (built 2026-11-28)
 - [ ] Replay chapters 01C-03M and describe every story cinematic by SEQ key (they have subtitle anchors only)
 - [~] Chapter intros + key cutscenes for every chapter (01C … epilogue), ENG master text - 01KB, 02K, 02M, 03C done; 03K, 04K partial (ENG+SPA)
-- [ ] Translations of the descriptions to all 25 languages
+- [~] Translations of the descriptions to all 25 languages (session 13; new descriptions need the same pass: tools/validate_lang.py --missing)
 
 ## M5 — QTE and action
 - [~] QTE cue sounds + speech; decide assists with the user (game's Casual mode first) - fight prompts announced on first frame (built); timer factors located (GAME_CONFIG +0x7a8)
 - [~] Fights/chases verified - 02K fight + escape to the bus with mod controls (2026-11-28)
 
 ## M6 — Localization
-- [ ] Mod strings translated to all 25 language codes; checked in game per language
+- [~] Mod strings translated to all 25 language codes (session 13); checked in game per language TODO
 
 ## M7 — Playtest
 - [x] Ch1 The Hostage, Ch2 Shades of Color played to the end with mod controls (2026-11-25)
@@ -88,6 +88,10 @@ authored from tools/playtest/capture.py screenshots + subtitle logs (observed, n
 - [x] From the Dead (03M) played to its end with mod controls (68%) (2026-11-28)
 - [x] Waiting for Hank (03C) played to its end with mod controls (52%) (2026-11-28)
 - [~] On the Run (04K): motel part (bath, hair, LED) done with mod controls
+- [x] Jericho (05M) completed blind (75%) (2026-11-28)
+- [x] The Nest (05C) played to its end with mod controls (Rupert-not-found branch, 25%) (2026-11-28)
+- [x] Time to Decide (06MA) completed blind (70%) (2026-11-29)
+- [~] Zlatko (05K): to the reset machine with follow mode; reset branch blocked in the basement (session 13)
 - [ ] Sighted pass + blindfold pass per chapter, prologue to epilogue (PLAYTEST.md)
 
 ## M8 — Release
