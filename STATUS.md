@@ -81,7 +81,20 @@ peephole, pipe, RA9...) before the timer, then find Alice, escape.
   look_at.sh (walk, search, hold Q on the look hint, perform the exit prompt).
 - Saves: still the 05K "obey" state (no chapter end was saved: runs stopped before it).
 
-**Next for 05K (in order)**: (1) a room/door planner for houses: room zones ("Storage", "Zlatko's room", "Corridor +
+**Room/door planner (features/rooms, built this session)**: rooms = room script zones, doors = engine door points
+joining every room within 2 m; breadth-first route; OpenDoorLocked opens the route's first untried door (toward the
+nearest stairs zone when the target is on another storey); door families ranked by the door prompts announced lately;
+the reachable room nearest the target when its room has no door; dev "rooms" (graph) and "plan x y z".
+Verified: storeroom -> corridor -> big room doors opened in turn (TV, books reached; books memory: name 60 %).
+Problems left: (a) door families are not a clean phase signal ("Lost Bed Door 01A" also opens in the memory phase;
+the preference drifted to "Lost" and picked "Lost Big Room Door 3A", which does not open); better: prefer door
+points whose prompt actually won (iwin) or that are interactive now; (b) the door search sometimes cannot path to
+the door point itself ("no path to the door ... itself: no detour"); (c) the player's Enter during a door search
+performs any door just announced; (d) downstairs from the big room: built fixes (doors before trail, nearest
+reachable room) not verified. Memories so far per run: books (+TV?) upstairs, whisky + coat rack downstairs; the
+countdown pauses during interactions; never more than ~3 memories in one run yet.
+
+**Next for 05K (in order)**: (0) fix (a)-(d) above; (1) the room/door planner for houses (first version done, see above): room zones ("Storage", "Zlatko's room", "Corridor +
 Stairs", "Hall", "Basement"...) as nodes, engine door points ("No Memory Store Door 01B" = AL PASILLO,
 "... 04A" = AL TALLER...) as edges between the two rooms nearest their sides; a walk with no path plans the door
 sequence and opens each door in turn (today's door detour handles one door at a time and wastes ~45 s per wrong

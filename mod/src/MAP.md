@@ -30,6 +30,7 @@ Menus (`screens::MenuOpen`): every key goes to the game; the mod only speaks foc
 - `autowalk`: engine navmesh go-to; approach points (2 rings) when no path; storey retries; quiet walks.
 - `facing`: camera turns and straight-line steering (fallback when no path).
 - `trail`: breadcrumbs, retrace the way back when no path.
+- `rooms`: room / door planner (room script zones + engine door points); the door detour follows its route.
 - `choices`: MP_TEXTBLOCK_01 choice lists, timers, defaults; stops walks when a choice is shown.
 - `analysis`: Connor's scan / clue analysis, selection views (graffiti symbols), Kara's markers.
 - `preconstruct`: Markus' route preview timeline.
