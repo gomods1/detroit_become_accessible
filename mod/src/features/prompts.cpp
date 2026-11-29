@@ -1173,9 +1173,13 @@ bool OpenDoorLocked(const world::Vec3& target, const Resume& resume) {
         for (auto& a : world::Interactions())
             if (a.name.rfind("sl", 0) == 0 && a.name.find("Door") != std::string::npos)
                 consider(a.pos, PrettyName(a.name), LabelFor("GUI_ACTION_OPEN"), "GUI_ACTION_OPEN", true);
-        for (auto& o : world::Instances(world::kScriptObject))
-            if (o.name.find("Door") != std::string::npos || o.name.find("door") != std::string::npos)
-                consider(o.pos, PrettyName(o.name), LabelFor("GUI_ACTION_OPEN"), "GUI_ACTION_OPEN", true);
+        // Scenery doors (script objects) only when no engine door point is around: they have no action of their own
+        // (05K, 2026-11-29: "Door Storage Room 04" was chosen again and again over the storeroom's corridor door
+        // point "No Memory Store Door 01B").
+        if (!best)
+            for (auto& o : world::Instances(world::kScriptObject))
+                if (o.name.find("Door") != std::string::npos || o.name.find("door") != std::string::npos)
+                    consider(o.pos, PrettyName(o.name), LabelFor("GUI_ACTION_OPEN"), "GUI_ACTION_OPEN", true);
         if (best) LOG("route: no door on the way; trying the nearest door around");
     }
     if (!best) return false;

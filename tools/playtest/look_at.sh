@@ -1,6 +1,7 @@
 #!/bin/sh
-# Walk to a scanner item (dev select + B), then hold Q (the game's look key) as soon as the game shows its look
-# hint ("mantén Q para mirar"); 05K memories are recovered by looking. Prints what followed.
+# Walk to a scanner item (dev select + B), Enter to search around it; then do what the game asks there, as a player
+# would on hearing it: hold Q on a look hint ("mantén Q para mirar"; 05K memories are recovered by looking), or let
+# Enter perform its action; afterwards perform a bare exit prompt ("OBSERVAR, flecha arriba") so Kara is free again.
 # Usage: look_at.sh "Name part" [wait_s]
 cd "$(dirname "$0")/../.."
 L="/s/steam/steamapps/common/Detroit Become Human/dbh_access/DetroitAccess.log"
@@ -9,10 +10,15 @@ n=$(wc -l < "$L")
 python tools/playtest/keys.py b
 timeout 60 sh -c "until tail -n +$n \"$L\" | grep -q 'autowalk: stop\|steer ended'; do sleep 0.5; done"
 m=$(wc -l < "$L")
-python tools/playtest/keys.py enter   # search around it: the look hint shows once it is on screen
-timeout 40 sh -c "until tail -n +$m \"$L\" | grep -q 'mantén Q para mirar'; do sleep 0.5; done" || echo "  no look hint"
-python tools/playtest/keys.py b
-sleep 0.3
-python tools/playtest/keys.py q:3500
+python tools/playtest/keys.py enter   # search around it: its action or look hint shows once it is on screen
+timeout 40 sh -c "until tail -n +$m \"$L\" | grep -q 'mantén Q para mirar\|perform: .*kind'; do sleep 0.5; done" || echo "  nothing shown"
+if tail -n +$m "$L" | grep -q 'mantén Q para mirar' && ! tail -n +$m "$L" | grep -q 'perform: .*kind'; then
+  python tools/playtest/keys.py b
+  sleep 0.3
+  python tools/playtest/keys.py q:3500
+fi
 sleep ${2:-12}
-tail -n +$n "$L" | grep -E "Spoke|flowchart|hud:|scenes: seq|route:" | cut -c1-170 | tail -12
+# A bare prompt (no target in brackets) after the action is its exit: perform it.
+k=$(wc -l < "$L")
+if tail -n +$m "$L" | grep "prompt 0" | tail -1 | grep -qv "("; then python tools/playtest/keys.py enter; sleep 4; fi
+tail -n +$n "$L" | grep -E "Spoke|flowchart|hud:|scenes: seq|route:|perform:" | cut -c1-170 | tail -14
