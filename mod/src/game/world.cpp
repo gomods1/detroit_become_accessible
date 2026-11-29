@@ -200,7 +200,33 @@ std::vector<uintptr_t> Records(uint32_t cid) {
 }
 }  // namespace
 
-std::vector<Zone> Zones() {
+// Shape virtuals (FUN_1408ccc90): +0x3d8 float area(shape), +0x3d0 void randomPoint(shape, float out[3], 1) in world
+// coordinates. SEH-guarded: a zone freed by a level change must not take the game down.
+bool ShapeArea(uintptr_t shape, float& area) {
+    __try {
+        uintptr_t vt = *reinterpret_cast<uintptr_t*>(shape);
+        auto fn = *reinterpret_cast<float(__fastcall**)(uintptr_t)>(vt + 0x3d8);
+        area = fn(shape);
+        return std::isfinite(area);
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        return false;
+    }
+}
+
+bool ShapePoint(uintptr_t shape, Vec3& out) {
+    __try {
+        uintptr_t vt = *reinterpret_cast<uintptr_t*>(shape);
+        auto fn = *reinterpret_cast<void(__fastcall**)(uintptr_t, float*, int)>(vt + 0x3d0);
+        float buf[8] = {};
+        fn(shape, buf, 1);
+        out = {buf[0], buf[1], buf[2]};
+        return std::isfinite(buf[0]) && std::isfinite(buf[1]) && std::isfinite(buf[2]);
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        return false;
+    }
+}
+
+std::vector<Zone> Zones(int samplesPerShape) {
     std::vector<Zone> out;
     for (uintptr_t r : Records(kScriptZone)) {
         if (!((U(r) >> 21) & 1)) continue;
@@ -220,6 +246,15 @@ std::vector<Zone> Zones() {
             if (!node || !Rd(node + 0x80, m) || !std::isfinite(m[12])) continue;
             Vec3 c{m[12], m[13], m[14]};
             z.shapes.push_back(c);
+            z.sizes.push_back({std::hypot(m[0], m[1], m[2]), std::hypot(m[4], m[5], m[6]), std::hypot(m[8], m[9], m[10])});
+            if (samplesPerShape > 0) {
+                float area = 0;
+                z.areas.push_back(ShapeArea(shape, area) ? area : 0.0f);
+                for (int k = 0; k < samplesPerShape; ++k) {
+                    Vec3 sp;
+                    if (ShapePoint(shape, sp)) z.samples.push_back(sp);
+                }
+            }
             sx += c.x, sy += c.y, sz += c.z;
         }
         if (z.shapes.empty()) continue;

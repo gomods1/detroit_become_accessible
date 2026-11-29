@@ -95,6 +95,15 @@ void DevCommands() {
         if (sscanf_s(cmd.c_str() + 5, "%f %f %f", &t.x, &t.y, &t.z) == 3) autowalk::WalkTo(t, "dev point", 1.0f);
     }
     else if (cmd == "rooms") rooms::DumpGraph();
+    else if (cmd == "zones") {  // every script zone with its shapes (centre, matrix axis lengths)
+        for (auto& z : world::Zones(6)) {
+            LOG("zone '%s' %zu shapes", z.name.c_str(), z.shapes.size());
+            for (size_t i = 0; i < z.shapes.size(); ++i)
+                LOG("  (%.2f, %.2f, %.2f) area %.2f", z.shapes[i].x, z.shapes[i].y, z.shapes[i].z,
+                    i < z.areas.size() ? z.areas[i] : -1.0f);
+            for (auto& p : z.samples) LOG("  sample (%.2f, %.2f, %.2f)", p.x, p.y, p.z);
+        }
+    }
     else if (cmd.rfind("plan ", 0) == 0) {  // plan x y z: the room / door route from the player (features/rooms)
         world::Vec3 t;
         world::Pose me;

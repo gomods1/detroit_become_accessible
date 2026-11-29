@@ -1189,7 +1189,7 @@ bool OpenDoorLocked(const world::Vec3& target, const Resume& resume) {
             if (std::find(prefer.begin(), prefer.end(), f) == prefer.end()) prefer.push_back(f);
         }
         if (!prefer.empty()) LOG("route: door families seen lately: %s%s", prefer[0].c_str(), prefer.size() > 1 ? "..." : "");
-        for (auto& d : rooms::Plan(me.pos, goal, prefer, known)) {
+        for (auto& d : rooms::Plan(me.pos, goal, prefer, known, g_route.doors)) {
             if (tried(d.pos)) continue;
             cand = {"GUI_ACTION_OPEN", LabelFor("GUI_ACTION_OPEN"), PrettyName(d.name), d.pos, now};
             best = &cand;
@@ -1324,6 +1324,32 @@ bool OnPathError(const world::Vec3& target, const std::string& name, float arriv
     return OpenDoorLocked(g_search.active ? g_focusPos : target, r);
 }
 
+// The search found the focus prompt `m`: perform that one. PerformCurrent alone would take a prompt "just announced"
+// first (05K, 2026-11-29: a door search for the big room's door performed the storeroom door 02A announced on the
+// way). Borrows the selection like the composite actions in Tick. Called with g_mu held through `lk`; returns unlocked.
+void PerformFound(std::unique_lock<std::mutex>& lk, void* m) {
+    void* prevSel = g_selected;
+    std::string prevSpoken = g_selectedSpoken, prevKey = g_selectedKey;
+    DWORD prevAt = g_selectedAt;
+    auto it = g_prompts.find(m);
+    if (it != g_prompts.end()) {
+        g_selected = m;
+        g_selectedSpoken = it->second.spoken;
+        g_selectedKey = it->second.key;
+        g_selectedAt = GetTickCount();
+    }
+    lk.unlock();
+    PerformCurrent();
+    lk.lock();
+    if (g_selected == m) {
+        g_selected = prevSel;
+        g_selectedSpoken = prevSpoken;
+        g_selectedKey = prevKey;
+        g_selectedAt = prevAt;
+    }
+    lk.unlock();
+}
+
 }  // namespace
 
 void Tick() {
@@ -1427,8 +1453,7 @@ void Tick() {
                 facing::CancelSteer();
                 g_search.active = false;
                 if (g_search.door) g_resume.at = now + 3000;
-                lk.unlock();
-                PerformCurrent();
+                PerformFound(lk, m);
                 return;
             }
         }
@@ -1455,8 +1480,7 @@ void Tick() {
         LOG("search: prompt drawn after attempt %d", g_search.attempt);
         g_search.active = false;
         if (g_search.door) g_resume.at = now + 3000;  // let the door open, then go on to the place
-        lk.unlock();
-        PerformCurrent();
+        PerformFound(lk, movie);
         return;
     }
     if (++g_search.attempt > kSearchSides) {

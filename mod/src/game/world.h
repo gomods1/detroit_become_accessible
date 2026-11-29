@@ -57,8 +57,13 @@ struct Zone {
     std::string name;
     Vec3 center;               // mean of the shape centres
     std::vector<Vec3> shapes;  // each shape's centre
+    std::vector<Vec3> sizes;   // each shape's world-matrix axis lengths (always 1: sizes live in the shape object)
+    // With samplesPerShape > 0: random points inside each shape (the engine's own sampler, shape vtbl+0x3d0, the one
+    // CONTROLLER_ENTITY_GOTO_ZONE uses; world coordinates, re/NAV_RE.md 7) and each shape's area (vtbl+0x3d8).
+    std::vector<Vec3> samples;
+    std::vector<float> areas;
 };
-std::vector<Zone> Zones();
+std::vector<Zone> Zones(int samplesPerShape = 0);
 bool EntityPose(uintptr_t entity, Pose& out);
 
 }  // namespace dbha::world
