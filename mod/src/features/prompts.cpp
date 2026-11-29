@@ -44,7 +44,7 @@ enum { kTypeNormal = 0, kTypeFight = 1, kTypeTuto = 2 };
 enum { kBehClassic = 0, kBehMash = 1, kBehHold = 2, kBehOverdrive = 3 };
 enum { kDevButton = 0, kDevStick = 1, kDevGyro = 2, kDevTouchpad = 3, kDevKeyboard = 4, kDevXboxButton = 5 };
 enum { kActVector = 0, kActRotation = 1 };
-enum { kGameplayHokami = 1, kGameplayStickWiggle = 3 };
+enum { kGameplayHokami = 1, kGameplayStickWiggle = 3, kGameplayParkour = 4 };  // 4: observed on every 06MB jump
 
 struct Prompt {
     std::string key;    // txt, e.g. "$GUI_ACTION_KNEELDOWN"
@@ -537,6 +537,35 @@ std::string NameAt(const world::Interaction& act, const std::vector<world::Inter
 // they act on placeholder objects ("Fake Object", 02K fight).
 bool GenericKey(const std::string& key) { return key == "$GUI_ACTION_MASH"; }
 
+// Markus' parkour moves draw only the key ("pulsa Espacio", gameplay 4): the level's parkour points name the move
+// ("zParkourClimb10b [73]", "zParkourDown02 [44]", "zParkourJump04 [51]"); the nearest one to the player says which
+// (06MB docks, 2026-11-29). Empty when none is within 4 m.
+std::string ParkourVerb() {
+    world::Pose me;
+    if (!world::PlayerPose(me)) return "";
+    float best = 4.0f;
+    std::string name;
+    for (auto& z : world::Zones()) {
+        std::string l = z.name;
+        for (auto& c : l) c = char(std::tolower(static_cast<unsigned char>(c)));
+        if (l.find("parkour") == std::string::npos) continue;
+        for (auto& s : z.shapes) {
+            float d = std::hypot(s.x - me.pos.x, s.z - me.pos.z);
+            if (d < best && std::fabs(s.y - me.pos.y) < 2.5f) best = d, name = l;
+        }
+    }
+    if (name.empty()) return "";
+    // The game's own action words, in the player's language ("Subir", "Bajar", "Saltar"); asynchronous: the first
+    // lookup may come back empty and the key is said bare that once.
+    const char* key = name.find("climb") != std::string::npos  ? "GUI_ACTION_CLIMB"
+                      : name.find("down") != std::string::npos ? "GUI_ACTION_GETDOWN"
+                      : name.find("jump") != std::string::npos ? "GUI_ACTION_JUMP"
+                                                               : nullptr;
+    if (!key) return "";
+    loc::Prefetch("GUI_ACTION_CLIMB"), loc::Prefetch("GUI_ACTION_GETDOWN"), loc::Prefetch("GUI_ACTION_JUMP");
+    return loc::Translate(key);
+}
+
 std::string TargetName(const std::string& key) {
     if (GenericKey(key)) return {};
     world::Interaction act;
@@ -586,6 +615,7 @@ void Announce(const PendingShow& ps) {
     // Kara's planned moves (marker view) act on people; the nearest named point is furniture ("Alice Lamp Floor").
     // Timed (fight) prompts are scripted choices: the nearest named point is unrelated ("Downstairs Window 01").
     // Markus' clue hint points at the next graffiti, not at whatever locator is nearest ("SIGUIENTE GRAFITI (Alias Prop)").
+    if (label.empty() && p.gameplay == kGameplayParkour) label = ParkourVerb();
     bool clue = p.key.rfind("$GUI_ACTION_CLUE", 0) == 0;
     std::string target = analysis::InMarkerView() || p.type == kTypeFight || clue ? std::string() : TargetName(p.key);
     std::string line = label;
@@ -600,7 +630,7 @@ void Announce(const PendingShow& ps) {
     }
     if (!input.empty()) line += line.empty() ? input : ", " + input;
     LOG("prompt %p: '%s' (key %s, dist %.1f)", ps.movie, line.c_str(), p.key.c_str(), p.distance);
-    if (!label.empty()) LearnLabel(p.key, label);
+    if (!label.empty() && p.gameplay != kGameplayParkour) LearnLabel(p.key, label);
     if (line.empty()) return;
     if (!label.empty() && p.gameplay != kGameplayHokami && p.type != kTypeFight) {
         world::Interaction act;
