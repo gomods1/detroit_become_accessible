@@ -1,5 +1,20 @@
 # STATUS
 
+## SESSION 20 (2026-11-30) - 06CB entrance blocker fixed; direct launch
+
+**Story position**: 06CB replayed from chapter select again (checkpoint "INVESTIGA EL CLUB EDÉN", GUARDAR): Connor is
+inside the club following Hank (start of the crime scene). Saves of the finished 06CB: saves/session19_06CB_end.
+
+- **Fixed and VERIFIED (build 20261130-1610xx)**: the "second load" entrance blocker. Cause (measured with pose polls):
+  after SALIR the car-exit animation keeps walking Connor for ~2.5 s after "SIGUE A HANK / B: ir" (placed on the curb
+  at (36.5, -0.04, -3.3), stops at (35.2, -0.04, -2.3) when sBadMood starts). A go-to submitted during that step finds
+  no path from any approach point; the straight steer then fought the step and left Connor in the street (y -0.10)
+  behind an invisible kerb wall: W blocked for good (A/S/D still moved him). autowalk now holds a walk asked for while
+  the game moves the character with no move key held, until they stand still 0.4 s (max 6 s; a cancel drops it).
+  Test: B right after "B: ir" -> "held 1781 ms for the game's own move" -> walked to Hank -> followed him inside.
+- Steam busy on another machine (user, 2026-11-30): the game runs launched directly (SteamAppId env);
+  tools/playtest/restart.ps1 -Direct or env DBH_LAUNCH=direct (load_checkpoint.sh passes the env through).
+
 ## SESSION 19 (2026-11-30) - 06CB memory chain played through (6 witnesses, player keys); warehouse reached
 
 **Story position**: 06CB EDEN CLUB FINISHED (64 %, flowchart: chain -> warehouse -> fight won -> "NO DISPARES" by

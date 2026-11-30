@@ -130,3 +130,5 @@ checked by `python -I tools/validate_lang.py` (all 25 languages present since se
   perceives. Never ship it as hints (scenes/hints.txt), hidden places (scenes/hide.txt) or assists that pick the
   answer: give the player the information a sighted player sees (positions, descriptions) and let them decide.
   Assists find what is visible and stop there; the player performs the action (reconstruction: Enter finds, Enter acts).
+- The game starts without Steam (exe launched directly with env SteamAppId=1222140): use it when Steam is busy
+  elsewhere (`DBH_LAUNCH=direct` for tools/playtest/restart.ps1 and load_checkpoint.sh).
