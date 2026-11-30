@@ -32,6 +32,7 @@
 #include "features/facing.h"
 #include "features/prompts.h"
 #include "features/preconstruct.h"
+#include "features/reconstruct.h"
 #include <functional>
 
 namespace dbha::analysis {
@@ -84,6 +85,9 @@ DWORD g_roundAt = 0;      // a new round (view) started (g_mu)
 bool g_viewSaid = false;  // "marker_view" said this round (g_mu)
 
 std::atomic<int> g_clueTotal{0}, g_clueFound{0};
+// MP_ANALYZEHUD_2D.QDF_OnInitialize {bHideReconstruct}: false when the view offers "RECONSTRUIR" once every clue is
+// analysed (06CB victim).
+std::atomic<bool> g_hideRecon{true};
 std::atomic<DWORD> g_thoughtAt{0};  // a thought (not the view's own instructions) was shown
 
 void OnTrace(void* movie, const gfx::Value* a, unsigned n) {
@@ -125,7 +129,11 @@ void OnTrace(void* movie, const gfx::Value* a, unsigned n) {
     if (n < 3) return;
     // The symbol-search HUD's counter ("2 de 3"): a symbol can be left with no locator registered (05M Qr Code 04:
     // the third is behind a plank; looking at its spot shows "SÍMBOLO OCULTO" and unlocks the way under the fence).
-    if (tag == "MP_ANALYZEHUD_2D.QDF_setText" && gfx::IsObject(a[2])) {
+    if (tag == "MP_ANALYZEHUD_2D.QDF_OnInitialize" && gfx::IsObject(a[2])) {
+        g_hideRecon = gfx::GetBool(a[2], "bHideReconstruct", true);
+        g_clueTotal = 0;
+        g_clueFound = 0;
+    } else if (tag == "MP_ANALYZEHUD_2D.QDF_setText" && gfx::IsObject(a[2])) {
         g_clueTotal = int(gfx::GetNumber(a[2], "iTotalClue", 0));
         g_clueFound = int(gfx::GetNumber(a[2], "iCurrentClue", 0));
     } else if (tag == "MP_ANALYZEHUD_2D.QDF_updateCounter" && gfx::IsObject(a[2])) {
@@ -293,6 +301,35 @@ struct ScanHold {
 
 bool AimSelection(int job);
 
+void KeyF(bool down) {
+    INPUT in{};
+    in.type = INPUT_KEYBOARD;
+    in.ki.wScan = 0x21;  // F, the game's reconstruct key (not one the mod keeps)
+    in.ki.dwFlags = KEYEVENTF_SCANCODE | (down ? 0 : KEYEVENTF_KEYUP);
+    SendInput(1, &in, sizeof in);
+}
+
+// Every clue analysed and the view offers "RECONSTRUIR. F": the game opens the reconstruction while F is held ~1.5 s,
+// and not while the reticle sits on a clue (its hold prompt is drawn) (06CB victim, sessions 17 and 20). Enter there
+// is the player choosing that action; without it Enter re-held an analysed clue's close-up (2026-11-30).
+bool OpenReconstruction(int job) {
+    for (int attempt = 1; attempt <= 2 && g_job == job; ++attempt) {
+        for (int i = 0; i < 12 && prompts::AnyVisible() && g_job == job; ++i) {  // off the clue
+            Mouse(120, 0);
+            Sleep(120);
+        }
+        LOG("analysis: every clue analysed; holding F to reconstruct (attempt %d, prompt drawn %d)", attempt,
+            prompts::AnyVisible());
+        KeyF(true);
+        for (int i = 0; i < 60 && !reconstruct::Active() && g_job == job; ++i) Sleep(50);
+        KeyF(false);
+        for (int i = 0; i < 20 && !reconstruct::Active(); ++i) Sleep(50);
+        if (reconstruct::Active()) return true;
+    }
+    LOG("analysis: the reconstruction did not open");
+    return false;
+}
+
 void Run(int job, bool holdScan) {
     ScanHold scan(holdScan);
     float rx, ry;
@@ -328,6 +365,8 @@ void Run(int job, bool holdScan) {
     if (pick < 0) {
         // Every scan target done, but the view goes on with clue spots on the body (06CB victim, 2026-11-29: face,
         // heart and neck locators after the three scans; Enter said "no clue left" while "hold to analyse" was drawn).
+        if (!holdScan && !g_hideRecon && g_clueTotal > 0 && g_clueFound >= g_clueTotal && OpenReconstruction(job))
+            return;
         if (AimSelection(job)) return;
         speech::Say(text::Mod("analysis_none"));
         return;

@@ -12,6 +12,16 @@ inside the club following Hank (start of the crime scene). Saves of the finished
   behind an invisible kerb wall: W blocked for good (A/S/D still moved him). autowalk now holds a walk asked for while
   the game moves the character with no move key held, until they stand still 0.4 s (max 6 s; a cancel drops it).
   Test: B right after "B: ir" -> "held 1781 ms for the game's own move" -> walked to Hank -> followed him inside.
+- **VERIFIED (build 20261130-163244)**: analysis two-step on the 06CB victim (3 clues: Enter aims "Bajo el retículo. Intro
+  lo analiza", Enter analyses), twice; reconstruction two-step (Enter -> "Se ve el suceso. Intro lo analiza" -> Enter
+  -> "LA VÍCTIMA FUE ESTRANGULADA"), Backspace leaves.
+- **New, VERIFIED**: Enter in an analysis view with every clue done and "RECONSTRUIR. F" offered (MP_ANALYZEHUD_2D
+  bHideReconstruct false, counter = total) turns off the clue and holds F: the reconstruction opened on the first try.
+  Before, Enter re-held the analysed face clue's close-up for the full 30 s (view stuck, nothing said).
+- Built, NOT verified: in an analysis view a hold whose progress stays full 3 s is released (close-ups of analysed clues).
+- Noticed: the victim view opens with two announcements ("Vista de búsqueda: 3 objetivos..." and "Análisis: 3
+  pistas..."); the reconstruction reads "A. D. ... 00:000. Salir" and the time "01:627" raw. CONTINUAR logged
+  "resumed at state endMissionFailedBeforeWarehouse" for a 06CB start (stale flowchart state for the description).
 - Steam busy on another machine (user, 2026-11-30): the game runs launched directly (SteamAppId env);
   tools/playtest/restart.ps1 -Direct or env DBH_LAUNCH=direct (load_checkpoint.sh passes the env through).
 

@@ -1922,10 +1922,11 @@ void PerformCurrent() {
     DWORD started = GetTickCount();
     const bool rmbHold = g.kind == gesture::kKey && g.key == "RMB" && g.behavior == gesture::kHold;
     auto doneAt = std::make_shared<DWORD>(0);
+    auto fullAt = std::make_shared<DWORD>(0);  // progress full since (analysis-view close-ups)
     // A view held open by the right button stays as long as the player searches in it (05M Qr Code 02, 2026-11-28:
     // the 30 s cap let go while the assist was aiming at the second symbol); Backspace leaves it.
     if (rmbHold) g.maxHoldMs = 300000;
-    auto finished = [movie, started, rmbHold, doneAt] {
+    auto finished = [movie, started, rmbHold, doneAt, fullAt] {
         // A hold of the right button that opened a screen-selection view (05M EXAMINAR on the graffiti: the symbol
         // search lasts only while it is held) is kept while the view is up; the analysis assist works inside it.
         if (rmbHold && analysis::SelectionView()) return analysis::LeaveRequested(started);
@@ -1967,6 +1968,17 @@ void PerformCurrent() {
         // graffiti shows while Shift is held) never end by themselves: Shift stayed held 30 s and blocked walking
         // (B ignored, 2026-11-28). Hold long enough to see it, then let go.
         if (it->second.key.rfind("$GUI_ACTION_CLUE", 0) == 0) return GetTickCount() - started > 3000;
+        // A clue already analysed shows its close-up while held, full progress and no win (06CB victim, 2026-11-30:
+        // Enter after 3 of 3 held the face 30 s, view stuck, nothing said). In an analysis view, 3 s full is seen.
+        if (analysis::Active() && it->second.progress >= 0.999) {
+            if (!*fullAt) *fullAt = GetTickCount();
+            else if (GetTickCount() - *fullAt > 3000) {
+                LOG("hold: full for 3 s in an analysis view; releasing");
+                return true;
+            }
+        } else {
+            *fullAt = 0;
+        }
         return false;
         }();
         if (done && rmbHold && !*doneAt) {
