@@ -16,3 +16,4 @@
 05K done session 17: reset branch to its end from the ALICE search checkpoint: cupboard, chase, Luther kills Zlatko and joins, 39% (shots/capture/05K)
 06CA done session 17: Russian Roulette 60% (Hank hostile, Amanda neutral) (shots/capture/06CA)
 06MB done session 17: Spare Parts 36% (guard spared by default then left behind -> alarm, fence failed, North rescues Markus) (shots/capture/06MB)
+06CB done session 19: Eden Club 64% (memory chain 6 witnesses, warehouse fight, Tracis spared by default); no captures yet

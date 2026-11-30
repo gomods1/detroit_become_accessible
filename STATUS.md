@@ -1,5 +1,67 @@
 # STATUS
 
+## SESSION 19 (2026-11-30) - 06CB memory chain played through (6 witnesses, player keys); warehouse reached
+
+**Story position**: 06CB EDEN CLUB FINISHED (64 %, flowchart: chain -> warehouse -> fight won -> "NO DISPARES" by
+default, both Tracis escape; Hank up, software instability up). Saves after the end: saves/session19_06CB_end. Next
+chapter 07K (CONTINUAR). Earlier in the session: 06CB replayed from chapter select ("ABANDONA LA ESCENA DEL CRIMEN",
+GUARDAR). The memory chain was
+done (all 6 memories, no decoy), Connor and Hank are in the warehouse behind the staff door, objective "BUSCA UN RASTRO
+DE SANGRE AZUL" (THOUGHTS_0601C_BLUEBLOOD) after the drops at "EStart Blue Blood" were analysed (WR400 serial). Saves
+at that point: saves/session19_06CB_warehouse (both folders, cp -rp). Start-of-session saves: saves/session19_start
+(CONTINUAR then loaded 07K's start: the chapter-select replays overwrite it). Game left running in the warehouse.
+
+**Verified in game (build 20261130, SPA)**
+- Chain run 3 (tools/playtest/route_06cb_chain.sh = bot.py rules, player keys only): CONTINÚA -> witness 00 -> Hank
+  talk -> rental -> SONDEAR -> memory 1 -> O after Hank's "solo hay que encontrar un androide que la viera" ->
+  "Para el objetivo: EWitness (2)" -> pole witness 02 -> 08 -> 10 ("Witness10 (man left)") -> 18 -> 19 -> "UBICACIÓN
+  DEL SOSPECHOSO ENCONTRADA" / "HUYÓ POR LA PUERTA DEL PERSONAL". Valid witnesses per stage (zone scripts + game):
+  A 00, B 01 02 04, C 07 08 09, D 10 13, E 17 18, F 19.
+- Witness 10 had failed in session 18 because the walk aimed at the tube's locator (1.5 m up) and went round to the
+  back, where decoy 11's "PREGUNTAR A HANK" came up unnamed (sequence MaleWitnessRight = 11's model). Fixed: approach
+  spots also match zones named <stem><letters><same number> (zEWitnessAndroid10 for slEWitness10).
+- hide.txt hid witness 19, the only valid one for section F (OnTraciSpotted + DeactivateSectionE): unhidden.
+- Hint BLUEHAIREDTRACI=ewitness (the first memory's finding is that key, not TRACI01); TRACI05=ewitness.
+- O when the game shows no objective list re-suggests the place for the latest hinted objective (scanner::
+  RepeatObjective): after Hank's scene O read only the countdown and nothing pointed anywhere (runs 1-2 failed).
+- O is never silent: "Ahora no se pueden ver los objetivos" (+ "Los últimos: ..." when known) when the game shows
+  nothing (O during Hank's line right after CONTINÚA).
+- The memory-video tutorial is no longer followed by "Tecla: A." (mod tutorial replacements skip the key name).
+- Translations: tracking_* , objectives_unavailable(_last), tuto memory video in all 25 languages (validator 24/24).
+
+**Built, not verified**
+- A choice that stops a walk more than 2.5 m short says "Detenido a N metros" (the offer may belong to something passed).
+- B during the look-around sweep after a failed search stops it (Searching() counts the sweep; session 18 log case).
+
+**Timing facts (06CB)**: CONTINÚA gives 60 s of game time; O works only ~16 s after it (Hank's line); HABLAR must come
+by ~70 s after CONTINÚA (84 s failed). After memory 1 the hidden time runs ~5 min, then "TIEMPO RESTANTE: 59".
+
+**Open (06CB end)**
+- After the last memory: the view stays open on "HUYÓ POR LA PUERTA DEL PERSONAL" (Backspace leaves; Enter said
+  "already found" - fine), Hank: "¡Sígame!", then nothing for 3 min. Objective FINDBLUEHAIREDDEVIANT has no hint:
+  the place is "EGo Warehouse (2)" (staff door, ENTRAR flecha arriba). After ENTRAR Connor must walk through the
+  corridor himself (no cue, no place): "Warehouse Door" (object) opens the warehouse ("REGISTRA EL ALMACÉN").
+  Add hints: FINDBLUEHAIREDDEVIANT / TRACI06 = ego warehouse, then warehouse door; SEARCHWAREHOUSE = estart blue blood.
+- Warehouse zones (extract/lua 00408_*): zEAndroidGroup01-04, zEBlueBlood (WAREHOUSE_BLOOD_TRACE_INVESTIGATED), zERa9
+  (RA9 sign), zEMagazine, zEClothesRack01, zESearchAlley, zEStartFight (fight + endings), zELeaveWarehouse. Places
+  list them; "Blue Tracy" locator at (-29.5, 0.9, -28.9). BLUEBLOOD: the search around "EBlue Blood" found no prompt
+  and the scan view (right button) shows only the objectives: find how the trail is followed (read 00408_18 fully).
+
+**Warehouse, played (2026-11-30)**: Enter on place "Blue Tracy" walked to the android lineup; a look hint "mantén Q
+para mirar" (Actions view, Enter) revealed the Traci (0601C_sWarehouseAndroid05/DETECTION) and started the fight
+(0601C_sWarehouseFight: "pulsa D/S", "LANZAR, pulsa D / DAR UNA PATADA, pulsa S", "pulsa S repetidamente", all spoken;
+answered by qte.py --keys after the first "pulsa D" was missed), then "1: DISPARA. 2: NO DISPARES" (timed, default NO
+DISPARES). The search toward Blue Tracy kept walking past the look hint (searches do not take look hints): the player
+had to stop (B) and use the Actions view. Hints added (NOT verified as hints, the places were): TRACI06 /
+FINDBLUEHAIREDDEVIANT = ego warehouse, SEARCHWAREHOUSE = estart blue blood, BLUEBLOOD = blue tracy.
+
+**Next (in order)**
+1. 06CB: replay the end with the new hints; a cue after the staff-door ENTRAR (walk the corridor: "Warehouse Door");
+   the search could take a look hint at a place named after the person looked for; descriptions (captures).
+2. Verify the two built items above.
+3. Flowchart world / friends statistics (Tab) not spoken; no cue when control returns after a cutscene.
+4. 07K.
+
 ## SESSION 18 (2026-11-29) - 06CB memory chain: tracking assist verified, decoy witnesses found in the Lua; stage D open
 
 **Story position**: 06CB Eden Club is being REPLAYED from chapter select (checkpoint "ABANDONA LA ESCENA DEL CRIMEN",
