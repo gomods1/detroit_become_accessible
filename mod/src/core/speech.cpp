@@ -9,6 +9,7 @@
 #include <mutex>
 #include <thread>
 
+#include "core/devflags.h"
 #include "core/log.h"
 #include "core/history.h"
 #include "core/text.h"
@@ -139,7 +140,12 @@ void Run() {
     if (P.shutdown) P.shutdown(ctx);
 }
 
+// dev flag speech_log_only (dev_flags.txt): lines are only logged, no speech backend is loaded (development runs:
+// the fallback SAPI voice was slow and cost processing time, 2026-11-30).
+bool g_logOnly = false;
+
 void Push(const std::string& clean, bool interrupt) {
+    if (g_logOnly) return;
     std::lock_guard lk(mu);
     if (interrupt) q.clear();
     q.push_back({clean, interrupt, false});
@@ -149,6 +155,11 @@ void Push(const std::string& clean, bool interrupt) {
 }  // namespace
 
 void Init() {
+    g_logOnly = devflags::On("speech_log_only");
+    if (g_logOnly) {
+        LOG("speech: log only (dev flag speech_log_only)");
+        return;
+    }
     if (running.exchange(true)) return;
     worker = std::thread(Run);
 }
@@ -180,6 +191,7 @@ void SayEvent(const std::string& utf8) {
 }
 
 void Stop() {
+    if (g_logOnly) return;
     std::lock_guard lk(mu);
     q.clear();
     q.push_back({{}, false, true});

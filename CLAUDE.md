@@ -132,3 +132,6 @@ checked by `python -I tools/validate_lang.py` (all 25 languages present since se
   Assists find what is visible and stop there; the player performs the action (reconstruction: Enter finds, Enter acts).
 - The game starts without Steam (exe launched directly with env SteamAppId=1222140): use it when Steam is busy
   elsewhere (`DBH_LAUNCH=direct` for tools/playtest/restart.ps1 and load_checkpoint.sh).
+- Development runs are silent: dbh_access\dev_flags.txt holds `speech_log_only` (speech only logged, no Prism; the
+  fallback TTS without NVDA was very slow and cost processing time, user 2026-11-30). Remove the line to hear speech.
+  Read results from the log (`Spoke:` lines). If the game will not start, Steam is signed in on another machine.
