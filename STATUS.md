@@ -30,6 +30,9 @@ deduction. Removed / changed:
   sala azul, cuarto, puerta del personal); describe the 05M graffiti picture and the graffiti passed; the warehouse
   blood trail. Until then 06CB stages 1-5 and the 05M trail are trial and error for a blind player.
   tools/playtest/route_06cb_chain.sh relied on the removed hints: it needs dev select (dev only) to drive tests.
+- Blocker met while re-testing: second load of 06CB "INVESTIGA EL CLUB EDÉN": after SALIR (flecha derecha) Connor stands
+  outside the entrance; B to Hank / the bouncer gives "path error" and steering is blocked ("SIGUE A HANK", no target).
+  The first load of the session got in (how is not in the log). Find the way in (door zone? officer?) before testing.
 - Also fixed (built, not verified): Enter on a person or object that "offers nothing" took a neighbour's drawn prompt
   even from 3 m (Enter on Victim performed the dead Traci's EXAMINAR): now only within 1.8 m.
 
