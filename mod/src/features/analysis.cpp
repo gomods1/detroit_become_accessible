@@ -937,6 +937,11 @@ void Tick() {
     // A view that opens starts afresh: analysed symbols leave its list, and the next graffiti's symbols reuse the
     // same locator names (05M: "slA3DLocalPart01/02" on Qr Code 02 and 03; remembered, they read "no clues left").
     g_selDone.clear();
+    // An analysis view whose clue spots are also selection locators (06CB victim, 2026-11-30) was announced twice:
+    // its reticle targets already said "Análisis: N pistas".
+    float rx, ry;
+    std::vector<Target> ts;
+    if (Snapshot(rx, ry, ts) && !ts.empty()) return;
     size_t n = 0;
     for (auto& t : s.targets) n += SelDone(t.name) ? 0 : 1;
     speech::SayEvent(text::Plural("select_view", n));

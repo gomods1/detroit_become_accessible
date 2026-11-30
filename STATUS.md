@@ -19,8 +19,8 @@ inside the club following Hank (start of the crime scene). Saves of the finished
   bHideReconstruct false, counter = total) turns off the clue and holds F: the reconstruction opened on the first try.
   Before, Enter re-held the analysed face clue's close-up for the full 30 s (view stuck, nothing said).
 - Built, NOT verified: in an analysis view a hold whose progress stays full 3 s is released (close-ups of analysed clues).
-- Noticed: the victim view opens with two announcements ("Vista de búsqueda: 3 objetivos..." and "Análisis: 3
-  pistas..."); the reconstruction reads "A. D. ... 00:000. Salir" and the time "01:627" raw. CONTINUAR logged
+- Fixed, VERIFIED: the victim view opened with two announcements ("Vista de búsqueda: 3 objetivos..." and "Análisis: 3
+  pistas..."): the selection one is skipped when the reticle has targets. Still noticed: the reconstruction reads "A. D. ... 00:000. Salir" and the time "01:627" raw. CONTINUAR logged
   "resumed at state endMissionFailedBeforeWarehouse" for a 06CB start (stale flowchart state for the description).
 - Steam busy on another machine (user, 2026-11-30): the game runs launched directly (SteamAppId env);
   tools/playtest/restart.ps1 -Direct or env DBH_LAUNCH=direct (load_checkpoint.sh passes the env through).
