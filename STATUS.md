@@ -25,6 +25,21 @@ inside the club following Hank (start of the crime scene). Saves of the finished
 - Steam busy on another machine (user, 2026-11-30): the game runs launched directly (SteamAppId env);
   tools/playtest/restart.ps1 -Direct or env DBH_LAUNCH=direct (load_checkpoint.sh passes the env through).
 
+**Next (session 20 onward, in order)**
+1. 06CB chain perception (replaces the removed hints; never the answer): the game's own words after each memory name an
+   area (THOUGHTS_0601C_TRACI01-06: entrada, club, sala roja, sala azul, cuarto, puerta del personal) and the ghost
+   "Traci Blue Hair" is already in People (walk to her, then People / Places nearest first = androids near her). Still
+   missing what a sighted player sees: (a) the ghost's heading (which way she walks) in her scanner line; (b) where
+   each area is (descriptions anchored on the TRACI0x objective keys, authored from captures of the club: the club
+   Lua has no area zones, only zEBedroomHideout); (c) the 05M graffiti picture and the warehouse blood trail.
+   Replay the chain from "ABANDONA LA ESCENA DEL CRIMEN" with tools/playtest/capture.py running.
+2. No cue when control returns after a cutscene (seen again today: 45 s of silence after Hank's wallet scene until O).
+3. Reconstruction view reads "A. D. ... 00:000. Salir" and raw times ("01:627"); CONTINUAR's resumed-state description
+   used a stale flowchart state (endMissionFailedBeforeWarehouse) at a 06CB start.
+4. Built, not verified: analysis-view hold release after 3 s full; session-19 items (choice "Detenido a N metros",
+   B stops the look-around sweep).
+5. Flowchart world / friends statistics (Tab) not spoken. Then 07K.
+
 ## SESSION 19 (2026-11-30) - 06CB memory chain played through (6 witnesses, player keys); warehouse reached
 
 **Story position**: 06CB EDEN CLUB FINISHED (64 %, flowchart: chain -> warehouse -> fight won -> "NO DISPARES" by
