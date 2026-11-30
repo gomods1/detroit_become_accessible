@@ -9,6 +9,7 @@
 #include <mutex>
 
 #include "core/hooks.h"
+#include "core/input.h"
 #include "core/log.h"
 #include "core/speech.h"
 #include "core/text.h"
@@ -451,7 +452,31 @@ void NextVia(DWORD now, const char* why) {
     if (!Resubmit(g_walkTarget, now)) Stop("restart failed", "walk_failed");
 }
 
+// The game moving the character by itself (main thread). After some cutscenes a scripted step walks the character on
+// for a few seconds once control is announced (06CB, 2026-11-30: out of Hank's car Connor walks onto the curb for
+// 2.5 s after "SIGUE A HANK"); a go-to submitted meanwhile finds no path from any point, and the straight steer that
+// follows fought the step and left him in the street behind an invisible kerb wall, W blocked for good. A walk asked
+// for while the character moves with no move key held waits until they stand still (at most kHoldMaxMs).
+world::Vec3 g_idlePos;
+DWORD g_idleAt = 0, g_gameMovedAt = 0, g_holdSince = 0;
+constexpr DWORD kStillMs = 400, kHoldMaxMs = 6000;
+
+void TrackGameMotion(DWORD now) {
+    if (g_active || facing::Steering() || now - g_idleAt < 100) return;
+    const bool resync = now - g_idleAt > 400;  // after a walk or a steer: the last sample is stale
+    g_idleAt = now;
+    world::Pose p;
+    if (!world::PlayerPose(p)) return;
+    const float d = std::hypot(p.pos.x - g_idlePos.x, p.pos.z - g_idlePos.z);
+    g_idlePos = p.pos;
+    if (resync || d < 0.03f) return;  // under 0.3 m/s: standing
+    for (int k : {'W', 'A', 'S', 'D'})
+        if (input::Down(k)) return;
+    g_gameMovedAt = now;
+}
+
 void Frame(void*) {
+    TrackGameMotion(GetTickCount());
     if (g_retryAt && GetTickCount() >= g_retryAt && !g_active) {
         g_retryAt = 0;
         g_retrying = true;
@@ -461,10 +486,29 @@ void Frame(void*) {
     bool start = false, cancel = false, quiet = false;
     world::Vec3 target;
     std::string name;
+    const DWORD tnow = GetTickCount();
     {
         std::lock_guard lk(g_mu);
         if (g_pendingCancel) cancel = true, quiet = g_cancelQuiet;
-        if (g_pendingStart) {
+        // TrackGameMotion: hold the start while the game moves the character; a cancel meanwhile drops it.
+        bool hold = false;
+        if (g_pendingStart && tnow - g_gameMovedAt < kStillMs && (!g_holdSince || tnow - g_holdSince < kHoldMaxMs)) {
+            if (cancel) {
+                g_pendingStart = false;
+            } else {
+                hold = true;
+                if (!g_holdSince) {
+                    g_holdSince = tnow;
+                    LOG("autowalk: the game is moving the player; holding the walk to '%s'", g_name.c_str());
+                }
+            }
+        }
+        if (!hold) {
+            if (g_holdSince && g_pendingStart)
+                LOG("autowalk: held %lu ms for the game's own move", tnow - g_holdSince);
+            g_holdSince = 0;
+        }
+        if (!hold && g_pendingStart) {
             start = true;
             target = g_target;
             name = g_name;
@@ -477,7 +521,8 @@ void Frame(void*) {
             g_hasLook = g_hasLookNext;
             g_quiet = g_quietNext;
         }
-        g_pendingStart = g_pendingCancel = false;
+        if (!hold) g_pendingStart = false;
+        g_pendingCancel = false;
     }
     if (cancel && g_active) Stop("cancel", quiet ? nullptr : "walk_cancelled");
     if ((cancel || start) && g_probing) EndProbe();
