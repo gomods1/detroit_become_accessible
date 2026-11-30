@@ -25,6 +25,8 @@ void Cancel(bool quiet = false);  // any thread; quiet: no "walk cancelled" (the
 // Restarts the walk cancelled within the last `withinMs` (a choice stopped it but turned out optional). Any thread.
 bool ResumeRecent(unsigned long withinMs);
 bool Active();
+// The current walk's target (false: no walk). Any thread.
+bool CurrentTarget(world::Vec3& out);
 // The engine found no path since `tick` (GetTickCount): a closed door or an unreachable spot.
 bool PathFailedSince(unsigned long tick);
 // Called on the main thread when the engine finds no path to a walk's target (a closed door on the way). Returning

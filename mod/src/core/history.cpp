@@ -34,6 +34,11 @@ void Add(Buffer b, const std::string& line) {
     g_pos[b] = -1;
 }
 
+std::string Last(Buffer b) {
+    std::lock_guard lk(g_mu);
+    return g_buf[b].empty() ? std::string() : g_buf[b].back();
+}
+
 void Move(int delta) {
     std::string out;
     {

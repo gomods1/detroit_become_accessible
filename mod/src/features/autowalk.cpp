@@ -784,6 +784,12 @@ bool ResumeRecent(unsigned long withinMs) {
 }
 
 bool Active() { return g_active; }
+bool CurrentTarget(world::Vec3& out) {
+    std::lock_guard lk(g_mu);
+    if (!g_active) return false;
+    out = g_walkTarget;
+    return true;
+}
 void SetPathErrorHandler(PathErrorHandler h) { g_onPathError = h; }
 bool PathFailedSince(unsigned long tick) { DWORD f = g_pathFailedAt; return f && f - tick < 0x80000000u; }
 

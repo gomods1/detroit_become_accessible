@@ -7,6 +7,7 @@
 #include <windows.h>
 
 #include <algorithm>
+#include <cmath>
 #include <map>
 #include <memory>
 #include <mutex>
@@ -94,10 +95,16 @@ void OnTrace(void* movie, const gfx::Value* a, unsigned n) {
     if (tag == "MP_TEXTBLOCK_01.QDF_setState" && gfx::IsObject(a[2]) &&
         gfx::GetString(a[2], "stateName") == "onDefault" &&
         (autowalk::Active() || prompts::Searching() || facing::Steering())) {
-        LOG("choices: stopping the walk / search");
+        // Stopped well short of the destination: the offer may belong to something passed on the way (06CB,
+        // 2026-11-30: walking to witness 10, decoy 11's "PREGUNTAR A HANK" came up 3.5 m short, unnamed).
+        world::Vec3 t;
+        world::Pose me;
+        float left = autowalk::CurrentTarget(t) && world::PlayerPose(me) ? std::hypot(t.x - me.pos.x, t.z - me.pos.z) : 0;
+        LOG("choices: stopping the walk / search (%.1f m short)", left);
         prompts::CancelSearch();
         autowalk::Cancel(true);
         facing::CancelSteer();
+        if (left > 2.5f) speech::SayEvent(text::Plural("walk_short", int(std::lround(left))));
     }
     std::lock_guard lk(g_mu);
     Choice& c = g_choices[movie];

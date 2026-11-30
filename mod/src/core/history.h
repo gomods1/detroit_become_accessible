@@ -8,6 +8,7 @@ namespace dbha::history {
 enum Buffer { kEvents = 0, kSubtitles = 1, kDescriptions = 2, kObjectives = 3, kCount = 4 };
 
 void Add(Buffer b, const std::string& line);  // any thread
+std::string Last(Buffer b);                    // newest line (empty: none); any thread
 void Move(int delta);                          // previous / next line of the current buffer, spoken
 void NextBuffer(int delta = 1);                // switch buffer (Ctrl+Right / Ctrl+Left), speaks name + newest line
 

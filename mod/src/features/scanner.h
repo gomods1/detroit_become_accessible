@@ -29,6 +29,9 @@ void FocusSelected();  // make the chosen item Enter's destination (prompts::Set
 // for a nearby thing whose name the key mentions ("Bus"), selects it and says so: B then walks there at once (timed
 // scenes leave seconds, 02K's bus: about 12 s).
 void QueueObjective(const std::string& key);
+// Suggests again the place for the latest objective that has one (hints.txt): the O key when the game shows no
+// objective list (06CB, 2026-11-30: after Hank's talk the witnesses to check were enabled, O read only the countdown).
+void RepeatObjective();
 bool HasHint(const std::string& key);  // hints.txt names a place for this objective key
 void Tick();  // mod thread
 

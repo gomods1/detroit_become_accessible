@@ -120,6 +120,24 @@ std::string Alnum(const std::string& s) {
     return o;
 }
 
+// Is script zone `zn` (Alnum) the one named after locator `key` (Alnum, without "sl")? Either it starts with the
+// key ("zqrcode03rainbow" for "qrcode03"), or it has the key's stem and number with letters between
+// ("zewitnessandroid10" for "ewitness10": 06CB, 2026-11-30; the zone is where the android's choice is offered, the
+// locator is the tube's eye, 1.5 m up, and a walk toward it went round to the neighbour's zone).
+bool ZoneNamedAfter(const std::string& zn, const std::string& key) {
+    if (zn.size() < 2 || zn[0] != 'z') return false;
+    if (zn.compare(1, key.size(), key) == 0) return true;
+    size_t digits = key.find_last_not_of("0123456789") + 1;
+    if (digits < 4 || digits == key.size()) return false;
+    std::string stem = key.substr(0, digits), num = key.substr(digits);
+    if (zn.size() <= 1 + stem.size() + num.size() || zn.compare(1, stem.size(), stem) != 0 ||
+        zn.compare(zn.size() - num.size(), num.size(), num) != 0)
+        return false;
+    for (size_t i = 1 + stem.size(); i < zn.size() - num.size(); ++i)
+        if (!isalpha(static_cast<unsigned char>(zn[i]))) return false;
+    return true;
+}
+
 // Storeys are about 2.6 m apart; interaction points sit up to ~1.3 m above the floor.
 int FloorOf(float dy) { return dy > 2.2f ? 1 : dy < -2.2f ? -1 : 0; }
 std::vector<Item> g_all;    // last scan, every category
@@ -488,9 +506,21 @@ bool SuggestFor(std::vector<std::string> keys) {
 
 bool HasHint(const std::string& key) { return Hints().count(key) > 0; }
 
+std::string g_lastHinted;  // g_objMu: the latest objective whose hint names a place
+
 void QueueObjective(const std::string& key) {
     std::lock_guard lk(g_objMu);
     g_objQueue.push_back(key);
+    g_objAt = GetTickCount();
+    auto h = Hints().find(key);
+    if (h != Hints().end() && h->second != "-") g_lastHinted = key;
+}
+
+void RepeatObjective() {
+    std::lock_guard lk(g_objMu);
+    if (g_lastHinted.empty()) return;
+    LOG("scanner: objective %s again (O)", g_lastHinted.c_str());
+    g_objQueue.push_back(g_lastHinted);
     g_objAt = GetTickCount();
 }
 
@@ -677,8 +707,7 @@ bool Scan(world::Pose& me, bool quiet) {
             std::string key = Alnum(it.name.substr(2));
             if (key.size() >= 4)
                 for (auto& z : zones) {
-                    std::string zn = Alnum(z.name);
-                    if (zn.size() < 2 || zn[0] != 'z' || zn.compare(1, key.size(), key) != 0) continue;
+                    if (!ZoneNamedAfter(Alnum(z.name), key)) continue;
                     for (auto& sp : z.shapes) {
                         float sd = std::hypot(sp.x - it.pos.x, sp.z - it.pos.z);
                         if (sd < 8.0f) item.approaches.push_back(sp);

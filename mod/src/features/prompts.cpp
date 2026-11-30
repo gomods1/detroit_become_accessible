@@ -1555,6 +1555,9 @@ bool LeaveView() {
 }
 
 bool Searching() {
+    // The look-around after a search that found nothing counts too: B stops it (06CB, 2026-11-29: B during "Mirando
+    // alrededor" started a walk to the chosen place instead).
+    if (g_sweeping) return true;
     std::lock_guard lk(g_mu);
     return g_search.active || g_resume.at;
 }

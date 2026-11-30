@@ -19,6 +19,7 @@
 #include "features/autowalk.h"
 #include "features/facing.h"
 #include "features/prompts.h"
+#include "features/scanner.h"
 #include "features/subtitles.h"
 #include "core/log.h"
 #include "core/speech.h"
@@ -222,6 +223,8 @@ bool NearSame(const std::string& a, const std::string& b) {
 }
 
 std::atomic<DWORD> g_objReviewUntil{0};  // the O key's right-button hold (ReviewObjectives)
+std::atomic<DWORD> g_objListSeenAt{0};   // last read of the objective list or the countdown (SpeakNewTexts)
+std::atomic<DWORD> g_taskListSeenAt{0};  // last read of the objective list itself
 std::string g_lastClock;  // the countdown last said, and when (SpeakNewTexts, UI thread)
 DWORD g_lastClockAt = 0;
 
@@ -325,6 +328,8 @@ void SpeakNewTexts(const gfx::Value& root, void* movie, const char* why, bool ev
     }
     // The objective list is a new movie each time the game shows it (an objective done or added): say only the lines
     // not heard before, unless the player holds the right button to review the objectives (02M, 2026-11-28).
+    if ((ClassName(root) == "MP_TASK_LIST" || timer) && !now.empty()) g_objListSeenAt = GetTickCount();
+    if (ClassName(root) == "MP_TASK_LIST" && !now.empty()) g_taskListSeenAt = GetTickCount();
     if (ClassName(root) == "MP_TASK_LIST") {
         bool review = (GetAsyncKeyState(VK_RBUTTON) & 0x8000) != 0 || GetTickCount() < g_objReviewUntil;
         if (!review)
@@ -369,6 +374,7 @@ void ReviewObjectivesImpl() {
     g_objReviewUntil = GetTickCount() + 4500;
     LOG("keys: O (objectives view)");
     std::thread([] {
+        const DWORD pressed = GetTickCount();
         INPUT in{};
         in.type = INPUT_MOUSE;
         in.mi.dwFlags = MOUSEEVENTF_RIGHTDOWN;
@@ -376,6 +382,16 @@ void ReviewObjectivesImpl() {
         Sleep(3000);
         in.mi.dwFlags = MOUSEEVENTF_RIGHTUP;
         SendInput(1, &in, sizeof in);
+        // The game shows no objectives during a talk or a cutscene (06CB, 2026-11-30: O during Hank's line right
+        // after CONTINUA said nothing, and the 60 s ran out): never leave the key silent.
+        Sleep(1000);
+        if (int(g_taskListSeenAt.load() - pressed) < 0) scanner::RepeatObjective();
+        if (int(g_objListSeenAt.load() - pressed) < 0) {
+            std::string last = history::Last(history::kObjectives);
+            LOG("objectives: the game showed none; last '%s'", last.c_str());
+            speech::Say(last.empty() ? text::Mod("objectives_unavailable")
+                                     : text::Format("objectives_unavailable_last", last));
+        }
         busy = false;
     }).detach();
 }

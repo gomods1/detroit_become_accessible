@@ -49,6 +49,13 @@ void OnTutorial(const gfx::Value& self, const gfx::Value& d) {
     // On keyboard the tutorial draws a mouse for 3 / 19 (left button), 8 (right button) and 11 (mouse move)
     // (GLOBAL_TUTORIAL_01.QDF_setText -> MouseDisplay); the tutorial text names them, the key binding would not.
     if (b == 3 || b == 8 || b == 11 || b == 19) return;
+    // The mod says this tutorial its own way (screens: "tuto_<key>"): the game's key is not the one to press (06CB
+    // memory video: "Tecla: A." after "Pulsa Intro para avanzar la memoria", 2026-11-29).
+    {
+        std::string k = key;
+        if (!k.empty() && k[0] == '$') k.erase(0, 1);
+        if (text::Has("tuto_" + k)) return;
+    }
     std::string line;
     if (b == 12) line = text::Mod("tuto_keys_move");
     else if (b >= 1 && b <= 8) {
