@@ -98,6 +98,7 @@ authored from tools/playtest/capture.py screenshots + subtitle logs (observed, n
 - [x] Jericho (05M) completed blind (75%) (2026-11-28)
 - [x] The Nest (05C) played to its end with mod controls (Rupert-not-found branch, 25%) (2026-11-28)
 - [x] Time to Decide (06MA) completed blind (70%) (2026-11-29)
+- [x] Eden Club (06CB) played to its end with mod keys: memory chain (6 witnesses), warehouse fight (64%) (2026-11-30)
 - [~] Zlatko (05K): reset branch played to its end with mod controls (timer ran out: "Kara remains reset", 21%;
   2026-11-29); memory phase: 5 memories found and mapped (80 %, STATUS session 16), SAWENOUGHMEMORIES and the escape
   still to play
