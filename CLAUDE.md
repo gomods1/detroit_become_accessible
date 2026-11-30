@@ -125,5 +125,8 @@ checked by `python -I tools/validate_lang.py` (all 25 languages present since se
 - 06CB timers count game time, which only runs while the game window is in front: slow step-by-step keying from the
   terminal is fine, but anything done in game (walks ~2 s/m in the club) counts. Hank's "one more minute" after
   CONTINÚA is 60 s with no HUD.
-- Decoys / correct choices are often readable in the level's Lua (extract/lua, tools/luadis.py -s): compare a known
-  good and a known bad object's script before guessing from geometry (06CB witnesses, session 18).
+- **Never solve the game for the player** (user, 2026-11-30). Decoys / correct choices are often readable in the
+  level's Lua (extract/lua, tools/luadis.py -s): use that only to drive tests and to understand what a sighted player
+  perceives. Never ship it as hints (scenes/hints.txt), hidden places (scenes/hide.txt) or assists that pick the
+  answer: give the player the information a sighted player sees (positions, descriptions) and let them decide.
+  Assists find what is visible and stop there; the player performs the action (reconstruction: Enter finds, Enter acts).

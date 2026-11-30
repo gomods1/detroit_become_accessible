@@ -1811,7 +1811,13 @@ void PerformCurrent() {
                 sel = g_prompts.find(movie);  // performed below like a chosen prompt
                 g_focusAt = 0;                // done with that place: the next Enter takes what is drawn
                 g_search.active = false;
-            } else if (!g_focusIsPlace && AnyVisibleLocked()) {
+            } else if (!g_focusIsPlace && AnyVisibleLocked() && [] {
+                           // Only once next to it: from 3 m, Enter on "Victim" performed the dead Traci's EXAMINAR
+                           // drawn beside Connor instead of walking to the victim (06CB, 2026-11-30).
+                           world::Pose me;
+                           return world::PlayerPose(me) &&
+                                  std::hypot(g_focusPos.x - me.pos.x, g_focusPos.z - me.pos.z) < 1.8f;
+                       }()) {
                 // A person or object walked to that offers nothing while other prompts are drawn (Hank at the crime
                 // scene, the knife's EXAMINAR on screen, 2026-11-27): Enter performs what is on screen.
                 LOG("perform: focus '%s' offers nothing; taking the drawn prompt", g_focusName.c_str());

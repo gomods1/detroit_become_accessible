@@ -11,6 +11,28 @@ DE SANGRE AZUL" (THOUGHTS_0601C_BLUEBLOOD) after the drops at "EStart Blue Blood
 at that point: saves/session19_06CB_warehouse (both folders, cp -rp). Start-of-session saves: saves/session19_start
 (CONTINUAR then loaded 07K's start: the chapter-select replays overwrite it). Game left running in the warehouse.
 
+**Puzzle-answer audit (user, 2026-11-30: "the mod must not solve the game")**: the 06CB decoy witnesses were hidden
+(from the level's Lua) and the helper named the right witness after each memory: a blind player never made the
+deduction. Removed / changed:
+- scenes/hide.txt: every witness listed again; only the witnesses' trigger zones (duplicates) and "slBlueTracy" (the
+  warehouse deviant's locator, whose name gives her away among the stored androids) stay hidden.
+- scenes/hints.txt: answers set to "-": the chain (BLUEHAIREDTRACI, MISSINGDATA, TRACI01-05), FINDLIEUTENANT (side
+  window), 0501M REACH_ROOF (dumpster), BLUEBLOOD (blue tracy), the 05M graffiti hunt (FIND_THIS_GRAFFITI,
+  LOOK_FOR_GRAFFITI, DATA_DOWNLOADED), HANKCLOTHES, 0601M SPARE. Navigation hints (objective names the place) stay.
+- Assists find, the player acts: reconstruction (Enter plays to the next event: "Se ve el suceso. Intro lo analiza"),
+  memory video ("Se ve al sospechoso. Intro marca su posición"), clue analysis / selection views ("Bajo el retículo.
+  Intro lo analiza"; the second Enter analyses the clue the first aimed at). Connor's face scan (ESCANEAR) stays one
+  press (its view lasts only while held, on the person chosen). Texts in 25 languages.
+  VERIFIED: analysis first Enter aims + names (06CB victim). NOT verified yet: second Enter on the aimed clue after a
+  drift (fixed after the first try picked another clue), reconstruction / memory video two-step.
+- STILL TO DO, to replace what was removed: tell the player what a sighted one sees in the chain (each witness's area
+  and facing, where the Traci's ghost walks after each memory; the game's own area words: entrada, club, sala roja,
+  sala azul, cuarto, puerta del personal); describe the 05M graffiti picture and the graffiti passed; the warehouse
+  blood trail. Until then 06CB stages 1-5 and the 05M trail are trial and error for a blind player.
+  tools/playtest/route_06cb_chain.sh relied on the removed hints: it needs dev select (dev only) to drive tests.
+- Also fixed (built, not verified): Enter on a person or object that "offers nothing" took a neighbour's drawn prompt
+  even from 3 m (Enter on Victim performed the dead Traci's EXAMINAR): now only within 1.8 m.
+
 **Verified in game (build 20261130, SPA)**
 - Chain run 3 (tools/playtest/route_06cb_chain.sh = bot.py rules, player keys only): CONTINÚA -> witness 00 -> Hank
   talk -> rental -> SONDEAR -> memory 1 -> O after Hank's "solo hay que encontrar un androide que la viera" ->

@@ -1,28 +1,9 @@
 # Level names the scanner never lists (features/scanner.cpp Hidden): one raw engine name per line, or a prefix
-# ending in '*'. For traps a sighted player rules out by looking, and trigger zones that offer nothing.
+# ending in '*'. Only for names that are noise or that would SPOIL what the player is meant to find out; never to
+# remove wrong answers (2026-11-30, user: the mod must not solve puzzles; it once hid 06CB's decoy witnesses).
 #
-# 06CB Eden Club, the memory chain (2026-11-29): after each memory the game enables a set of witness androids
-# (slEWitnessNN). Only the ones whose zone script (extract/lua, zEWitnessAndroidNN) has the OnTraciSpotted /
-# SwitchToSection handlers saw the Traci: 00 (section A), 01 02 04 (B), 07 08 09 (C), 10 13 (D), 17 18 (E), 19 (F). The others
-# play their memory to "EL SOSPECHOSO NO ESTÁ A LA VISTA" while the countdown runs; a sighted player rules them out by
-# watching where the Traci's ghost walks.
-slEWitness03
-slEWitness05
-slEWitness06
-slEWitness11
-slEWitness12
-slEWitness14
-slEWitness15
-slEWitness16
-slEWitness17bis
-slEWitness18bis
-slEWitness20
-slEWitness21
-slEWitness22
-slEWitness23
-slEWitness24
-slEWitness25
-slEWitness26
-# The witnesses' trigger zones ("EWitness Android (4)": a walk there offers nothing).
+# 06CB Eden Club: the witnesses' trigger zones ("EWitness Android (4)") duplicate the witness places and offer nothing.
 zEWitnessAndroid*
 slEWitnessAndroid*
+# 06CB warehouse: the deviant's locator, named "Blue Tracy", stands among the stored androids she pretends to be one of.
+slBlueTracy

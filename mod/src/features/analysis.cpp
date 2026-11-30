@@ -274,6 +274,7 @@ void Mouse(int dx, int dy, DWORD flags = MOUSEEVENTF_MOVE) {
 // targetState: 1 = on screen, -1 = off screen (bar face scan, 2026-11-27); what an analysed target reports is not
 // known yet, so the assist remembers what it analysed (ids are per level; entries expire after 10 minutes).
 std::map<int, DWORD> g_done;
+int g_aimed = 0;  // the clue the last Enter brought under the reticle (0: none); the next Enter analyses it
 bool Done(int id) {
     auto it = g_done.find(id);
     return it != g_done.end() && GetTickCount() - it->second < 600000;
@@ -331,10 +332,23 @@ void Run(int job, bool holdScan) {
         speech::Say(text::Mod("analysis_none"));
         return;
     }
+    // The second Enter analyses the clue the first one aimed at, even if the view drifted off it meanwhile (06CB
+    // victim, 2026-11-30: 0.16 off by then, and the nearest-clue rule picked another one).
+    bool again = false;
+    if (!holdScan && g_aimed)
+        for (size_t i = 0; i < ts.size(); ++i)
+            if (ts[i].id == g_aimed && !Done(g_aimed)) pick = int(i), again = true;
+    g_aimed = 0;
     int id = ts[pick].id;
     auto nm = names.find(id);
-    LOG("analysis: aiming at %d (%s)", id, nm != names.end() ? nm->second.name.c_str() : "?");
-    if (nm != names.end()) {
+    // In an analysis view Enter brings the next clue under the reticle and names it; the player analyses it with the
+    // next Enter (2026-11-30: the mod finds what a sighted player sees, the player acts). Connor's face scan
+    // (holdScan) is one action: its view lasts only while the button is held, on the person the player chose.
+    const float err0 = std::hypot(ts[pick].x - rx, ts[pick].y - ry);
+    const bool onReticle = (again || err0 < 0.07f) && !Done(id);
+    if (!holdScan && onReticle) LOG("analysis: %d already under the reticle: analysing", id);
+    else LOG("analysis: aiming at %d (%s)", id, nm != names.end() ? nm->second.name.c_str() : "?");
+    if (nm != names.end() && !(!holdScan && onReticle)) {
         speech::Say(nm->second.name);
         // Turn the camera at the scan point in the world first (closed loop, verified): close targets swing across
         // the screen with small mouse moves, so the reticle loop alone oscillates (Hank at 1.3 m, 2026-11-27).
@@ -343,9 +357,9 @@ void Run(int job, bool holdScan) {
         for (int i = 0; i < 60 && facing::Busy() && g_job == job; ++i) Sleep(50);
     }
     // Then centre it on the reticle: screen x right / y up; mouse right turns right, mouse up looks up.
-    bool centred = false;
+    bool centred = !holdScan && onReticle && err0 < 0.07f;  // aimed before but drifted: re-centred quietly
     int sweep = 0;  // while the target is off screen: the side it was first seen on (keeps turning that way)
-    for (int i = 0; i < 60 && g_job == job; ++i) {
+    for (int i = 0; i < 60 && g_job == job && !centred; ++i) {
         if (!Snapshot(rx, ry, ts)) return;
         const Target* t = nullptr;
         for (auto& x : ts)
@@ -381,6 +395,11 @@ void Run(int job, bool holdScan) {
         // Not marked done: the next Enter tries it again.
         LOG("analysis: could not bring %d under the reticle", id);
         speech::Say(text::Mod("analysis_unreachable"));
+        return;
+    }
+    if (!holdScan && !onReticle) {
+        g_aimed = id;
+        speech::Say(text::Mod("analysis_ready"));
         return;
     }
     // Hold the left button until the target's state changes from on screen (analysed: HYPOTHESIS) or 4 s.
@@ -594,9 +613,14 @@ bool AimSelection(int job) {
         return true;
     }
     const std::string want = pick->name;
+    // Already under the reticle (the last Enter aimed at it): the player analyses it now.
+    if (pick->onScreen && pick->dist < s.radius) {
+        WaitAndPerform(want, DWORD(std::max(0.0f, s.delay) * 1000) + 1500);
+        return true;
+    }
     LOG("selection: aiming at '%s' (%s, dist %.3g, radius %.3f, delay %.2f)", want.c_str(), pick->onScreen ? "on" : "off",
         pick->dist, s.radius, s.delay);
-    if (CentreOn(want, job) == 1) WaitAndPerform(want, DWORD(std::max(0.0f, s.delay) * 1000) + 1500);
+    if (CentreOn(want, job) == 1) speech::Say(text::Mod("analysis_ready"));  // the next Enter analyses it
     return true;
 }
 

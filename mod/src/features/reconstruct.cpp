@@ -170,7 +170,10 @@ void RunTracking(int job) {
         }
         LOG("reconstruct: tracking from %.3f", g_progress);
     }
-    if (!prompts::AnyVisible()) HoldUntilPrompt(job, "D");
+    // Enter plays the memory to where the suspect is seen; the player marks her with the next Enter (the mod finds
+    // what a sighted player sees, the player acts: 2026-11-30).
+    const bool scrubbed = !prompts::AnyVisible();
+    if (scrubbed) HoldUntilPrompt(job, "D");
     if (Missing()) return;  // the game says so itself
     if (g_job == job && !prompts::AnyVisible() && Active()) {  // scrubbed past it earlier: look back
         LOG("reconstruct: no prompt up to the end; going back");
@@ -181,8 +184,10 @@ void RunTracking(int job) {
         std::lock_guard lk(g_mu);
         LOG("reconstruct: timeline at %.3f, prompt %d", g_progress, prompts::AnyVisible());
     }
-    if (prompts::AnyVisible()) prompts::PerformCurrent();
-    else if (Active()) speech::Say(text::Mod("tracking_none"));
+    if (prompts::AnyVisible()) {
+        if (scrubbed) speech::SayEvent(text::Mod("tracking_spotted"));
+        else prompts::PerformCurrent();
+    } else if (Active()) speech::Say(text::Mod("tracking_none"));
 }
 
 void Run(int job) {
@@ -215,7 +220,8 @@ void Run(int job) {
         float margin = (end - start) * 0.2f;
         return g_progress >= start + margin && g_progress <= end - margin;
     };
-    if (!inside()) {
+    const bool moved = !inside();  // played to the event: the player analyses it with the next Enter
+    if (moved) {
         std::string key = now < start ? "D" : "A";
         LOG("reconstruct: event %d (%.3f..%.3f), timeline at %.3f: holding %s", id, start, end, now, key.c_str());
         gesture::Spec g;
@@ -235,7 +241,10 @@ void Run(int job) {
         std::lock_guard lk(g_mu);
         LOG("reconstruct: timeline at %.3f, prompt %d", g_progress, prompts::AnyVisible());
     }
-    if (prompts::AnyVisible()) prompts::PerformCurrent();
+    if (prompts::AnyVisible()) {
+        if (moved) speech::SayEvent(text::Mod("reconstruct_ready"));
+        else prompts::PerformCurrent();
+    }
 }
 
 }  // namespace
