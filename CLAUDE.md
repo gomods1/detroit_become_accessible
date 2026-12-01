@@ -72,6 +72,10 @@ checked by `python -I tools/validate_lang.py` (all 25 languages present since se
 - LOCALIZ_ voice-link records have a 1-byte "has link" flag; text-only languages (DUT, …) have 0 and no payload.
 - Folder `extract/` and `re/` hold copyrighted extracted material: never commit or ship.
 - Scene descriptions anchor on cinematic sequences (SEQ:) and videos (VID:), not on subtitles: blind players hear the voices; every cinematic needs a description (user, 2026-11-28).
+- **Describe as you go** (user, 2026-12-01): a chapter is not done until its cinematics are described. Every play
+  session runs tools/playtest/capture.py, and the same session authors descriptions for what was captured (agent from
+  shots/capture/<ch>, then translator agents) and runs tools/coverage.py: "seen, not described" stays 0 for what was
+  played. Deferring this left 01MB, 02C, 03M with 0 descriptions and 06CB silent for 3 sessions.
 - TaskStop on a background shell loop does not kill its children: playtest loops kept relaunching the game over each
   other. After stopping one, kill leftover `sh tools/playtest/...` processes (ps -ef | grep playtest).
 - NVDA add-on update dialogs can take the foreground (keys.py: "game not in front"); close them with WM_COMMAND on
