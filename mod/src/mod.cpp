@@ -63,13 +63,15 @@ void Init() {
     difilter::SetGate([] { return !screens::MenuOpen(); });
 }
 
-// Keys follow the shared grammar of the access mods (starting_points/template_generic.md, section 12):
+// Keys follow the shared grammar of the access mods (START_HERE.md, sections 10.4 and 12):
 // Ctrl+arrows review buffers; PageUp/PageDown scanner category, Tab/Shift+Tab its items; Enter performs the action;
 // letters for actions (B walk, M face, as in the GTA mod); F1 help. The game itself uses W A S D, Q, E, F, 1-4 and
 // the mouse; "/" is the game's own camera key, not the mod's.
 // Development command channel: tools write dbh_access\dev_cmd.txt ("select <name part>", "dump"); the mod runs
 // it once and deletes the file. Lets test scripts reach scanner items without cycling through every category.
+// Development builds only (CMake DBHA_DEV).
 void DevCommands() {
+#ifdef DBHA_DEV
     static DWORD last = 0;
     DWORD now = GetTickCount();
     if (now - last < 300) return;
@@ -134,6 +136,7 @@ void DevCommands() {
         std::string t = loc::Translate(cmd.substr(3));
         LOG("dev: tr %s -> '%s'", cmd.substr(3).c_str(), t.c_str());
     }
+#endif
 }
 
 void Tick() {
@@ -153,9 +156,11 @@ void Tick() {
         if (input::Pressed(VK_DOWN)) history::Move(1);
         if (input::Pressed(VK_LEFT)) history::NextBuffer(-1);
         if (input::Pressed(VK_RIGHT)) history::NextBuffer(1);
+#ifdef DBHA_DEV
         // Development key: Ctrl+Shift+F12 says the speech backend.
         if (shift && input::Pressed(VK_F12))
             speech::Say("Detroit Access. " + speech::BackendName() + ". " + text::Language());
+#endif
         return;
     }
     if (alt || difilter::Injecting()) {

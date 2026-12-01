@@ -8,6 +8,7 @@
 /dumps/
 /shots/
 /mod/build/
+/mod/build-release/
 __pycache__/
 *.pyc
 

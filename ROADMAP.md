@@ -105,6 +105,23 @@ authored from tools/playtest/capture.py screenshots + subtitle logs (observed, n
   still to play
 - [ ] Sighted pass + blindfold pass per chapter, prologue to epilogue (PLAYTEST.md)
 
+## M9 — Playbook additions (START_HERE.md, 2026-12-01)
+- [~] SCREENS.md: screens AND play modes, each driven to verified (rule 2; drafted 2026-12-01 from STATUS)
+- [ ] PLAYTEST.md: coverage map + edge-case matrix (17.2, 17.4); story coverage stays in COVERAGE.md
+- [ ] F1 help: browsable list (Up/Down, Escape closes), one help context per screen and play mode, game's keys too (15)
+- [ ] Mod settings in the game's options (rule 18, 16): sections speech / cues / assists; grouped; changes apply at once
+- [ ] Audio (13.7, CUES.md): audio glossary with previews; per-family enable + volume in settings; cues rendered with
+  genny-reloaded after a listening session with the user; positional cues for exploration (M4)
+- [ ] Speech scheduler for real-time play (13.8): channel key, priority, time-to-live (QTE prompts, countdowns,
+  walk progress never spoken stale)
+- [ ] Gamepad (12.4): the game supports DualShock/DualSense (libScePad) and HYPOTHESIS XInput; mod keys on the pad
+  (D-pad / bumpers / chord layer), button names of the pad in hand, prompts' controller wording follows the pad
+- [ ] Rule 22: every assist (autowalk B, follow, facing M, Enter-performed gestures, analysis aim) explicit per use and
+  listed in the README; recommend the game's Casual difficulty before any mod-side timing assist
+- [ ] Removing the mod leaves every save loadable (the mod writes nothing into saves: check); dev helpers (dev_cmd
+  channel, dev_flags, Ctrl+Shift+F12) compiled out of the release build
+- [ ] Launch through Steam with the mod installed, once per milestone, with the user available
+
 ## M8 — Release
 - [x] Load crash (AS3 GC) fixed: movie affinity, 30/30 clean loads (2026-11-28); re-run the crash loops before release
 - [ ] README (install, keys, settings), bundle (proxy + mod + prism.dll + licenses), no game content

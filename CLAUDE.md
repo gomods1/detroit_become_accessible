@@ -3,8 +3,10 @@
 Goal: a blind player can play Detroit: Become Human (DBH) from launch to the credits, with every screen, choice,
 QTE and exploration section reachable and understandable through speech (NVDA/JAWS/SAPI via Prism).
 
-Playbook: `C:\Users\Nitropc\code\mods\starting_points\START_HERE.md` (was template_generic.md; rules 0–21 are binding; reread section 0
-at the start of a session). Read `STATUS.md` first, every session. Plan is in `ROADMAP.md`.
+Playbook: `START_HERE.md` in this repo (copied 2026-12-01 from `..\starting_points\START_HERE.md`, which replaced
+template_generic.md; rules 0–25 are binding; reread section 0 at the start of a session). Genre template: none
+(adventure: the playbook alone; section 13 covers the gameplay patterns). Inventory of screens and play modes:
+`SCREENS.md`; audio cues: `CUES.md`. Read `STATUS.md` first, every session. Plan is in `ROADMAP.md`.
 
 ## Player / user
 
@@ -32,6 +34,17 @@ at the start of a session). Read `STATUS.md` first, every session. Plan is in `R
 - `runtime.ini`: voice languages ENG JPN POL RUS FRE ITA GER SPA POR ARA BRA MEX; text languages ENG JPN POL RUS FRE
   ITA GER DUT DAN FIN NOR SWE SPA POR ARA GRE CZE HUN TUR CRO BRA MEX CHI KOR (24). Loc tables also contain `SCH`
   (simplified Chinese) and a stray `JAP` — so the mod's table targets these 25 codes.
+
+## The game's own accessibility (rule 24) and online parts (rule 25)
+
+From the options strings (GUI_MENU_OPTIONS_*, extract/loc): subtitles on/off and size (small/medium/large),
+difficulty Casual / Experienced ("only available when no interaction is active"; what it changes is a HYPOTHESIS:
+QTE timing - config commands SetDifficulty*TimerFactor_0..2 exist, STATUS session 14), key bindings
+(primary/secondary per action), mouse sensitivity, invert axes, audio system presets (incl. headphones, night
+mode), volume, text and voice language. No menu narration, text-to-speech, audio description or audio cues: the
+mod covers all of that. The README should recommend Casual (rule 22: prefer the game's own options to assists).
+Online: no multiplayer; the only online parts are the CyberLife survey / flowchart world percentages (read-only
+statistics the mod reads aloud like any other text). Nothing for the mod to go inert for.
 
 ## Data files — see `FORMATS.md`
 
