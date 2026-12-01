@@ -14,6 +14,34 @@ X5002X_MAINMENU_*=Ana menü. Şakağında parlayan bir halka olan sarışın bir
 @01KA=Açılış. Bir ev androidi olan Kara, kızı Alice'le yaşayan sahibi Todd Williams'ın bakımsız evine geliyor.
 @01KB=Yeni bir ev. Kara, Todd'un evinde ev işlerini yapıyor. Todd video oyunlarının başına dönmüş; Alice yukarıda kendi başına kalıyor.
 
+# 01C Rehine (shots/capture/01C içinde gözlemlendi, 2026-12-01)
+SEQ:0101_sIntro/Performance_capture=Yükselen bir asansör. Connor sırtı bize dönük duruyor: omuzlarında ANDROID yazan koyu gri bir ceket, parlayan mavi bir üçgen ve RK800 numarası. Parmaklarının arasında 25 sentlik gümüş bir madeni para çeviriyor; asansörün ekranında mavi kat numaraları parlıyor. Yüzüne yakın çekim: genç, kahverengi gözlü, düzgün taranmış koyu saçlı; sağ şakağında küçük, mavi ışıklı bir halka.
+SEQ:0101_sSwat01atC1gotoC2/mStart=Asansörün kapıları karanlık bir sahanlığa açılıyor. Connor içeride duruyor, kolunda mavi bir şerit parlıyor; kapının yanında siyah zırhlı ve kasklı bir SWAT polisi, elinde tüfeğiyle bekliyor.
+SEQ:0101_sHallPhoto/StartV2=Çatı katı dairesinin giriş holü, loş ve sessiz: sol duvar boyunca ışıklı bir akvaryum, uzun, beyaz, dallı bir heykel ve ileride eğrelti otları ve bir bonsai dikilmiş koyu renk kayadan bir duvar. Sağda, bir konsolun üzerinde çerçeveli fotoğraflar duruyor.
+SEQ:0101_sMumWithConnor/ENCOUTERLONG=Kızıl kahve saçlarını arkadan toplamış, yeşil bluzlu, yüzü gözyaşlarıyla çizgilenmiş bir kadın Connor'ın önünde durup başını kaldırarak ona bakıyor. Yanında siyah vizörlü kasklı bir SWAT polisi duruyor.
+SEQ:0101_sExamineFish/mStart=Akvaryumun dibinde, ıslak zeminde bir kâse devrilmiş, çevresinde su parıldıyor; su birikintisinde küçük, mor bir şey duruyor.
+SEQ:0101_sSwatCaptainTopo/SITUATION=Oturma odası, uzun bir lambanın aydınlattığı bir komuta merkezine dönüşmüş. Kafası kazınmış bir polis, binanın kat planlarını gösteren ekranlı bir masanın üzerine eğilmiş; Connor, kolları iki yanında, karşısında duruyor.
+SEQ:0101_sSwatCaptainTopo/SECONDQUESTION=Yüzbaşı Allen, Connor'ın tam karşısında, çok yakın duruyor: koyu saçlı bir adam; üzerinde Detroit Polisi yazan siyah bir SWAT çelik yeleği, göğsünde yüzbaşı rütbe işaretleri ve yanağının yanında bir kulaklık mikrofonu var.
+SEQ:0101_sGunCaseExamineMPAR/Start=Katlanmış havlularla dolu rafların yanında, yerde açık, siyah bir çanta duruyor.
+SEQ:0101_sProtoExamineDeadFather/Examine=Gri gömlekli, koyu saçlı bir adam, oturma odasının zemininde, devrilmiş cam bir sehpanın yanında yan yatmış, ölü: baba. Connor'ın analiz görüşünde sahne koyu maviye dönüyor ve hedefleme çerçeveleri omzundaki ve kolundaki yaralara doğru daralıyor; gömleği kandan kararmış.
+SEQ:0101_sProtoRecDeadFather/Reconstruct=Yeniden oluşturma: oturma odası grenli, mavimsi gri bir görüntüde donuyor. Cesedin bulunduğu yerde, yerde babanın beyaz, tel kafes bir silüeti yatıyor ve Connor onun başında duruyor.
+SEQ:0101_sDeadFatherAnaTabletMPAR/Analysis=Yeniden oluşturmada, babanın tel kafes silüeti öne eğilmiş duruyor; bel hizasında iki eliyle yassı bir şey tutuyor.
+SEQ:0101_sDeadFatherAnaShootMPAR/Analysis=Tel kafes baba, bir kolu havaya savrularak geriye fırlıyor; kırmızı kan çizgileri odanın bir ucundan öbürüne saçılıyor. Connor kenarda durup izliyor.
+SEQ:0101_sDeadFatherRecEnd/REWIND=Renkler geri geliyor. Baba, devrilmiş cam sehpanın yanında yerde yatıyor, Connor başında duruyor; uzaktaki duvarda büyük bir ekranda bir haber yayını titreşiyor.
+SEQ:0101_sEmmaRoomExaminePhoto/mSTART=Emma'nın odasında Connor ince, camdan bir tableti eline alıyor; ekranında bir oynat simgesi parlıyor.
+SEQ:0101_sEmmaRoomExaminePhoto/mPLAY=Tablette, arkada sonbahar ağaçlarının olduğu güneşli bir parkta çekilmiş bir aile videosu: koyu saçlı, çilli bir kız olan Emma, gülümseyen sarışın bir android olan Daniel'in yanında ışıl ışıl gülüyor. Ardından, izleyen Connor'ın yüzü, yakından.
+SEQ:0101_sDeadCopExamineMPAR/Examine=Üzerinde hâlâ bir çaydanlık ve kâseler duran yemek masasının yanında, yerde ölü bir polis memuru yatıyor. İki SWAT polisi, terasa açılan cam kapıların yanında duvara yapışmış duruyor.
+SEQ:0101_sLivingBlueBlood/Start=Teras kapısının yanındaki beyaz duvara mavi kan sıçramış.
+SEQ:0101_sOutIntro/mIntroV4=Dışarıda, terasta, gece. Connor'ın şakağındaki halka kırmızı yanıp sönüyor. Pembe çizgili bluzlu, koyu saçlı bir kız olan Emma ağlıyor, yüzü gözyaşlarıyla ıslak. Bir SWAT keskin nişancısı tüfeğini terasın öbür ucuna doğrultmuş; mavi parlayan bir yüzme havuzunun ötesinde Daniel, Emma'yı çatının en ucunda tutuyor.
+SEQ:0101_sOutDialPart1/HELICOarrive=Bir helikopterin ışığı terası tarıyor, pervanelerinin rüzgârı şemsiyeleri ve şezlongları savuruyor; Connor rüzgâra karşı kolunu kaldırıyor. Çok ötede, havuzun gerisinde, Daniel neon ışıklı kulelerin önünde kenarda duruyor; bir koluyla Emma'yı sıkıca tutuyor, öbür eliyle bir tabanca doğrultuyor.
+SEQ:0101_sOutDialPart1/REALISTIC=Daniel'e yakın çekim: koyu renk ve beyaz bir PL600 üniforması giymiş sarışın bir android; şakağındaki halka kırmızı, elinde bir tabanca. Ona sıkıca bastırılmış Emma'nın yanaklarında gözyaşları, boynunda bulaşmış mavi kan var. Bir anlığına bir görüntü beliriyor: Daniel onunla birlikte kenardan boşluğa adım atıyor, Connor da peşlerinden atlıyor ve kulenin ışıklı pencerelerinin önünden düşüyor.
+SEQ:0101_sOutDialPart1/HELICOBEFORE=Yukarıdan görünüş: siyah bir SWAT helikopteri terasın yanında havada asılı duruyor, ışığı terasın zemininde. Kenarda Daniel göz kamaştırıcı ışığa karşı kolunu kaldırıyor; Emma onun yanına bastırılmış.
+SEQ:0101_sOutDialPart1/HELICO=Connor, çatının hemen dışında havada duran helikopterle yüz yüze: projektörü yüzünün hemen yanında parlıyor ve kırmızı ışıklı kabinde, açık kapının önünde bir SWAT polisi çömelmiş.
+SEQ:0101_sOutBadEndingRemake/mStart=Daniel'e yakın çekim, göğsünde PL600 yazıyor: tabancayı Emma'nın başının yanından çekip yüzünün yanına kaldırıyor, namlusu gökyüzüne dönük.
+SEQ:0101_sOutBadEndingRemake/mAwayFromDaniel=Daniel kenarda duruyor, silahlı kolunu iki yana açmış, Emma'yı yanına bastırmış; ön planda Connor'ın eli yumruk oluyor.
+SEQ:0101_sOutBadEndingRemake/BADENDING=Connor atılıp Emma'nın eline uzanıyor. Ardından o ve Daniel, kulenin ışıklı pencerelerinin önünden birlikte düşüyor. Emma ıslak terasın kenarında tek başına yatıyor; bacağı kanıyor, arkasında şehrin silüeti parlıyor.
+SEQ:0101_sOutEnd/mEnding4=Sonuç ekranı: Connor, yakından, bulanık ışıkların altında yukarı bakıyor; yüzünde belli belirsiz bir gülümseme.
+
 # 01KB Yeni bir ev (shots/capture/01KB içinde gözlemlendi, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alice'in odası. Alice, köşede çarşaflardan yapılmış, renkli ışık zincirleriyle aydınlatılmış bir çadırın içine emekleyerek giriyor.
 X0101K_ALICE_BOOK_PC_X01KKARA_TITLE=Kara kitabı tutuyor: resimli bir Alice Harikalar Diyarında; mavi elbiseli Alice dev oyun kâğıtlarının ve gül çalılarının arasında.

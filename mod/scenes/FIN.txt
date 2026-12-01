@@ -14,6 +14,34 @@ X5002X_MAINMENU_*=Päävalikko. Chloe, vaalea androidi, jonka ohimossa hehkuu re
 @01KA=Aloitus. Kotiapulaisandroidi Kara saapuu omistajansa Todd Williamsin rapistuneeseen taloon, jossa tämä asuu tyttärensä Alicen kanssa.
 @01KB=Uusi koti. Kara tekee kotitöitä Toddin talossa. Todd on palannut videopeliensä ääreen; Alice pysyttelee omissa oloissaan yläkerrassa.
 
+# 01C Panttivanki (havaittu: shots/capture/01C, 2026-12-01)
+SEQ:0101_sIntro/Performance_capture=Hissi nousee ylöspäin. Connor seisoo selin meihin: tummanharmaa takki, jonka olkien poikki lukee ANDROID, hehkuva sininen kolmio ja numero RK800. Hän pyörittelee hopeista neljännesdollaria sormiensa välissä, kun hissin näytöllä hehkuvat siniset kerrosnumerot. Lähikuva hänen kasvoistaan: nuori, ruskeasilmäinen, siisti tumma tukka ja oikeassa ohimossa pieni sinisen valon rengas.
+SEQ:0101_sSwat01atC1gotoC2/mStart=Hissin ovet liukuvat auki pimeään aulaan. Connor seisoo hississä, hihassaan hehkuva sininen nauha; oven vieressä odottaa SWAT-poliisi mustassa suojavarustuksessa ja kypärässä, kivääri kädessään.
+SEQ:0101_sHallPhoto/StartV2=Kattohuoneiston eteisaula, hämärä ja hiljainen: vasemman seinän vierellä valaistu akvaario, korkea valkoinen haarautuva veistos ja suoraan edessä tummasta kivestä tehty seinä, johon on istutettu saniaisia ja bonsai. Oikealla sivupöydällä on kehystettyjä valokuvia.
+SEQ:0101_sMumWithConnor/ENCOUTERLONG=Nainen, jonka punaruskeat hiukset on sidottu kiinni, vihreä paita yllään ja kasvoillaan kyynelvanat, pysähtyy Connorin eteen ja katsoo ylös häneen. Hänen vierellään seisoo SWAT-poliisi mustassa visiirikypärässä.
+SEQ:0101_sExamineFish/mStart=Akvaarion juurella märällä lattialla on kumoon kaatunut kulho, ja sen ympärillä kimaltelee vettä; lätäkössä on jotain pientä ja violettia.
+SEQ:0101_sSwatCaptainTopo/SITUATION=Olohuoneesta on tullut komentokeskus, jota valaisee korkea lamppu. Kaljuksi ajeltu poliisi kumartuu pöydän ylle, jonka näytöillä näkyvät rakennuksen pohjapiirrokset; Connor seisoo häntä vastapäätä kädet sivuillaan.
+SEQ:0101_sSwatCaptainTopo/SECONDQUESTION=Ylikomisario Allen seisoo aivan Connorin edessä: tummahiuksinen mies mustassa SWAT-suojaliivissä, jossa lukee Detroit Police, rinnassaan ylikomisarion arvomerkit ja poskella kuulokemikrofoni.
+SEQ:0101_sGunCaseExamineMPAR/Start=Taitettuja pyyhkeitä täynnä olevien hyllyjen vieressä lattialla on avoin musta laukku.
+SEQ:0101_sProtoExamineDeadFather/Examine=Tummahiuksinen mies harmaassa paidassa makaa kuolleena kyljellään olohuoneen lattialla kaatuneen lasipöydän vieressä: isä. Connorin analyysinäkymässä kohtaus muuttuu tummansiniseksi, ja tähtäyskehykset tarkentuvat olkapään ja käsivarren haavoihin; hänen paitansa on verestä tumma.
+SEQ:0101_sProtoRecDeadFather/Reconstruct=Rekonstruktio: olohuone jähmettyy rakeiseksi harmaansiniseksi. Isän valkoinen rautalankahahmo makaa lattialla siinä, missä hänen ruumiinsa on, ja Connor seisoo sen ääressä.
+SEQ:0101_sDeadFatherAnaTabletMPAR/Analysis=Rekonstruktiossa isän rautalankahahmo seisoo etukumarassa ja pitelee molemmin käsin jotakin litteää vyötärön korkeudella.
+SEQ:0101_sDeadFatherAnaShootMPAR/Analysis=Isän rautalankahahmo sinkoutuu taaksepäin toinen käsi ylös heilahtaen, ja punaiset veriviirut roiskuvat halki huoneen. Connor seisoo sivussa ja katsoo.
+SEQ:0101_sDeadFatherRecEnd/REWIND=Värit palaavat. Isä makaa lattialla kaatuneen lasipöydän vieressä, ja Connor seisoo hänen ääressään; perimmäisen seinän suurella näytöllä välkkyy uutislähetys.
+SEQ:0101_sEmmaRoomExaminePhoto/mSTART=Emman huoneessa Connor nostaa käteensä ohuen lasisen tabletin; sen näytöllä hehkuu toistosymboli.
+SEQ:0101_sEmmaRoomExaminePhoto/mPLAY=Tabletilla pyörii kotivideo aurinkoisesta puistosta, taustalla syksyisiä puita: Emma, tummatukkainen ja pisamainen tyttö, säteilee hymyilevän vaaleatukkaisen androidin Danielin vieressä. Sitten Connorin kasvot lähikuvassa, kun hän katsoo.
+SEQ:0101_sDeadCopExamineMPAR/Examine=Ruokapöydän luona, jolla on yhä teekannu ja kulhoja, lattialla makaa kuollut poliisi. Kaksi SWAT-poliisia seisoo seinää vasten painautuneina terassin lasiovien vieressä.
+SEQ:0101_sLivingBlueBlood/Start=Sinistä verta on roiskunut valkoiselle seinälle terassin oven viereen.
+SEQ:0101_sOutIntro/mIntroV4=Ulkona terassilla, yöllä. Connorin ohimon rengas välähtää punaisena. Emma, tummatukkainen tyttö vaaleanpunaraidallisessa paidassa, itkee kasvot kyynelistä märkinä. SWAT-tarkka-ampuja tähtää kiväärillään terassin yli; hehkuvan sinisen uima-altaan takana Daniel pitelee tyttöä aivan katon reunalla.
+SEQ:0101_sOutDialPart1/HELICOarrive=Helikopterin valonheitin pyyhkäisee terassin yli, ja roottorin ilmavirta heittelee aurinkovarjoja ja lepotuoleja; Connor nostaa käsivartensa tuulta vasten. Kaukana altaan toisella puolella Daniel seisoo reunalla neonvalaistujen tornien edessä, puristaa toisella kädellä Emmaa itseään vasten ja osoittaa toisella pistoolilla.
+SEQ:0101_sOutDialPart1/REALISTIC=Lähikuva Danielista: vaaleatukkainen androidi tumma-valkoisessa PL600-univormussa, ohimon rengas punaisena, pistooli kädessä. Emman, jota hän pitää tiukasti itseään vasten, poskilla on kyyneliä ja kaulalla tahrittua sinistä verta. Hetken välähdys: Daniel astuu reunalta tyhjän päälle tytön kanssa, ja Connor syöksyy heidän peräänsä ja putoaa tornin valaistujen ikkunoiden ohi.
+SEQ:0101_sOutDialPart1/HELICOBEFORE=Ylhäältä nähtynä musta SWAT-helikopteri leijuu terassin vieressä, valo suunnattuna terassin lattiaan. Reunalla Daniel nostaa äkkiä käsivartensa häikäisevää valoa vasten, Emma kylkeään vasten puristettuna.
+SEQ:0101_sOutDialPart1/HELICO=Connor seisoo kasvokkain aivan katon vieressä leijuvan helikopterin kanssa: sen valonheitin loimuaa hänen kasvojensa vieressä, ja punaisessa valossa kylpevässä hytissä SWAT-poliisi kyyköttää avoimella ovella.
+SEQ:0101_sOutBadEndingRemake/mStart=Lähikuva Danielista, rinnassa teksti PL600: hän siirtää pistoolin pois Emman pään vierestä ja nostaa sen kasvojensa viereen, piippu taivasta kohti.
+SEQ:0101_sOutBadEndingRemake/mAwayFromDaniel=Daniel seisoo reunalla asekäsi levitettynä kauas sivulle ja Emma kylkeään vasten puristettuna; etualalla Connorin käsi puristuu nyrkkiin.
+SEQ:0101_sOutBadEndingRemake/BADENDING=Connor syöksähtää eteenpäin ja kurottaa kohti Emman kättä. Sitten hän ja Daniel putoavat yhdessä tornin valaistujen ikkunoiden ohi. Emma makaa yksin märän terassin reunalla jalka verta vuotaen, ja kaupungin siluetti hehkuu hänen takanaan.
+SEQ:0101_sOutEnd/mEnding4=Tulosnäyttö: Connor katsoo lähikuvassa ylöspäin sumeiden valojen alla, kasvoillaan hymyn häivähdys.
+
 # 01KB Uusi koti (havaittu: shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alicen huone. Alice ryömii nurkassa lakanoista tehtyyn telttaan, jota valaisevat värikkäät valosarjat.
 X0101K_ALICE_BOOK_PC_X01KKARA_TITLE=Kara pitelee kirjaa: kuvitettu Liisa Ihmemaassa. Kuvassa Liisa on sinisessä mekossa jättimäisten pelikorttien ja ruusupensaiden keskellä.

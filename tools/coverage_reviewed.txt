@@ -74,3 +74,19 @@
 0601C_sHankLookPoleDance gameplay camera, differs between runs
 0601C_sHankReactions04 Hank's spoken reaction, camera differs between runs
 0601C_sInitWarehouse plays with EnterWarehouse
+# 01C The Hostage: SWAT officers' routines and cover moves under the play camera, voices off screen, prompt and
+# choice clips on the play camera, terrace dialogue part 2 on the play camera (Daniel far off; part 1 described).
+0101_sSwat0* SWAT officer routine under the play camera
+0101_sSwat1* SWAT officer routine under the play camera
+0101_sSwatALIAS* SWAT officers taking cover under the play camera
+0101_sSwatCaptainAt* Allen moving and radioing under the play camera
+0101_sCaptainTopoTalkTo prompt clip (sSwatCaptainTopo described)
+0101_sMumVo the mother's voice over the hall walk (HallPhoto describes the hall)
+0101_sMumEnd the mother's shouts as she is led out, play camera on Connor
+0101_sEventDanielTalk Daniel shouting from the terrace, off screen
+0101_sEventDanielShot gunshot from the terrace, off screen
+0101_sEventCaptainTalk Allen's radio orders under the play camera
+0101_sDeadFatherInteractions same shot as DeadFatherRecEnd
+0101_sLivingGoTerrace terrace-door prompt and exit choice on Connor's face (OutIntro describes the terrace)
+0101_sOkami* look-at (Q) targets registered on the terrace, no shot of their own
+0101_sOutDialPart2 terrace dialogue on the play camera, Daniel far off at the ledge (OutDialPart1 describes him)

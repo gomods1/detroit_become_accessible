@@ -14,6 +14,34 @@ X5002X_MAINMENU_*=Menu główne. Chloe, jasnowłosa androidka ze świecącym pie
 @01KA=Wstęp. Kara, android domowy, przyjeżdża do zaniedbanego domu swojego właściciela, Todda Williamsa, który mieszka z córką Alice.
 @01KB=Nowy dom. Kara wykonuje prace domowe u Todda. Todd wrócił do swoich gier wideo; Alice trzyma się na uboczu, u siebie na górze.
 
+# 01C Zakładniczka (zaobserwowano w shots/capture/01C, 2026-12-01)
+SEQ:0101_sIntro/Performance_capture=Winda jedzie w górę. Connor stoi do nas plecami: ciemnoszara marynarka z napisem ANDROID na ramionach, świecącym niebieskim trójkątem i numerem RK800. Obraca w palcach srebrną ćwierćdolarówkę, a na wyświetlaczu windy świecą niebieskie numery pięter. Zbliżenie na twarz: młody, brązowooki, starannie uczesane ciemne włosy, na prawej skroni mały pierścień niebieskiego światła.
+SEQ:0101_sSwat01atC1gotoC2/mStart=Drzwi windy rozsuwają się, odsłaniając ciemny podest. Connor stoi w środku, na rękawie świeci mu niebieska opaska; przy drzwiach czeka funkcjonariusz SWAT w czarnym pancerzu i hełmie, z karabinem w ręku.
+SEQ:0101_sHallPhoto/StartV2=Hol wejściowy penthouse'u, mroczny i cichy: wzdłuż lewej ściany podświetlone akwarium, wysoka biała rozgałęziona rzeźba, a na wprost ściana z ciemnego kamienia obsadzona paprociami i bonsai. Po prawej na stoliku stoją zdjęcia w ramkach.
+SEQ:0101_sMumWithConnor/ENCOUTERLONG=Kobieta o rudawokasztanowych włosach związanych z tyłu, w zielonej bluzce, z twarzą pokrytą smugami łez, zatrzymuje się przed Connorem i podnosi na niego wzrok. Obok niej stoi funkcjonariusz SWAT w czarnym hełmie z przyłbicą.
+SEQ:0101_sExamineFish/mStart=U stóp akwarium na mokrej podłodze leży przewrócona miska, wokół niej połyskuje woda; w kałuży leży coś małego i fioletowego.
+SEQ:0101_sSwatCaptainTopo/SITUATION=Salon zamienił się w stanowisko dowodzenia, oświetlone wysoką lampą. Policjant z ogoloną głową pochyla się nad stołem z ekranami, na których widać plany pięter budynku; Connor stoi naprzeciw niego z rękami wzdłuż ciała.
+SEQ:0101_sSwatCaptainTopo/SECONDQUESTION=Kapitan Allen stoi tuż przed Connorem, twarzą w twarz: ciemnowłosy mężczyzna w czarnej kamizelce kuloodpornej SWAT z napisem Detroit Police, z dystynkcjami kapitana na piersi i mikrofonem zestawu słuchawkowego przy policzku.
+SEQ:0101_sGunCaseExamineMPAR/Start=Obok półek ze złożonymi ręcznikami na podłodze leży otwarta czarna walizka.
+SEQ:0101_sProtoExamineDeadFather/Examine=Ciemnowłosy mężczyzna w szarej koszuli leży martwy na boku na podłodze salonu, obok przewróconego szklanego stolika: to ojciec. W trybie analizy Connora scena barwi się na ciemnoniebiesko, a ramki celownika zaciskają się na ranach w jego barku i ręce; koszula jest ciemna od krwi.
+SEQ:0101_sProtoRecDeadFather/Reconstruct=Rekonstrukcja: salon zastyga w ziarnistej, szaroniebieskiej poświacie. Na podłodze, w miejscu, gdzie leży ciało, widać biały zarys ojca utkany z linii, a nad nim stoi Connor.
+SEQ:0101_sDeadFatherAnaTabletMPAR/Analysis=W rekonstrukcji postać ojca utkana z linii stoi pochylona do przodu i trzyma oburącz na wysokości pasa coś płaskiego.
+SEQ:0101_sDeadFatherAnaShootMPAR/Analysis=Ojciec utkany z linii zostaje odrzucony do tyłu, z ręką wyrzuconą w górę, a przez pokój tryskają czerwone smugi krwi. Connor stoi z boku i patrzy.
+SEQ:0101_sDeadFatherRecEnd/REWIND=Wracają kolory. Ojciec leży na podłodze obok przewróconego szklanego stolika, a nad nim stoi Connor; na dużym ekranie na przeciwległej ścianie migocze serwis informacyjny.
+SEQ:0101_sEmmaRoomExaminePhoto/mSTART=W pokoju Emmy Connor podnosi cienki szklany tablet; na ekranie świeci symbol odtwarzania.
+SEQ:0101_sEmmaRoomExaminePhoto/mPLAY=Na tablecie domowe nagranie w słonecznym parku, w tle jesienne drzewa: Emma, ciemnowłosa piegowata dziewczynka, promienieje obok Daniela, uśmiechniętego jasnowłosego androida. Potem z bliska twarz Connora, który to ogląda.
+SEQ:0101_sDeadCopExamineMPAR/Examine=Przy stole w jadalni, wciąż nakrytym, z czajniczkiem i miseczkami, na podłodze leży martwy policjant. Dwaj funkcjonariusze SWAT stoją przyciśnięci do ściany obok szklanych drzwi na taras.
+SEQ:0101_sLivingBlueBlood/Start=Biała ściana obok drzwi na taras jest zbryzgana niebieską krwią.
+SEQ:0101_sOutIntro/mIntroV4=Na zewnątrz, na tarasie, noc. Pierścień na skroni Connora błyska na czerwono. Emma, ciemnowłosa dziewczynka w różowej bluzce w paski, płacze, twarz ma mokrą od łez. Snajper SWAT mierzy z karabinu przez taras; za świecącym na niebiesko basenem Daniel trzyma ją na samej krawędzi dachu.
+SEQ:0101_sOutDialPart1/HELICOarrive=Światło helikoptera omiata taras, a podmuch wirnika szarpie parasolami i leżakami; Connor zasłania się ręką przed wiatrem. Daleko, po drugiej stronie basenu, Daniel stoi na krawędzi na tle wieżowców w neonach, jedną ręką ściska Emmę, a drugą mierzy z pistoletu.
+SEQ:0101_sOutDialPart1/REALISTIC=Zbliżenie na Daniela: jasnowłosy android w ciemno-białym uniformie PL600, z czerwonym pierścieniem na skroni i pistoletem w dłoni. Emma, mocno do niego przyciśnięta, ma łzy na policzkach i rozmazaną niebieską krew na szyi. Przez mgnienie oka przebłysk: Daniel robi z nią krok w przepaść, a Connor rzuca się za nimi i spada wzdłuż oświetlonych okien wieżowca.
+SEQ:0101_sOutDialPart1/HELICOBEFORE=Widziany z góry czarny helikopter SWAT wisi w powietrzu obok tarasu, a jego światło pada na taras. Na krawędzi Daniel zasłania się ręką przed blaskiem, przyciskając Emmę do boku.
+SEQ:0101_sOutDialPart1/HELICO=Connor stoi twarzą do helikoptera, który wisi tuż przy dachu: reflektor płonie obok jego twarzy, a w oświetlonej na czerwono kabinie przy otwartych drzwiach kuca funkcjonariusz SWAT.
+SEQ:0101_sOutBadEndingRemake/mStart=Zbliżenie na Daniela z napisem PL600 na piersi: odsuwa pistolet od głowy Emmy i unosi go przy swojej twarzy, lufą w niebo.
+SEQ:0101_sOutBadEndingRemake/mAwayFromDaniel=Daniel stoi na krawędzi, z ręką z pistoletem szeroko wyrzuconą w bok, przyciskając Emmę do boku; na pierwszym planie dłoń Connora zaciska się w pięść.
+SEQ:0101_sOutBadEndingRemake/BADENDING=Connor rzuca się naprzód i sięga po rękę Emmy. Potem razem z Danielem spada wzdłuż oświetlonych okien wieżowca. Emma leży sama na skraju mokrego tarasu, z krwawiącą nogą, a za nią świeci panorama miasta.
+SEQ:0101_sOutEnd/mEnding4=Ekran wyników: Connor, z bliska, patrzy w górę pod rozmytymi światłami, z cieniem uśmiechu na twarzy.
+
 # 01KB Nowy dom (zaobserwowano w shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Pokój Alice. Alice wczołguje się do namiotu z prześcieradeł w kącie, oświetlonego girlandami kolorowych lampek.
 X0101K_ALICE_BOOK_PC_X01KKARA_TITLE=Kara trzyma książkę: ilustrowaną „Alicję w Krainie Czarów”, a w niej obrazek: Alicja w niebieskiej sukience wśród olbrzymich kart do gry i krzaków róż.

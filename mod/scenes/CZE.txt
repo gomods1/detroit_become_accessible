@@ -14,6 +14,34 @@ X5002X_MAINMENU_*=Hlavní nabídka. Chloe, blonďatá androidka se svítícím k
 @01KA=Úvod. Kara, domácí androidka, přijíždí do zchátralého domu svého majitele Todda Williamse, který tu žije s dcerou Alice.
 @01KB=Nový domov. Kara dělá v Toddově domě domácí práce. Todd se vrátil ke svým videohrám; Alice se nahoře drží stranou.
 
+# 01C Rukojmí (pozorováno v shots/capture/01C, 2026-12-01)
+SEQ:0101_sIntro/Performance_capture=Výtah stoupá. Connor stojí zády k nám: tmavě šedé sako s nápisem ANDROID přes ramena, svítícím modrým trojúhelníkem a číslem RK800. Otáčí mezi prsty stříbrným čtvrťákem a na displeji výtahu svítí modrá čísla pater. Zblízka jeho tvář: mladý, hnědooký, s upravenými tmavými vlasy a malým kroužkem modrého světla na pravém spánku.
+SEQ:0101_sSwat01atC1gotoC2/mStart=Dveře výtahu se rozjedou a odhalí tmavou podestu. Connor stojí uvnitř, na rukávu mu svítí modrý pruh; vedle dveří čeká příslušník SWAT v černé zbroji a helmě, s puškou v ruce.
+SEQ:0101_sHallPhoto/StartV2=Vstupní hala penthousu, šerá a tichá: podél levé stěny osvětlené akvárium, vysoká bílá rozvětvená socha a vpředu stěna z tmavé skály osázená kapradím a bonsají. Vpravo stojí na stolku zarámované fotografie.
+SEQ:0101_sMumWithConnor/ENCOUTERLONG=Žena s kaštanově zrzavými vlasy staženými dozadu, v zeleném topu, s tváří pomočenou slzami, se zastaví před Connorem a vzhlédne k němu. Vedle ní stojí příslušník SWAT v černé helmě s hledím.
+SEQ:0101_sExamineFish/mStart=U paty akvária leží na mokré podlaze převržená mísa, kolem ní se třpytí voda; v kaluži leží něco malého a fialového.
+SEQ:0101_sSwatCaptainTopo/SITUATION=Z obývacího pokoje se stalo velitelské stanoviště, osvětlené vysokou lampou. Policista s oholenou hlavou se sklání nad stolem s obrazovkami, na kterých jsou půdorysy pater budovy; Connor stojí čelem k němu, ruce podél těla.
+SEQ:0101_sSwatCaptainTopo/SECONDQUESTION=Kapitán Allen stojí s Connorem tváří v tvář, zblízka: tmavovlasý muž v černé neprůstřelné vestě SWAT s nápisem Detroit Police, s kapitánským označením hodnosti na hrudi a mikrofonem náhlavní soupravy u tváře.
+SEQ:0101_sGunCaseExamineMPAR/Start=Vedle polic se složenými ručníky leží na podlaze otevřený černý kufřík.
+SEQ:0101_sProtoExamineDeadFather/Examine=Tmavovlasý muž v šedé košili leží mrtvý na boku na podlaze obývacího pokoje, vedle převráceného skleněného stolku: otec. V Connorově analytickém pohledu se scéna zbarví tmavě modře a zaměřovací rámečky se sevřou kolem ran v jeho rameni a paži; košili má tmavou od krve.
+SEQ:0101_sProtoRecDeadFather/Reconstruct=Rekonstrukce: obývací pokoj zamrzne v zrnité šedomodré. Na podlaze v místě, kde leží tělo, je bílý drátěný obrys otce a nad ním stojí Connor.
+SEQ:0101_sDeadFatherAnaTabletMPAR/Analysis=V rekonstrukci stojí drátěná postava otce předkloněná a oběma rukama drží ve výši pasu něco plochého.
+SEQ:0101_sDeadFatherAnaShootMPAR/Analysis=Drátěného otce to odhodí dozadu, jednu paži vymrštěnou vzhůru, a místností stříkají červené proudy krve. Connor stojí stranou a dívá se.
+SEQ:0101_sDeadFatherRecEnd/REWIND=Vrátí se barvy. Otec leží na podlaze vedle převráceného skleněného stolku a nad ním stojí Connor; na velké obrazovce na protější stěně bliká zpravodajské vysílání.
+SEQ:0101_sEmmaRoomExaminePhoto/mSTART=V Emmině pokoji Connor zvedne tenký skleněný tablet; na displeji svítí symbol přehrávání.
+SEQ:0101_sEmmaRoomExaminePhoto/mPLAY=Na tabletu domácí video ze slunného parku, v pozadí podzimní stromy: Emma, tmavovlasá pihovatá holčička, se rozzářeně usmívá vedle Daniela, usměvavého blonďatého androida. Pak zblízka Connorova tvář, jak se dívá.
+SEQ:0101_sDeadCopExamineMPAR/Examine=U jídelního stolu, ještě prostřeného, s čajovou konvicí a miskami, leží na podlaze mrtvý policista. Dva příslušníci SWAT stojí přitisknutí ke zdi vedle skleněných dveří na terasu.
+SEQ:0101_sLivingBlueBlood/Start=Bílá zeď vedle dveří na terasu je postříkaná modrou krví.
+SEQ:0101_sOutIntro/mIntroV4=Venku na terase, v noci. Kroužek na Connorově spánku blikne červeně. Emma, tmavovlasá holčička v růžovém proužkovaném tričku, pláče, tvář má mokrou od slz. Odstřelovač SWAT míří puškou přes terasu; za modře zářícím bazénem ji Daniel drží na samém okraji střechy.
+SEQ:0101_sOutDialPart1/HELICOarrive=Světlo vrtulníku přejíždí po terase a proud vzduchu od rotoru zmítá slunečníky a lehátky; Connor si zvedá paži proti větru. Daleko naproti, za bazénem, stojí Daniel na okraji na pozadí neonově osvětlených mrakodrapů, jednou paží svírá Emmu a druhou míří pistolí.
+SEQ:0101_sOutDialPart1/REALISTIC=Detail Daniela: blonďatý android v tmavě a bíle laděné uniformě PL600, kroužek na spánku červený, v ruce pistoli. Emma, pevně k němu přitisknutá, má slzy na tvářích a na krku rozmazanou modrou krev. Na okamžik záblesk: Daniel s ní vykročí z okraje do prázdna a Connor skočí za nimi a padá podél osvětlených oken věžáku.
+SEQ:0101_sOutDialPart1/HELICOBEFORE=Pohled shora: černý vrtulník SWAT visí ve vzduchu vedle terasy a jeho světlo dopadá na terasu. Na okraji si Daniel zvedá paži proti oslnivé záři a tiskne Emmu k boku.
+SEQ:0101_sOutDialPart1/HELICO=Connor stojí čelem k vrtulníku, který visí kousek od střechy: světlomet mu žhne vedle tváře a v červeně osvětlené kabině se u otevřených dveří krčí příslušník SWAT.
+SEQ:0101_sOutBadEndingRemake/mStart=Detail Daniela s nápisem PL600 na hrudi: odtáhne pistoli od Emminy hlavy a zvedne ji vedle své tváře, hlavní k nebi.
+SEQ:0101_sOutBadEndingRemake/mAwayFromDaniel=Daniel stojí na okraji, ruku s pistolí široce rozpřaženou do strany, a tiskne Emmu k boku; v popředí se Connorova ruka sevře v pěst.
+SEQ:0101_sOutBadEndingRemake/BADENDING=Connor se vrhne vpřed a natáhne se po Emmině ruce. Pak s Danielem společně padají podél osvětlených oken věžáku. Emma leží sama na okraji mokré terasy, noha jí krvácí, a za ní září panorama města.
+SEQ:0101_sOutEnd/mEnding4=Obrazovka s výsledky: Connor zblízka hledí vzhůru pod rozmazanými světly, na tváři náznak úsměvu.
+
 # 01KB Nový domov (pozorováno v shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alicin pokoj. Alice leze do stanu z prostěradel v rohu, osvětleného řetězy barevných světýlek.
 X0101K_ALICE_BOOK_PC_X01KKARA_TITLE=Kara drží knihu: ilustrovanou Alenku v říši divů, na obrázku Alenka v modrých šatech mezi obřími hracími kartami a růžovými keři.

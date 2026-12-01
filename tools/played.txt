@@ -1,6 +1,6 @@
 # Chapters played with the mod (hand-kept from STATUS.md; tools/coverage.py adds evidence from captures and logs).
 # <GUI chapter code> <state> <note>   state: done (played to its end) | partial | no
-01C done session 2: played to its end with mod controls (scripted route), before capture.py
+01C done session 2: played to its end with mod controls (scripted route); replayed session 23 with capture.py (Allen, father analysis + reconstruction, Emma's tablet, blue blood, negotiation: Connor falls with Daniel, 37%), described session 23 (shots/capture/01C)
 01KB done session 3: completed blind (shots/capture/01KB)
 01MB done session 4: completed blind
 02C done session 4: completed blind

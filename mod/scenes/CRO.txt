@@ -14,6 +14,34 @@ X5002X_MAINMENU_*=Glavni izbornik. Chloe, android plave kose sa svjetlećim prst
 @01KA=Uvod. Kara, kućni android, dolazi u oronulu kuću svojeg vlasnika Todda Williamsa, koji živi s kćeri Alice.
 @01KB=Novi dom. Kara obavlja kućanske poslove u Toddovoj kući. Todd se vratio svojim videoigrama; Alice se drži po strani, gore na katu.
 
+# 01C Taokinja (opaženo u shots/capture/01C, 2026-12-01)
+SEQ:0101_sIntro/Performance_capture=Dizalo se penje. Connor stoji leđima okrenut prema nama: tamnosivi sako s natpisom ANDROID preko ramena, svijetlećim plavim trokutom i brojem RK800. Među prstima okreće srebrnu kovanicu od četvrt dolara, a na zaslonu dizala svijetle plavi brojevi katova. Krupni plan lica: mlad, smeđih očiju, uredne tamne kose, s malim prstenom plavog svjetla na desnoj sljepoočnici.
+SEQ:0101_sSwat01atC1gotoC2/mStart=Vrata dizala razmaknu se i otkriju mračno odmorište. Connor stoji unutra, na rukavu mu svijetli plava traka; pokraj vrata čeka specijalac u crnom oklopu i kacigi, s puškom u ruci.
+SEQ:0101_sHallPhoto/StartV2=Ulazno predvorje penthausa, polumračno i tiho: uz lijevi zid osvijetljeni akvarij, visoka bijela razgranata skulptura, a sprijeda zid od tamnog kamena zasađen paprati i bonsajem. Desno na stoliću stoje uokvirene fotografije.
+SEQ:0101_sMumWithConnor/ENCOUTERLONG=Žena kestenjastocrvene kose svezane straga, u zelenoj majici, lica išaranog suzama, zaustavi se pred Connorom i podigne pogled prema njemu. Uz nju stoji specijalac u crnoj kacigi s vizirom.
+SEQ:0101_sExamineFish/mStart=U podnožju akvarija na mokrom podu leži prevrnuta posuda, a oko nje svjetluca voda; u lokvi leži nešto malo i ljubičasto.
+SEQ:0101_sSwatCaptainTopo/SITUATION=Dnevna soba pretvorena je u zapovjedno mjesto, osvijetljeno visokom svjetiljkom. Policajac obrijane glave naginje se nad stol sa zaslonima na kojima su tlocrti katova zgrade; Connor stoji sučelice njemu, ruku spuštenih uz tijelo.
+SEQ:0101_sSwatCaptainTopo/SECONDQUESTION=Kapetan Allen stoji tik pred Connorom, licem u lice: tamnokosi muškarac u crnom pancirnom prsluku specijalne postrojbe s natpisom Detroit Police, s kapetanskim oznakama na prsima i mikrofonom slušalica uz obraz.
+SEQ:0101_sGunCaseExamineMPAR/Start=Pokraj polica sa složenim ručnicima na podu leži otvoren crni kovčeg.
+SEQ:0101_sProtoExamineDeadFather/Examine=Tamnokosi muškarac u sivoj košulji leži mrtav na boku na podu dnevne sobe, pokraj prevrnutog staklenog stolića: otac. U Connorovu prikazu analize prizor postaje tamnoplav, a okviri nišana sklapaju se oko rana na njegovu ramenu i ruci; košulja mu je tamna od krvi.
+SEQ:0101_sProtoRecDeadFather/Reconstruct=Rekonstrukcija: dnevna soba se zamrzne u zrnatoj sivoplavoj boji. Na podu, ondje gdje leži tijelo, nalazi se bijeli žičani obris oca, a nad njim stoji Connor.
+SEQ:0101_sDeadFatherAnaTabletMPAR/Analysis=U rekonstrukciji očev žičani lik stoji nagnut naprijed i objema rukama drži nešto plosnato u visini struka.
+SEQ:0101_sDeadFatherAnaShootMPAR/Analysis=Žičanog oca odbaci unatrag, jedne ruke zabačene uvis, dok sobom prsnu crveni mlazovi krvi. Connor stoji sa strane i promatra.
+SEQ:0101_sDeadFatherRecEnd/REWIND=Boje se vraćaju. Otac leži na podu pokraj prevrnutog staklenog stolića, a nad njim stoji Connor; na velikom zaslonu na suprotnom zidu titra informativni program.
+SEQ:0101_sEmmaRoomExaminePhoto/mSTART=U Emminoj sobi Connor podigne tanki stakleni tablet; na zaslonu svijetli simbol za reprodukciju.
+SEQ:0101_sEmmaRoomExaminePhoto/mPLAY=Na tabletu je kućni video u sunčanom parku, iza su jesenja stabla: Emma, tamnokosa pjegava djevojčica, blista pokraj Daniela, nasmiješenog androida plave kose. Zatim Connorovo lice, izbliza, dok gleda.
+SEQ:0101_sDeadCopExamineMPAR/Examine=Kraj blagovaoničkog stola, još postavljenog s čajnikom i zdjelicama, na podu leži mrtav policajac. Dvojica specijalaca stoje priljubljeni uz zid pokraj staklenih vrata prema terasi.
+SEQ:0101_sLivingBlueBlood/Start=Bijeli zid pokraj vrata terase poprskan je plavom krvlju.
+SEQ:0101_sOutIntro/mIntroV4=Vani na terasi, noć. Prsten na Connorovoj sljepoočnici bljesne crveno. Emma, tamnokosa djevojčica u ružičastoj majici na pruge, plače, lica mokra od suza. Snajperist specijalne postrojbe nišani puškom preko terase; iza plavo osvijetljenog bazena Daniel je drži na samom rubu krova.
+SEQ:0101_sOutDialPart1/HELICOarrive=Svjetlo helikoptera prelazi preko terase, a struja zraka od elisa razbacuje suncobrane i ležaljke; Connor podiže ruku pred vjetrom. Daleko preko, iza bazena, Daniel stoji na rubu naspram neboderâ obasjanih neonom, jednom rukom stišće Emmu, a drugom cilja pištoljem.
+SEQ:0101_sOutDialPart1/REALISTIC=Krupni plan Daniela: android plave kose u tamno-bijeloj uniformi PL600, s crvenim prstenom na sljepoočnici i pištoljem u ruci. Emma, čvrsto privijena uz njega, ima suze na obrazima i razmazanu plavu krv na vratu. Na tren bljesak: Daniel s njom iskorači preko ruba, a Connor skoči za njima i pada pokraj osvijetljenih prozora nebodera.
+SEQ:0101_sOutDialPart1/HELICOBEFORE=Odozgo: crni helikopter specijalne postrojbe lebdi pokraj terase, a njegovo svjetlo pada na terasu. Na rubu Daniel podiže ruku pred blještavilom, privijajući Emmu uz bok.
+SEQ:0101_sOutDialPart1/HELICO=Connor stoji sučelice helikopteru koji lebdi tik uz krov: reflektor mu bliješti pokraj lica, a u crveno osvijetljenoj kabini kod otvorenih vrata čuči specijalac.
+SEQ:0101_sOutBadEndingRemake/mStart=Krupni plan Daniela s natpisom PL600 na prsima: odmakne pištolj od Emmine glave i podigne ga uz svoje lice, cijevi prema nebu.
+SEQ:0101_sOutBadEndingRemake/mAwayFromDaniel=Daniel stoji na rubu, ruke s pištoljem široko ispružene u stranu, privijajući Emmu uz bok; u prvom planu Connorova se ruka steže u šaku.
+SEQ:0101_sOutBadEndingRemake/BADENDING=Connor se baci naprijed i posegne za Emminom rukom. Zatim on i Daniel zajedno padaju pokraj osvijetljenih prozora nebodera. Emma leži sama na rubu mokre terase, noga joj krvari, a iza nje svijetli obris grada.
+SEQ:0101_sOutEnd/mEnding4=Zaslon s rezultatima: Connor, izbliza, gleda prema gore pod zamućenim svjetlima, s naznakom osmijeha na licu.
+
 # 01KB Novi dom (opaženo u shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Aliceina soba. Alice se uvlači u šator od plahti u kutu, osvijetljen nizovima šarenih lampica.
 X0101K_ALICE_BOOK_PC_X01KKARA_TITLE=Kara drži knjigu: ilustriranu Alisu u zemlji čudesa, a na slici Alisa u plavoj haljini među golemim igraćim kartama i grmovima ruža.

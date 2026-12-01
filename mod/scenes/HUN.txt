@@ -14,6 +14,34 @@ X5002X_MAINMENU_*=Főmenü. Chloe, egy szőke android, halántékán világító
 @01KA=Bevezető. Kara, egy háztartási android, megérkezik gazdája, Todd Williams lepusztult házához; Todd a lányával, Alice-szel él.
 @01KB=Új otthon. Kara elvégzi a házimunkát Todd házában. Todd visszatért a videojátékaihoz; Alice fent, egyedül marad.
 
+# 01C A túsz (megfigyelve: shots/capture/01C, 2026-12-01)
+SEQ:0101_sIntro/Performance_capture=Egy lift emelkedik. Connor háttal áll nekünk: sötétszürke zakó, a vállán ANDROID felirat, világító kék háromszög és az RK800-as szám. Egy ezüst negyeddollárost forgat az ujjai között, a lift kijelzőjén pedig kék emeletszámok világítanak. Közeli az arcáról: fiatal, barna szemű, rendezett sötét hajú, jobb halántékán kis kék fénygyűrű.
+SEQ:0101_sSwat01atC1gotoC2/mStart=A lift ajtaja kinyílik egy sötét lépcsőfordulóra. Connor bent áll, a ruhaujján kék sáv világít; az ajtó mellett a SWAT egyik embere várakozik fekete páncélban és sisakban, kezében puskával.
+SEQ:0101_sHallPhoto/StartV2=A penthouse előtere, félhomályos és csendes: a bal fal mentén megvilágított akvárium, egy magas, fehér, elágazó szobor, szemben pedig páfrányokkal és egy bonszaival beültetett sötét sziklafal. Jobbra egy kisasztalon bekeretezett fényképek állnak.
+SEQ:0101_sMumWithConnor/ENCOUTERLONG=Egy hátrafogott, vörösesbarna hajú nő zöld felsőben, könnycsíkos arccal megáll Connor előtt, és felnéz rá. Mellette a SWAT egyik embere áll, fekete, arcvédős sisakban.
+SEQ:0101_sExamineFish/mStart=Az akvárium tövében a nedves padlón egy felborult tál hever, körülötte csillog a víz; a tócsában valami kicsi és lila fekszik.
+SEQ:0101_sSwatCaptainTopo/SITUATION=A nappaliból parancsnoki állás lett, egy magas lámpa világítja meg. Egy kopaszra borotvált rendőr egy asztal fölé hajol, amelynek képernyőin az épület szintjeinek alaprajzai látszanak; Connor vele szemben áll, karja a teste mellett.
+SEQ:0101_sSwatCaptainTopo/SECONDQUESTION=Allen százados közvetlenül Connor előtt áll, szemtől szemben: sötét hajú férfi fekete SWAT-golyóálló mellényben, rajta Detroit Police felirat, mellkasán századosi rangjelzés, arcánál headsetmikrofon.
+SEQ:0101_sGunCaseExamineMPAR/Start=Összehajtogatott törölközőkkel teli polcok mellett egy nyitott fekete koffer hever a padlón.
+SEQ:0101_sProtoExamineDeadFather/Examine=Egy sötét hajú, szürke inges férfi fekszik holtan az oldalán a nappali padlóján, egy felborult üvegasztal mellett: az apa. Connor elemző nézetében a jelenet sötétkékre vált, és célzókeretek zárulnak a vállán és a karján lévő sebekre; az inge sötét a vértől.
+SEQ:0101_sProtoRecDeadFather/Reconstruct=Rekonstrukció: a nappali szemcsés, szürkéskék képpé dermed. A padlón, ahol a holttest fekszik, az apa fehér, drótvázas körvonala látszik, Connor pedig fölötte áll.
+SEQ:0101_sDeadFatherAnaTabletMPAR/Analysis=A rekonstrukcióban az apa drótvázas alakja előrehajolva áll, és két kézzel valami lapos dolgot tart derékmagasságban.
+SEQ:0101_sDeadFatherAnaShootMPAR/Analysis=A drótvázas apa hátrarepül, egyik karja felcsapódik, miközben a szobán vörös vércsíkok spriccelnek át. Connor oldalt áll és figyel.
+SEQ:0101_sDeadFatherRecEnd/REWIND=Visszatérnek a színek. Az apa a padlón fekszik a felborult üvegasztal mellett, Connor fölötte áll; a túlsó falon egy nagy képernyőn hírműsor villódzik.
+SEQ:0101_sEmmaRoomExaminePhoto/mSTART=Emma szobájában Connor felvesz egy vékony üveg táblagépet; a kijelzőjén lejátszás-ikon világít.
+SEQ:0101_sEmmaRoomExaminePhoto/mPLAY=A táblagépen házi videó egy napsütéses parkban, háttérben őszi fák: Emma, egy sötét hajú, szeplős kislány ragyogva áll Daniel, egy mosolygó szőke android mellett. Aztán Connor arca közelről, ahogy nézi.
+SEQ:0101_sDeadCopExamineMPAR/Examine=Az ebédlőasztal mellett, amelyen még ott a teáskanna és a tálkák, egy halott rendőr fekszik a padlón. A SWAT két embere a falhoz lapulva áll a teraszra nyíló üvegajtók mellett.
+SEQ:0101_sLivingBlueBlood/Start=A teraszajtó melletti fehér falat kék vér fröcskölte be.
+SEQ:0101_sOutIntro/mIntroV4=Kint a teraszon, éjszaka. Connor halántékán a gyűrű pirosan villan. Emma, egy sötét hajú kislány rózsaszín csíkos felsőben, sír, az arca nedves a könnyektől. Egy SWAT-mesterlövész a teraszon át céloz a puskájával; a kéken világító medencén túl Daniel a tető legszélén tartja a kislányt.
+SEQ:0101_sOutDialPart1/HELICOarrive=Egy helikopter fénye végigpásztázza a teraszt, a légörvény napernyőket és nyugágyakat dobál; Connor a karját emeli a szél ellen. Messze szemközt, a medencén túl, Daniel a párkányon áll a neonfényes tornyok előtt, egyik karjával Emmát szorítja, a másikkal pisztollyal céloz.
+SEQ:0101_sOutDialPart1/REALISTIC=Közeli Danielről: szőke android sötét-fehér PL600-as egyenruhában, halántékán piros gyűrű, kezében pisztoly. A szorosan magához szorított Emma arcán könnyek, a nyakán elkenődött kék vér. Egy pillanatra felvillan egy kép: Daniel a kislánnyal együtt lelép a párkányról, Connor utánuk veti magát, és a torony kivilágított ablakai mellett zuhan.
+SEQ:0101_sOutDialPart1/HELICOBEFORE=Felülről nézve egy fekete SWAT-helikopter lebeg a terasz mellett, a fénye a teraszra vetül. A szélén Daniel a karját emeli a vakító fény ellen, Emmát az oldalához szorítva.
+SEQ:0101_sOutDialPart1/HELICO=Connor szemben áll a közvetlenül a tető mellett lebegő helikopterrel: a keresőlámpa az arca mellett izzik, a pirosan megvilágított kabinban pedig a SWAT egyik embere guggol a nyitott ajtóban.
+SEQ:0101_sOutBadEndingRemake/mStart=Közeli Danielről, a mellkasán a PL600 felirat: elveszi a pisztolyt Emma feje mellől, és az arca mellé emeli, csövével az ég felé.
+SEQ:0101_sOutBadEndingRemake/mAwayFromDaniel=Daniel a párkányon áll, pisztolyos karját szélesre tárja, Emmát az oldalához szorítja; az előtérben Connor keze ökölbe szorul.
+SEQ:0101_sOutBadEndingRemake/BADENDING=Connor előrevetődik, és Emma keze után nyúl. Aztán Daniellel együtt zuhan a torony kivilágított ablakai mellett. Emma egyedül fekszik a nedves terasz szélén, a lába vérzik, mögötte a város látképe ragyog.
+SEQ:0101_sOutEnd/mEnding4=Az eredményképernyő: Connor közelről felfelé néz az elmosódott fények alatt, arcán halvány mosoly.
+
 # 01KB Új otthon (megfigyelve: shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alice szobája. Alice bemászik a sarokban álló, lepedőkből épített sátorba, amelyet színes fényfüzérek világítanak meg.
 X0101K_ALICE_BOOK_PC_X01KKARA_TITLE=Kara a kezében tartja a könyvet: az Alice Csodaországban egy illusztrált kiadása, rajta Alice kék ruhában, óriási kártyalapok és rózsabokrok között.

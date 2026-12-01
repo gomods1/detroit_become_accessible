@@ -14,6 +14,34 @@ X5002X_MAINMENU_*=Huvudmeny. Chloe, en blond android med en lysande ring vid tin
 @01KA=Inledning. Kara, en hushållsandroid, kommer fram till det förfallna huset där hennes ägare Todd Williams bor med sin dotter Alice.
 @01KB=Ett nytt hem. Kara sköter hushållet i Todds hus. Todd har gått tillbaka till sina tv-spel; Alice håller sig för sig själv på övervåningen.
 
+# 01C Gisslan (observerat i shots/capture/01C, 2026-12-01)
+SEQ:0101_sIntro/Performance_capture=En hiss på väg uppåt. Connor står med ryggen mot oss: en mörkgrå jacka med ANDROID över axlarna, en lysande blå triangel och numret RK800. Han låter en silverfärgad kvartsdollar vandra mellan fingrarna medan blå våningssiffror lyser på hissens display. Närbild på hans ansikte: ung, bruna ögon, prydligt mörkt hår och en liten ring av blått ljus vid höger tinning.
+SEQ:0101_sSwat01atC1gotoC2/mStart=Hissdörrarna glider upp mot en mörk hall. Connor står kvar i hissen med ett blått lysande band på ärmen; bredvid dörren väntar en SWAT-polis i svart skyddsutrustning och hjälm med geväret i handen.
+SEQ:0101_sHallPhoto/StartV2=Takvåningens entréhall, dunkel och tyst: ett upplyst akvarium längs vänster vägg, en hög, vit, förgrenad skulptur och rakt fram en vägg av mörk sten planterad med ormbunkar och en bonsai. Till höger står inramade foton på ett sidobord.
+SEQ:0101_sMumWithConnor/ENCOUTERLONG=En kvinna med uppsatt kastanjerött hår, i grön topp och med tårstrimmigt ansikte, stannar framför Connor och ser upp på honom. Bredvid henne står en SWAT-polis i svart hjälm med visir.
+SEQ:0101_sExamineFish/mStart=Vid foten av akvariet ligger en vält skål på det våta golvet med glittrande vatten runt omkring; i pölen ligger något litet och lila.
+SEQ:0101_sSwatCaptainTopo/SITUATION=Vardagsrummet har blivit en ledningscentral, upplyst av en hög lampa. En polis med rakat huvud lutar sig över ett bord med skärmar som visar byggnadens planritningar; Connor står mitt emot honom med armarna längs sidorna.
+SEQ:0101_sSwatCaptainTopo/SECONDQUESTION=Sektionschef Allen står tätt inpå Connor: en mörkhårig man i svart SWAT-skyddsväst märkt Detroit Police, med sina gradbeteckningar som sektionschef på bröstet och en headsetmikrofon vid kinden.
+SEQ:0101_sGunCaseExamineMPAR/Start=Bredvid hyllor med vikta handdukar ligger en öppen svart väska på golvet.
+SEQ:0101_sProtoExamineDeadFather/Examine=En mörkhårig man i grå skjorta ligger död på sidan på vardagsrumsgolvet bredvid ett vält glasbord: pappan. I Connors analysvy blir scenen mörkblå, och siktesramar sluter sig kring sår i hans axel och arm; skjortan är mörk av blod.
+SEQ:0101_sProtoRecDeadFather/Reconstruct=Rekonstruktion: Vardagsrummet fryser i kornigt gråblått. En vit trådmodell av pappan ligger på golvet där hans kropp ligger, och Connor står över den.
+SEQ:0101_sDeadFatherAnaTabletMPAR/Analysis=I rekonstruktionen står pappans trådfigur framåtböjd och håller något platt med båda händerna i midjehöjd.
+SEQ:0101_sDeadFatherAnaShootMPAR/Analysis=Trådfiguren av pappan kastas bakåt med ena armen slungad uppåt, medan röda blodstrimmor sprutar tvärs över rummet. Connor står vid sidan och ser på.
+SEQ:0101_sDeadFatherRecEnd/REWIND=Färgerna återvänder. Pappan ligger på golvet bredvid det välta glasbordet med Connor stående över sig; på en stor skärm på bortre väggen flimrar en nyhetssändning.
+SEQ:0101_sEmmaRoomExaminePhoto/mSTART=I Emmas rum tar Connor upp en tunn surfplatta av glas; en uppspelningssymbol lyser på skärmen.
+SEQ:0101_sEmmaRoomExaminePhoto/mPLAY=På surfplattan en hemmavideo i en solig park med höstträd i bakgrunden: Emma, en flicka med mörkt hår och fräknar, strålar bredvid Daniel, en leende ljushårig android. Sedan Connors ansikte i närbild medan han tittar.
+SEQ:0101_sDeadCopExamineMPAR/Examine=Vid matbordet, som fortfarande är dukat med en tekanna och skålar, ligger en död polis på golvet. Två SWAT-poliser står tryckta mot väggen bredvid glasdörrarna ut till terrassen.
+SEQ:0101_sLivingBlueBlood/Start=Blått blod har stänkt över den vita väggen bredvid terrassdörren.
+SEQ:0101_sOutIntro/mIntroV4=Ute på terrassen, på natten. Ringen vid Connors tinning blinkar rött. Emma, en mörkhårig flicka i en rosarandig topp, gråter med ansiktet vått av tårar. En SWAT-prickskytt siktar med sitt gevär över terrassen; bortom en blått lysande pool håller Daniel henne längst ut på takkanten.
+SEQ:0101_sOutDialPart1/HELICOarrive=En helikopters strålkastare sveper över terrassen och rotorvinden slänger omkring parasoller och solstolar; Connor höjer en arm mot vinden. Långt bort, på andra sidan poolen, står Daniel vid kanten framför neonupplysta höghus, med Emma hårt fasthållen med ena armen och en pistol riktad med den andra.
+SEQ:0101_sOutDialPart1/REALISTIC=Närbild på Daniel: en ljushårig android i en mörk och vit PL600-uniform, ringen vid tinningen röd, en pistol i handen. Emma, hårt tryckt mot honom, har tårar på kinderna och blått blod utsmetat på halsen. Ett ögonblick blixtrar en syn förbi: Daniel kliver ut över kanten med henne, och Connor kastar sig efter dem och faller förbi höghusets upplysta fönster.
+SEQ:0101_sOutDialPart1/HELICOBEFORE=Sett ovanifrån svävar en svart SWAT-helikopter bredvid terrassen med strålkastaren riktad mot golvet. Vid kanten slänger Daniel upp en arm mot det bländande ljuset, med Emma tryckt mot sin sida.
+SEQ:0101_sOutDialPart1/HELICO=Connor står vänd mot helikoptern som svävar strax utanför taket: strålkastaren flammar bredvid hans ansikte, och i den rödbelysta kabinen sitter en SWAT-polis på huk vid den öppna dörren.
+SEQ:0101_sOutBadEndingRemake/mStart=Närbild på Daniel, med PL600 tryckt på bröstet: han tar bort pistolen från Emmas huvud och lyfter den upp vid sitt ansikte, riktad mot himlen.
+SEQ:0101_sOutBadEndingRemake/mAwayFromDaniel=Daniel står på kanten med vapenarmen utsträckt långt ut och Emma tätt fasthållen mot sin sida; i förgrunden knyter Connor handen.
+SEQ:0101_sOutBadEndingRemake/BADENDING=Connor kastar sig fram och sträcker sig efter Emmas hand. Sedan faller han och Daniel tillsammans förbi höghusets upplysta fönster. Emma ligger ensam vid kanten av den våta terrassen, hennes ben blöder, och stadens silhuett lyser bakom henne.
+SEQ:0101_sOutEnd/mEnding4=Resultatskärmen: Connor, i närbild, tittar uppåt under suddiga ljus med en antydan till ett leende.
+
 # 01KB Ett nytt hem (observerat i shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alices rum. Alice kryper in i ett tält av lakan i hörnet, upplyst av slingor med färgade lampor.
 X0101K_ALICE_BOOK_PC_X01KKARA_TITLE=Kara håller boken: en illustrerad Alice i Underlandet, med Alice i blå klänning bland jättelika spelkort och rosenbuskar.

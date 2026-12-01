@@ -14,6 +14,34 @@ X5002X_MAINMENU_*=Main menu. Chloe, a blond android with a glowing ring on her t
 @01KA=Opening. Kara, a household android, arrives at the run-down house of her owner Todd Williams, who lives with his daughter Alice.
 @01KB=A New Home. Kara does the housework in Todd's house. Todd has gone back to his video games; Alice keeps to herself upstairs.
 
+# 01C The Hostage (observed in shots/capture/01C, 2026-12-01)
+SEQ:0101_sIntro/Performance_capture=A lift, rising. Connor stands with his back to us: a dark grey jacket with ANDROID across the shoulders, a glowing blue triangle and the number RK800. He turns a silver quarter between his fingers while blue floor numbers glow on the lift's display. Close on his face: young, brown-eyed, neat dark hair, a small ring of blue light on his right temple.
+SEQ:0101_sSwat01atC1gotoC2/mStart=The lift doors slide open onto a dark landing. Connor stands inside, a blue band glowing on his sleeve; beside the door waits a SWAT officer in black armour and helmet, rifle in hand.
+SEQ:0101_sHallPhoto/StartV2=The penthouse entrance hall, dim and quiet: a lit aquarium along the left wall, a tall white branching sculpture, and ahead a wall of dark rock planted with ferns and a bonsai. On the right, a side table holds framed photos.
+SEQ:0101_sMumWithConnor/ENCOUTERLONG=A woman with auburn hair tied back, in a green top, her face streaked with tears, stops in front of Connor and looks up at him. A SWAT officer in a black visored helmet stands at her side.
+SEQ:0101_sExamineFish/mStart=At the foot of the aquarium, a bowl lies tipped over on the wet floor, water glittering around it; something small and purple lies in the puddle.
+SEQ:0101_sSwatCaptainTopo/SITUATION=The living room has become a command post, lit by a tall lamp. A shaven-headed police officer bends over a table of screens showing the building's floor plans; Connor stands facing him, hands at his sides.
+SEQ:0101_sSwatCaptainTopo/SECONDQUESTION=Captain Allen faces Connor up close: a dark-haired man in black SWAT body armour marked Detroit Police, captain's bars on his chest and a headset microphone at his cheek.
+SEQ:0101_sGunCaseExamineMPAR/Start=Beside shelves of folded towels, an open black case lies on the floor.
+SEQ:0101_sProtoExamineDeadFather/Examine=A dark-haired man in a grey shirt lies dead on his side on the living-room floor, beside an overturned glass table: the father. In Connor's analysis view the scene turns dark blue, and targeting frames close in on wounds in his shoulder and arm; his shirt is dark with blood.
+SEQ:0101_sProtoRecDeadFather/Reconstruct=Reconstruction: the living room freezes in grainy grey-blue. A white wireframe outline of the father lies on the floor where his body is, and Connor stands over it.
+SEQ:0101_sDeadFatherAnaTabletMPAR/Analysis=In the reconstruction, the father's wireframe figure stands bent forward, holding something flat in both hands at waist height.
+SEQ:0101_sDeadFatherAnaShootMPAR/Analysis=The wireframe father is thrown backward, one arm flung up, as red streaks of blood spray across the room. Connor stands at the side, watching.
+SEQ:0101_sDeadFatherRecEnd/REWIND=Colour returns. The father lies on the floor beside the overturned glass table, Connor standing over him; a large screen on the far wall flickers with a news broadcast.
+SEQ:0101_sEmmaRoomExaminePhoto/mSTART=In Emma's room, Connor picks up a thin glass tablet; a play symbol glows on its screen.
+SEQ:0101_sEmmaRoomExaminePhoto/mPLAY=On the tablet, a home video in a sunny park, autumn trees behind: Emma, a girl with dark hair and freckles, beams beside Daniel, a smiling blond android. Then Connor's face, close, as he watches.
+SEQ:0101_sDeadCopExamineMPAR/Examine=By the dining table, still set with a teapot and bowls, a police officer lies dead on the floor. Two SWAT officers stand pressed against the wall beside the glass doors to the terrace.
+SEQ:0101_sLivingBlueBlood/Start=Blue blood is spattered across the white wall beside the terrace door.
+SEQ:0101_sOutIntro/mIntroV4=Out on the terrace, at night. The ring on Connor's temple flashes red. Emma, a dark-haired girl in a pink striped top, cries, her face wet with tears. A SWAT sniper aims his rifle across the terrace; beyond a glowing blue swimming pool, Daniel holds her at the very edge of the roof.
+SEQ:0101_sOutDialPart1/HELICOarrive=A helicopter's light sweeps the terrace and its downdraft tosses parasols and loungers; Connor raises an arm against the wind. Far across, past the pool, Daniel stands at the ledge against neon-lit towers, clutching Emma with one arm and pointing a pistol with the other.
+SEQ:0101_sOutDialPart1/REALISTIC=Close on Daniel: a blond android in a dark-and-white PL600 uniform, the ring on his temple red, a pistol in his hand. Emma, held tight against him, has tears on her cheeks and blue blood smeared on her neck. For an instant, a flash: Daniel steps off the ledge with her, and Connor dives after them, falling past the lit windows of the tower.
+SEQ:0101_sOutDialPart1/HELICOBEFORE=Seen from above, a black SWAT helicopter hovers beside the terrace, its light on the deck. At the edge, Daniel throws up an arm against the glare, Emma pressed to his side.
+SEQ:0101_sOutDialPart1/HELICO=Connor faces the helicopter hovering just off the roof: its searchlight blazes beside his face, and in the red-lit cabin a SWAT officer crouches at the open door.
+SEQ:0101_sOutBadEndingRemake/mStart=Close on Daniel, PL600 printed on his chest: he takes the pistol from beside Emma's head and raises it by his face, pointing at the sky.
+SEQ:0101_sOutBadEndingRemake/mAwayFromDaniel=Daniel stands on the ledge, his gun arm flung wide, Emma clutched against his side; in the foreground, Connor's hand clenches into a fist.
+SEQ:0101_sOutBadEndingRemake/BADENDING=Connor lunges, reaching out for Emma's hand. Then he and Daniel fall together past the lit windows of the tower. Emma lies alone at the edge of the wet terrace, her leg bleeding, the city skyline glowing behind her.
+SEQ:0101_sOutEnd/mEnding4=The result screen: Connor, close, looks upward under blurred lights, the hint of a smile on his face.
+
 # 01KB A New Home (observed in shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alice's room. Alice crawls into a tent of sheets in the corner, lit by strings of coloured lights.
 X0101K_ALICE_BOOK_PC_X01KKARA_TITLE=Kara holds the book: an illustrated Alice in Wonderland, Alice in a blue dress among giant playing cards and rose bushes.

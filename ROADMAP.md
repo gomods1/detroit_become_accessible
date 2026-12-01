@@ -72,7 +72,8 @@ authored from tools/playtest/capture.py screenshots + subtitle logs (observed, n
   scanner lines name other areas). 06CB club done (8 areas, 25 languages; hall entry verified 2026-12-01); other chapters TODO
 - [x] Cutscenes without dialogue: sequence-start hook, SEQ:<sequence>/<clip> keys (verified 2026-11-28)
 - [~] Videos (TV channels, screens): Bink fingerprints, VID:<id> keys (built 2026-11-28)
-- [ ] Replay chapters 01C-03M and describe every story cinematic by SEQ key (they have subtitle anchors only)
+- [~] Replay chapters 01C-03M and describe every story cinematic by SEQ key (they have subtitle anchors only) - 01C
+  done 2026-12-01 (26 lines, 25 languages); 01MB, 02C, 03M left
 - [~] Chapter intros + key cutscenes for every chapter (01C … epilogue), ENG master text - every capture described (session 14:
   01KB-06MA, 05K); progress and gaps per chapter: COVERAGE.md (tools/coverage.py)
 - [~] Translations of the descriptions to all 25 languages (session 14: native-translator agents, idiomatic; new descriptions need the
@@ -108,7 +109,8 @@ authored from tools/playtest/capture.py screenshots + subtitle logs (observed, n
 ## M9 — Playbook additions (START_HERE.md, 2026-12-01)
 - [~] SCREENS.md: screens AND play modes, each driven to verified (rule 2; drafted 2026-12-01 from STATUS)
 - [ ] PLAYTEST.md: coverage map + edge-case matrix (17.2, 17.4); story coverage stays in COVERAGE.md
-- [ ] F1 help: browsable list (Up/Down, Escape closes), one help context per screen and play mode, game's keys too (15)
+- [~] F1 help: browsable list (Up/Down, Escape closes), one help context per screen and play mode, game's keys too (15) -
+  6 contexts verified 2026-12-01 (menu, explore, choice, analysis, reconstruct; preconstruct not yet)
 - [ ] Mod settings in the game's options (rule 18, 16): sections speech / cues / assists; grouped; changes apply at once
 - [ ] Audio (13.7, CUES.md): audio glossary with previews; per-family enable + volume in settings; cues rendered with
   genny-reloaded after a listening session with the user; positional cues for exploration (M4)

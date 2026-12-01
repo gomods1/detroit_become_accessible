@@ -27,13 +27,42 @@ the permission check: needs the user's permission, or Claude Code started from t
 - Built (both configurations compile): CMake option DBHA_DEV (default ON); -DDBHA_DEV=OFF compiles out dev_cmd.txt,
   dev_flags.txt and Ctrl+Shift+F12 (release build dir mod/build-release, ignored).
 
+**Later in session 23 (Claude Code restarted on the desktop; game launched directly; SPA)**
+- VERIFIED: F1 help in the main menu, exploring, a choice, the analysis view and the reconstruction (right context,
+  entries read, the game's menu focus did not move). Escape closing the help opened the quit popup: the modal claim
+  now lasts until the closing key is released (verified: Escape / Enter close it with no effect in the game).
+- VERIFIED: reconstruction events drawn only with the view on them (01C "the father was holding something") are
+  found by turning the view (two rings around the character); the reconstruction was completed with Enter only.
+- VERIFIED: the 01C chapter-end disclaimer (Flowchart01CPopup, overrides QDPopup.show) is now read in full.
+- VERIFIED: crash loop after the AS3 change: crashloop.sh 10 "REH" (chapter-select loads): 10 loaded, 0 crashed.
+- 01C replayed with capture.py and described: 26 SEQ lines in 25 languages (describer + 4 translator agents,
+  validator 24/24), 14 clips reviewed as no line. COVERAGE 01C: 36/229 sequences seen, 27 descriptions. 01C's
+  scripts have no chapter letter (0101_s...): capture.py / coverage.py patterns fixed, re/story_sequences.txt got
+  the 182 DETROIT_0101_HOSTAGE_* names (tools: scratchpad extraction from BigFile class 0x10c0). tools/seqmap.py
+  maps logged clips to capture frames through shared subtitles (for describers).
+- Found and fixed, built NOT verified: the door detour took "Lift Door" for a terrace target, its search walked
+  Connor into the lift and the "did not move" nudge dropped him out of the world (y -30962): lifts are no longer
+  door candidates; a nudge lets go when the character drops 0.6 m. difilter::Injecting() now holds while a gesture
+  holds a reserved key (a 2 s Tab hold was read as the mod's Tab). tuto_..._RECONSTRUCTREWIND (25 languages) replaces
+  the raw "REBOBINA ... A" + "Tecla: A.".
+- Found, open: (a) autowalk skirted 01C's radio trigger strip (ZSwatCaptainAtP1radio, hall): Allen's talk never
+  enabled until Connor walked through it (a sighted player walking the hall triggers it); autowalk can bypass
+  story trigger zones in general. (b) O re-read the objective but did not point at its place again ("Para el
+  objetivo" only the first time). (c) Injected arrows / Enter were swallowed system-wide for a while (also with
+  the game closed; F-keys passed), then worked again: another program's keyboard hook; cause unknown.
+- Saves: restored to saves/session23_start (CONTINUAR -> 07K); after the 01C replays: saves/session23_after_01C.
+  Logs: dumps/logs/s23_01C_run2.log (described run), s23_01C_run3.log.
+
 **Next (session 23 onward, in order)**
-1. In game: F1 in exploring, a choice, analysis, reconstruction, route preview and a menu; check that arrows and
-   Escape do not reach the game while the help is open (menus may read keys outside DirectInput: HYPOTHESIS);
-   release build loads and speaks.
-2. Then session 22's list: 01C / 01MB / 02C / 03M capture replays and descriptions; 05K named areas; 06CB warehouse.
-3. ROADMAP M9 in order of player impact: mod settings in the game's options (rule 18), gamepad (12.4), speech
-   scheduler (13.8), audio glossary.
+1. Verify the built items: lift exclusion / nudge guard (01C: Enter on a terrace item before the door opens),
+   Injecting fix (leave a reconstruction with Backspace).
+2. Description debt: 01MB, 02C, 03M replays with capture.py (describe the same session); 01C other endings
+   (0101_sOutHelicoEnd seen without frames); 01KA shop intro (0101K_sShopIntro); then session 22's list (05K areas,
+   06CB warehouse).
+3. Open findings (a)-(b) above.
+4. ROADMAP M9 in order of player impact: mod settings in the game's options (rule 18), gamepad (12.4), speech
+   scheduler (13.8), audio glossary. Tutorials still without a mod text for later chapters: 07M climb / jump /
+   strafe / pod, 08M deconstruct / routes (list: SPA loc THOUGHTS_*TUTO* minus tuto_ keys).
 
 ## SESSION 22 (2026-12-01) - 06CB described (59 + 8 areas, 25 languages); named areas; silent objectives
 
