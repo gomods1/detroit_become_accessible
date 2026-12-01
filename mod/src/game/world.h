@@ -71,5 +71,11 @@ bool EntityPose(uintptr_t entity, Pose& out);
 // (verified 2026-12-01: 06CB intro and car exit, 02K intro, crime-scene argument; mind palace and pause menu leave
 // them null). Returns how many layers are set, or -1 when there is no director (loading, menus).
 int CinematicCameraLayers();
+// Director byte +0x894 (same at +0xa9c): 1 while the player has the gameplay camera and the character, 0 through
+// cinematics and while scripts still hold the player after the camera came back (meaning from behaviour; the writer
+// is not decompiled). Verified 2026-12-01: 02K intro, set 7.5 s after the camera came back, when Kara could first
+// walk; 02C bar intro, stays 0 in the 3.5 s gap between two cinematics (Connor could not move) and is 1 in the bar;
+// 06CB car exit, set ~3 s after the camera came back. -1 without a director.
+int GameplayCameraInput();
 
 }  // namespace dbha::world

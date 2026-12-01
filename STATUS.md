@@ -3,30 +3,29 @@
 ## SESSION 21 (2026-12-01) - "control is back" cue (camera director)
 
 **Story position**: unchanged (06CB replays from chapter select: "INVESTIGA EL CLUB EDÉN" and "ABANDONA LA ESCENA DEL
-CRIMEN" loaded several times, GUARDAR). Game launched directly (DBH_LAUNCH=direct), speech_log_only.
+CRIMEN" loaded several times, GUARDAR; 02K, 02C, 05M first checkpoints loaded for tests). Game launched directly
+(DBH_LAUNCH=direct), speech_log_only.
 
-- **New, VERIFIED (build 20261201-053935)**: features/control. When the gameplay camera takes the view back after a
-  cinematic camera (1 s settle) or after a level load (10 s settle), a chime ("control" cue) and "Tienes el control."
-  (queued; 25 languages, translator agent). Engine signal found this session: the CAMERA_DIRECTOR object (class
-  0x106c) holds 4 camera layers whose +0x10 is the camera a sequence pushed; all null = gameplay camera
-  (PATCH_TARGETS.md "Camera director"; world::CinematicCameraLayers). Verified: 06CB intro -> car wait -> SALIR ->
-  car exit: one cue at 167.7 s, together with "SIGUE A HANK", none during the date card / intro / car wait;
-  "ABANDONA" checkpoint (loads straight into gameplay, was 60 s silent): cue 10 s after the load; no cue at start-up
-  on the main menu (fixed after the first try), none for O (Connor's scan / objectives view) or the pause menu.
-  Ground truth: W moved Connor 0.54 m with layers null; 02K intro: layers set until 101.3 s, Kara walked at 110 s.
-- Caveat seen once: 02K intro, Kara's dinner call ran ~8 s in the gameplay camera before she could walk (the cue says
-  control a few seconds early there). Not yet checked: reconstruction / analysis close-ups (they may push a camera
-  layer: then the cue would also mark leaving them), QTE / fight cameras, Markus' preconstruction.
-- Rejected leads (documented in PATCH_TARGETS.md): singleton +0xf40 of FUN_140a88780, PLAYER_INPUT_CONTROLLER,
-  THIRD_PERSON_GAMEPLAY_CONTROLLER records, GC_CAMERA_SYSTEM service. Frida tracer of engine events (FUN_1405991f0)
-  is in the session scratchpad only.
+- **New, VERIFIED**: features/control. After a cinematic camera or a level load, once the gameplay camera has the view
+  AND the player has the character for 0.5 s, a chime ("control" cue) and "Tienes el control." (queued; 25 languages,
+  translator agent). Engine signals (PATCH_TARGETS.md "Camera director"): CAMERA_DIRECTOR (class 0x106c) 4 camera
+  layers (+0x530, x0x78, +0x10 = the camera a sequence pushed) and its player-input byte +0x894.
+- First version used the camera alone; a side review and tests showed it early / false: 02K cue 5-8 s before Kara
+  could walk, 02C a false cue in the gap between two cinematics, 05M two false cues. Test method: tap W / S each
+  ~1.3 s and log the character's displacement against the cue (scratchpad movetest.py; free play = ~0.47 m per W
+  tap). Final suite (5 scenarios, all pass): 02K cue ~1-2 s after Kara can walk; 02C no cue in the gap, one in the
+  bar with Connor moving right after; 06CB car exit cue with Connor moving on every tap after it; "ABANDONA" load
+  (was 60 s silent) cue 0.6 s after the load; 05M train intro no cue (Markus never free). None at start-up, for O
+  (scan / objectives view) or the pause menu.
+- Not yet checked: reconstruction / analysis close-ups, QTE / fight cameras, Markus' preconstruction.
+- Built, NOT verified: reconstruction / memory-video timelines (MP_TIMELINE_01 / _TRACKING) no longer read their
+  scrub key letters, running time and exit label ("LOCALIZA AL SOSPECHOSO. A. D. 18:25:47. Salir" -> the title).
 
 **Next (session 21 onward, in order)**
-1. Play a stretch with many cutscenes (06CB crime scene to the chain, or 07K) and check every cue against what
-   happens (early / late / missing / during reconstructions and QTEs).
+1. Verify the timeline readout fix in the 06CB crime scene (victim reconstruction) and the memory video; check the
+   control cue there too.
 2. 06CB chain perception (session 20 item 1: ghost heading, area descriptions, 05M graffiti, warehouse blood trail).
-3. Reconstruction view raw readouts ("A. D. ... 00:000. Salir", "01:627"); stale resumed-state description
-   (endMissionFailedBeforeWarehouse at an "ABANDONA" load, seen again today).
+3. Stale resumed-state description (endMissionFailedBeforeWarehouse at an "ABANDONA" load, seen again today).
 4. Built, not verified: analysis-view hold release after 3 s full; session-19 items.
 5. Flowchart world / friends statistics (Tab) not spoken. Then 07K.
 
