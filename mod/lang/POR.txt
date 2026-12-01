@@ -171,6 +171,7 @@ tuto_THOUGHTS_0801M_TUTOPREC02_PC=Tab escolhe um percurso, Enter pré-visualiza-
 tuto_THOUGHTS_0801M_TUTOPREC03_PC=Prime Retrocesso para rebobinar e experimentar outro percurso.
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTMOVE_PC=Prime Enter para avançar a reconstrução até ao acontecimento seguinte e depois Enter outra vez para o analisar.
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTCAMERA_PC=O mod roda a vista por ti: prime Enter para chegar ao acontecimento seguinte e depois Enter outra vez para o analisar.
+tuto_THOUGHTS_01C_TUTO_RECONSTRUCTREWIND=Há outro acontecimento mais atrás na reconstrução: prime Enter para retroceder até ele e depois Enter outra vez para o analisar.
 tuto_THOUGHTS_0101M_TUTO_GPS02_PC=O teu destino está no scanner: Page Up e Page Down mudam de categoria, Tab avança na lista, B leva-te lá.
 tuto_THOUGHTS_0101K_ANALYZE_PC=Para analisar o teu ambiente, percorre o que tens por perto: Page Up e Page Down mudam de categoria, Tab avança na lista.
 tuto_THOUGHTS_0501M_DECIPHERSTART_PC=Prime Enter na ação do grafíti para o examinar; a vista fica aberta até premires Retrocesso.

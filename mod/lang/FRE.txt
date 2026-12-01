@@ -171,6 +171,7 @@ tuto_THOUGHTS_0801M_TUTOPREC02_PC=Tab choisit un trajet, Entrée le prévisualis
 tuto_THOUGHTS_0801M_TUTOPREC03_PC=Appuyez sur Retour arrière pour rembobiner et essayer un autre trajet.
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTMOVE_PC=Appuyez sur Entrée pour faire avancer la reconstitution jusqu'à l'événement suivant, puis à nouveau sur Entrée pour l'analyser.
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTCAMERA_PC=Le mod oriente la vue pour vous : appuyez sur Entrée pour atteindre l'événement suivant, puis à nouveau sur Entrée pour l'analyser.
+tuto_THOUGHTS_01C_TUTO_RECONSTRUCTREWIND=Un autre événement se trouve plus tôt dans la reconstitution : appuyez sur Entrée pour y revenir, puis à nouveau sur Entrée pour l'analyser.
 tuto_THOUGHTS_0101M_TUTO_GPS02_PC=Votre destination figure dans le scanner : Page précédente et Page suivante changent de catégorie, Tab avance dans la liste, B vous y emmène.
 tuto_THOUGHTS_0101K_ANALYZE_PC=Pour analyser votre environnement, passez en revue ce qui est proche : Page précédente et Page suivante changent de catégorie, Tab avance dans la liste.
 tuto_THOUGHTS_0501M_DECIPHERSTART_PC=Choisissez l'action du graffiti et appuyez sur Entrée pour l'examiner ; la vue reste ouverte jusqu'à ce que vous appuyiez sur Retour arrière.

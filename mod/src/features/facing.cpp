@@ -256,9 +256,17 @@ void NudgeBody(int job, world::Vec3 target, DWORD ms) {
     g_steering = true;
     int held = 0;
     DWORD start = GetTickCount();
+    float startY = 0;
+    bool haveY = false;
     while (g_steer == job && GetTickCount() - start < ms && input::GameInFront()) {
         world::Pose me, cam;
         if (!world::PlayerPose(me) || !world::CameraPose(cam)) break;
+        if (!haveY) startY = me.pos.y, haveY = true;
+        // Dropping: the step left the floor (01C lift, 2026-12-01: Connor fell out of the world). Let go at once.
+        if (me.pos.y < startY - 0.6f) {
+            LOG("facing: nudge stopped, the character is dropping (%.2f -> %.2f)", startY, me.pos.y);
+            break;
+        }
         float dx = target.x - me.pos.x, dz = target.z - me.pos.z;
         if (dx * dx + dz * dz < 0.09f) break;
         float rel = Wrap(std::atan2(cam.fx, cam.fz) - std::atan2(dx, dz));

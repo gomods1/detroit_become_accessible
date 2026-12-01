@@ -189,6 +189,7 @@ tuto_THOUGHTS_0801M_TUTOPREC02_PC=Tab bira rutu, Enter prikazuje njezin pregled,
 tuto_THOUGHTS_0801M_TUTOPREC03_PC=Pritisni Backspace da premotaš i isprobaš drugu rutu.
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTMOVE_PC=Pritisni Enter da premotaš rekonstrukciju do sljedećeg događaja, a zatim ponovno Enter da ga analiziraš.
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTCAMERA_PC=Mod umjesto tebe okreće pogled: pritisni Enter da dođeš do sljedećeg događaja, a zatim ponovno Enter da ga analiziraš.
+tuto_THOUGHTS_01C_TUTO_RECONSTRUCTREWIND=Ranije u rekonstrukciji postoji još jedan događaj: pritisni Enter da premotaš unatrag do njega, a zatim ponovno Enter da ga analiziraš.
 tuto_THOUGHTS_0101M_TUTO_GPS02_PC=Tvoje odredište je u skeneru: Page Up i Page Down mijenjaju kategoriju, Tab prolazi kroz popis, B te vodi tamo.
 tuto_THOUGHTS_0101K_ANALYZE_PC=Da skeniraš okruženje, pregledaj što je u blizini: Page Up i Page Down mijenjaju kategoriju, Tab prolazi kroz popis.
 tuto_THOUGHTS_0501M_DECIPHERSTART_PC=Odaberi radnju kod grafita i pritisni Enter da ga pregledaš; prikaz ostaje otvoren dok ne pritisneš Backspace.

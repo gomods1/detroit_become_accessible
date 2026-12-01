@@ -171,6 +171,7 @@ tuto_THOUGHTS_0801M_TUTOPREC02_PC=Tabb väljer en väg, Enter granskar den, Back
 tuto_THOUGHTS_0801M_TUTOPREC03_PC=Tryck på Backsteg för att spola tillbaka och prova en annan väg.
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTMOVE_PC=Tryck på Enter för att spela upp rekonstruktionen fram till nästa händelse, och tryck sedan på Enter igen för att analysera den.
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTCAMERA_PC=Modden vrider vyn åt dig: tryck på Enter för att komma till nästa händelse, och tryck sedan på Enter igen för att analysera den.
+tuto_THOUGHTS_01C_TUTO_RECONSTRUCTREWIND=Det finns en annan händelse tidigare i rekonstruktionen: tryck på Enter för att backa till den, och tryck sedan på Enter igen för att analysera den.
 tuto_THOUGHTS_0101M_TUTO_GPS02_PC=Din destination finns i skannern: Page Up och Page Down byter kategori, Tabb går igenom listan, B tar dig dit.
 tuto_THOUGHTS_0101K_ANALYZE_PC=Genomsök din omgivning genom att bläddra bland det som finns nära dig: Page Up och Page Down byter kategori, Tabb går igenom listan.
 tuto_THOUGHTS_0501M_DECIPHERSTART_PC=Välj handlingen vid graffitin och tryck på Enter för att granska den; vyn är öppen tills du trycker på Backsteg.

@@ -171,6 +171,7 @@ tuto_THOUGHTS_0801M_TUTOPREC02_PC=Sarkain valitsee reitin, Enter esikatselee sen
 tuto_THOUGHTS_0801M_TUTOPREC03_PC=Paina Askelpalautinta, niin kelaat taaksepäin ja voit kokeilla toista reittiä.
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTMOVE_PC=Paina Enteriä, niin rekonstruktio etenee seuraavaan tapahtumaan, ja paina sitten Enteriä uudelleen, niin analysoit sen.
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTCAMERA_PC=Modi kääntää näkymää puolestasi: paina Enteriä, niin pääset seuraavaan tapahtumaan, ja paina sitten Enteriä uudelleen, niin analysoit sen.
+tuto_THOUGHTS_01C_TUTO_RECONSTRUCTREWIND=Rekonstruktiossa on aiempana vielä yksi tapahtuma: paina Enteriä, niin kelaat taaksepäin sen kohdalle, ja paina sitten Enteriä uudelleen, niin analysoit sen.
 tuto_THOUGHTS_0101M_TUTO_GPS02_PC=Määränpääsi löytyy skannerista: Page Up ja Page Down vaihtavat luokkaa, Sarkain liikkuu luettelossa, B vie sinut perille.
 tuto_THOUGHTS_0101K_ANALYZE_PC=Tutki ympäristöäsi selaamalla lähelläsi olevia asioita: Page Up ja Page Down vaihtavat luokkaa, Sarkain liikkuu luettelossa.
 tuto_THOUGHTS_0501M_DECIPHERSTART_PC=Valitse graffitin toiminto ja tutki graffitia painamalla Enter; näkymä pysyy auki, kunnes painat Askelpalautinta.

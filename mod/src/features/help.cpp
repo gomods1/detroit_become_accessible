@@ -22,6 +22,15 @@ namespace {
 bool g_open = false;
 std::vector<std::string> g_entries;
 int g_index = 0;
+// Closed, but the key that closed it (Escape, Enter) may still be down: the claim stays until every modal key is up.
+// Dropping it on the key-down let the same Escape reach the game (main menu quit popup, 2026-12-01).
+bool g_releasing = false;
+
+bool ModalKeyDown() {
+    for (int vk : {VK_ESCAPE, VK_RETURN, VK_UP, VK_DOWN, VK_LEFT, VK_RIGHT, VK_HOME, VK_END})
+        if (input::Down(vk)) return true;
+    return false;
+}
 
 // The active context, modes before screens (START_HERE 15).
 const char* Context() {
@@ -67,12 +76,17 @@ void Open() {
 void Close() {
     if (!g_open) return;
     g_open = false;
-    difilter::SetModal(false);
+    g_releasing = true;
     LOG("help: closed");
     speech::Say(text::Mod("help_closed"));
 }
 
 bool HandleKeys() {
+    if (g_releasing) {
+        if (ModalKeyDown()) return true;
+        g_releasing = false;
+        difilter::SetModal(false);
+    }
     if (!g_open) {
         if (input::PressedEdge(VK_F1) && !input::Ctrl() && !input::Alt()) {
             Open();

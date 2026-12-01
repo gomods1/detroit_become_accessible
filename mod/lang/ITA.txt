@@ -171,6 +171,7 @@ tuto_THOUGHTS_0801M_TUTOPREC02_PC=Tab sceglie un percorso, Invio ne mostra l'ant
 tuto_THOUGHTS_0801M_TUTOPREC03_PC=Premi Backspace per riavvolgere e provare un altro percorso.
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTMOVE_PC=Premi Invio per far avanzare la ricostruzione fino al prossimo evento, poi di nuovo Invio per analizzarlo.
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTCAMERA_PC=La mod gira la visuale al posto tuo: premi Invio per raggiungere il prossimo evento, poi di nuovo Invio per analizzarlo.
+tuto_THOUGHTS_01C_TUTO_RECONSTRUCTREWIND=C'è un altro evento più indietro nella ricostruzione: premi Invio per riavvolgere fino a lì, poi di nuovo Invio per analizzarlo.
 tuto_THOUGHTS_0101M_TUTO_GPS02_PC=La tua destinazione è nello scanner: Pagina su e Pagina giù cambiano categoria, Tab scorre l'elenco, B ti porta lì.
 tuto_THOUGHTS_0101K_ANALYZE_PC=Per osservare l'ambiente circostante, esplora ciò che hai vicino: Pagina su e Pagina giù cambiano categoria, Tab scorre l'elenco.
 tuto_THOUGHTS_0501M_DECIPHERSTART_PC=Premi Invio sull'azione dei graffiti per esaminarli; la visuale resta aperta finché non premi Backspace.

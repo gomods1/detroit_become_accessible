@@ -171,6 +171,7 @@ tuto_THOUGHTS_0801M_TUTOPREC02_PC=Tab kiest een route, Enter bekijkt hem vooraf,
 tuto_THOUGHTS_0801M_TUTOPREC03_PC=Druk op Backspace om terug te spoelen en een andere route te proberen.
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTMOVE_PC=Druk op Enter om de reconstructie af te spelen tot de volgende gebeurtenis, en daarna nog een keer op Enter om die te analyseren.
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTCAMERA_PC=De mod draait het beeld voor je: druk op Enter om bij de volgende gebeurtenis te komen, en daarna nog een keer op Enter om die te analyseren.
+tuto_THOUGHTS_01C_TUTO_RECONSTRUCTREWIND=Eerder in de reconstructie ligt nog een gebeurtenis: druk op Enter om ernaartoe terug te spoelen, en daarna nog een keer op Enter om die te analyseren.
 tuto_THOUGHTS_0101M_TUTO_GPS02_PC=Je bestemming staat in de scanner: Page Up en Page Down wisselen van categorie, Tab gaat door de lijst, B brengt je erheen.
 tuto_THOUGHTS_0101K_ANALYZE_PC=Om je omgeving te scannen, ga je na wat er in de buurt is: Page Up en Page Down wisselen van categorie, Tab gaat door de lijst.
 tuto_THOUGHTS_0501M_DECIPHERSTART_PC=Kies de actie bij de graffiti en druk op Enter om die te bekijken; de weergave blijft open tot je op Backspace drukt.

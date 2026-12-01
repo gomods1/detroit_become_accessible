@@ -25,7 +25,7 @@ PATTERNS = [
 ]
 
 
-STORY_SEQ = re.compile(r'\d{4}[A-Z]+_')
+STORY_SEQ = re.compile(r'\d{4}[A-Z]*_')  # 01C's scripts carry no chapter letter (0101_s...)
 
 
 def grab(path):

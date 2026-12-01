@@ -171,6 +171,7 @@ tuto_THOUGHTS_0801M_TUTOPREC02_PC=A Tab útvonalat választ, az Enter előnézet
 tuto_THOUGHTS_0801M_TUTOPREC03_PC=Nyomd meg a Backspace-t, hogy visszatekerj, és másik útvonalat próbálj.
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTMOVE_PC=Nyomd meg az Entert, hogy a rekonstrukció a következő eseményig fusson, majd még egyszer az Entert, hogy elemezd.
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTCAMERA_PC=A mod helyetted fordítja a nézetet: nyomd meg az Entert, hogy eljuss a következő eseményhez, majd még egyszer az Entert, hogy elemezd.
+tuto_THOUGHTS_01C_TUTO_RECONSTRUCTREWIND=A rekonstrukció egy korábbi pontján van még egy esemény: nyomd meg az Entert, hogy visszatekerj hozzá, majd még egyszer az Entert, hogy elemezd.
 tuto_THOUGHTS_0101M_TUTO_GPS02_PC=Az úti célod a szkennerben van: a Page Up és a Page Down kategóriát vált, a Tab végiglépked a listán, a B odavisz.
 tuto_THOUGHTS_0101K_ANALYZE_PC=A környezeted átvizsgálásához böngészd a közeledben lévő dolgokat: a Page Up és a Page Down kategóriát vált, a Tab végiglépked a listán.
 tuto_THOUGHTS_0501M_DECIPHERSTART_PC=Válaszd ki a graffiti műveletét, és nyomd meg az Entert a megvizsgálásához; a nézet nyitva marad, amíg meg nem nyomod a Backspace-t.

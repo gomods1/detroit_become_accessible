@@ -171,6 +171,7 @@ tuto_THOUGHTS_0801M_TUTOPREC02_PC=Tab elige una ruta, Enter la previsualiza y Re
 tuto_THOUGHTS_0801M_TUTOPREC03_PC=Presiona Retroceso para rebobinar y probar otra ruta.
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTMOVE_PC=Presiona Enter para avanzar la reconstrucción hasta el siguiente suceso y luego Enter otra vez para analizarlo.
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTCAMERA_PC=El mod gira la vista por ti: presiona Enter para llegar al siguiente suceso y luego Enter otra vez para analizarlo.
+tuto_THOUGHTS_01C_TUTO_RECONSTRUCTREWIND=Hay otro suceso más atrás en la reconstrucción: presiona Enter para rebobinar hasta él y luego Enter otra vez para analizarlo.
 tuto_THOUGHTS_0101M_TUTO_GPS02_PC=Tu destino está en el escáner: Avance y Retroceso de página cambian de categoría, Tab recorre la lista y B te lleva hasta allá.
 tuto_THOUGHTS_0101K_ANALYZE_PC=Para escanear el entorno, recorre lo que tienes cerca: Avance y Retroceso de página cambian de categoría, Tab recorre la lista.
 tuto_THOUGHTS_0501M_DECIPHERSTART_PC=Presiona Enter en la acción del grafiti para examinarlo; la vista sigue abierta hasta que presiones Retroceso.

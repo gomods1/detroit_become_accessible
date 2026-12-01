@@ -171,6 +171,7 @@ tuto_THOUGHTS_0801M_TUTOPREC02_PC=탭으로 경로를 고르고, 엔터로 미�
 tuto_THOUGHTS_0801M_TUTOPREC03_PC=백스페이스를 눌러 되감고 다른 경로를 시도하세요.
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTMOVE_PC=엔터를 눌러 재구성을 다음 사건까지 재생한 뒤, 엔터를 한 번 더 눌러 분석하세요.
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTCAMERA_PC=시점은 모드가 대신 돌려 줍니다. 엔터를 눌러 다음 사건으로 간 뒤, 엔터를 한 번 더 눌러 분석하세요.
+tuto_THOUGHTS_01C_TUTO_RECONSTRUCTREWIND=재구성의 앞부분에 다른 사건이 하나 더 있습니다. 엔터를 눌러 그 사건으로 되감은 뒤, 엔터를 한 번 더 눌러 분석하세요.
 tuto_THOUGHTS_0101M_TUTO_GPS02_PC=목적지는 스캐너에 있습니다. 페이지 업과 페이지 다운으로 범주를 바꾸고, 탭으로 목록을 이동하고, B로 그곳까지 걸어갑니다.
 tuto_THOUGHTS_0101K_ANALYZE_PC=주변을 탐색하려면 가까이 있는 것을 살펴보세요. 페이지 업과 페이지 다운으로 범주를 바꾸고, 탭으로 목록을 이동합니다.
 tuto_THOUGHTS_0501M_DECIPHERSTART_PC=그라피티의 행동에서 엔터를 누르면 그라피티를 살펴볼 수 있습니다. 백스페이스를 누를 때까지 시점이 열려 있습니다.

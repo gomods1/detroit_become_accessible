@@ -171,6 +171,7 @@ tuto_THOUGHTS_0801M_TUTOPREC02_PC=Tab键选择路线，回车键预览，退格�
 tuto_THOUGHTS_0801M_TUTOPREC03_PC=按退格键倒带，尝试另一条路线。
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTMOVE_PC=按回车键将重建播放到下一个事件，再按一次回车键加以分析。
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTCAMERA_PC=模组会替你转动视角：按回车键前往下一个事件，再按一次回车键加以分析。
+tuto_THOUGHTS_01C_TUTO_RECONSTRUCTREWIND=重建中更早的时间点还有另一个事件：按回车键倒带回去，再按一次回车键加以分析。
 tuto_THOUGHTS_0101M_TUTO_GPS02_PC=你的目的地在扫描器中：Page Up键和Page Down键切换类别，Tab键在列表中移动，B让你走过去。
 tuto_THOUGHTS_0101K_ANALYZE_PC=要扫描你的环境，请浏览附近的东西：Page Up键和Page Down键切换类别，Tab键在列表中移动。
 tuto_THOUGHTS_0501M_DECIPHERSTART_PC=在涂鸦的动作上按回车键即可查看涂鸦；在你按下退格键之前，视角会保持开启。

@@ -53,6 +53,9 @@ const std::vector<abc::Injection>& Injections() {
         // CyberLife survey questions (MENU_SURVEY_TADIDAS): SurveyPopup.show replaces QDPopup.show for its answer
         // lists; questions after the first come through QDF_next -> displayPopup -> show only.
         {"show", "DBHA_popup", 0, "SurveyPopup"},
+        // The 01C chapter-end flowchart's disclaimer ("Este es el esquema del desarrollo de acciones...") overrides
+        // show without calling QDPopup.show: only its OK button was read (2026-12-01).
+        {"show", "DBHA_popup", 0, "Flowchart01CPopup"},
         // Police terminal (POLICEWORKS_INTERFACE_01, 03C): each case file page, and the "scan all files" entry.
         {"show", "DBHA_pwpage", 1, "MainDisplay"},
         {"show", "DBHA_pwscan", 0, "UpdatableListEntry"},

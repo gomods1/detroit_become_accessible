@@ -131,7 +131,9 @@ void SetBlocking(bool on) {
     if (!on) g_injectUntil = GetTickCount() + 2000;          // the mod's own press of a reserved key is not a command
     else g_injectUntil = GetTickCount() + 250;               // until its key-up has been seen
 }
-bool Injecting() { return GetTickCount() < g_injectUntil; }
+// While blocking is off (a gesture holds a reserved key, however long) and 250 ms after (01C reconstruction,
+// 2026-12-01: a 2 s hold of the game's Tab outlasted the old 2 s window and the mod's key repeat took it as Tab).
+bool Injecting() { return !g_block || GetTickCount() < g_injectUntil; }
 
 void SetModal(bool on) {
     if (g_modal.exchange(on) != on) LOG("difilter: modal claim %s", on ? "on" : "off");

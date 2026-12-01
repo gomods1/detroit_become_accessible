@@ -189,6 +189,7 @@ tuto_THOUGHTS_0801M_TUTOPREC02_PC=Tab wybiera trasę, Enter pokazuje jej podglą
 tuto_THOUGHTS_0801M_TUTOPREC03_PC=Naciśnij Backspace, aby przewinąć wstecz i spróbować innej trasy.
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTMOVE_PC=Naciśnij Enter, aby odtworzyć rekonstrukcję do następnego zdarzenia, a potem jeszcze raz Enter, aby je przeanalizować.
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTCAMERA_PC=Mod sam obraca widok: naciśnij Enter, aby dojść do następnego zdarzenia, a potem jeszcze raz Enter, aby je przeanalizować.
+tuto_THOUGHTS_01C_TUTO_RECONSTRUCTREWIND=W rekonstrukcji jest jeszcze wcześniejsze zdarzenie: naciśnij Enter, aby przewinąć do niego, a potem jeszcze raz Enter, aby je przeanalizować.
 tuto_THOUGHTS_0101M_TUTO_GPS02_PC=Twoje miejsce docelowe jest w skanerze: Page Up i Page Down zmieniają kategorię, Tab przechodzi po liście, B prowadzi cię tam.
 tuto_THOUGHTS_0101K_ANALYZE_PC=Aby przeskanować otoczenie, przeglądaj to, co jest w pobliżu: Page Up i Page Down zmieniają kategorię, Tab przechodzi po liście.
 tuto_THOUGHTS_0501M_DECIPHERSTART_PC=Wybierz akcję przy graffiti i naciśnij Enter, aby je zbadać; widok zostaje otwarty, dopóki nie naciśniesz Backspace.

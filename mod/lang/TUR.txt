@@ -171,6 +171,7 @@ tuto_THOUGHTS_0801M_TUTOPREC02_PC=Tab bir yol seçer, Enter yolu önizler, Geri 
 tuto_THOUGHTS_0801M_TUTOPREC03_PC=Geri sarıp başka bir yol denemek için Geri silme tuşuna bas.
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTMOVE_PC=Yeniden oluşturmayı sıradaki olaya kadar oynatmak için Enter tuşuna bas, ardından analiz etmek için Enter tuşuna tekrar bas.
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTCAMERA_PC=Mod bakış açısını senin yerine çevirir: sıradaki olaya ulaşmak için Enter tuşuna bas, ardından analiz etmek için Enter tuşuna tekrar bas.
+tuto_THOUGHTS_01C_TUTO_RECONSTRUCTREWIND=Yeniden oluşturmanın daha önceki bir anında başka bir olay var: geri sarıp ona dönmek için Enter tuşuna bas, ardından analiz etmek için Enter tuşuna tekrar bas.
 tuto_THOUGHTS_0101M_TUTO_GPS02_PC=Varış noktan tarayıcıda: Sayfa yukarı ve Sayfa aşağı kategoriyi değiştirir, Tab listede ilerler, B seni oraya götürür.
 tuto_THOUGHTS_0101K_ANALYZE_PC=Çevreni taramak için yakınındakilere göz at: Sayfa yukarı ve Sayfa aşağı kategoriyi değiştirir, Tab listede ilerler.
 tuto_THOUGHTS_0501M_DECIPHERSTART_PC=Grafitideki eylemi seç ve incelemek için Enter'a bas; Geri silme tuşuna basana kadar görünüm açık kalır.

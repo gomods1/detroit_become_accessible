@@ -171,6 +171,7 @@ tuto_THOUGHTS_0801M_TUTOPREC02_PC=Tab velger en rute, Enter forhåndsviser den, 
 tuto_THOUGHTS_0801M_TUTOPREC03_PC=Trykk på Tilbaketast for å spole tilbake og prøve en annen rute.
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTMOVE_PC=Trykk på Enter for å spille av rekonstruksjonen fram til neste hendelse, og trykk så på Enter igjen for å analysere den.
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTCAMERA_PC=Modden snur synsvinkelen for deg: trykk på Enter for å komme til neste hendelse, og trykk så på Enter igjen for å analysere den.
+tuto_THOUGHTS_01C_TUTO_RECONSTRUCTREWIND=Det finnes en annen hendelse tidligere i rekonstruksjonen: trykk på Enter for å spole tilbake til den, og trykk så på Enter igjen for å analysere den.
 tuto_THOUGHTS_0101M_TUTO_GPS02_PC=Destinasjonen din er i skanneren: Page Up og Page Down bytter kategori, Tab blar i listen, B tar deg dit.
 tuto_THOUGHTS_0101K_ANALYZE_PC=Skann omgivelsene ved å gå gjennom det som er i nærheten: Page Up og Page Down bytter kategori, Tab blar i listen.
 tuto_THOUGHTS_0501M_DECIPHERSTART_PC=Velg handlingen ved graffitien og trykk på Enter for å undersøke den; visningen er åpen til du trykker på Tilbaketast.

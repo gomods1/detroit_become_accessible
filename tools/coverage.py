@@ -22,7 +22,8 @@ SKIP_SEQ = re.compile(r'^9999X_')  # main menu (Chloe): described by X5002X_MAIN
 
 
 def engine_code(name):
-    m = re.match(r'(?:SEQ:|X|THOUGHTS_)?(\d{4}[A-Z])', name)
+    # The hostage chapter's scripts carry no chapter letter (DETROIT_0101_HOSTAGE_*: logged '0101_s...').
+    m = re.match(r'(?:SEQ:|X|THOUGHTS_)?(\d{4}[A-Z]?)(?=_)', name)
     return m.group(1) if m else None
 
 

@@ -12,11 +12,13 @@
 #include "core/log.h"
 #include "core/speech.h"
 #include "core/text.h"
+#include "features/facing.h"
 #include "features/gesture.h"
 #include "features/prompts.h"
 #include "game/as3bridge.h"
 #include "game/gfx.h"
 #include "game/uiframe.h"
+#include "game/world.h"
 
 namespace dbha::reconstruct {
 namespace {
@@ -152,6 +154,29 @@ void HoldUntilPrompt(int job, const char* key) {
         Sleep(30);
 }
 
+// The timeline is inside an event's span but its prompt is not drawn: the event is off screen (01C, 2026-12-01: "the
+// father was holding something" is drawn only while the view is on his hand; the game's tutorial asks the player to
+// move the camera). Turn the view through two rings around the character, low (the floor, a body) then at chest
+// height, and stop as soon as the prompt is drawn. Finds what is there; the player analyses it with Enter.
+bool SweepForPrompt(int job) {
+    world::Pose me;
+    if (!world::PlayerPose(me)) return false;
+    float base = std::atan2(me.fx, me.fz);
+    world::Pose cam;
+    if (world::CameraPose(cam)) base = std::atan2(-cam.fx, -cam.fz);  // camera locator: view = -Z
+    LOG("reconstruct: no prompt in the span; turning the view");
+    for (int ring = 0; ring < 2; ++ring)
+        for (int k = 0; k < 8; ++k) {
+            if (g_job != job || !Active() || prompts::AnyVisible()) return prompts::AnyVisible();
+            float a = base + k * 0.785398f, r = ring == 0 ? 1.5f : 3.5f;
+            world::Vec3 t{me.pos.x + std::sin(a) * r, me.pos.y + (ring == 0 ? 0.2f : 1.0f), me.pos.z + std::cos(a) * r};
+            facing::Face(t);
+            for (int w = 0; w < 40 && facing::Busy() && !prompts::AnyVisible(); ++w) Sleep(50);
+            for (int w = 0; w < 12 && !prompts::AnyVisible(); ++w) Sleep(50);  // drawn a moment after it comes into view
+        }
+    return prompts::AnyVisible();
+}
+
 bool Missing() {
     std::lock_guard lk(g_mu);
     return g_missing;
@@ -220,7 +245,7 @@ void Run(int job) {
         float margin = (end - start) * 0.2f;
         return g_progress >= start + margin && g_progress <= end - margin;
     };
-    const bool moved = !inside();  // played to the event: the player analyses it with the next Enter
+    bool moved = !inside();  // played to the event: the player analyses it with the next Enter
     if (moved) {
         std::string key = now < start ? "D" : "A";
         LOG("reconstruct: event %d (%.3f..%.3f), timeline at %.3f: holding %s", id, start, end, now, key.c_str());
@@ -236,6 +261,10 @@ void Run(int job) {
             Sleep(30);
     }
     Sleep(700);  // the event's prompt is drawn a moment after the timeline stops in its span
+    if (g_job != job) return;
+    if (!prompts::AnyVisible() && Active() && inside()) {
+        if (SweepForPrompt(job)) moved = true;  // found by turning: the next Enter analyses it
+    }
     if (g_job != job) return;
     {
         std::lock_guard lk(g_mu);

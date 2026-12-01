@@ -1198,7 +1198,11 @@ bool OpenDoorLocked(const world::Vec3& target, const Resume& resume) {
                               "locker", "closet", "drawer", "car ", "truck", "dryer",
                               // named locked by the level designers (05M ship, 2026-11-28: "Boat Cabin Door Locked -
                               // 06" was circled for a minute; it plays a "locked" clip and never opens)
-                              "locked"})
+                              "locked",
+                              // a lift is not a way through the level (01C, 2026-12-01: "Lift Door" was taken for a
+                              // terrace target; the search walked Connor into the lift, a nudge there and he fell
+                              // out of the world)
+                              "lift", "elevator"})
             if (ln.find(f) != std::string::npos) return;
         float d = std::hypot(pos.x - me.pos.x, pos.z - me.pos.z);
         float toTarget = std::hypot(pos.x - target.x, pos.z - target.z);
@@ -1321,6 +1325,9 @@ bool NearDoorLocked() {
     float bestD = 6.0f;
     for (auto& sn : g_seen) {
         if (!DoorKey(sn.key) || now - sn.at > 300000 || tried(sn.pos)) continue;
+        std::string ln = sn.name;
+        for (auto& c : ln) c = char(tolower((unsigned char)c));
+        if (ln.find("lift") != std::string::npos || ln.find("elevator") != std::string::npos) continue;
         if (std::fabs(sn.pos.y - me.pos.y) > 2.2f) continue;
         float d = std::hypot(sn.pos.x - me.pos.x, sn.pos.z - me.pos.z);
         if (d < bestD) bestD = d, best = &sn;

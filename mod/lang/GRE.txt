@@ -171,6 +171,7 @@ tuto_THOUGHTS_0801M_TUTOPREC02_PC=Το Tab επιλέγει διαδρομή, τ
 tuto_THOUGHTS_0801M_TUTOPREC03_PC=Πάτα Backspace για να γυρίσεις πίσω και να δοκιμάσεις άλλη διαδρομή.
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTMOVE_PC=Πάτα Enter για να προχωρήσει η αναπαράσταση ως το επόμενο συμβάν και μετά ξανά Enter για να το αναλύσεις.
 tuto_THOUGHTS_01C_TUTO_RECONSTRUCTCAMERA_PC=Το mod στρέφει την οπτική για σένα: πάτα Enter για να φτάσεις στο επόμενο συμβάν και μετά ξανά Enter για να το αναλύσεις.
+tuto_THOUGHTS_01C_TUTO_RECONSTRUCTREWIND=Υπάρχει κι άλλο συμβάν νωρίτερα στην αναπαράσταση: πάτα Enter για να γυρίσεις πίσω σε αυτό και μετά ξανά Enter για να το αναλύσεις.
 tuto_THOUGHTS_0101M_TUTO_GPS02_PC=Ο προορισμός σου είναι στον σαρωτή: το Page Up και το Page Down αλλάζουν κατηγορία, το Tab κινείται στη λίστα, το B σε πηγαίνει εκεί.
 tuto_THOUGHTS_0101K_ANALYZE_PC=Για να σαρώσεις το περιβάλλον σου, εξερεύνησε ό,τι είναι κοντά σου: το Page Up και το Page Down αλλάζουν κατηγορία, το Tab κινείται στη λίστα.
 tuto_THOUGHTS_0501M_DECIPHERSTART_PC=Πάτα Enter στην ενέργεια του γκράφιτι για να το εξετάσεις· η προβολή μένει ανοιχτή μέχρι να πατήσεις Backspace.
