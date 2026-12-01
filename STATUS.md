@@ -18,6 +18,12 @@ the permission check: needs the user's permission, or Claude Code started from t
   reconstruction > analysis > choices > menus > exploring); Up/Down/Home/End read, F1/Escape/Enter close; while open
   difilter::SetModal hides arrows, Home, End, Enter, Escape from the game (menus too). 14 strings in 25 languages
   (translator agents, validator 24/24 + new '|' entry-count check). help_keys removed.
+- VERIFIED in game (main menu, SPA, build 20261201-102948, after Claude Code was restarted on the desktop): F1 opens
+  "Ayuda, menÃºs del juego. Las flechas arriba y abajo leen esta ayuda, Escape la cierra." (context menu, 3 entries,
+  modal claim on), F1 again "Ayuda cerrada." (claim off). NOT tested: arrows / Home / End / Enter / Escape inside the
+  help: **injected arrow and Enter keys are swallowed system-wide** (SendInput, scancode or VK; F1 / F2 pass),
+  also with the game closed: another program's keyboard hook. Suspect: launchtype.exe (started 09:24; the last
+  key-driven tests ran ~08:30). Closing it was refused by the permission check: ask the user.
 - Built (both configurations compile): CMake option DBHA_DEV (default ON); -DDBHA_DEV=OFF compiles out dev_cmd.txt,
   dev_flags.txt and Ctrl+Shift+F12 (release build dir mod/build-release, ignored).
 
