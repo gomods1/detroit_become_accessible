@@ -3,7 +3,7 @@
 Goal: a blind player can play Detroit: Become Human (DBH) from launch to the credits, with every screen, choice,
 QTE and exploration section reachable and understandable through speech (NVDA/JAWS/SAPI via Prism).
 
-Playbook: `C:\Users\Nitropc\code\mods\starting_points\template_generic.md` (rules 0–21 are binding; reread section 0
+Playbook: `C:\Users\Nitropc\code\mods\starting_points\START_HERE.md` (was template_generic.md; rules 0–21 are binding; reread section 0
 at the start of a session). Read `STATUS.md` first, every session. Plan is in `ROADMAP.md`.
 
 ## Player / user
@@ -139,3 +139,6 @@ checked by `python -I tools/validate_lang.py` (all 25 languages present since se
 - Development runs are silent: dbh_access\dev_flags.txt holds `speech_log_only` (speech only logged, no Prism; the
   fallback TTS without NVDA was very slow and cost processing time, user 2026-11-30). Remove the line to hear speech.
   Read results from the log (`Spoke:` lines). If the game will not start, Steam is signed in on another machine.
+- Claude Code started as a service runs in Windows session 0 ("Services", tasklist): the game it launches has no
+  desktop (no foreground, keys.py "game not in front", no screenshots). Check `query session` / tasklist before
+  launching; game tests need Claude Code started from the user's desktop (console session 1). (2026-12-01)
