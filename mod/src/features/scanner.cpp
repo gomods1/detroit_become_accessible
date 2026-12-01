@@ -16,6 +16,7 @@
 #include "core/log.h"
 #include "core/speech.h"
 #include "core/text.h"
+#include "features/areas.h"
 #include "features/autowalk.h"
 #include "features/facing.h"
 #include "features/choices.h"
@@ -173,6 +174,9 @@ std::string Describe(const world::Pose& me, const Item& it) {
     int d = int(std::lround(std::sqrt(dx * dx + dz * dz)));
     std::string out = it.name + ", " + text::Plural("distance_m", d) + ", " + Direction(me, it.pos);
     if (it.floor) out += ", " + text::Mod(it.floor > 0 ? "floor_up" : "floor_down");
+    // In another named area than the player's (06CB "Red room"): what a sighted player sees of where it stands.
+    std::string area = areas::NameAt(it.pos);
+    if (!area.empty() && area != areas::NameAt(me.pos)) out += ", " + area;
     return out;
 }
 
@@ -301,6 +305,7 @@ bool SelectMatching(const std::string& part) {
             if (pass == 0 ? Lower(g_items[i].name) == want : Lower(g_items[i].name).find(want) != std::string::npos) {
                 g_view = cat + 1;
                 g_sel = int(i);
+                g_chosenAt = GetTickCount();  // chosen as with Tab: Enter / B act on it
                 speech::Say(CategoryName() + ". " + Describe(me, g_items[i]) + ". " +
                             text::NofM(int(i) + 1, int(g_items.size())));
                 return true;
@@ -846,9 +851,12 @@ bool Scan(world::Pose& me, bool quiet) {
     for (auto& it : items) {
         std::string b = base(it.name);
         size_t k = 0;
+        // The game's interaction points stay one by one: each is its own choice (06CB, 2026-12-01: four witness
+        // androids were one "EWitness (4)" and only the nearest could be chosen).
+        if (it.cat == 0 && !it.zone) k = grouped.size() + 1;
         for (; k < grouped.size(); ++k)
             if (grouped[k].cat == it.cat && grouped[k].floor == it.floor && base(grouped[k].name) == b) break;
-        if (k == grouped.size()) {
+        if (k >= grouped.size()) {
             grouped.push_back(it);
             counts.push_back(1);
         } else {

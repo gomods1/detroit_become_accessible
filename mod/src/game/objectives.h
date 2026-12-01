@@ -7,7 +7,8 @@
 // stays hidden used to go unheard for minutes (03K "CONSUELA A ALICE", 04K "VUELVE CON ALICE").
 // FUN_14091d120(task, state, const QDString* text, bool markPending, bool silent) writes a task's text for a state
 // (task + 0xf8 + state * 0x50; QDString: char* at +0x00, int length at +0x48) and, when markPending, raises the
-// task's "show this text" flag (+0x2ea) that the HUD consumes when it next shows the list (FUN_140b72060).
+// task's "show this text" flag (+0x2ea) that the HUD consumes when it next shows the list (FUN_140b72060). Writes
+// without markPending count too (06CB's EYE objective, 2026-12-01: written to states 0-4 with no flag).
 namespace dbha::objectives {
 
 void Init();  // installs the hook (before hooks::EnableAll)

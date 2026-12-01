@@ -120,7 +120,7 @@ def harmless_owner(k, member, o, scope):
 
 def anchors():
     scopes = description_scopes()
-    keys = sorted(k for k in scopes if not k.startswith('@') and not k.startswith('#') and not k.startswith('SEQ:') and not k.startswith('VID:'))
+    keys = sorted(k for k in scopes if not k.startswith('@') and not k.startswith('#') and not k.startswith('SEQ:') and not k.startswith('VID:') and not k.startswith('AREA:'))
     rows, empty = set(), norm_hash('')
     dropped = 0
     # Owners of every text segment over ALL languages: the runtime matches hashes whatever the game language, so a
@@ -194,7 +194,7 @@ def find(text, lang='ENG'):
 def check():
     keys = description_keys()
     for k in sorted(keys):
-        if k.startswith('@') or k.startswith('#') or k.startswith('SEQ:') or k.startswith('VID:'):
+        if k.startswith('@') or k.startswith('#') or k.startswith('SEQ:') or k.startswith('VID:') or k.startswith('AREA:'):
             continue
         if k.endswith('*'):
             if not any(k2.startswith(k[:-1]) for k2 in loc('ENG')):

@@ -819,6 +819,8 @@ void SpeakFocus(const gfx::Value& c, void* movie) {
         std::string var = cls.substr(v + 26);
         var = var.substr(0, var.find(' '));
         if (!var.empty()) scenes::NoteCheckpoint(var);
+    } else if (cls.rfind("MenuMain", 0) == 0) {
+        scenes::NoteCheckpoint("");  // back on the main menu: a checkpoint browsed in chapter select was not loaded
     }
     DWORD now = GetTickCount();
     bool same = c.data == g_lastFocusObj && line == g_lastFocusText && now - g_lastFocusTick < 1000;

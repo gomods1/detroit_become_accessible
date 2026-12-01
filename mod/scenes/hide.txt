@@ -7,3 +7,25 @@ zEWitnessAndroid*
 slEWitnessAndroid*
 # 06CB warehouse: the deviant's locator, named "Blue Tracy", stands among the stored androids she pretends to be one of.
 slBlueTracy
+# 06CB Eden Club: script zones that drive the crowd and the club's light cycle (walk paths of the customers and
+# Tracis, colour hubs, chain sections, compass cells, tutorial / camera triggers); nothing is there to see or do.
+zTraciPath*
+zTraciOutPath*
+zPaulPath*
+zPaulOutPath*
+zTraci010203Paul010203
+zTraciEnterPaulEnterForConnor
+zPinkHub*
+zBlueHub*
+zPurpleHub*
+zZone*
+z01
+z02
+z03
+z04
+z05
+z06
+zEMpTuto
+zPointOfInterrest
+zGravesGen
+zSqueegeeBlocker

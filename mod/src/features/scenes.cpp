@@ -240,7 +240,10 @@ void OnTrace(void*, const gfx::Value* a, unsigned n) {
             std::lock_guard lk(g_mu);
             g_pendingChapter = ch;
             g_pendingState = last;
-            g_chosenCheckpoint.clear();  // CONTINUAR sends states too: a checkpoint browsed before does not apply
+            // The chosen checkpoint survives these states: a checkpoint load sends the save's whole flowchart too
+            // (06CB "ABANDONA" resumed at endMissionFailedBeforeWarehouse, 2026-12-01). A checkpoint browsed and left
+            // is forgotten when the main menu takes the focus again (NoteCheckpoint("") from screens), so
+            // CONTINUAR still describes the save's own state.
             g_loading = true;
             g_loadFired.clear();
             fresh = !ch.empty() && ch != g_chapter;
@@ -414,6 +417,25 @@ void NoteCheckpoint(const std::string& var) {
     std::lock_guard lk(g_mu);
     g_chosenCheckpoint = var;
 }
+
+std::string Text(const std::string& key) {
+    std::lock_guard lk(g_mu);
+    EnsureLoaded();
+    auto it = g_desc.find(key);
+    return it == g_desc.end() ? std::string() : it->second;
+}
+
+bool Describe(const std::string& key) {
+    {
+        std::lock_guard lk(g_mu);
+        EnsureLoaded();
+        if (g_fired.count(key) || !g_desc.count(key)) return false;
+    }
+    Fire(key, "described");
+    return true;
+}
+
+std::string Title(const std::string& description) { return TitleOf(description); }
 
 std::string Chapter() {
     std::lock_guard lk(g_mu);

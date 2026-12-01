@@ -1,0 +1,15 @@
+# Named areas (features/areas.cpp): <chapter> <area id> <x1> <z1> <x2> <z2> [<y min> <y max>]
+# World boxes measured in game; the first box holding a point wins. Names and looks: AREA:<chapter>:<id> in
+# scenes/<LANG>.txt (first sentence = name). Only what a sighted player sees: never encode a puzzle's answer.
+#
+# 06CB Eden Club (2026-12-01): colours from screenshots (shots/room_zplus, zplus_*, zminus_*, back_*) and the
+# level's lighting hub zones (zPinkHub 14 x 14 m around (-19, 13.3), zBlueHub 16 x 16 m around (-25.6, 0.3),
+# zPurpleHub 14 x 14 m around (-19.3, -11.8)). The game's objectives name the red and blue rooms.
+06CB redroom -26.5 7.0 -11.5 21.0
+06CB violetroom -26.5 -19.5 -11.5 -6.0
+06CB crimescene -11.0 -13.0 -2.0 -4.8
+06CB privaterooms -40.0 -18.0 -28.0 10.0 -0.3 3.0
+06CB blueroom -28.0 -7.5 -17.5 8.5
+06CB hall -17.5 -6.0 5.0 7.0
+06CB entrance 5.0 -4.0 15.5 5.0
+06CB outside 15.5 -30.0 60.0 30.0

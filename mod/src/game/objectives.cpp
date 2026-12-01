@@ -45,11 +45,16 @@ void Capture(uint8_t* task, int state, const uint8_t* text) {
     static int logs = 0;
     if (logs++ < 200) LOG("objectives: task %p state %d '%s' (was '%s')", task, state, now.c_str(), before.c_str());
     std::lock_guard lk(g_mu);
+    for (auto& c : g_changed)
+        if (c == now) return;  // the same text written to the task's other states
     if (g_changed.size() < 32) g_changed.push_back(now);
 }
 
 void __fastcall My_SetTaskText(uint8_t* task, int state, const uint8_t* text, char markPending, char silent) {
-    if (markPending) Capture(task, state, text);
+    // Pending or not: 06CB sets its EYE objective (after Hank's talk) with no pending flag, on every state, and
+    // nothing showed it for 2 minutes (2026-12-01). Only ~10 such writes per chapter, none at the load; texts the
+    // HUD already said are skipped by screens.
+    Capture(task, state, text);
     o_SetTaskText(task, state, text, markPending, silent);
 }
 

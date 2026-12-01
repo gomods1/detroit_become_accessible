@@ -21,5 +21,12 @@ uint64_t Hash(const std::string& utf8);
 std::string Chapter();
 // A flowchart checkpoint got the focus in the chapter menu ("06MA_start"): a level loaded from it starts there.
 void NoteCheckpoint(const std::string& var);
+// A description by key (current language, ENG fallback), "" when none. Does not fire it.
+std::string Text(const std::string& key);
+// Speak description `key` (once per load, like every anchor) and keep it in the Descriptions buffer; false when it
+// has no description or was already spoken since the load.
+bool Describe(const std::string& key);
+// First sentence of a description ("Red room. Pink neon ..." -> "Red room").
+std::string Title(const std::string& description);
 
 }  // namespace dbha::scenes
