@@ -14,6 +14,15 @@ constexpr unsigned char kReserved[] = {0x0f, 0xc9, 0xd1, 0x30, 0x32, 0x3b, 0x18}
 std::atomic<bool> g_block{true};
 bool (*g_gate)() = nullptr;  // false while a game menu is open: the game owns every key there
 bool Blocking() { return g_block && (!g_gate || g_gate()); }
+// Modal claim (a mod list such as F1 help is open): arrows, Home, End, Enter, numpad Enter and Escape are hidden
+// too, menus included (the gate does not apply).
+constexpr unsigned char kModal[] = {0xc8, 0xd0, 0xcb, 0xcd, 0xc7, 0xcf, 0x1c, 0x9c, 0x01};
+std::atomic<bool> g_modal{false};
+bool Modal(DWORD sc) {
+    for (unsigned char r : kModal)
+        if (r == sc) return true;
+    return false;
+}
 
 struct DIDEVICEOBJECTDATA_ {
     DWORD dwOfs, dwData, dwTimeStamp, dwSequence;
@@ -39,26 +48,31 @@ bool Reserved(DWORD sc) {
 
 HRESULT WINAPI GetStateDetour(void* self, DWORD cb, void* data) {
     HRESULT hr = g_getState(self, cb, data);
-    if (SUCCEEDED(hr) && cb == 256 && data && self == g_keyboard && Blocking()) {
+    const bool block = Blocking(), modal = g_modal;
+    if (SUCCEEDED(hr) && cb == 256 && data && self == g_keyboard && (block || modal)) {
         static bool logged = false;
         if (!logged) {
             logged = true;
             LOG("difilter: the game reads the keyboard with GetDeviceState");
         }
         auto* keys = static_cast<unsigned char*>(data);
-        for (unsigned char r : kReserved) keys[r] = 0;
+        if (block)
+            for (unsigned char r : kReserved) keys[r] = 0;
+        if (modal)
+            for (unsigned char r : kModal) keys[r] = 0;
     }
     return hr;
 }
 
 HRESULT WINAPI GetDataDetour(void* self, DWORD cbObj, DIDEVICEOBJECTDATA_* rgdod, DWORD* inOut, DWORD flags) {
     HRESULT hr = g_getData(self, cbObj, rgdod, inOut, flags);
-    if (SUCCEEDED(hr) && rgdod && inOut && *inOut && self == g_keyboard && Blocking() && cbObj >= sizeof(DWORD) * 2) {
+    const bool block = Blocking(), modal = g_modal;
+    if (SUCCEEDED(hr) && rgdod && inOut && *inOut && self == g_keyboard && (block || modal) && cbObj >= sizeof(DWORD) * 2) {
         DWORD n = *inOut, w = 0;
         auto* base = reinterpret_cast<unsigned char*>(rgdod);
         for (DWORD i = 0; i < n; ++i) {
             auto* e = reinterpret_cast<DIDEVICEOBJECTDATA_*>(base + i * cbObj);
-            if (Reserved(e->dwOfs)) continue;
+            if ((block && Reserved(e->dwOfs)) || (modal && Modal(e->dwOfs))) continue;
             if (w != i) memmove(base + w * cbObj, e, cbObj);
             ++w;
         }
@@ -118,5 +132,9 @@ void SetBlocking(bool on) {
     else g_injectUntil = GetTickCount() + 250;               // until its key-up has been seen
 }
 bool Injecting() { return GetTickCount() < g_injectUntil; }
+
+void SetModal(bool on) {
+    if (g_modal.exchange(on) != on) LOG("difilter: modal claim %s", on ? "on" : "off");
+}
 
 }  // namespace dbha::difilter

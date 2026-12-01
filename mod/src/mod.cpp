@@ -11,6 +11,7 @@
 #include <cstdio>
 #include "core/speech.h"
 #include "core/text.h"
+#include "features/help.h"
 #include "features/autowalk.h"
 #include "features/trail.h"
 #include "features/facing.h"
@@ -150,6 +151,7 @@ void Tick() {
     control::Tick();
     areas::Tick();
     if (!input::GameInFront()) return;
+    if (help::HandleKeys()) return;  // F1 opens the help list; while it is open it owns the keys
     const bool ctrl = input::Ctrl(), alt = input::Alt(), shift = input::Shift();
     if (ctrl && !alt) {
         if (input::Pressed(VK_UP)) history::Move(-1);
@@ -168,7 +170,6 @@ void Tick() {
         if (input::Down(VK_RETURN)) LOG("keys: Enter ignored (%s)", alt ? "Alt held" : "mod injecting");
         return;
     }
-    if (input::Pressed(VK_F1) && screens::MenuOpen()) speech::Say(text::Mod("help_keys"));
     if (screens::MenuOpen()) {
         if (input::Down(VK_RETURN)) LOG("keys: Enter left to the game (menu open)");
         return;  // menus: the game owns the keys (Tab = statistics on the flowchart)
@@ -195,7 +196,6 @@ void Tick() {
     }
     if (!shift && input::Pressed('M')) scanner::FaceSelected();
     if (!shift && input::Pressed('O')) screens::ReviewObjectives();  // objectives + countdown (template rule 17: HUD)
-    if (input::Pressed(VK_F1)) speech::Say(text::Mod("help_keys"));
     // Backspace leaves a search view the mod holds open with the right button (05M graffiti symbols).
     // In a preconstruction it rewinds the timeline instead.
     if (input::Pressed(VK_BACK)) {

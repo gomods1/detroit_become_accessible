@@ -16,6 +16,8 @@ void Retry();
 // Blocking applies only while gate() is true (the mod passes "no game menu is open").
 void SetGate(bool (*gate)());                // after hooks::Init (DirectInput8Create may run before MinHook is ready)
 bool IsReserved(int scan);  // scan code as gesture::Spec::scan
+// A mod list (F1 help) is open: arrows, Home, End, Enter and Escape are hidden from the game too, in menus as well.
+void SetModal(bool on);
 bool Injecting();           // a gesture is pressing a reserved key: the mod ignores its own keys meanwhile
 
 }  // namespace dbha::difilter

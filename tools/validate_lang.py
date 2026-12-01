@@ -3,7 +3,7 @@
 python -I tools/validate_lang.py [--missing LANG]
 
 mod/lang/<CODE>.txt: every ENG key present, same {N} placeholders, no extra keys (except plural-category variants
-<key>_one/_two/_few/_many/_zero of a key that takes a count).
+<key>_one/_two/_few/_many/_zero of a key that takes a count); help_* keep the same number of '|' entry separators.
 mod/scenes/<CODE>.txt: every ENG description key present (English is the runtime fallback, but a release needs them
 all). [chapter] lines are only read from ENG.txt (by tools/scenes.py), translations may omit them.
 --missing LANG prints the ENG lines whose keys LANG lacks (lang + scenes), ready to hand to a translator.
@@ -53,6 +53,8 @@ def check(kind, scoped):
         ph += [k for k in tr if k not in eng and PLURAL.match(k) and PLURAL.match(k).group(1) in eng
                and sorted(PH.findall(eng[PLURAL.match(k).group(1)])) != sorted(PH.findall(tr[k]))]
         empty = [k for k in tr if not tr[k].strip()]
+        # help_* texts are lists: entries separated by '|' (features/help.cpp); a translation keeps the count.
+        ph += [k for k in eng if k.startswith("help_") and k in tr and eng[k].count("|") != tr[k].count("|")]
         if missing or extra or ph or empty:
             bad += 1
             print(f"{kind}/{code}: {len(missing)} missing, {len(extra)} extra, {len(ph)} placeholder mismatches, "

@@ -17,11 +17,13 @@ player-facing behaviour, so a bug report leads to one file.
 | Arrows | a mouse-direction prompt in that direction | Ctrl+arrows: review buffers (`history`) |
 | W A S D | game movement; cancels walk / search / follow | |
 | 1-4 | game keys (choices) | |
+| F1 | `help::HandleKeys` (first in `Tick`) | browsable help for the current mode (preconstruct > reconstruct > analysis > choice > menu > explore); while open, Up/Down/Home/End read, F1/Escape/Enter close, and `difilter::SetModal` hides those keys from the game |
 
 Menus (`screens::MenuOpen`): every key goes to the game; the mod only speaks focus.
 
 ## Features (features/)
 
+- `help`: F1 help list, one context per play mode / screen (texts `help_<context>` in lang/, entries split on '|').
 - `prompts` (largest): GLOBAL_ACTION_01 prompts: spoken text, input kind, Enter's perform, focus search (walk
   around a target until its prompt shows), door detour (`OpenDoorLocked` / `OnPathError`), Actions view entries.
 - `gesture`: performs a prompt's input (drag, rotation, hold, mash, key) on its own thread.

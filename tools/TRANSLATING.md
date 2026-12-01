@@ -16,6 +16,7 @@ translate only what was added since the last pass, appending to the file).
 1. Translate from ENG. `SPA.txt` is a reviewed translation: use it to see how strings were adapted (it is not the
    source). Same keys, same order, same comment layout (comments may be translated).
 2. Placeholders `{1}` `{2}` `{3}` are kept exactly (they may move inside the sentence). Nothing else in braces.
+   `help_*` texts are lists of entries separated by `|`: keep the same number of `|` (the validator checks it).
 3. The text is spoken by text-to-speech: natural spoken language, short, no abbreviations ("meters", not "m"), no
    symbols or arrows, no markup. Keyboard keys: the name of the key as usually said in that language
    (`key_*` entries and keys named inside sentences: Enter, Tab, Backspace, Page Down, Control, Shift, arrows). Letter

@@ -54,11 +54,8 @@ const std::map<std::string, std::string> kEnglish = {
     {"analysis_start_1", "Analysis: 1 clue. Enter analyses it."},
     {"analysis_none", "No clue left to analyse here."},
     {"gps_destination", "GPS destination {1}"},
-    {"help_keys",
-     "Detroit Access keys. Enter: perform the current prompt, or analyse the next clue. F5: current choices or visible "
-     "prompts. F6: nearby things; Shift F6: next category, places, people, objects. F7, Shift F7: next, previous "
-     "item. F8: walk to it; F8 again or a movement key stops. F9: turn the camera toward it. F2, F3: previous, next "
-     "message; Shift F2: messages or subtitles. F1: this help."},
+    {"help_open", "Help, {1}."}, {"help_closed", "Help closed."}, {"help_ctx_explore", "exploring"},
+    {"help_explore", "Up and Down arrows read this help, Escape closes it. | Game keys: W, A, S and D walk; 1 to 4 pick an answer."},
     {"cat_places", "Places"}, {"cat_people", "People"}, {"cat_objects", "Objects"},
     {"buf_events", "Messages"}, {"buf_subtitles", "Subtitles"}, {"buf_empty", "Empty."},
     {"choice_timed", "Timed."}, {"choice_timed_default", "Timed; default: {1}."}, {"choice_picked", "Chosen: {1}."},
