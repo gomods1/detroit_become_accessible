@@ -49,13 +49,21 @@ times; runs end in MISION FALLIDA or at the staff door). Game launched directly,
 **Description debt (user, 2026-12-01: "Why aren't you adding descriptions as you go?")** - COVERAGE.md:
 - Played with no captures, 0-1 descriptions (replay with capture.py, then describe): 01C The Hostage (1), 01MB The
   Painter (0), 02C Partners (0), 03M From the Dead (0); also 01KA / 01MA openings (intro only).
-- Captured but sequences seen and not described: 06MB 61, 06CB 40 (warehouse, fight, endings never captured),
-  05C 26, 05K 24, 04K 3. Describe from the existing captures first (no replay needed).
+- Captured but seen and not described was 06MB 61, 06CB 40, 05C 26, 05K 24, 04K 3: DONE from the captures in
+  session 22 (42 new lines: 05C 3, 05K 10, 06MB 13, 06CB 16 incl. staff door + warehouse) and the rest reviewed as
+  needing no line (tools/coverage_reviewed.txt: NPC actions under the play camera, door prompts, loops, clips sharing
+  a described shot). Left: 06CB 11 (no frames: a few witness connections, Hank's house 06CA clips), 06MB 2 (fence
+  climb, never on screen), 04K 3 (sMIntro, never captured), 05C 1, 05K 1. These need replays.
 - Rule from now on (CLAUDE.md "Describe as you go"): capture every play session, describe before the session ends.
 
 **Next (session 22 onward, in order)**
-0. Description debt above: first the captured-but-undescribed sequences (06MB, 06CB, 05C, 05K, 04K: agents from
-   the captures, then translators), then catch-up replays of 01C, 01MB, 02C, 03M with capture.py.
+0. Skip-list audit (user, 2026-12-01: the debt fell mostly through tools/coverage_reviewed.txt, 66 entries the
+   describer agents judged "nothing to see"): an independent agent re-checks every entry against the frames; my
+   spot-checks: 06MB GuardsAlerted = same shot as the described drone arrival (ok); 05C HankShelterJacket = Hank
+   passes in front of the camera, borderline; 05K sDoor* = door opens under the play camera (ok), but what a sighted
+   player gets from them is the room behind: give 05K named areas from its room zones (Hall, Storage, Zlatko's room).
+   Description debt above: catch-up replays of 01C, 01MB, 02C, 03M with capture.py (describe the same session), then
+   the replays for the few captured-chapter gaps (06CB warehouse fight + endings, 06MB fence, 04K motel intro).
 1. 06CB warehouse: what a sighted player sees of the blue blood trail (scan-highlighted drops? decals?) -> perception
    for the player (never the answer); verify the hidden deviants, new areas and hysteresis; capture the fight, the
    NO DISPARES / DISPARA endings and the other branches (abandon, failures) and describe them (coverage: 25 seen

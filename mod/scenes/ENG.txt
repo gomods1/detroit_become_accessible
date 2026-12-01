@@ -198,6 +198,11 @@ SEQ:0501C_sShelterSeedBoxes/mStart=Connor reaches past a pigeon to a shelf and t
 SEQ:0501C_sShelterGameover/START=In a room with a small bookshelf, Hank turns to face Connor.
 SEQ:0501C_sShelterGameover/LEAVE=Close on Connor's still face. Hank turns away from him, Connor watching over his shoulder.
 
+# 05C The Nest - the deviant's flat (session 22 review of shots/capture/05C, 2026-12-01)
+SEQ:0501C_sHankShelterBreakIn/mStart=Connor stands against the cracked, peeling wall beside the door frame. Past his shoulder, in the dark doorway, Hank holds his pistol drawn.
+SEQ:0501C_sHankShelterGetInDialog/SECURE=Down the pitch-dark hallway, Hank moves on past a lampshade hanging from the ceiling, toward a pale, peeling doorway.
+SEQ:0501C_sShelterCardIDDialog/ANALYZE=Close on Connor's calm face as he looks up from the licence.
+
 # 06MA Time to Decide (observed in shots/capture/06MA, 2026-11-28)
 @06MA=Time to Decide. In the dark hold of the ship, Markus, in a torn shirt, holds up a flashlight. Androids in worn uniforms stand around him.
 THOUGHTS_0601M_SETTLEIN=The hold of Jericho: rusty walls streaked with red, water on the floor, small groups of androids in the gloom.
@@ -344,6 +349,18 @@ SEQ:0501K_sFinalRunForrest/COND00018=Disarmed and soaked, Zlatko stands in the r
 SEQ:0501K_sFinalRunForrest/LUTHERHELPS=Zlatko ends up lying on his back in the wet grass while Luther stands over him, shotgun lowered. Luther then walks back to Kara and Alice and faces them in the rain.
 SEQ:0501K_sFinalRunForrest/LUTHERJOINS=Close on Luther's rain-soaked face. Kara holds Alice against her, her own face wet. At the end the three stand together on the path, with Zlatko lying in the grass nearby.
 
+# 05K Zlatko - arrival and the upstairs room (session 22 review of shots/capture/05K, 2026-12-01)
+SEQ:0501K_sIntro/INTRO=Night. The moon glows dimly through heavy clouds above a street lamp. Kara and Alice walk hand in hand along a foggy road lined with street lamps and dark trees.
+SEQ:0501K_sMeetZlatko/mStart_2=Kara steps up close to the dark double door. Close on her face in profile as she waits in the gloom.
+SEQ:0501K_sResetWorkshopDoor/mOpenDoor=Holding the torso against her, its shaved head at her shoulder, Kara pushes the panelled door open onto a dark room.
+SEQ:0501K_sNoMemoryFire/mStart=A dim upstairs room full of furniture under dust sheets: a round table draped in cloth, an old television in a wooden case, an iron candelabra before curtained windows and a big carved stone fireplace.
+SEQ:0501K_sNoMemoryFire/mIFSleptSquat=Kara crouches close to the hearth and peers into the fire; sparks drift up from the glowing logs.
+SEQ:0501K_sNoMemoryTV/mWatchTV_History=Kara switches on the old television in its carved wooden frame. On the screen, soldiers in old-fashioned uniforms carry muskets across a grassy field under drifting smoke. Close on Kara's face as she watches.
+SEQ:0501K_sNoMemoryTV/CAMSYS=Kara turns away from the screen, eyes lowered, among the sheet-draped furniture of the dim room.
+SEQ:0501K_sNoMemoryBooks/mBooks_2=On the seat of a chair lies an illustrated children's book, Alice in Wonderland. Kara reaches for it.
+SEQ:0501K_sNoMemoryBooks/mVideo=A grainy, pixelated memory: a hand resting flat on the cover of the same Alice in Wonderland book.
+SEQ:0501K_sNoMemoryBooks/AFTERSEQGEN=Close on the book's cover in the warm light. Then Kara stands in silhouette by the fireplace, where logs now blaze.
+
 # 06CA Russian Roulette (observed in shots/capture/06CA 155856-163106, 2026-11-29)
 @06CA=Russian Roulette. Rain falls on a strange, stylised garden: paths of white faceted stone, pink cherry trees, glowing light posts and a pond. Connor, in his android jacket, stands on the path holding a closed umbrella.
 SEQ:0601C_sIntroAmandaGarden/GARDEN_V2=Extreme close-up of Connor's eyes in the dark, raindrops running down his cheek. The ring at his temple flickers yellow, then blue.
@@ -425,6 +442,23 @@ SEQ:0601M_sAftermathEpilogue/INJURED_3=Markus comes to on his back in the dim, r
 SEQ:0601M_sAftermathEpilogue/SPEECHM2_NO_JOHN=Markus stands alone in the dark hold beside torn hanging sheets, staring ahead.
 SEQ:0601M_sAftermathEpilogue/BLOODYHANDS=From above, Markus looks down at his open hand, smeared with red blood, and turns it before his eyes.
 
+# 06MB Spare Parts - the container yard (session 22 review of shots/capture/06MB, 2026-12-01)
+SEQ:0601M_sEmergencyStop01Marla/TOCOVER=Markus reaches a lane where ZONE A2 glows in big blue letters on the wet asphalt. A large orange yard vehicle with a ladder up its side stands on the left; a red container rises on the right.
+SEQ:0601M_sGoToBlock03Marla/TO NEXT BLOCK=Markus walks along a red container. Ahead, two crewmates slip across the next lane, ZONE A3 glowing on the ground.
+SEQ:0601M_sEmergencyStop02Marla/TOCOVER=Markus crosses the ZONE A3 lane into a dark gap between containers marked STACKING 5 HIGH, where two crewmates press low against a container wall.
+SEQ:0601M_sSimonParkourClimb250/Jump_LF=The crew take to the containers: one hauls himself onto a rust-red container and runs along its top toward a crane leg, another hurries along its foot.
+SEQ:0601M_sParkourMarkusPreClimb03/Jump_LF=Markus pulls himself up onto the container roofs. Below, in a floodlit lane between towering stacks of containers, two guards stand; a crewmate climbs up behind him.
+SEQ:0601M_sDialMarlaWrongWay01/Movie=Markus stands on the wet container roofs. Ahead, a tall dark stack rises under a crane's lit gantry, beside a floodlight pole over a lit lane; far off on the left, a lone figure stands on a distant container.
+SEQ:0601M_sParkourMarkusDown01/Jump_LF=From a container top, Markus looks down into a narrow lit lane: an orange yard vehicle glows there, and two guards stand beside it in the rain.
+SEQ:0601M_sParkourMarkusClimb03a/Jump_LF=Markus strides across a yellow container roof high above the yard. Beyond the rows of containers, the CYBERLIFE sign glows through the rain beside a towering crane; below on the right, North stands on a row of blue containers.
+SEQ:0601M_sParkourMovingContainerJosh/MOVINGJUMP_RF=Ahead of Markus, a crewmate leaps out with arms spread toward the containers beneath the crane. Down on the left, a truck loaded with a red container waits in a lit lane beside a guard; the CYBERLIFE sign glows beyond.
+SEQ:0601M_sDialMarlaWarehouse/Movie=Markus stands in a canyon of stacked containers, blue and rust-orange, one marked MORAX. High on the far stack, a crewmate crouches against the dark sky.
+SEQ:0601M_sSecondPreconstructJosh/PreconstructStart=Markus stands on a container roof boxed in by taller containers: a red one marked TRANSPORT COMPANY on the left, a green one ahead. Red warning lights blink on a distant crane.
+SEQ:0601M_sParkourMarkusClimb10b/Jump_LF=Markus climbs onto the last container stacks. Across the dark yard ahead stands the long CyberLife warehouse, its name lit in big white letters; floodlights and a lit crane gantry glow to the right.
+SEQ:0601M_sFenceCallBackDialog/REMINDER=Two crewmates sprint away across the fog-filled lot, drones with red and blue lights hanging in the haze ahead. Far off in the fog, the small figures of guards close in.
+SEQ:0601M_sParkourMarkusClimb09/Jump_LF=Markus heaves himself up onto a container roof walled in by taller containers.
+SEQ:0601M_sParkourMarkusJump04/Jump_LF=Seen from the side, Markus leaps across the gap between two rusty container tops, under the floodlights and the slanting rain.
+
 # 06CB The Eden Club (observed in shots/capture/06CB 174227-204845, 2026-12-01)
 @06CB=The Eden Club. Night and rain on a dark downtown street, its asphalt slick and patched with snow. An old dark sedan with its headlights on rolls toward a building edged in blue neon. Inside, Hank, grey-haired and bearded in a dark coat, sits beside Connor in his grey android jacket marked RK800.
 @06CB:leaveCrimeScene=Connor and Hank have left the crime-scene room and stand in the club's main hall.
@@ -485,6 +519,24 @@ SEQ:0601C_sAliasFemaleWitnessConnectionLeft/FemaleWitnessLeft=Connor grips the f
 SEQ:0601C_sDisconnectionsTraciFound/Witness08 (woman left)=Connor steps back into the hall. On the left, a corner bathed in red and pink light; in the centre, a blond dancer on a pole stage beside tube 12; at the back, a blue-lit room with a tall glowing cyan panel.
 SEQ:0601C_sAliasFemalePoleWitnessConnection/FemalePole=Connor walks into the middle of the hall among the pole stages; a male dancer bends at the nearest pole, and a female dancer crouches at another in front of a cyan screen.
 SEQ:0601C_sAliasFemalePoleWitnessDisconnection/FemalePole=Back in the hall: a female dancer with a brown ponytail stands at her glowing blue pole on the right, while Connor, at the left, looks down the hall toward the back stage.
+# 06CB The Eden Club - more of the club, the staff door and the warehouse (session 22 review of shots/capture/06CB, 2026-12-01)
+SEQ:0601C_sFloydLeave/Movie=The grey-haired man in the dark jacket turns away and walks off into the club, leaving Connor and Hank among the tubes.
+SEQ:0601C_sHankQuestionObjective/MOVIE=Connor stands before tubes 15 and 14, the male android in 14 still waving. A door stands on each side of the tubes: the left one reads OCCUPIED in red, the right one AVAILABLE.
+SEQ:0601C_sCloseAliasDoor/Movie=The android's memory plays as a camera feed. In front of it, a male dancer turns on his pink-lit pole stage; behind him stand the door marked OCCUPIED and a tall HAPPY HOUR screen, and a man in a grey jacket waits at the left edge.
+SEQ:0601C_sHankReactions03/REACT03H=Connor looks down the hall: a male dancer turns on the nearest pole stage, a female dancer works the pole on the blue-lit stage at the back, and a tall RECORD SESSION screen glows on the left. A grey-haired man in a dark jacket stands at his side.
+SEQ:0601C_sEdenClubTimeOut/ROND CENTRE=Close on Connor in the blue light of the tubes, his face still, the ring at his temple blue. Hank stands at his shoulder, grey hair falling over his face, then turns away, and the picture fades to black.
+SEQ:0601C_sDisconnectionsTraciFound/Witness19=A white flash as Connor breaks the link. He stands in a dim blue corner of the hall, in front of a door marked PRIVATE STAFF ONLY in red; an officer in a tactical vest stands at his right.
+SEQ:0601C_sGoodChoice02/MOVIE=Hank comes up behind Connor, and both face the staff door beside a tall HAPPY HOUR screen.
+SEQ:0601C_sGoWarehouse/mFirstDoor=Hank leads the way to the staff door, Connor at his heels. Beyond it lies a bare corridor of white-painted brick.
+SEQ:0601C_sEnterWarehouse/MOVIE=At the end of the white-brick corridor, Connor reaches a dark blue metal door with a yellow CAUTION sign. Hank steps past him and goes through first.
+SEQ:0601C_sWarehouseHankAgenda01/Movie=A dark storeroom below a short flight of stairs with yellow railings: industrial washing machines line the brick wall, bundles of linen piled on top, beside a rack of white garments. Hank stands at the foot of the stairs, gun drawn and aimed into the room; Connor waits at the top by the wall. An android in underwear stands motionless near the rack.
+SEQ:0601C_sWarehouseAndroid04/MOVIE_2=Connor walks past a line of androids standing motionless in the dark, by a rusty pillar with a red fire extinguisher. Beyond them, a lamp hangs over a workbench where an android's bare arm lies, near yellow shelving and a red tool chest.
+SEQ:0601C_sWarehouseBlueBlood01/mMOVIE=Connor turns from the workbench corner and crouches beside cardboard boxes stacked on pallets, looking down at the floor.
+SEQ:0601C_sWarehouseHankAgenda01Bis/Movie=Connor stands by the stacked boxes, facing a row of androids in Eden Club underwear lined up motionless against the dark brick wall: a dark-haired man, a woman with silvery blue-grey hair, a dark-skinned woman with her hair tied back, a red-haired woman. Beside them, wire laundry carts piled with folded towels.
+SEQ:0601C_sWarehouseHankAgenda02/Movie=Hank walks over, his hands now empty, and stops between Connor and the line of androids.
+SEQ:0601C_sWarehouseAndroid01/MOVIE=Connor walks along the line and stops in front of its first android, a man in Eden Club briefs. Across the aisle, past a rusty pillar with a fire extinguisher, a second long line of androids stands in front of yellow shelving.
+SEQ:0601C_sWarehouseHankAgenda03/TIMER=Connor stands face to face with the line of androids, the second line waiting motionless along the yellow shelves behind him. Hank is not in view.
+
 # 06CB areas (features/areas, scenes/areas.txt; observed 2026-12-01: shots/room_zplus, zplus_*, zminus_*, back_*)
 AREA:06CB:outside=Outside the club. A rainy street corner at night. The club's curved front glows blue and violet under a pink neon Eden club sign; a police car and an ambulance stand at the kerb.
 AREA:06CB:entrance=Entrance corridor. A narrow passage lined with giant pink video screens, leading into the club.

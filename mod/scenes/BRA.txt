@@ -198,6 +198,11 @@ SEQ:0501C_sShelterSeedBoxes/mStart=Connor estica a mão por cima de um pombo at�
 SEQ:0501C_sShelterGameover/START=Num cômodo com uma pequena estante de livros, Hank se vira para Connor.
 SEQ:0501C_sShelterGameover/LEAVE=Close no rosto imóvel de Connor. Hank dá as costas para ele, e Connor o observa por cima do ombro.
 
+# 05C O ninho - o apartamento do divergente (revisão da sessão 22 de shots/capture/05C, 2026-12-01)
+SEQ:0501C_sHankShelterBreakIn/mStart=Connor está encostado na parede rachada e descascando, ao lado do batente da porta. Atrás dele, na entrada escura, Hank está com a pistola em punho.
+SEQ:0501C_sHankShelterGetInDialog/SECURE=Hank segue em frente pelo corredor escuro como breu, passa por uma luminária pendurada no teto e vai em direção a uma porta pálida e descascada.
+SEQ:0501C_sShelterCardIDDialog/ANALYZE=Close no rosto calmo de Connor quando ele levanta os olhos da carteira de motorista.
+
 # 06MA Hora de decidir (observado em shots/capture/06MA, 2026-11-28)
 @06MA=Hora de decidir. No porão escuro do navio, Markus, de camisa rasgada, ergue uma lanterna. Em volta dele estão androides de uniformes gastos.
 THOUGHTS_0601M_SETTLEIN=O porão de Jericho: paredes enferrujadas com manchas vermelhas, água no chão, pequenos grupos de androides na penumbra.
@@ -344,6 +349,18 @@ SEQ:0501K_sFinalRunForrest/COND00018=Desarmado e encharcado, Zlatko está na chu
 SEQ:0501K_sFinalRunForrest/LUTHERHELPS=Zlatko acaba deitado de costas na grama molhada, com Luther de pé sobre ele, a espingarda abaixada. Depois Luther volta até Kara e Alice e fica de frente para elas na chuva.
 SEQ:0501K_sFinalRunForrest/LUTHERJOINS=Close no rosto de Luther, molhado de chuva. Kara aperta Alice contra si, o rosto também molhado. No fim, os três estão juntos no caminho, com Zlatko deitado na grama ali perto.
 
+# 05K Zlatko - a chegada e a sala do andar de cima (revisão da sessão 22 de shots/capture/05K, 2026-12-01)
+SEQ:0501K_sIntro/INTRO=Noite. A lua brilha fraca entre nuvens pesadas, acima de um poste de luz. Kara e Alice caminham de mãos dadas por uma estrada coberta de neblina, ladeada de postes de luz e árvores escuras.
+SEQ:0501K_sMeetZlatko/mStart_2=Kara chega bem perto da porta dupla escura. Close no perfil dela enquanto espera na penumbra.
+SEQ:0501K_sResetWorkshopDoor/mOpenDoor=Segurando o torso junto ao corpo, com a cabeça raspada na altura do ombro dela, Kara empurra a porta almofadada, que se abre para um cômodo escuro.
+SEQ:0501K_sNoMemoryFire/mStart=Uma sala mal iluminada no andar de cima, cheia de móveis cobertos com lençóis: uma mesa redonda coberta com uma toalha, uma televisão antiga num gabinete de madeira, um candelabro de ferro diante de janelas com cortinas e uma grande lareira de pedra esculpida.
+SEQ:0501K_sNoMemoryFire/mIFSleptSquat=Kara se agacha bem perto da lareira e olha fixamente para o fogo; fagulhas sobem das toras em brasa.
+SEQ:0501K_sNoMemoryTV/mWatchTV_History=Kara liga a televisão antiga na moldura de madeira entalhada. Na tela, soldados com uniformes de época atravessam um campo gramado carregando mosquetes, entre nuvens de fumaça. Close no rosto de Kara enquanto ela assiste.
+SEQ:0501K_sNoMemoryTV/CAMSYS=Kara se afasta da tela, de olhos baixos, entre os móveis cobertos com lençóis da sala mal iluminada.
+SEQ:0501K_sNoMemoryBooks/mBooks_2=No assento de uma cadeira há um livro infantil ilustrado, Alice no País das Maravilhas. Kara estende a mão para pegá-lo.
+SEQ:0501K_sNoMemoryBooks/mVideo=Uma memória granulada e pixelada: uma mão apoiada sobre a capa do mesmo livro, Alice no País das Maravilhas.
+SEQ:0501K_sNoMemoryBooks/AFTERSEQGEN=Close na capa do livro, sob a luz quente. Depois, Kara aparece em silhueta junto à lareira, onde agora as toras ardem.
+
 # 06CA Roleta russa (observado em shots/capture/06CA 155856-163106, 2026-11-29)
 @06CA=Roleta russa. A chuva cai sobre um jardim estranho e estilizado: caminhos de pedra branca facetada, cerejeiras cor-de-rosa, postes de luz acesos e um lago. Connor, com sua jaqueta de androide, está de pé no caminho, segurando um guarda-chuva fechado.
 SEQ:0601C_sIntroAmandaGarden/GARDEN_V2=Close extremo nos olhos de Connor no escuro, com gotas de chuva escorrendo pela bochecha. O anel da têmpora pisca em amarelo e depois em azul.
@@ -425,6 +442,23 @@ SEQ:0601M_sAftermathEpilogue/INJURED_3=Markus volta a si, deitado de costas no p
 SEQ:0601M_sAftermathEpilogue/SPEECHM2_NO_JOHN=Markus está sozinho no porão escuro, ao lado de lençóis rasgados pendurados, olhando fixamente para a frente.
 SEQ:0601M_sAftermathEpilogue/BLOODYHANDS=Visto de cima, Markus olha para a mão aberta, manchada de sangue vermelho, e a vira diante dos olhos.
 
+# 06MB Peças de reposição - o pátio de contêineres (revisão da sessão 22 de shots/capture/06MB, 2026-12-01)
+SEQ:0601M_sEmergencyStop01Marla/TOCOVER=Markus chega a uma via onde ZONE A2 brilha em grandes letras azuis no asfalto molhado. À esquerda há um grande veículo de pátio laranja, com uma escada na lateral; à direita se ergue um contêiner vermelho.
+SEQ:0601M_sGoToBlock03Marla/TO NEXT BLOCK=Markus caminha ao lado de um contêiner vermelho. À frente, dois companheiros atravessam sorrateiros a via seguinte, com ZONE A3 brilhando no chão.
+SEQ:0601M_sEmergencyStop02Marla/TOCOVER=Markus atravessa a via da ZONE A3 e entra num vão escuro entre contêineres com a inscrição STACKING 5 HIGH, onde dois companheiros estão agachados, colados à parede de um contêiner.
+SEQ:0601M_sSimonParkourClimb250/Jump_LF=O grupo sobe nos contêineres: um se iça para cima de um contêiner vermelho-ferrugem e corre por cima dele em direção a um pilar do guindaste; outro corre apressado ao longo da base.
+SEQ:0601M_sParkourMarkusPreClimb03/Jump_LF=Markus sobe para o teto dos contêineres. Lá embaixo, numa via iluminada por holofotes entre pilhas altíssimas de contêineres, estão dois guardas; um companheiro sobe atrás dele.
+SEQ:0601M_sDialMarlaWrongWay01/Movie=Markus está sobre os tetos molhados dos contêineres. À frente, uma pilha alta e escura se ergue sob o pórtico iluminado de um guindaste, ao lado de um poste de holofotes sobre uma via iluminada; bem longe, à esquerda, uma figura solitária está em pé sobre um contêiner distante.
+SEQ:0601M_sParkourMarkusDown01/Jump_LF=Do alto de um contêiner, Markus olha para uma via estreita e iluminada lá embaixo: ali brilha um veículo de pátio laranja, e dois guardas estão ao lado dele, na chuva.
+SEQ:0601M_sParkourMarkusClimb03a/Jump_LF=Markus atravessa a passos largos o teto de um contêiner amarelo, bem acima do pátio. Além das fileiras de contêineres, o letreiro CYBERLIFE brilha através da chuva ao lado de um guindaste altíssimo; lá embaixo, à direita, North está sobre uma fileira de contêineres azuis.
+SEQ:0601M_sParkourMovingContainerJosh/MOVINGJUMP_RF=À frente de Markus, um companheiro salta de braços abertos em direção aos contêineres sob o guindaste. Lá embaixo, à esquerda, um caminhão carregado com um contêiner vermelho espera numa via iluminada, ao lado de um guarda; ao fundo brilha o letreiro CYBERLIFE.
+SEQ:0601M_sDialMarlaWarehouse/Movie=Markus está num cânion de contêineres empilhados, azuis e laranja-ferrugem, um deles com a inscrição MORAX. No alto da pilha em frente, um companheiro está agachado contra o céu escuro.
+SEQ:0601M_sSecondPreconstructJosh/PreconstructStart=Markus está no teto de um contêiner, cercado por contêineres mais altos: um vermelho com a inscrição TRANSPORT COMPANY à esquerda e um verde à frente. Num guindaste distante piscam luzes vermelhas de alerta.
+SEQ:0601M_sParkourMarkusClimb10b/Jump_LF=Markus sobe nas últimas pilhas de contêineres. Do outro lado do pátio escuro se estende o comprido depósito da CyberLife, com o nome iluminado em grandes letras brancas; à direita brilham holofotes e o pórtico iluminado de um guindaste.
+SEQ:0601M_sFenceCallBackDialog/REMINDER=Dois companheiros atravessam correndo o terreno tomado pela neblina, com drones de luzes vermelhas e azuis suspensos na névoa à frente. Bem longe, na neblina, as pequenas figuras dos guardas se aproximam.
+SEQ:0601M_sParkourMarkusClimb09/Jump_LF=Markus se iça com esforço para o teto de um contêiner cercado por contêineres mais altos.
+SEQ:0601M_sParkourMarkusJump04/Jump_LF=Visto de lado, Markus salta o vão entre os tetos enferrujados de dois contêineres, sob os holofotes e a chuva inclinada.
+
 # 06CB O Clube Éden (observado em shots/capture/06CB 174227-204845, 2026-12-01)
 @06CB=O Clube Éden. Noite e chuva numa rua escura do centro, com o asfalto molhado e salpicado de neve. Um sedã velho e escuro, de faróis acesos, avança em direção a um prédio contornado por neon azul. Lá dentro, Hank, grisalho e barbudo, de sobretudo escuro, está sentado ao lado de Connor, com sua jaqueta cinza de androide com a inscrição RK800.
 @06CB:leaveCrimeScene=Connor e Hank saíram do quarto do crime e estão no salão principal do clube.
@@ -485,6 +519,23 @@ SEQ:0601C_sAliasFemaleWitnessConnectionLeft/FemaleWitnessLeft=Connor segura o an
 SEQ:0601C_sDisconnectionsTraciFound/Witness08 (woman left)=Connor volta ao salão. À esquerda, um canto banhado de luz vermelha e rosa; no centro, um androide loiro que dança num palco com barra ao lado do tubo 12; no fundo, uma sala iluminada de azul com um alto painel ciano luminoso.
 SEQ:0601C_sAliasFemalePoleWitnessConnection/FemalePole=Connor avança até o meio do salão, entre os palcos com barra; um dançarino se inclina na barra mais próxima e uma dançarina se agacha em outra, diante de uma tela ciano.
 SEQ:0601C_sAliasFemalePoleWitnessDisconnection/FemalePole=De volta ao salão: uma dançarina de rabo de cavalo castanho está ao lado da sua barra azul luminosa, à direita, enquanto Connor, à esquerda, olha ao longo do salão para o palco do fundo.
+# 06CB O Clube Éden - mais do clube, a porta dos funcionários e o depósito (revisão da sessão 22 de shots/capture/06CB, 2026-12-01)
+SEQ:0601C_sFloydLeave/Movie=O homem grisalho de jaqueta escura se vira e se afasta clube adentro, deixando Connor e Hank entre os tubos.
+SEQ:0601C_sHankQuestionObjective/MOVIE=Connor está diante dos tubos 15 e 14; o androide masculino do 14 continua acenando. Há uma porta de cada lado dos tubos: a da esquerda diz OCCUPIED em vermelho, a da direita, AVAILABLE.
+SEQ:0601C_sCloseAliasDoor/Movie=A memória do androide passa como a imagem de uma câmera. À frente dele, um dançarino gira no seu palco com barra iluminado de rosa; atrás, a porta com a inscrição OCCUPIED e uma tela alta de HAPPY HOUR, e na borda esquerda espera um homem de jaqueta cinza.
+SEQ:0601C_sHankReactions03/REACT03H=Connor olha ao longo do salão: um dançarino gira no palco com barra mais próximo, uma dançarina dança na barra do palco iluminado de azul, no fundo, e à esquerda brilha uma tela alta de RECORD SESSION. Ao lado dele está um homem grisalho de jaqueta escura.
+SEQ:0601C_sEdenClubTimeOut/ROND CENTRE=Close em Connor na luz azul dos tubos, com o rosto imóvel e o anel da têmpora azul. Hank está bem ao lado dele, com o cabelo grisalho caindo no rosto; depois se vira, e a imagem escurece até ficar preta.
+SEQ:0601C_sDisconnectionsTraciFound/Witness19=Um clarão branco quando Connor corta a conexão. Ele está num canto do salão em penumbra azul, diante de uma porta com a inscrição PRIVATE STAFF ONLY em vermelho; à direita dele há um policial de colete tático.
+SEQ:0601C_sGoodChoice02/MOVIE=Hank chega por trás de Connor, e os dois ficam de frente para a porta dos funcionários, ao lado de uma tela alta de HAPPY HOUR.
+SEQ:0601C_sGoWarehouse/mFirstDoor=Hank vai na frente até a porta dos funcionários, com Connor logo atrás. Do outro lado há um corredor vazio de tijolos pintados de branco.
+SEQ:0601C_sEnterWarehouse/MOVIE=No fim do corredor de tijolos brancos, Connor chega a uma porta de metal azul-escura com uma placa amarela de CAUTION. Hank passa na frente dele e entra primeiro.
+SEQ:0601C_sWarehouseHankAgenda01/Movie=Um depósito escuro ao pé de um lance curto de escada com corrimãos amarelos: máquinas de lavar industriais enfileiradas contra a parede de tijolo, com trouxas de roupa de cama em cima, ao lado de uma arara de roupas brancas. Hank está ao pé da escada, com a arma em punho, apontada para o cômodo; Connor espera no alto, junto à parede. Um androide de roupa íntima está imóvel perto da arara.
+SEQ:0601C_sWarehouseAndroid04/MOVIE_2=Connor passa por uma fileira de androides imóveis no escuro, ao lado de um pilar enferrujado com um extintor vermelho. Mais adiante, uma luminária pende sobre uma bancada onde está o braço nu de um androide, perto de estantes amarelas e de uma caixa de ferramentas vermelha.
+SEQ:0601C_sWarehouseBlueBlood01/mMOVIE=Connor se afasta do canto da bancada e se agacha ao lado de caixas de papelão empilhadas sobre paletes, olhando para o chão.
+SEQ:0601C_sWarehouseHankAgenda01Bis/Movie=Connor está ao lado das caixas empilhadas, de frente para uma fileira de androides de roupa íntima do Clube Éden, alinhados e imóveis contra a parede escura de tijolos: um homem de cabelo escuro, uma mulher de cabelo cinza-azulado prateado, uma mulher de pele escura com o cabelo preso e uma mulher ruiva. Ao lado deles, carrinhos de lavanderia aramados cheios de toalhas dobradas.
+SEQ:0601C_sWarehouseHankAgenda02/Movie=Hank se aproxima, agora de mãos vazias, e para entre Connor e a fileira de androides.
+SEQ:0601C_sWarehouseAndroid01/MOVIE=Connor percorre a fileira e para diante do primeiro androide, um homem de cueca do Clube Éden. Do outro lado do corredor, depois de um pilar enferrujado com um extintor, uma segunda fileira comprida de androides está de pé diante de estantes amarelas.
+SEQ:0601C_sWarehouseHankAgenda03/TIMER=Connor está cara a cara com a fileira de androides, com a segunda fileira esperando imóvel atrás dele, ao longo das estantes amarelas. Hank não está à vista.
 # 06CB áreas (features/areas, scenes/areas.txt; observado em 2026-12-01: shots/room_zplus, zplus_*, zminus_*, back_*)
 AREA:06CB:outside=Fora do clube. Uma esquina chuvosa, à noite. A fachada curva do clube brilha em azul e violeta sob um letreiro de neon rosa Eden club; uma viatura e uma ambulância estão paradas junto à calçada.
 AREA:06CB:entrance=Corredor de entrada. Uma passagem estreita, ladeada de enormes telas de vídeo rosa, que leva ao interior do clube.

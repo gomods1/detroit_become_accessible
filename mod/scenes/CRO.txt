@@ -198,6 +198,11 @@ SEQ:0501C_sShelterSeedBoxes/mStart=Connor poseže pokraj goluba prema polici i s
 SEQ:0501C_sShelterGameover/START=U sobi s malom policom za knjige Hank se okreće prema Connoru.
 SEQ:0501C_sShelterGameover/LEAVE=Krupni kadar Connorova nepomična lica. Hank se okreće od njega, a Connor ga promatra preko ramena.
 
+# 05C Gnijezdo – stan prijestupnika (22. sesija, pregled shots/capture/05C, 2026-12-01)
+SEQ:0501C_sHankShelterBreakIn/mStart=Connor stoji priljubljen uz ispucali, oljušteni zid pokraj dovratka. Iza njegova ramena, u mračnom otvoru vrata, Hank drži izvučen pištolj.
+SEQ:0501C_sHankShelterGetInDialog/SECURE=Hank kroči dalje mrklim hodnikom, pokraj sjenila koje visi sa stropa, prema blijedom, oljuštenom otvoru vrata.
+SEQ:0501C_sShelterCardIDDialog/ANALYZE=Krupni kadar Connorova mirnog lica dok podiže pogled s vozačke dozvole.
+
 # 06MA Vrijeme odluke (opaženo u shots/capture/06MA, 2026-11-28)
 @06MA=Vrijeme odluke. U mračnom potpalublju broda Markus, u poderanoj košulji, podiže baterijsku svjetiljku. Oko njega stoje androidi u iznošenim uniformama.
 THOUGHTS_0601M_SETTLEIN=Potpalublje Jerichoa: zahrđali zidovi s crvenim mrljama, voda na podu, male skupine androida u polumraku.
@@ -344,6 +349,18 @@ SEQ:0501K_sFinalRunForrest/COND00018=Razoružan i pokisao, Zlatko stoji na kiši
 SEQ:0501K_sFinalRunForrest/LUTHERHELPS=Zlatko na kraju leži na leđima u mokroj travi, a Luther stoji nad njim sa spuštenom sačmaricom. Zatim se Luther vrati Kari i Alice i stane pred njih na kiši.
 SEQ:0501K_sFinalRunForrest/LUTHERJOINS=Krupni kadar Lutherova kišom natopljenog lica. Kara privija Alice uza se, i njezino je lice mokro. Na kraju njih troje stoji zajedno na stazi, a Zlatko leži nedaleko u travi.
 
+# 05K Zlatko – dolazak i soba na katu (22. sesija, pregled shots/capture/05K, 2026-12-01)
+SEQ:0501K_sIntro/INTRO=Noć. Iznad ulične svjetiljke mjesec slabo svijetli kroz guste oblake. Kara i Alice hodaju držeći se za ruke maglovitom cestom obrubljenom uličnim svjetiljkama i tamnim drvećem.
+SEQ:0501K_sMeetZlatko/mStart_2=Kara prilazi sasvim blizu tamnim dvokrilnim vratima. Krupni kadar njezina profila dok čeka u polumraku.
+SEQ:0501K_sResetWorkshopDoor/mOpenDoor=Držeći torzo uz sebe, s njegovom obrijanom glavom uz svoje rame, Kara gura kazetirana vrata, koja se otvaraju u mračnu sobu.
+SEQ:0501K_sNoMemoryFire/mStart=Polumračna soba na katu puna namještaja pod zaštitnim plahtama: okrugli stol prekriven tkaninom, stari televizor u drvenom kućištu, željezni kandelabar pred zastrtim prozorima i veliki kamin od klesanog kamena.
+SEQ:0501K_sNoMemoryFire/mIFSleptSquat=Kara čučne tik uz ognjište i zagleda se u vatru; s užarenih cjepanica dižu se iskre.
+SEQ:0501K_sNoMemoryTV/mWatchTV_History=Kara uključuje stari televizor u rezbarenom drvenom okviru. Na ekranu vojnici u starinskim odorama nose muškete preko travnatog polja kroz koje se vuče dim. Krupni kadar Karina lica dok gleda.
+SEQ:0501K_sNoMemoryTV/CAMSYS=Kara se oborena pogleda okreće od ekrana, među namještajem prekrivenim plahtama u polumračnoj sobi.
+SEQ:0501K_sNoMemoryBooks/mBooks_2=Na sjedalu stolca leži ilustrirana dječja knjiga, Alisa u zemlji čudesa. Kara poseže za njom.
+SEQ:0501K_sNoMemoryBooks/mVideo=Zrnato, pikselizirano sjećanje: ruka položena na korice iste knjige, Alise u zemlji čudesa.
+SEQ:0501K_sNoMemoryBooks/AFTERSEQGEN=Krupni kadar korica knjige u toplom svjetlu. Zatim Karina silueta kraj kamina, u kojem sada plamte cjepanice.
+
 # 06CA Ruski rulet (opaženo u shots/capture/06CA 155856-163106, 2026-11-29)
 @06CA=Ruski rulet. Kiša pada na neobičan, stiliziran vrt: staze od bijelog brušenog kamena, ružičaste trešnje, svjetleći stupići sa svjetiljkama i jezerce. Connor, u jakni androida, stoji na stazi i drži zatvoren kišobran.
 SEQ:0601C_sIntroAmandaGarden/GARDEN_V2=Ekstremni krupni kadar Connorovih očiju u mraku, niz obraz mu se slijevaju kapi kiše. Prsten na sljepoočnici zatreperi žuto, a zatim plavo.
@@ -425,6 +442,23 @@ SEQ:0601M_sAftermathEpilogue/INJURED_3=Markus dolazi k svijesti ležeći na leđ
 SEQ:0601M_sAftermathEpilogue/SPEECHM2_NO_JOHN=Markus stoji sam u mračnom potpalublju pokraj poderanih obješenih plahti i gleda pred sebe.
 SEQ:0601M_sAftermathEpilogue/BLOODYHANDS=Odozgo: Markus gleda svoj otvoreni dlan umrljan crvenom krvlju i okreće ga pred očima.
 
+# 06MB Rezervni dijelovi – kontejnerski terminal (22. sesija, pregled shots/capture/06MB, 2026-12-01)
+SEQ:0601M_sEmergencyStop01Marla/TOCOVER=Markus stiže do prolaza gdje na mokrom asfaltu velikim plavim slovima svijetli natpis „zona A2”. Lijevo stoji veliko narančasto terminalsko vozilo s ljestvama na boku; desno se uzdiže crveni kontejner.
+SEQ:0601M_sGoToBlock03Marla/TO NEXT BLOCK=Markus hoda uz crveni kontejner. Ispred njega dvojica iz skupine prošmugnu preko sljedećeg prolaza, a na tlu svijetli natpis „zona A3”.
+SEQ:0601M_sEmergencyStop02Marla/TOCOVER=Markus prelazi prolaz zone A3 i ulazi u mračan procjep između kontejnera s natpisom „slagati najviše pet u visinu”, gdje se dvojica iz skupine pognuto pripijaju uz stijenku kontejnera.
+SEQ:0601M_sSimonParkourClimb250/Jump_LF=Skupina se penje na kontejnere: jedan se uspinje na hrđavocrveni kontejner i trči po njegovu krovu prema nozi dizalice, drugi žuri uz njegovo podnožje.
+SEQ:0601M_sParkourMarkusPreClimb03/Jump_LF=Markus se uspinje na krovove kontejnera. Dolje, u prolazu obasjanom reflektorima između visokih hrpa kontejnera, stoje dva čuvara; za Markusom se penje netko iz skupine.
+SEQ:0601M_sDialMarlaWrongWay01/Movie=Markus stoji na mokrim krovovima kontejnera. Pred njim se diže visoka tamna hrpa ispod osvijetljenog mosta dizalice, pokraj stupa s reflektorom iznad osvijetljenog prolaza; daleko lijevo na udaljenom kontejneru stoji usamljena prilika.
+SEQ:0601M_sParkourMarkusDown01/Jump_LF=S vrha kontejnera Markus gleda dolje u uski osvijetljeni prolaz: ondje svijetli narančasto terminalsko vozilo, a pokraj njega na kiši stoje dva čuvara.
+SEQ:0601M_sParkourMarkusClimb03a/Jump_LF=Markus korača po krovu žutog kontejnera visoko iznad terminala. Iza redova kontejnera kroz kišu svijetli natpis CYBERLIFE pokraj goleme dizalice; dolje desno North stoji na nizu plavih kontejnera.
+SEQ:0601M_sParkourMovingContainerJosh/MOVINGJUMP_RF=Ispred Markusa netko iz skupine skače raširenih ruku prema kontejnerima ispod dizalice. Dolje lijevo, u osvijetljenom prolazu pokraj čuvara, čeka kamion natovaren crvenim kontejnerom; iza svijetli natpis CYBERLIFE.
+SEQ:0601M_sDialMarlaWarehouse/Movie=Markus stoji u kanjonu od naslaganih kontejnera, plavih i hrđavonarančastih, a na jednom piše MORAX. Visoko na suprotnoj hrpi netko iz skupine čuči naspram tamnog neba.
+SEQ:0601M_sSecondPreconstructJosh/PreconstructStart=Markus stoji na krovu kontejnera okružen višim kontejnerima: lijevo je crveni s natpisom „prijevozničko poduzeće”, sprijeda zeleni. Na udaljenoj dizalici trepću crvena svjetla upozorenja.
+SEQ:0601M_sParkourMarkusClimb10b/Jump_LF=Markus se penje na posljednje hrpe kontejnera. Preko mračnog terminala pred njim pruža se dugo skladište CyberLifea, s imenom ispisanim velikim bijelim svjetlećim slovima; desno svijetle reflektori i osvijetljeni most dizalice.
+SEQ:0601M_sFenceCallBackDialog/REMINDER=Dvojica iz skupine jure preko prostora obavijenog maglom, a pred njima u izmaglici lebde dronovi s crvenim i plavim svjetlima. Daleko u magli približavaju se sitne prilike čuvara.
+SEQ:0601M_sParkourMarkusClimb09/Jump_LF=Markus se s naporom uspinje na krov kontejnera, koji poput zidova okružuju viši kontejneri.
+SEQ:0601M_sParkourMarkusJump04/Jump_LF=Pogled sa strane: Markus preskače procjep između krovova dvaju hrđavih kontejnera, pod reflektorima i kosom kišom.
+
 # 06CB Klub Eden (opaženo u shots/capture/06CB 174227-204845, 2026-12-01)
 @06CB=Klub Eden. Noć i kiša na mračnoj ulici u središtu grada; asfalt je sklizak i mjestimice prekriven snijegom. Stari tamni sedan s upaljenim farovima kotrlja se prema zgradi obrubljenoj plavim neonom. Unutra sijedi, bradati Hank u tamnom kaputu sjedi pokraj Connora, odjevenog u sivu androidsku jaknu s oznakom RK800.
 @06CB:leaveCrimeScene=Connor i Hank napustili su mjesto zločina i stoje u glavnoj dvorani kluba.
@@ -485,6 +519,24 @@ SEQ:0601C_sAliasFemaleWitnessConnectionLeft/FemaleWitnessLeft=Connor hvata za po
 SEQ:0601C_sDisconnectionsTraciFound/Witness08 (woman left)=Connor se vraća u dvoranu. Lijevo je kut okupan crvenim i ružičastim svjetlom; u sredini svijetlokosa plesačica na pozornici sa šipkom kraj cilindra broj 12; u dnu plavo osvijetljena prostorija s visokom svjetlećom tirkiznom pločom.
 SEQ:0601C_sAliasFemalePoleWitnessConnection/FemalePole=Connor ulazi u sredinu dvorane, među pozornice sa šipkama; kraj najbliže šipke saginje se plesač, a kraj druge, pred tirkiznim zaslonom, čuči plesačica.
 SEQ:0601C_sAliasFemalePoleWitnessDisconnection/FemalePole=Opet u dvorani: desno, kraj svoje plavo osvijetljene šipke, stoji plesačica sa smeđim konjskim repom, a Connor lijevo gleda niz dvoranu prema pozornici u dnu.
+# 06CB Klub Eden – ostatak kluba, vrata za osoblje i skladište (22. sesija, pregled shots/capture/06CB, 2026-12-01)
+SEQ:0601C_sFloydLeave/Movie=Sijedi muškarac u tamnoj jakni okreće se i odlazi dublje u klub, ostavljajući Connora i Hanka među cilindrima.
+SEQ:0601C_sHankQuestionObjective/MOVIE=Connor stoji pred cilindrima broj 15 i 14, a muški android u cilindru broj 14 još maše. Sa svake strane cilindara su vrata: na lijevima crveno piše „zauzeto”, na desnima „slobodno”.
+SEQ:0601C_sCloseAliasDoor/Movie=Androidovo sjećanje odvija se kao snimka s kamere. Pred njim se plesač vrti na svojoj pozornici sa šipkom obasjanoj ružičastim svjetlom; iza plesača su vrata s natpisom „zauzeto” i visoki zaslon HAPPY HOUR, a uz lijevi rub čeka muškarac u sivoj jakni.
+SEQ:0601C_sHankReactions03/REACT03H=Connor gleda niz dvoranu: na najbližoj pozornici plesač se vrti oko šipke, na plavo osvijetljenoj pozornici u dnu dvorane plesačica pleše uz šipku, a lijevo svijetli visoki zaslon s natpisom „snimanje seanse”. Uz Connora stoji sijedi muškarac u tamnoj jakni.
+SEQ:0601C_sEdenClubTimeOut/ROND CENTRE=Krupni kadar Connora u plavom svjetlu cilindara, nepomična lica, s plavim prstenom na sljepoočnici. Hank mu stoji uz rame, sijeda kosa pada mu preko lica, a onda se okreće i slika se zatamnjuje.
+SEQ:0601C_sDisconnectionsTraciFound/Witness19=Bijeli bljesak dok Connor prekida vezu. Stoji u polumračnom plavom kutu dvorane, pred vratima s crvenim natpisom „samo za osoblje”; desno od njega stoji policajac u taktičkom prsluku.
+SEQ:0601C_sGoodChoice02/MOVIE=Hank prilazi Connoru s leđa i obojica stoje pred vratima za osoblje, pokraj visokog zaslona HAPPY HOUR.
+SEQ:0601C_sGoWarehouse/mFirstDoor=Hank prvi kreće prema vratima za osoblje, a Connor mu je za petama. Iza vrata je goli hodnik od bijelo obojene opeke.
+SEQ:0601C_sEnterWarehouse/MOVIE=Na kraju hodnika od bijele opeke Connor dolazi do tamnoplavih metalnih vrata sa žutim natpisom „oprez”. Hank ga zaobilazi i ulazi prvi.
+SEQ:0601C_sWarehouseHankAgenda01/Movie=Mračna spremišna prostorija ispod kratkog stubišta sa žutom ogradom: uza zid od opeke nižu se industrijske perilice s hrpama rublja na vrhu, pokraj stalka s bijelom odjećom. Hank stoji u dnu stuba s izvučenim pištoljem uperenim u prostoriju; Connor čeka na vrhu uz zid. Kraj stalka nepomično stoji android u donjem rublju.
+SEQ:0601C_sWarehouseAndroid04/MOVIE_2=Connor prolazi pokraj reda androida koji nepomično stoje u mraku, kraj hrđavog stupa s crvenim aparatom za gašenje požara. Iza njih visi svjetiljka nad radnim stolom na kojem leži gola ruka androida, blizu žutih polica i crvenog ormarića za alat.
+SEQ:0601C_sWarehouseBlueBlood01/mMOVIE=Connor se okreće od kuta s radnim stolom i čučne pokraj kartonskih kutija naslaganih na paletama, gledajući u pod.
+SEQ:0601C_sWarehouseHankAgenda01Bis/Movie=Connor stoji kraj naslaganih kutija, sučelice redu androida u donjem rublju kluba Eden, nepomično poredanih uz tamni zid od opeke: tamnokosi muškarac, žena srebrnaste plavosive kose, tamnoputa žena s kosom svezanom straga, riđokosa žena. Pokraj njih žičana kolica za rublje puna složenih ručnika.
+SEQ:0601C_sWarehouseHankAgenda02/Movie=Hank prilazi, sada praznih ruku, i zastaje između Connora i reda androida.
+SEQ:0601C_sWarehouseAndroid01/MOVIE=Connor hoda uz red i zastaje pred prvim androidom u njemu, muškarcem u gaćicama kluba Eden. S druge strane prolaza, iza hrđavog stupa s aparatom za gašenje požara, pred žutim policama stoji drugi dugi red androida.
+SEQ:0601C_sWarehouseHankAgenda03/TIMER=Connor stoji licem u lice s redom androida, a drugi red nepomično čeka iza njega uz žute police. Hanka se ne vidi.
+
 # 06CB područja (features/areas, scenes/areas.txt; opaženo 2026-12-01: shots/room_zplus, zplus_*, zminus_*, back_*)
 AREA:06CB:outside=Ispred kluba. Kišni ugao ulice noću. Zaobljeno pročelje kluba svijetli plavo i ljubičasto pod ružičastim neonskim natpisom Eden club; uz rub pločnika stoje policijski automobil i hitna pomoć.
 AREA:06CB:entrance=Ulazni hodnik. Uzak prolaz obrubljen golemim ružičastim video zaslonima, koji vodi u klub.

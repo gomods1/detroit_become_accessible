@@ -198,6 +198,11 @@ SEQ:0501C_sShelterSeedBoxes/mStart=Connor bir güvercinin yanından rafa uzanıp
 SEQ:0501C_sShelterGameover/START=Küçük bir kitaplığın bulunduğu bir odada Hank, Connor'a dönüyor.
 SEQ:0501C_sShelterGameover/LEAVE=Connor'ın kıpırtısız yüzüne yakın çekim. Hank ondan yüzünü çeviriyor; Connor omzunun üzerinden onu izliyor.
 
+# 05C Yuva - aykırı androidin dairesi (22. oturum, shots/capture/05C incelemesi, 2026-12-01)
+SEQ:0501C_sHankShelterBreakIn/mStart=Connor kapı kasasının yanındaki çatlak, sıvası dökülen duvara yaslanmış duruyor. Omzunun ardında, karanlık kapı aralığında Hank tabancasını çekmiş bekliyor.
+SEQ:0501C_sHankShelterGetInDialog/SECURE=Zifiri karanlık koridorda Hank, tavandan sarkan bir abajurun yanından geçerek solgun, boyası dökülmüş bir kapı aralığına doğru ilerliyor.
+SEQ:0501C_sShelterCardIDDialog/ANALYZE=Ehliyetten başını kaldıran Connor'ın sakin yüzüne yakın çekim.
+
 # 06MA Karar zamanı (shots/capture/06MA içinde gözlemlendi, 2026-11-28)
 @06MA=Karar zamanı. Geminin karanlık ambarında, yırtık bir gömlek giymiş Markus bir el fenerini havaya kaldırıyor. Etrafında eskimiş üniformalı androidler duruyor.
 THOUGHTS_0601M_SETTLEIN=Jericho'nun ambarı: kırmızı çizgilerle kaplı paslı duvarlar, zeminde su, loşlukta küçük android grupları.
@@ -344,6 +349,18 @@ SEQ:0501K_sFinalRunForrest/COND00018=Silahsız kalmış ve sırılsıklam olan Z
 SEQ:0501K_sFinalRunForrest/LUTHERHELPS=Zlatko sonunda ıslak çimenlerin üzerinde sırtüstü yatıyor; Luther ise tüfeği aşağıda, başında dikiliyor. Ardından Luther, Kara ile Alice'in yanına dönüp yağmurun altında onlarla yüz yüze geliyor.
 SEQ:0501K_sFinalRunForrest/LUTHERJOINS=Luther'in yağmurdan ıslanmış yüzüne yakın çekim. Kara, Alice'i kendine bastırıyor; onun da yüzü ıslak. Sonunda üçü birlikte patikada duruyor; Zlatko ise yakınlarda, çimenlerin üzerinde yatıyor.
 
+# 05K Zlatko - varış ve üst kattaki oda (22. oturum, shots/capture/05K incelemesi, 2026-12-01)
+SEQ:0501K_sIntro/INTRO=Gece. Bir sokak lambasının üstünde ay, kalın bulutların ardından soluk soluk parlıyor. Kara ile Alice, sokak lambaları ve karanlık ağaçlarla çevrili sisli bir yolda el ele yürüyor.
+SEQ:0501K_sMeetZlatko/mStart_2=Kara karanlık, çift kanatlı kapıya iyice yaklaşıyor. Loşlukta beklerken yüzüne profilden yakın çekim.
+SEQ:0501K_sResetWorkshopDoor/mOpenDoor=Kara, kazınmış kafası omzuna dayanan üst gövdeyi kendine bastırıyor ve panelli kapıyı itip karanlık bir odaya açıyor.
+SEQ:0501K_sNoMemoryFire/mStart=Toz örtüleriyle kaplı mobilyalarla dolu, loş bir üst kat odası: üstüne kumaş örtülmüş yuvarlak bir masa, ahşap kasalı eski bir televizyon, perdeli pencerelerin önünde demir bir şamdan ve oymalı taştan büyük bir şömine.
+SEQ:0501K_sNoMemoryFire/mIFSleptSquat=Kara ocağın hemen önüne çömelip ateşe bakıyor; kor hâlindeki odunlardan kıvılcımlar yükseliyor.
+SEQ:0501K_sNoMemoryTV/mWatchTV_History=Kara oymalı ahşap çerçeveli eski televizyonu açıyor. Ekranda eski tip üniformalı askerler, ellerinde misket tüfekleriyle, sürüklenen dumanın içinden çimenli bir arazide ilerliyor. İzlerken Kara'nın yüzüne yakın çekim.
+SEQ:0501K_sNoMemoryTV/CAMSYS=Kara gözlerini indirip ekrandan dönüyor; loş odada, çevresinde örtülerle kaplı mobilyalar.
+SEQ:0501K_sNoMemoryBooks/mBooks_2=Bir sandalyenin oturağında resimli bir çocuk kitabı duruyor: Alice Harikalar Diyarında. Kara kitaba uzanıyor.
+SEQ:0501K_sNoMemoryBooks/mVideo=Grenli, pikselleri dağılan bir anı: bir el, aynı Alice Harikalar Diyarında kitabının kapağında düz duruyor.
+SEQ:0501K_sNoMemoryBooks/AFTERSEQGEN=Sıcak ışıkta kitabın kapağına yakın çekim. Sonra Kara, odunların artık harıl harıl yandığı şöminenin yanında siluet hâlinde duruyor.
+
 # 06CA Rus ruleti (shots/capture/06CA 155856-163106 içinde gözlemlendi, 2026-11-29)
 @06CA=Rus ruleti. Tuhaf, stilize bir bahçeye yağmur yağıyor: beyaz, çok yüzlü taşlardan patikalar, pembe kiraz ağaçları, ışıldayan lamba direkleri ve bir gölet. Android ceketiyle Connor, elinde kapalı bir şemsiyeyle patikada duruyor.
 SEQ:0601C_sIntroAmandaGarden/GARDEN_V2=Karanlıkta Connor'ın gözlerine çok yakın çekim; yanağından yağmur damlaları süzülüyor. Şakağındaki halka önce sarı, sonra mavi yanıp sönüyor.
@@ -425,6 +442,23 @@ SEQ:0601M_sAftermathEpilogue/INJURED_3=Markus geminin loş, paslı ambarında s�
 SEQ:0601M_sAftermathEpilogue/SPEECHM2_NO_JOHN=Markus karanlık ambarda, yırtık, sarkan çarşafların yanında tek başına duruyor, gözlerini önüne dikmiş.
 SEQ:0601M_sAftermathEpilogue/BLOODYHANDS=Yukarıdan: Markus kırmızı kana bulanmış açık eline bakıyor ve onu gözlerinin önünde çeviriyor.
 
+# 06MB Yedek parça - konteyner sahası (22. oturum, shots/capture/06MB incelemesi, 2026-12-01)
+SEQ:0601M_sEmergencyStop01Marla/TOCOVER=Markus, ıslak asfaltta büyük mavi harflerle A2 BÖLGESİ yazısının parladığı bir şeride varıyor. Solda, yanında merdiven olan büyük turuncu bir saha aracı duruyor; sağda kırmızı bir konteyner yükseliyor.
+SEQ:0601M_sGoToBlock03Marla/TO NEXT BLOCK=Markus kırmızı bir konteynerin yanından yürüyor. İleride gruptan iki kişi bir sonraki şeritten sessizce karşıya geçiyor; yerde A3 BÖLGESİ yazısı parlıyor.
+SEQ:0601M_sEmergencyStop02Marla/TOCOVER=Markus A3 bölgesinin şeridini geçip üzerinde EN FAZLA BEŞ KAT İSTİFLENİR yazan konteynerlerin arasındaki karanlık bir boşluğa giriyor; orada gruptan iki kişi bir konteyner duvarına yapışmış, iyice eğilmiş bekliyor.
+SEQ:0601M_sSimonParkourClimb250/Jump_LF=Grup konteynerlere tırmanıyor: biri pas kırmızısı bir konteynerin üstüne çıkıp tepesinde bir vinç ayağına doğru koşuyor, bir diğeri konteynerin dibinden aceleyle ilerliyor.
+SEQ:0601M_sParkourMarkusPreClimb03/Jump_LF=Markus konteynerlerin çatısına tırmanıyor. Aşağıda, yüksek konteyner yığınlarının arasında projektörlerle aydınlatılmış bir şeritte iki güvenlik görevlisi duruyor; gruptan biri de arkasından tırmanıyor.
+SEQ:0601M_sDialMarlaWrongWay01/Movie=Markus ıslak konteyner çatılarında duruyor. İleride, bir vincin ışıklı köprüsünün altında yüksek, karanlık bir yığın yükseliyor; yanında, ışıklı bir şeridin üzerinde bir projektör direği var. Uzakta solda, ötedeki bir konteynerin üstünde yalnız bir siluet duruyor.
+SEQ:0601M_sParkourMarkusDown01/Jump_LF=Markus bir konteynerin tepesinden dar, ışıklı bir şeride bakıyor: orada turuncu bir saha aracı parlıyor, yanında da yağmurun altında iki güvenlik görevlisi duruyor.
+SEQ:0601M_sParkourMarkusClimb03a/Jump_LF=Markus sahanın çok yukarısında, sarı bir konteynerin çatısında uzun adımlarla ilerliyor. Konteyner sıralarının ötesinde, devasa bir vincin yanında CYBERLIFE tabelası yağmurun içinden parlıyor; aşağıda sağda North, bir sıra mavi konteynerin üstünde duruyor.
+SEQ:0601M_sParkourMovingContainerJosh/MOVINGJUMP_RF=Markus'un önünde gruptan biri, kollarını açarak vincin altındaki konteynerlere doğru atlıyor. Aşağıda solda, ışıklı bir şeritte, kırmızı bir konteyner yüklü bir kamyon bir güvenlik görevlisinin yanında bekliyor; ötede CYBERLIFE tabelası parlıyor.
+SEQ:0601M_sDialMarlaWarehouse/Movie=Markus mavi ve pas turuncusu konteynerlerin üst üste yığıldığı bir kanyonda duruyor; birinin üzerinde MORAX yazıyor. Karşıdaki yığının tepesinde, gruptan biri karanlık göğün önünde çömelmiş.
+SEQ:0601M_sSecondPreconstructJosh/PreconstructStart=Markus daha yüksek konteynerlerle çevrili bir konteyner çatısında duruyor: solda üzerinde NAKLİYAT ŞİRKETİ yazan kırmızı bir konteyner, önde yeşil bir konteyner. Uzaktaki bir vinçte kırmızı uyarı ışıkları yanıp sönüyor.
+SEQ:0601M_sParkourMarkusClimb10b/Jump_LF=Markus son konteyner yığınlarına tırmanıyor. Önündeki karanlık sahanın ötesinde uzun CyberLife deposu duruyor, adı büyük beyaz harflerle ışıl ışıl; sağda projektörler ve bir vincin ışıklı köprüsü parlıyor.
+SEQ:0601M_sFenceCallBackDialog/REMINDER=Gruptan iki kişi sisle kaplı alanda koşarak uzaklaşıyor; önlerindeki puslu havada kırmızı ve mavi ışıklı dronlar asılı duruyor. Uzakta, sisin içinde güvenlik görevlilerinin küçük siluetleri yaklaşıyor.
+SEQ:0601M_sParkourMarkusClimb09/Jump_LF=Markus, daha yüksek konteynerlerin duvar gibi çevrelediği bir konteyner çatısına güçlükle tırmanıyor.
+SEQ:0601M_sParkourMarkusJump04/Jump_LF=Yandan görünüş: Markus, projektörlerin ışığında ve eğik yağan yağmurun altında, paslı iki konteyner tepesi arasındaki boşluğun üzerinden atlıyor.
+
 # 06CB Eden Club (shots/capture/06CB 174227-204845 içinde gözlemlendi, 2026-12-01)
 @06CB=Eden Club. Şehir merkezinde karanlık bir sokakta gece, yağmur yağıyor; asfalt ıslak ve yer yer karla kaplı. Farları yanan eski, koyu renk bir sedan, kenarları mavi neonla çevrili bir binaya doğru ilerliyor. İçeride kır saçlı, sakallı, koyu renk paltolu Hank oturuyor; yanında, üzerinde RK800 yazan gri android ceketiyle Connor.
 @06CB:leaveCrimeScene=Connor ve Hank olay yeri odasından çıkmış, kulübün ana salonunda duruyorlar.
@@ -485,6 +519,24 @@ SEQ:0601C_sAliasFemaleWitnessConnectionLeft/FemaleWitnessLeft=Connor bir tüptek
 SEQ:0601C_sDisconnectionsTraciFound/Witness08 (woman left)=Connor salona geri dönüyor. Solda, kırmızı ve pembe ışığa boğulmuş bir köşe; ortada, 12 numaralı tüpün yanındaki bir direk sahnesinde sarışın bir dansçı; arkada, uzun, parlayan camgöbeği bir panelin olduğu mavi ışıklı bir oda.
 SEQ:0601C_sAliasFemalePoleWitnessConnection/FemalePole=Connor direk sahnelerinin arasından salonun ortasına yürüyor; en yakın direkte erkek bir dansçı eğiliyor, kadın bir dansçı ise camgöbeği bir ekranın önündeki başka bir direğin dibine çömelmiş.
 SEQ:0601C_sAliasFemalePoleWitnessDisconnection/FemalePole=Yeniden salonda: sağda, kahverengi at kuyruklu kadın bir dansçı parlayan mavi direğinin yanında duruyor; solda Connor, salonun dibindeki arka sahneye doğru bakıyor.
+# 06CB Eden Club - kulübün diğer kısımları, personel kapısı ve depo (22. oturum, shots/capture/06CB incelemesi, 2026-12-01)
+SEQ:0601C_sFloydLeave/Movie=Koyu renk ceketli, kır saçlı adam arkasını dönüp kulübün içine doğru yürüyor ve Connor'la Hank'i tüplerin arasında bırakıyor.
+SEQ:0601C_sHankQuestionObjective/MOVIE=Connor 15 ve 14 numaralı tüplerin karşısında duruyor; 14 numaralı tüpteki erkek android hâlâ el sallıyor. Tüplerin iki yanında birer kapı var: soldakinde kırmızı harflerle DOLU, sağdakinde BOŞ yazıyor.
+SEQ:0601C_sCloseAliasDoor/Movie=Androidin anısı bir kamera kaydı gibi oynuyor. Önünde, erkek bir dansçı pembe ışıklı direk sahnesinde dönüyor; dansçının arkasında DOLU yazan kapı ve uzun bir HAPPY HOUR ekranı var, sol kenarda da gri ceketli bir adam bekliyor.
+SEQ:0601C_sHankReactions03/REACT03H=Connor salonun içlerine bakıyor: en yakın direk sahnesinde erkek bir dansçı dönüyor, arkadaki mavi ışıklı sahnede kadın bir dansçı direkte dans ediyor, solda da uzun bir "kayıt seansı" ekranı parlıyor. Connor'ın yanında koyu renk ceketli, kır saçlı bir adam duruyor.
+SEQ:0601C_sEdenClubTimeOut/ROND CENTRE=Tüplerin mavi ışığında Connor'a yakın çekim; yüzü kıpırtısız, şakağındaki halka mavi. Hank omzunun dibinde duruyor, kır saçları yüzüne düşüyor; sonra arkasını dönüyor ve görüntü kararıyor.
+SEQ:0601C_sDisconnectionsTraciFound/Witness19=Connor bağlantıyı koparırken beyaz bir parlama. Salonun loş, mavi bir köşesinde, kırmızı harflerle SADECE PERSONEL yazan bir kapının önünde duruyor; sağında taktik yelekli bir polis memuru var.
+SEQ:0601C_sGoodChoice02/MOVIE=Hank, Connor'ın arkasından geliyor ve ikisi, uzun bir HAPPY HOUR ekranının yanındaki personel kapısının karşısında duruyor.
+SEQ:0601C_sGoWarehouse/mFirstDoor=Hank personel kapısına doğru önden gidiyor, Connor hemen arkasında. Kapının ardında beyaza boyanmış tuğladan çıplak bir koridor uzanıyor.
+SEQ:0601C_sEnterWarehouse/MOVIE=Beyaz tuğlalı koridorun sonunda Connor, üzerinde sarı bir DİKKAT levhası olan lacivert metal bir kapıya varıyor. Hank onu geçip önden giriyor.
+SEQ:0601C_sWarehouseHankAgenda01/Movie=Sarı korkuluklu kısa bir merdivenin altında karanlık bir depo odası: tuğla duvar boyunca endüstriyel çamaşır makineleri sıralanmış, üstlerinde çarşaf yığınları; yanlarında beyaz giysilerle dolu bir askılık. Hank merdivenin dibinde, silahını çekmiş, odanın içine doğrultmuş duruyor; Connor yukarıda, duvarın dibinde bekliyor. Askılığın yakınında iç çamaşırlı bir android kımıltısız duruyor.
+SEQ:0601C_sWarehouseAndroid04/MOVIE_2=Connor, karanlıkta kımıltısız duran bir sıra androidin yanından, kırmızı yangın söndürücülü paslı bir sütunun dibinden geçiyor. Onların ötesinde bir çalışma tezgâhının üzerinde bir lamba sarkıyor; tezgâhta bir androidin çıplak kolu duruyor, yakınında sarı raflar ve kırmızı bir alet dolabı var.
+SEQ:0601C_sWarehouseBlueBlood01/mMOVIE=Connor tezgâhın olduğu köşeden dönüp paletlere istiflenmiş karton kutuların yanına çömeliyor, gözleri yerde.
+SEQ:0601C_sWarehouseHankAgenda01Bis/Movie=Connor istiflenmiş kutuların yanında, karanlık tuğla duvarın önünde kımıltısız dizilmiş, Eden Club iç çamaşırlı bir sıra androide dönük duruyor: koyu saçlı bir erkek, gümüşi mavimsi gri saçlı bir kadın, saçlarını arkada toplamış koyu tenli bir kadın, kızıl saçlı bir kadın. Yanlarında katlanmış havlularla dolu tel çamaşır arabaları.
+SEQ:0601C_sWarehouseHankAgenda02/Movie=Hank, elleri artık boş, yanlarına geliyor ve Connor'la android sırasının arasında duruyor.
+SEQ:0601C_sWarehouseAndroid01/MOVIE=Connor sıra boyunca yürüyor ve sıradaki ilk androidin, Eden Club külotu giymiş bir erkeğin önünde duruyor. Koridorun karşısında, yangın söndürücülü paslı bir sütunun ötesinde, ikinci uzun bir android sırası sarı rafların önünde duruyor.
+SEQ:0601C_sWarehouseHankAgenda03/TIMER=Connor android sırasıyla yüz yüze duruyor; ikinci sıra arkasında, sarı rafların boyunca kımıltısız bekliyor. Hank görünmüyor.
+
 # 06CB alanları (features/areas, scenes/areas.txt; 2026-12-01'de gözlemlendi: shots/room_zplus, zplus_*, zminus_*, back_*)
 AREA:06CB:outside=Kulübün dışı. Gece, yağmurlu bir sokak köşesi. Kulübün kavisli cephesi, pembe neon bir Eden club tabelasının altında mavi ve mor parlıyor; kaldırımın kenarında bir polis arabasıyla bir ambulans duruyor.
 AREA:06CB:entrance=Giriş koridoru. İki yanı dev pembe video ekranlarıyla kaplı, kulübün içine açılan dar bir geçit.

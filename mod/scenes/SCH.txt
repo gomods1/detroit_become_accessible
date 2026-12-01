@@ -198,6 +198,11 @@ SEQ:0501C_sShelterSeedBoxes/mStart=康纳越过一只鸽子，伸手从架子上
 SEQ:0501C_sShelterGameover/START=在一个放着小书架的房间里，汉克转过身面对康纳。
 SEQ:0501C_sShelterGameover/LEAVE=康纳毫无表情的面部特写。汉克转身背对他，康纳越过肩膀看着他。
 
+# 05C 巢穴：异常仿生人的住处（第22次会话复查 shots/capture/05C，2026-12-01）
+SEQ:0501C_sHankShelterBreakIn/mStart=康纳背靠着开裂剥落的墙，站在门框旁。越过他的肩膀，能看到汉克在漆黑的门口拔枪戒备。
+SEQ:0501C_sHankShelterGetInDialog/SECURE=汉克沿着漆黑的门厅过道继续往里走，经过一个从天花板垂下来的灯罩，走向一道苍白、墙皮剥落的门口。
+SEQ:0501C_sShelterCardIDDialog/ANALYZE=康纳从驾照上抬起目光，他平静面孔的特写。
+
 # 06MA 抉择时刻（观察自 shots/capture/06MA，2026-11-28）
 @06MA=抉择时刻。在船上黑暗的货舱里，穿着破衬衫的马库斯举起手电筒。周围站着穿着破旧制服的仿生人。
 THOUGHTS_0601M_SETTLEIN=耶利哥的货舱：生锈的墙上满是红色条痕，地上积着水，昏暗中聚着一小群一小群的仿生人。
@@ -344,6 +349,18 @@ SEQ:0501K_sFinalRunForrest/COND00018=被缴了械、浑身湿透的兹拉科站�
 SEQ:0501K_sFinalRunForrest/LUTHERHELPS=最后兹拉科仰面躺在湿漉漉的草地上，卢瑟放低霰弹枪，站在他上方。接着卢瑟走回卡拉和爱丽丝身边，在雨中面对她们。
 SEQ:0501K_sFinalRunForrest/LUTHERJOINS=卢瑟被雨淋湿的面部特写。卡拉把爱丽丝搂在怀里，她自己的脸也湿了。最后，三人一起站在小路上，兹拉科躺在附近的草地上。
 
+# 05K 兹拉科：抵达和楼上的房间（第22次会话复查 shots/capture/05K，2026-12-01）
+SEQ:0501K_sIntro/INTRO=夜晚。一盏路灯上方，月亮在厚厚的云层后透出朦胧的光。卡拉和爱丽丝手拉着手，走在一条雾气弥漫的路上，路边是一盏盏路灯和黑黢黢的树。
+SEQ:0501K_sMeetZlatko/mStart_2=卡拉走到深色的双开门跟前。她在昏暗中等待，侧脸的特写。
+SEQ:0501K_sResetWorkshopDoor/mOpenDoor=卡拉把躯干抱在身前，它剃光的头靠在她肩上；她推开那扇镶板门，门后是一个漆黑的房间。
+SEQ:0501K_sNoMemoryFire/mStart=楼上一间昏暗的房间，家具都盖着防尘布：一张罩着布的圆桌、一台装在木箱里的老电视、拉着窗帘的窗前一座铁烛台，还有一座雕花的大石砌壁炉。
+SEQ:0501K_sNoMemoryFire/mIFSleptSquat=卡拉蹲在壁炉前，凝视着炉火；火星从烧得通红的木柴上飘起。
+SEQ:0501K_sNoMemoryTV/mWatchTV_History=卡拉打开那台雕花木框的老电视。屏幕上，穿着旧式军装的士兵扛着火枪，在飘散的硝烟下穿过一片草地。卡拉看着画面，面部特写。
+SEQ:0501K_sNoMemoryTV/CAMSYS=卡拉垂下目光，从屏幕前转过身，四周是昏暗房间里盖着布的家具。
+SEQ:0501K_sNoMemoryBooks/mBooks_2=一把椅子的座面上放着一本带插图的童书：《爱丽丝梦游仙境》。卡拉伸手去拿。
+SEQ:0501K_sNoMemoryBooks/mVideo=一段画面粗糙、像素破碎的记忆：一只手平放在同一本《爱丽丝梦游仙境》的封面上。
+SEQ:0501K_sNoMemoryBooks/AFTERSEQGEN=温暖光线里书本封面的特写。接着，卡拉的剪影站在壁炉旁，炉里的木柴这时正熊熊燃烧。
+
 # 06CA 俄罗斯轮盘（观察自 shots/capture/06CA 155856-163106，2026-11-29）
 @06CA=俄罗斯轮盘。雨落在一座奇特而风格化的花园里：白色多面体石块铺成的小路、粉色的樱花树、发光的灯柱，还有一个池塘。穿着仿生人夹克的康纳站在小路上，手里拿着一把收拢的伞。
 SEQ:0601C_sIntroAmandaGarden/GARDEN_V2=黑暗中康纳眼睛的大特写，雨滴顺着他的脸颊流下。他太阳穴上的圆环闪着黄光，随后变成蓝光。
@@ -425,6 +442,23 @@ SEQ:0601M_sAftermathEpilogue/INJURED_3=在船上昏暗、锈蚀的货舱里，�
 SEQ:0601M_sAftermathEpilogue/SPEECHM2_NO_JOHN=马库斯独自站在黑暗的货舱里，身边垂着撕破的布单，直直地望着前方。
 SEQ:0601M_sAftermathEpilogue/BLOODYHANDS=从上方俯视：马库斯低头看着摊开的手，手上沾满了红色的血，他在眼前把手翻过来看。
 
+# 06MB 备用零件：集装箱堆场（第22次会话复查 shots/capture/06MB，2026-12-01）
+SEQ:0601M_sEmergencyStop01Marla/TOCOVER=马库斯来到一条通道，湿漉漉的柏油地面上亮着巨大的蓝色字样 ZONE A2。左边停着一辆侧面装着梯子的大型橙色场内车辆；右边耸立着一个红色集装箱。
+SEQ:0601M_sGoToBlock03Marla/TO NEXT BLOCK=马库斯沿着一个红色集装箱走。前方，两名同伴飞快地溜过下一条通道，地面上亮着 ZONE A3 的字样。
+SEQ:0601M_sEmergencyStop02Marla/TOCOVER=马库斯穿过 ZONE A3 通道，钻进集装箱之间一道漆黑的缝隙，集装箱上标着 STACKING 5 HIGH；两名同伴压低身子，紧贴在一面集装箱壁上。
+SEQ:0601M_sSimonParkourClimb250/Jump_LF=一行人爬上集装箱：一人撑身爬上一个锈红色的集装箱，沿着箱顶朝吊车支腿跑去，另一人沿着集装箱底部快步前进。
+SEQ:0601M_sParkourMarkusPreClimb03/Jump_LF=马库斯撑身爬上集装箱顶。下方，在高耸的集装箱堆之间，一条泛光灯照亮的通道上站着两名警卫；一名同伴在他身后跟着爬上来。
+SEQ:0601M_sDialMarlaWrongWay01/Movie=马库斯站在湿漉漉的集装箱顶上。前方，一座高大幽暗的集装箱堆耸立在吊车亮着灯的横梁下，旁边是一根泛光灯柱，照着一条明亮的通道；左边远处，一个孤零零的人影站在远方的一个集装箱上。
+SEQ:0601M_sParkourMarkusDown01/Jump_LF=马库斯从集装箱顶上俯视一条狭窄明亮的通道：那里有一辆橙色场内车辆亮着光，两名警卫站在车旁的雨中。
+SEQ:0601M_sParkourMarkusClimb03a/Jump_LF=马库斯大步跨过高悬在堆场上方的一个黄色集装箱顶。一排排集装箱的另一头，CYBERLIFE 招牌在高耸的吊车旁透过雨幕发光；右下方，诺丝站在一排蓝色集装箱上。
+SEQ:0601M_sParkourMovingContainerJosh/MOVINGJUMP_RF=马库斯前方，一名同伴张开双臂，朝吊车下的集装箱纵身跃出。左下方明亮的通道上，一辆载着红色集装箱的卡车停在一名警卫旁边；更远处，CYBERLIFE 招牌亮着光。
+SEQ:0601M_sDialMarlaWarehouse/Movie=马库斯站在一道由层层集装箱堆成的峡谷里，集装箱有蓝色的也有锈橙色的，其中一个标着 MORAX。对面集装箱堆的高处，一名同伴衬着漆黑的天空蹲伏着。
+SEQ:0601M_sSecondPreconstructJosh/PreconstructStart=马库斯站在一个集装箱顶上，四周被更高的集装箱围住：左边是一个标着 TRANSPORT COMPANY 的红色集装箱，前方是一个绿色集装箱。远处一台吊车上，红色警示灯一闪一闪。
+SEQ:0601M_sParkourMarkusClimb10b/Jump_LF=马库斯爬上最后几座集装箱堆。前方漆黑的堆场另一头，矗立着狭长的模控生命仓库，名字用巨大的白色字母亮着；右边是泛光灯和一座亮着灯的吊车横梁。
+SEQ:0601M_sFenceCallBackDialog/REMINDER=两名同伴飞奔穿过雾气弥漫的空地，前方的雾霭中悬着亮着红蓝灯光的无人机。远处雾中，警卫们小小的身影正渐渐逼近。
+SEQ:0601M_sParkourMarkusClimb09/Jump_LF=马库斯奋力撑身，爬上一个集装箱顶，四周被更高的集装箱像墙一样围住。
+SEQ:0601M_sParkourMarkusJump04/Jump_LF=从侧面看，马库斯在泛光灯下、斜斜落下的雨中，跃过两个生锈集装箱顶之间的空隙。
+
 # 06CB 伊甸园夜总会（观察自 shots/capture/06CB 174227-204845，2026-12-01）
 @06CB=伊甸园夜总会。夜晚，雨落在市中心一条昏暗的街道上，柏油路面湿滑，到处是残雪。一辆亮着大灯的深色旧轿车，驶向一栋镶着蓝色霓虹边的建筑。车里，满头白发、留着胡子、穿深色大衣的汉克坐在康纳身旁；康纳穿着灰色的仿生人外套，上面印着 RK800。
 @06CB:leaveCrimeScene=康纳和汉克已经离开犯罪现场的房间，站在夜总会的大厅里。
@@ -485,6 +519,24 @@ SEQ:0601C_sAliasFemaleWitnessConnectionLeft/FemaleWitnessLeft=康纳抓住玻璃
 SEQ:0601C_sDisconnectionsTraciFound/Witness08 (woman left)=康纳退回大厅。左边是一个沐浴在红色和粉色灯光中的角落；中央，一名金发舞者站在12号管旁的钢管舞台上；后方是一个蓝光照亮的房间，里面有一块高大发光的青色面板。
 SEQ:0601C_sAliasFemalePoleWitnessConnection/FemalePole=康纳走到大厅中央，置身钢管舞台之间；最近的钢管旁，一名男舞者弯着身子，另一根钢管旁，一名女舞者蹲在青色屏幕前。
 SEQ:0601C_sAliasFemalePoleWitnessDisconnection/FemalePole=回到大厅：右边，一名扎着棕色马尾的女舞者站在她发着蓝光的钢管旁；左边的康纳则望向大厅尽头的后方舞台。
+# 06CB 伊甸园夜总会：夜总会的其他区域、员工出入口和仓库（第22次会话复查 shots/capture/06CB，2026-12-01）
+SEQ:0601C_sFloydLeave/Movie=穿深色夹克的白发男子转身走进夜总会深处，留下康纳和汉克站在玻璃管之间。
+SEQ:0601C_sHankQuestionObjective/MOVIE=康纳站在15号和14号管前，14号管里的男性仿生人仍在挥手。玻璃管两侧各有一扇门：左边的门用红字标着“使用中”，右边的则标着“空闲”。
+SEQ:0601C_sCloseAliasDoor/Movie=仿生人的记忆像监控画面一样播放。画面前方，一名男舞者在粉色灯光的钢管舞台上旋转；他身后是标着“使用中”的门和一面高大的“欢乐时光”屏幕，画面左边缘有一个穿灰色夹克的男人在等着。
+SEQ:0601C_sHankReactions03/REACT03H=康纳望向大厅深处：最近的钢管舞台上，一名男舞者在旋转；后方蓝光照亮的舞台上，一名女舞者在跳钢管舞；左边一面高大的“录像时段”屏幕发着光。一个穿深色夹克的白发男子站在他身旁。
+SEQ:0601C_sEdenClubTimeOut/ROND CENTRE=玻璃管的蓝光中康纳的特写，他面无表情，太阳穴上的圆环是蓝色的。汉克站在他肩旁，白发垂落在脸上，随后转身离开，画面渐渐暗成一片漆黑。
+SEQ:0601C_sDisconnectionsTraciFound/Witness19=一道白光闪过，康纳断开了连接。他站在大厅一个昏暗的蓝色角落，面前是一扇用红字标着“员工专用”的门；他右边站着一名穿战术背心的警察。
+SEQ:0601C_sGoodChoice02/MOVIE=汉克从康纳身后走过来，两人一起面对一面高大“欢乐时光”屏幕旁的员工出入口。
+SEQ:0601C_sGoWarehouse/mFirstDoor=汉克带头走向员工出入口，康纳紧跟在后。门后是一条空荡荡的走廊，两边是刷成白色的砖墙。
+SEQ:0601C_sEnterWarehouse/MOVIE=在白砖走廊的尽头，康纳来到一扇深蓝色的金属门前，门上贴着黄色的“注意”标志。汉克从他身边越过，率先走了进去。
+SEQ:0601C_sWarehouseHankAgenda01/Movie=一段装着黄色扶手的短楼梯下方，是一间昏暗的仓库：工业洗衣机沿着砖墙排成一列，上面堆着一捆捆布草，旁边是一排挂着白色衣物的衣架。汉克站在楼梯底下，拔枪瞄准屋内；康纳在楼梯顶上靠墙等着。一个穿内衣的仿生人一动不动地站在衣架附近。
+SEQ:0601C_sWarehouseAndroid04/MOVIE_2=康纳从一排在黑暗中一动不动站着的仿生人旁走过，旁边是一根挂着红色灭火器的生锈柱子。再往前，一盏灯吊在工作台上方，台上放着一条裸露的仿生人手臂，附近有黄色的货架和一个红色工具箱。
+SEQ:0601C_sWarehouseBlueBlood01/mMOVIE=康纳从工作台那个角落转过身，蹲在码放在托盘上的纸箱旁，低头看着地面。
+SEQ:0601C_sWarehouseHankAgenda01Bis/Movie=康纳站在码起来的箱子旁，面对一排穿着伊甸园夜总会内衣、靠着昏暗砖墙一动不动站成一列的仿生人：一个黑发男人、一个银蓝灰色头发的女人、一个把头发往后扎起的深肤色女人、一个红发女人。他们旁边是堆满叠好毛巾的铁丝洗衣推车。
+SEQ:0601C_sWarehouseHankAgenda02/Movie=汉克走过来，手里已经空了，停在康纳和那排仿生人之间。
+SEQ:0601C_sWarehouseAndroid01/MOVIE=康纳沿着队列走，停在第一个仿生人面前，那是一个穿伊甸园夜总会三角裤的男人。过道对面，越过一根挂着灭火器的生锈柱子，另一长排仿生人站在黄色货架前。
+SEQ:0601C_sWarehouseHankAgenda03/TIMER=康纳和那排仿生人面对面站着，另一排仿生人在他身后沿着黄色货架一动不动地等着。画面里看不到汉克。
+
 # 06CB 区域（features/areas、scenes/areas.txt；2026-12-01 观察：shots/room_zplus、zplus_*、zminus_*、back_*）
 AREA:06CB:outside=夜总会外。夜晚，下着雨的街角。夜总会的弧形门脸在粉色的伊甸园夜总会霓虹招牌下闪着蓝紫色的光；路边停着一辆警车和一辆救护车。
 AREA:06CB:entrance=入口走廊。一条狭窄的通道，两侧排满巨大的粉色视频屏幕，通往夜总会内部。

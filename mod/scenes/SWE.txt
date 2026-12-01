@@ -198,6 +198,11 @@ SEQ:0501C_sShelterSeedBoxes/mStart=Connor sträcker sig förbi en duva mot en hy
 SEQ:0501C_sShelterGameover/START=I ett rum med en liten bokhylla vänder sig Hank mot Connor.
 SEQ:0501C_sShelterGameover/LEAVE=Närbild av Connors orörliga ansikte. Hank vänder sig bort från honom, och Connor ser efter honom över axeln.
 
+# 05C Boet - avvikarens lägenhet (genomgång i session 22 av shots/capture/05C, 2026-12-01)
+SEQ:0501C_sHankShelterBreakIn/mStart=Connor står tryckt mot den spruckna, flagnande väggen bredvid dörrkarmen. Bakom hans axel, i den mörka dörröppningen, står Hank med pistolen dragen.
+SEQ:0501C_sHankShelterGetInDialog/SECURE=Hank fortsätter genom den kolsvarta hallen, förbi en lampskärm som hänger från taket, mot en blek dörröppning med flagnande färg.
+SEQ:0501C_sShelterCardIDDialog/ANALYZE=Närbild av Connors lugna ansikte när han tittar upp från körkortet.
+
 # 06MA Dags att avgöra (observerat i shots/capture/06MA, 2026-11-28)
 @06MA=Dags att avgöra. I fartygets mörka lastrum håller Markus, i en sönderriven skjorta, upp en ficklampa. Androider i slitna uniformer står runt honom.
 THOUGHTS_0601M_SETTLEIN=Jerichos lastrum: rostiga väggar med röda strimmor, vatten på golvet, små grupper av androider i halvmörkret.
@@ -344,6 +349,18 @@ SEQ:0501K_sFinalRunForrest/COND00018=Avväpnad och genomblöt står Zlatko i reg
 SEQ:0501K_sFinalRunForrest/LUTHERHELPS=Till slut ligger Zlatko på rygg i det blöta gräset medan Luther står över honom med sänkt hagelgevär. Sedan går Luther tillbaka till Kara och Alice och ställer sig vänd mot dem i regnet.
 SEQ:0501K_sFinalRunForrest/LUTHERJOINS=Närbild av Luthers regnvåta ansikte. Kara håller Alice intill sig, och hennes eget ansikte är vått. Till slut står de tre tillsammans på stigen, och Zlatko ligger i gräset i närheten.
 
+# 05K Zlatko - ankomsten och rummet på övervåningen (genomgång i session 22 av shots/capture/05K, 2026-12-01)
+SEQ:0501K_sIntro/INTRO=Natt. Månen lyser svagt genom tunga moln ovanför en gatlykta. Kara och Alice går hand i hand längs en dimmig väg kantad av gatlyktor och mörka träd.
+SEQ:0501K_sMeetZlatko/mStart_2=Kara kliver fram tätt intill den mörka dubbeldörren. Närbild av hennes ansikte i profil medan hon väntar i dunklet.
+SEQ:0501K_sResetWorkshopDoor/mOpenDoor=Med bålen tryckt mot sig, det rakade huvudet vid axeln, skjuter Kara upp spegeldörren mot ett mörkt rum.
+SEQ:0501K_sNoMemoryFire/mStart=Ett dunkelt rum på övervåningen, fullt av möbler under dammlakan: ett runt bord täckt av en duk, en gammal tv i ett trähölje, en kandelaber av järn framför fönster med gardiner och en stor öppen spis i huggen sten.
+SEQ:0501K_sNoMemoryFire/mIFSleptSquat=Kara sätter sig på huk tätt intill härden och kikar in i elden; gnistor virvlar upp från de glödande vedträna.
+SEQ:0501K_sNoMemoryTV/mWatchTV_History=Kara sätter på den gamla tv:n i dess snidade träram. På skärmen bär soldater i gammaldags uniformer musköter över ett gräsfält under drivande rök. Närbild av Karas ansikte medan hon tittar.
+SEQ:0501K_sNoMemoryTV/CAMSYS=Kara vänder sig bort från skärmen med sänkt blick, bland de lakanstäckta möblerna i det dunkla rummet.
+SEQ:0501K_sNoMemoryBooks/mBooks_2=På sitsen på en stol ligger en illustrerad barnbok, Alice i Underlandet. Kara sträcker sig efter den.
+SEQ:0501K_sNoMemoryBooks/mVideo=Ett kornigt, pixligt minne: en hand som vilar platt på omslaget till samma bok, Alice i Underlandet.
+SEQ:0501K_sNoMemoryBooks/AFTERSEQGEN=Närbild av bokens omslag i det varma ljuset. Sedan står Kara i siluett vid spisen, där vedträna nu flammar.
+
 # 06CA Rysk roulett (observerat i shots/capture/06CA 155856-163106, 2026-11-29)
 @06CA=Rysk roulett. Det regnar över en märklig, stiliserad trädgård: stigar av vit, fasetterad sten, rosa körsbärsträd, lysande ljusstolpar och en damm. Connor, i sin androidjacka, står på stigen med ett hopfällt paraply i handen.
 SEQ:0601C_sIntroAmandaGarden/GARDEN_V2=Extrem närbild av Connors ögon i mörkret, med regndroppar som rinner nerför kinden. Ringen vid hans tinning flimrar gult och sedan blått.
@@ -425,6 +442,23 @@ SEQ:0601M_sAftermathEpilogue/INJURED_3=Markus kvicknar till där han ligger på 
 SEQ:0601M_sAftermathEpilogue/SPEECHM2_NO_JOHN=Markus står ensam i det mörka lastrummet bredvid sönderrivna, hängande lakan och stirrar rakt fram.
 SEQ:0601M_sAftermathEpilogue/BLOODYHANDS=Sett ovanifrån tittar Markus ner på sin öppna hand, nedsmord med rött blod, och vänder på den framför ögonen.
 
+# 06MB Reservdelar - containerterminalen (genomgång i session 22 av shots/capture/06MB, 2026-12-01)
+SEQ:0601M_sEmergencyStop01Marla/TOCOVER=Markus når fram till en körgata där ZONE A2 lyser med stora blå bokstäver på den blöta asfalten. Till vänster står ett stort orange terminalfordon med en stege uppför sidan; till höger reser sig en röd container.
+SEQ:0601M_sGoToBlock03Marla/TO NEXT BLOCK=Markus går längs en röd container. Längre fram smiter två kamrater över nästa körgata, där ZONE A3 lyser på marken.
+SEQ:0601M_sEmergencyStop02Marla/TOCOVER=Markus korsar körgatan vid ZONE A3 och går in i en mörk glipa mellan containrar märkta STACKING 5 HIGH, där två kamrater trycker sig lågt mot en containervägg.
+SEQ:0601M_sSimonParkourClimb250/Jump_LF=Gruppen tar sig upp på containrarna: en häver sig upp på en roströd container och springer längs taket mot ett kranben, en annan skyndar fram längs dess fot.
+SEQ:0601M_sParkourMarkusPreClimb03/Jump_LF=Markus drar sig upp på containertaken. Nedanför, i en strålkastarupplyst körgata mellan höga containertravar, står två vakter; en kamrat klättrar upp bakom honom.
+SEQ:0601M_sDialMarlaWrongWay01/Movie=Markus står på de blöta containertaken. Framför honom reser sig en hög, mörk trave under en krans upplysta portal, bredvid en strålkastarmast över en upplyst körgata; långt bort till vänster står en ensam gestalt på en avlägsen container.
+SEQ:0601M_sParkourMarkusDown01/Jump_LF=Från toppen av en container ser Markus ner i en smal, upplyst körgata: där nere lyser ett orange terminalfordon, och två vakter står bredvid det i regnet.
+SEQ:0601M_sParkourMarkusClimb03a/Jump_LF=Markus kliver med långa steg över ett gult containertak högt ovanför terminalen. Bortom raderna av containrar lyser skylten med CYBERLIFE genom regnet bredvid en jättelik kran; nedanför till höger står North på en rad blå containrar.
+SEQ:0601M_sParkourMovingContainerJosh/MOVINGJUMP_RF=Framför Markus kastar sig en kamrat ut med utbredda armar mot containrarna under kranen. Nere till vänster väntar en lastbil med en röd container i en upplyst körgata bredvid en vakt; längre bort lyser skylten med CYBERLIFE.
+SEQ:0601M_sDialMarlaWarehouse/Movie=Markus står i en ravin av staplade containrar, blå och rostorange, en av dem märkt MORAX. Högt uppe på traven mittemot hukar en kamrat mot den mörka himlen.
+SEQ:0601M_sSecondPreconstructJosh/PreconstructStart=Markus står på ett containertak, inringat av högre containrar: en röd märkt TRANSPORT COMPANY till vänster, en grön rakt fram. Röda varningsljus blinkar på en avlägsen kran.
+SEQ:0601M_sParkourMarkusClimb10b/Jump_LF=Markus klättrar upp på de sista containertravarna. På andra sidan den mörka terminalen står CyberLifes långa lagerbyggnad, med namnet i stora vita ljusbokstäver; till höger lyser strålkastare och en krans upplysta portal.
+SEQ:0601M_sFenceCallBackDialog/REMINDER=Två kamrater rusar iväg över den dimhöljda planen, där drönare med röda och blå lampor hänger i diset framför dem. Långt borta i dimman närmar sig vakternas små gestalter.
+SEQ:0601M_sParkourMarkusClimb09/Jump_LF=Markus häver sig upp på ett containertak som är inmurat av högre containrar.
+SEQ:0601M_sParkourMarkusJump04/Jump_LF=Sett från sidan hoppar Markus över glappet mellan två rostiga containertak, under strålkastarna och det snedfallande regnet.
+
 # 06CB Klubb Eden (observerat i shots/capture/06CB 174227-204845, 2026-12-01)
 @06CB=Klubb Eden. Natt och regn på en mörk gata i centrum, asfalten blank och fläckvis täckt av snö. En gammal mörk sedan med strålkastarna tända rullar mot en byggnad kantad av blått neon. I bilen sitter Hank, gråhårig och skäggig i mörk rock, bredvid Connor i hans grå androidjacka märkt RK800.
 @06CB:leaveCrimeScene=Connor och Hank har lämnat brottsplatsen och står i klubbens stora sal.
@@ -485,6 +519,24 @@ SEQ:0601C_sAliasFemaleWitnessConnectionLeft/FemaleWitnessLeft=Connor griper unde
 SEQ:0601C_sDisconnectionsTraciFound/Witness08 (woman left)=Connor kliver tillbaka ut i salen. Till vänster ett hörn badande i rött och rosa ljus; i mitten en blond dansare på en poledance-scen bredvid monter 12; längst bak ett blåupplyst rum med en hög, lysande cyanfärgad panel.
 SEQ:0601C_sAliasFemalePoleWitnessConnection/FemalePole=Connor går ut mitt i salen bland poledance-scenerna; en manlig dansare böjer sig vid den närmaste stången, och en kvinnlig dansare sitter på huk vid en annan framför en cyanfärgad skärm.
 SEQ:0601C_sAliasFemalePoleWitnessDisconnection/FemalePole=Tillbaka i salen: till höger står en kvinnlig dansare med brun hästsvans vid sin blålysande stång, medan Connor till vänster blickar genom salen mot scenen längst bak.
+# 06CB Klubb Eden - mer av klubben, personaldörren och lagret (genomgång i session 22 av shots/capture/06CB, 2026-12-01)
+SEQ:0601C_sFloydLeave/Movie=Den gråhårige mannen i den mörka jackan vänder sig om och går in i klubben, och lämnar Connor och Hank kvar bland montrarna.
+SEQ:0601C_sHankQuestionObjective/MOVIE=Connor står framför monter 15 och 14, där den manliga androiden i 14 fortfarande vinkar. På var sida om montrarna finns en dörr: på den vänstra står OCCUPIED i rött, på den högra AVAILABLE.
+SEQ:0601C_sCloseAliasDoor/Movie=Androidens minne spelas upp som en kamerabild. Framför den snurrar en manlig dansare på sin rosa upplysta poledance-scen; bakom honom står dörren märkt OCCUPIED och en hög skärm med HAPPY HOUR, och vid vänsterkanten väntar en man i grå kavaj.
+SEQ:0601C_sHankReactions03/REACT03H=Connor blickar ut över salen: en manlig dansare snurrar på den närmaste poledance-scenen, en kvinnlig dansare dansar vid stången på den blåupplysta scenen längst bak, och till vänster lyser en hög skärm med RECORD SESSION. En gråhårig man i mörk jacka står vid hans sida.
+SEQ:0601C_sEdenClubTimeOut/ROND CENTRE=Närbild av Connor i montrarnas blå ljus, med orörligt ansikte och blå ring vid tinningen. Hank står vid hans axel med det grå håret fallande över ansiktet, vänder sig sedan bort, och bilden tonar ut i svart.
+SEQ:0601C_sDisconnectionsTraciFound/Witness19=En vit blixt när Connor bryter förbindelsen. Han står i ett dunkelt blått hörn av salen, framför en dörr med PRIVATE STAFF ONLY i rött; till höger om honom står en polis i taktisk väst.
+SEQ:0601C_sGoodChoice02/MOVIE=Hank kommer fram bakom Connor, och båda står vända mot personaldörren bredvid en hög skärm med HAPPY HOUR.
+SEQ:0601C_sGoWarehouse/mFirstDoor=Hank går först fram till personaldörren, med Connor tätt i hälarna. Bakom den ligger en kal korridor av vitmålat tegel.
+SEQ:0601C_sEnterWarehouse/MOVIE=I slutet av korridoren med vitt tegel kommer Connor fram till en mörkblå metalldörr med en gul skylt där det står CAUTION. Hank kliver förbi honom och går in först.
+SEQ:0601C_sWarehouseHankAgenda01/Movie=Ett mörkt förråd nedanför en kort trappa med gula räcken: längs tegelväggen står industritvättmaskiner med buntar av linne staplade ovanpå, bredvid en ställning med vita plagg. Hank står vid foten av trappan med vapnet draget och riktat in i rummet; Connor väntar högst upp vid väggen. En android i underkläder står orörlig nära ställningen.
+SEQ:0601C_sWarehouseAndroid04/MOVIE_2=Connor går förbi en rad androider som står orörliga i mörkret, vid en rostig pelare med en röd brandsläckare. Bortom dem hänger en lampa över en arbetsbänk där en androids nakna arm ligger, nära gula hyllor och en röd verktygskista.
+SEQ:0601C_sWarehouseBlueBlood01/mMOVIE=Connor vänder sig från hörnet med arbetsbänken och sätter sig på huk vid kartonger staplade på lastpallar, med blicken mot golvet.
+SEQ:0601C_sWarehouseHankAgenda01Bis/Movie=Connor står vid de staplade kartongerna, vänd mot en rad androider i underkläder från Klubb Eden som står orörliga på rad mot den mörka tegelväggen: en mörkhårig man, en kvinna med silverskimrande blågrått hår, en mörkhyad kvinna med håret uppsatt bakåt, en rödhårig kvinna. Bredvid dem står tvättvagnar av metallnät fulla av hopvikta handdukar.
+SEQ:0601C_sWarehouseHankAgenda02/Movie=Hank kommer fram, nu tomhänt, och stannar mellan Connor och raden av androider.
+SEQ:0601C_sWarehouseAndroid01/MOVIE=Connor går längs raden och stannar framför den första androiden, en man i kalsonger från Klubb Eden. Tvärs över gången, bortom en rostig pelare med en brandsläckare, står en andra lång rad androider framför gula hyllor.
+SEQ:0601C_sWarehouseHankAgenda03/TIMER=Connor står öga mot öga med raden av androider, medan den andra raden väntar orörlig längs de gula hyllorna bakom honom. Hank syns inte i bild.
+
 # 06CB områden (features/areas, scenes/areas.txt; observerat 2026-12-01: shots/room_zplus, zplus_*, zminus_*, back_*)
 AREA:06CB:outside=Utanför klubben. Ett regnigt gathörn om natten. Klubbens svängda fasad lyser blått och violett under en rosa neonskylt med texten Eden club; en polisbil och en ambulans står vid trottoarkanten.
 AREA:06CB:entrance=Entrékorridoren. En smal korridor kantad av jättelika rosa videoskärmar, som leder in i klubben.

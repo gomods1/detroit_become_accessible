@@ -1,0 +1,76 @@
+# Sequences reviewed against shots/capture and found to need no description (tools/coverage.py leaves them out of
+# "seen, not described"). <sequence or prefix*> <reason>. Only after looking at the frames (session 22, describer
+# agents' reports; audited entry by entry against the frames by an independent agent: 65 of 66 held, Jump04
+# and Climb09 got lines); a sequence a sighted player watches as a scene is never listed here.
+# 05C The Nest: Hank's own search moves and remarks while the player plays (play camera on Connor; voices only).
+0501C_sHankShelterBathroom* Hank searching under the play camera
+0501C_sHankShelterWindow* Hank searching under the play camera
+0501C_sHankShelterPoster* Hank searching under the play camera
+0501C_sHankShelterCloset* Hank searching under the play camera
+0501C_sHankShelterBooks* Hank searching under the play camera
+0501C_sHankShelterSeeds* Hank searching under the play camera
+0501C_sHankShelterWritings* Hank searching under the play camera
+0501C_sHankShelterSink* Hank searching under the play camera
+0501C_sHankShelterJacket* Hank searching under the play camera
+0501C_sHankShelterCardId Hank searching under the play camera
+0501C_sHankShelterPause* Hank searching under the play camera
+0501C_sHankShelterToilets* Hank searching under the play camera
+0501C_sHankShelterEmptyRoom* Hank searching under the play camera
+0501C_sHankShelterDoorWait01 Hank waiting out of view
+0501C_sHankFallenChairDialog Hank's remark under the play camera
+0501C_sShelterCorridorDialog Hank's voice in the lift (sShelterIntro describes the shot)
+# 05K Zlatko: door prompts (both clips start with the prompt; frames are normal walking), branch tests, duplicates.
+0501K_sDoor* door prompt, not a cinematic
+0501K_sFindAliceCellHelp sound cue with sResetCell02Hokami (described)
+0501K_sNotMemoryTVFlowsOnly branch-test clips, Kara standing still
+# 06MB Spare Parts: background cranes, the crew's routine jumps (off screen / in the dark), clips starting with a
+# described one, idle loops; the TalkTo prompt clips belong to 06MA (Jericho hold, scenes after them described).
+0601M_sBlock01CraneRemoveContainer background crane under the intro shot (@06MB describes the quay)
+0601M_sBlock02CraneCatchContainer background crane during the intro shot
+0601M_sBlock04CraneRemoveConainer background crane, nothing readable
+0601M_sCraneDockNormal* background crane
+0601M_sCarefulSimonDialog starts with the described EmergencyStop01Marla
+0601M_sEmergencyStop01Simon starts with the described Marla clip
+0601M_sEmergencyStop01Josh starts with the described Marla clip
+0601M_sEmergencyStop02Simon starts with the described Marla clip
+0601M_sEmergencyStop02Josh starts with the described Marla clip
+0601M_sJoshParkour* crew routine jumps
+0601M_sNorthParkour* crew routine jumps
+0601M_sParkourLastBigJumpJosh crew jump not visible
+0601M_sParkourLastBigJumpNorth crew jump not visible
+0601M_sParkourLastBigJumpSimon crew jump not visible
+0601M_sParkourLastBigJumpReachStaker* starts with the described LastBigJumpMarkusB
+0601M_sParkourMovingContainerNorth same view as the described Josh clip
+0601M_sParkourGroundContainerSimon same view, jump not visible
+0601M_sParkourMarkusPreClimb01 routine dark climb
+0601M_sParkourMarkusPreClimb02a routine dark climb
+0601M_sParkourMarkusClimb01a routine dark climb
+0601M_sParkourMarkusJump05a 2 s before the described DialSimonThatWay
+0601M_sParkourMarkusDown03CraneOFF routine drop
+0601M_sSecondPreconstructSimon same instant as the described Josh clip
+0601M_sSecondPreconstructNorth same view as the described Climb10b
+0601M_sSearchingCratesCrew starts with the described LoadingBayArrivalDialog; loops
+0601M_sJohnSearchCrate02 idle loop
+0601M_sGuardsAlerted starts with the described EmergencyExitDrone
+0601M_sFenceAlertNoKeyDialog starts with the described EmergencyExitDrone
+0601M_sCouncilTalkTo3 06MA prompt clip (sCouncil described)
+0601M_sDyingWomanTalkTo 06MA prompt clip (sDyingWoman described)
+0601M_sHereIsMarlaTalkTo 06MA prompt clip (sHereIsMarla described)
+0601M_sSimonParkour* crew routine jumps
+0601M_sGoToBlock03Simon starts with the described GoToBlock03Marla
+# 06MB fence climb (sFenceClimbAlarm*): never on screen in the captured run (fence failed in the fog): NOT reviewed,
+# needs a replay where the fence is climbed.
+# 06CB Eden Club: clips sharing a described shot, tube androids' background animations, prompt clips on the
+# gameplay camera that differ between runs, flashes, loops.
+0601C_sDoubleDoorClose01 same shot as DoubleDoorOpen02
+0601C_sDoubleDoorClose02 same shot as FloydComplain
+0601C_sExamineCabine* tube androids' background animations
+0601C_sHankAgendaCrimeSceneP04 same shot as ConclusionReconstruct
+0601C_sCloseDoorCrimeScene same shot as AskFloyd/QUESTION01H
+0601C_sAskChad camera differs between runs (starts with FloydLeaveStart)
+0601C_sFlashsEyeTracking white flash with TraciPath
+0601C_sResetDoor same shot as Witness01Fin
+0601C_sTalkToHank prompt clip on the gameplay camera (FoundSomething described)
+0601C_sHankLookPoleDance gameplay camera, differs between runs
+0601C_sHankReactions04 Hank's spoken reaction, camera differs between runs
+0601C_sInitWarehouse plays with EnterWarehouse

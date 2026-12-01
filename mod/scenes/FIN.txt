@@ -198,6 +198,11 @@ SEQ:0501C_sShelterSeedBoxes/mStart=Connor kurottaa kyyhkysen ohi hyllylle ja ott
 SEQ:0501C_sShelterGameover/START=Huoneessa, jossa on pieni kirjahylly, Hank kääntyy Connoriin päin.
 SEQ:0501C_sShelterGameover/LEAVE=Lähikuva Connorin liikkumattomista kasvoista. Hank kääntää hänelle selkänsä, ja Connor katsoo häntä olkansa yli.
 
+# 05C Pesä – poikkeavan asunto (session 22 läpikäynti: shots/capture/05C, 2026-12-01)
+SEQ:0501C_sHankShelterBreakIn/mStart=Connor seisoo halkeillutta, hilseilevää seinää vasten ovenkarmin vieressä. Hänen olkansa takana, pimeässä oviaukossa, Hank seisoo pistooli ojossa.
+SEQ:0501C_sHankShelterGetInDialog/SECURE=Hank jatkaa pilkkopimeää eteistä pitkin katosta roikkuvan lampunvarjostimen ohi kohti kalpeaa, hilseilevää oviaukkoa.
+SEQ:0501C_sShelterCardIDDialog/ANALYZE=Lähikuva Connorin rauhallisista kasvoista, kun hän nostaa katseensa ajokortista.
+
 # 06MA Aika päättää (havaittu: shots/capture/06MA, 2026-11-28)
 @06MA=Aika päättää. Laivan pimeässä ruumassa Markus nostaa taskulampun ylös; hänen paitansa on repeytynyt. Hänen ympärillään seisoo androideja kuluneissa univormuissa.
 THOUGHTS_0601M_SETTLEIN=Jerichon ruuma: punaisen juovittamat ruosteiset seinät, vettä lattialla, pieniä androidiryhmiä hämärässä.
@@ -344,6 +349,18 @@ SEQ:0501K_sFinalRunForrest/COND00018=Aseettomana ja läpimärkänä Zlatko seiso
 SEQ:0501K_sFinalRunForrest/LUTHERHELPS=Lopulta Zlatko makaa selällään märällä nurmella, ja Luther seisoo hänen yllään haulikko laskettuna. Sitten Luther kävelee takaisin Karan ja Alicen luo ja asettuu sateessa heitä vastapäätä.
 SEQ:0501K_sFinalRunForrest/LUTHERJOINS=Lähikuva Lutherin sateen kastelemista kasvoista. Kara pitää Alicea itseään vasten, omat kasvonsa märkinä. Lopuksi he kolme seisovat yhdessä polulla, ja Zlatko makaa lähellä nurmikolla.
 
+# 05K Zlatko – saapuminen ja yläkerran huone (session 22 läpikäynti: shots/capture/05K, 2026-12-01)
+SEQ:0501K_sIntro/INTRO=Yö. Kuu kumottaa himmeästi raskaiden pilvien läpi katulampun yllä. Kara ja Alice kävelevät käsi kädessä sumuista tietä, jota reunustavat katulamput ja tummat puut.
+SEQ:0501K_sMeetZlatko/mStart_2=Kara astuu aivan tummien pariovien eteen. Lähikuva hänen kasvoistaan profiilissa, kun hän odottaa hämärässä.
+SEQ:0501K_sResetWorkshopDoor/mOpenDoor=Kara pitelee torsoa itseään vasten, sen ajeltu pää olkapäätään vasten, ja työntää peilioven auki pimeään huoneeseen.
+SEQ:0501K_sNoMemoryFire/mStart=Hämärä yläkerran huone täynnä pölylakanoiden peittämiä huonekaluja: liinalla peitetty pyöreä pöytä, vanha televisio puukotelossa, rautainen kynttelikkö verhottujen ikkunoiden edessä ja suuri, veistetty kivitakka.
+SEQ:0501K_sNoMemoryFire/mIFSleptSquat=Kara kyyristyy aivan tulisijan viereen ja tuijottaa tuleen; hehkuvista halkoista leijuu kipinöitä ylös.
+SEQ:0501K_sNoMemoryTV/mWatchTV_History=Kara avaa vanhan television, jonka kehys on veistettyä puuta. Ruudulla vanhanaikaisiin univormuihin pukeutuneet sotilaat kulkevat musketit käsissään nurmikentän poikki ajelehtivan savun keskellä. Lähikuva Karan kasvoista, kun hän katsoo.
+SEQ:0501K_sNoMemoryTV/CAMSYS=Kara kääntyy pois ruudusta katse maassa hämärän huoneen lakanoilla peitettyjen huonekalujen keskellä.
+SEQ:0501K_sNoMemoryBooks/mBooks_2=Tuolin istuimella on kuvitettu lastenkirja, Liisa Ihmemaassa. Kara kurottaa ottamaan sen.
+SEQ:0501K_sNoMemoryBooks/mVideo=Rakeinen, pikselöity muisto: käsi lepää kämmen painettuna saman Liisa Ihmemaassa -kirjan kantta vasten.
+SEQ:0501K_sNoMemoryBooks/AFTERSEQGEN=Lähikuva kirjan kannesta lämpimässä valossa. Sitten Kara seisoo siluettina takan vieressä, jossa halot nyt roihuavat.
+
 # 06CA Venäläinen ruletti (havaittu: shots/capture/06CA 155856-163106, 2026-11-29)
 @06CA=Venäläinen ruletti. Oudossa, tyylitellyssä puutarhassa sataa: polkuja valkoisesta, särmikkäästä kivestä, vaaleanpunaisia kirsikkapuita, hehkuvia valopylväitä ja lampi. Connor seisoo polulla androiditakissaan, suljettu sateenvarjo kädessään.
 SEQ:0601C_sIntroAmandaGarden/GARDEN_V2=Äärimmäinen lähikuva Connorin silmistä pimeässä, sadepisaroita valuu hänen poskeaan pitkin. Ohimon rengas välkkyy keltaisena ja sitten sinisenä.
@@ -425,6 +442,23 @@ SEQ:0601M_sAftermathEpilogue/INJURED_3=Markus tulee tajuihinsa selällään laiv
 SEQ:0601M_sAftermathEpilogue/SPEECHM2_NO_JOHN=Markus seisoo yksin pimeässä ruumassa revittyjen, riippuvien lakanoiden vieressä ja tuijottaa eteensä.
 SEQ:0601M_sAftermathEpilogue/BLOODYHANDS=Ylhäältä nähtynä Markus katsoo avointa kättään, joka on punaisen veren tahrima, ja kääntelee sitä silmiensä edessä.
 
+# 06MB Varaosat – konttikenttä (session 22 läpikäynti: shots/capture/06MB, 2026-12-01)
+SEQ:0601M_sEmergencyStop01Marla/TOCOVER=Markus saapuu kaistalle, jonka märällä asfaltilla hohtaa isoin sinisin kirjaimin ZONE A2. Vasemmalla seisoo suuri oranssi kenttäajoneuvo, jonka kylkeä pitkin nousevat tikkaat; oikealla kohoaa punainen kontti.
+SEQ:0601M_sGoToBlock03Marla/TO NEXT BLOCK=Markus kävelee punaisen kontin vierustaa. Edempänä kaksi toveria livahtaa seuraavan kaistan yli; maassa hohtaa ZONE A3.
+SEQ:0601M_sEmergencyStop02Marla/TOCOVER=Markus ylittää ZONE A3 -kaistan ja painuu pimeään rakoon konttien väliin, joissa lukee STACKING 5 HIGH; siellä kaksi toveria painautuu matalana kontin seinää vasten.
+SEQ:0601M_sSimonParkourClimb250/Jump_LF=Ryhmä nousee konttien päälle: yksi vetää itsensä ruosteenpunaisen kontin katolle ja juoksee sen päällä kohti nosturinjalkaa, toinen kiiruhtaa sen juurta pitkin.
+SEQ:0601M_sParkourMarkusPreClimb03/Jump_LF=Markus vetää itsensä ylös konttien katoille. Alhaalla, valonheittimien valaisemalla kaistalla korkeiden konttipinojen välissä, seisoo kaksi vartijaa; toveri kiipeää ylös hänen perässään.
+SEQ:0601M_sDialMarlaWrongWay01/Movie=Markus seisoo märillä konttien katoilla. Edessä kohoaa korkea, tumma pino nosturin valaistun portaalin alla, valonheitinmaston vieressä, joka seisoo valaistun kaistan yllä; kaukana vasemmalla yksinäinen hahmo seisoo etäisen kontin päällä.
+SEQ:0601M_sParkourMarkusDown01/Jump_LF=Kontin päältä Markus katsoo alas kapealle, valaistulle kaistalle: siellä hohtaa oranssi kenttäajoneuvo, ja sen vieressä seisoo sateessa kaksi vartijaa.
+SEQ:0601M_sParkourMarkusClimb03a/Jump_LF=Markus harppoo keltaisen kontin katon yli korkealla kentän yläpuolella. Konttirivien takana kyltti, jossa lukee CYBERLIFE, hohtaa sateen läpi korkean nosturin vieressä; alhaalla oikealla North seisoo sinisten konttien rivin päällä.
+SEQ:0601M_sParkourMovingContainerJosh/MOVINGJUMP_RF=Markuksen edellä toveri ponnistaa ilmaan kädet levällään kohti nosturin alla olevia kontteja. Alhaalla vasemmalla valaistulla kaistalla odottaa rekka, jonka lavalla on punainen kontti, ja sen vieressä vartija; taempana hohtaa CYBERLIFE-kyltti.
+SEQ:0601M_sDialMarlaWarehouse/Movie=Markus seisoo pinottujen konttien muodostamassa rotkossa; kontit ovat sinisiä ja ruosteenoransseja, ja yhdessä lukee MORAX. Korkealla vastapäisen pinon päällä toveri kyyristelee tummaa taivasta vasten.
+SEQ:0601M_sSecondPreconstructJosh/PreconstructStart=Markus seisoo kontin katolla korkeampien konttien saartamana: vasemmalla punainen, jossa lukee TRANSPORT COMPANY, edessä vihreä. Kaukaisessa nosturissa vilkkuvat punaiset varoitusvalot.
+SEQ:0601M_sParkourMarkusClimb10b/Jump_LF=Markus kiipeää viimeisten konttipinojen päälle. Pimeän kentän toisella puolella seisoo CyberLifen pitkä varasto, nimi suurin valkoisin valokirjaimin; oikealla hohtavat valonheittimet ja nosturin valaistu portaali.
+SEQ:0601M_sFenceCallBackDialog/REMINDER=Kaksi toveria pinkoo pois sumun täyttämän pihan poikki; edessä usvassa leijuu lennokkeja punaisine ja sinisine valoineen. Kaukana sumussa vartijoiden pienet hahmot lähestyvät.
+SEQ:0601M_sParkourMarkusClimb09/Jump_LF=Markus vetää itsensä ylös kontin katolle, jota korkeammat kontit ympäröivät kuin muurit.
+SEQ:0601M_sParkourMarkusJump04/Jump_LF=Sivulta nähtynä Markus loikkaa kahden ruosteisen kontin katon välisen raon yli valonheittimien ja vinosti lankeavan sateen alla.
+
 # 06CB Eden-klubi (havaittu: shots/capture/06CB 174227-204845, 2026-12-01)
 @06CB=Eden-klubi. Yö ja sade pimeällä keskustan kadulla; asfaltti kiiltää märkänä, ja siellä täällä on lunta. Vanha tumma sedan ajovalot päällä rullaa kohti rakennusta, jota reunustaa sininen neonvalo. Autossa harmaahiuksinen, parrakas Hank istuu tummassa takissa Connorin vieressä, jolla on yllään harmaa androiditakki ja siinä merkintä RK800.
 @06CB:leaveCrimeScene=Connor ja Hank ovat lähteneet rikospaikkahuoneesta ja seisovat klubin pääsalissa.
@@ -485,6 +519,24 @@ SEQ:0601C_sAliasFemaleWitnessConnectionLeft/FemaleWitnessLeft=Connor tarttuu vit
 SEQ:0601C_sDisconnectionsTraciFound/Witness08 (woman left)=Connor astuu takaisin saliin. Vasemmalla punaisessa ja vaaleanpunaisessa valossa kylpevä nurkkaus; keskellä vaaleatukkainen tanssija tankotanssilavalla vitriinin 12 vieressä; perällä sinisin valoin valaistu huone ja korkea, hehkuva syaaninsininen paneeli.
 SEQ:0601C_sAliasFemalePoleWitnessConnection/FemalePole=Connor kävelee salin keskelle tankotanssilavojen sekaan; miestanssija kumartuu lähimmällä tangolla, ja naistanssija kyykistyy toisella syaaninsinisen näytön edessä.
 SEQ:0601C_sAliasFemalePoleWitnessDisconnection/FemalePole=Takaisin salissa: oikealla naistanssija, jolla on ruskea poninhäntä, seisoo sinisenä hehkuvan tankonsa luona, ja vasemmalla Connor katsoo salia pitkin kohti perimmäistä lavaa.
+# 06CB Eden-klubi – lisää klubista, henkilökunnan ovi ja varasto (session 22 läpikäynti: shots/capture/06CB, 2026-12-01)
+SEQ:0601C_sFloydLeave/Movie=Harmaahiuksinen mies tummassa takissa kääntyy ja kävelee klubin uumeniin jättäen Connorin ja Hankin vitriinien keskelle.
+SEQ:0601C_sHankQuestionObjective/MOVIE=Connor seisoo vitriinien 15 ja 14 edessä; miesandroidi vitriinissä 14 vilkuttaa yhä. Vitriinien kummallakin puolella on ovi: vasemmassa lukee punaisella OCCUPIED, oikeassa AVAILABLE.
+SEQ:0601C_sCloseAliasDoor/Movie=Androidin muisti toistuu kuin kameran kuva. Sen edessä miestanssija pyörähtää vaaleanpunaisessa valossa hehkuvalla tankotanssilavallaan; hänen takanaan ovat ovi, jossa lukee OCCUPIED, ja korkea HAPPY HOUR -näyttö, ja vasemmassa reunassa odottaa mies harmaassa takissa.
+SEQ:0601C_sHankReactions03/REACT03H=Connor katsoo salia pitkin: lähimmällä tankotanssilavalla pyörähtää miestanssija, perällä sinisin valoin valaistulla lavalla naistanssija tanssii tangolla, ja vasemmalla hehkuu korkea RECORD SESSION -näyttö. Hänen vierellään seisoo harmaahiuksinen mies tummassa takissa.
+SEQ:0601C_sEdenClubTimeOut/ROND CENTRE=Lähikuva Connorista vitriinien sinisessä valossa, kasvot liikkumattomina, ohimon rengas sinisenä. Hank seisoo hänen olkansa vieressä harmaat hiukset kasvoillaan, kääntyy sitten pois, ja kuva häivytetään mustaksi.
+SEQ:0601C_sDisconnectionsTraciFound/Witness19=Valkoinen välähdys, kun Connor katkaisee yhteyden. Hän seisoo salin hämärässä sinisessä nurkassa oven edessä, jossa lukee punaisella PRIVATE STAFF ONLY; hänen oikealla puolellaan seisoo poliisi taktisessa liivissä.
+SEQ:0601C_sGoodChoice02/MOVIE=Hank tulee Connorin taakse, ja molemmat seisovat henkilökunnan oven edessä korkean HAPPY HOUR -näytön vieressä.
+SEQ:0601C_sGoWarehouse/mFirstDoor=Hank kulkee edellä henkilökunnan ovelle Connor kintereillään. Oven takana on paljas käytävä valkoiseksi maalattua tiiltä.
+SEQ:0601C_sEnterWarehouse/MOVIE=Valkoisen tiilikäytävän päässä Connor tulee tummansiniselle metallioville, jossa on keltainen CAUTION-kyltti. Hank astuu hänen ohitseen ja menee ensimmäisenä sisään.
+SEQ:0601C_sWarehouseHankAgenda01/Movie=Hämärä varastohuone lyhyiden, keltakaiteisten portaiden alapuolella: tiiliseinän vierustalla on rivissä teollisuuspesukoneita, joiden päällä on liinavaatemyttyjä, ja niiden vieressä teline valkoisia vaatteita. Hank seisoo portaiden juurella ase vedettynä ja suunnattuna huoneeseen; Connor odottaa ylhäällä seinän vieressä. Alusvaatteisiin pukeutunut androidi seisoo liikkumatta telineen lähellä.
+SEQ:0601C_sWarehouseAndroid04/MOVIE_2=Connor kävelee pimeässä liikkumatta seisovien androidien rivin ohi ruosteisen pilarin luona, jossa on punainen sammutin. Niiden takana lamppu roikkuu työpenkin yllä, jolla lepää androidin paljas käsivarsi, keltaisten hyllyjen ja punaisen työkalukaapin lähellä.
+SEQ:0601C_sWarehouseBlueBlood01/mMOVIE=Connor kääntyy työpenkkinurkkauksesta ja kyyristyy kuormalavoille pinottujen pahvilaatikoiden viereen katsoen lattiaan.
+SEQ:0601C_sWarehouseHankAgenda01Bis/Movie=Connor seisoo pinottujen laatikoiden luona kasvot kohti riviä Eden-klubin alusasuihin pukeutuneita androideja, jotka seisovat liikkumatta jonossa tummaa tiiliseinää vasten: tummahiuksinen mies, nainen, jolla on hopeanhohtoiset siniharmaat hiukset, tummaihoinen nainen, jonka hiukset on sidottu taakse, ja punahiuksinen nainen. Niiden vieressä on metallilankaisia pyykkikärryjä täynnä taiteltuja pyyhkeitä.
+SEQ:0601C_sWarehouseHankAgenda02/Movie=Hank kävelee luo kädet nyt tyhjinä ja pysähtyy Connorin ja androidirivin väliin.
+SEQ:0601C_sWarehouseAndroid01/MOVIE=Connor kulkee rivin vierustaa ja pysähtyy sen ensimmäisen androidin eteen: mies Eden-klubin alushousuissa. Käytävän toisella puolella, ruosteisen pilarin ja sammuttimen takana, seisoo toinen pitkä androidirivi keltaisten hyllyjen edessä.
+SEQ:0601C_sWarehouseHankAgenda03/TIMER=Connor seisoo kasvokkain androidirivin kanssa; toinen rivi odottaa liikkumatta keltaisten hyllyjen vierellä hänen takanaan. Hank ei näy kuvassa.
+
 # 06CB alueet (features/areas, scenes/areas.txt; havaittu 2026-12-01: shots/room_zplus, zplus_*, zminus_*, back_*)
 AREA:06CB:outside=Klubin edusta. Sateinen kadunkulma yöllä. Klubin kaareva julkisivu hehkuu sinisenä ja violettina vaaleanpunaisen Eden club -neonkyltin alla; jalkakäytävän reunassa on poliisiauto ja ambulanssi.
 AREA:06CB:entrance=Sisääntulokäytävä. Kapea käytävä, jonka seinillä on jättimäiset vaaleanpunaiset videonäytöt ja joka johtaa klubiin.

@@ -86,6 +86,16 @@ def main():
                 votes[ec][ch] += 1
     ec2ch = {ec: c.most_common(1)[0][0] for ec, c in votes.items()}
     desc_seq = {k[4:].split('/')[0] for k in desc if k.startswith('SEQ:')}
+    # Sequences reviewed against the captures and found to need no description (tools/coverage_reviewed.txt:
+    # "<sequence or prefix*> <reason>"): NPC actions under the play camera, door prompts, loops, duplicates.
+    reviewed = []
+    rp = os.path.join(ROOT, 'tools', 'coverage_reviewed.txt')
+    if os.path.exists(rp):
+        for line in open(rp, encoding='utf-8'):
+            if line.strip() and not line.startswith('#'):
+                reviewed.append(line.split()[0])
+    def is_reviewed(seq):
+        return any(seq.startswith(r[:-1]) if r.endswith('*') else seq == r for r in reviewed)
 
     # Story sequences per engine code.
     story = collections.defaultdict(list)
@@ -123,7 +133,7 @@ def main():
                 tot += 1
                 if s in seen:
                     sn += 1
-                    if s not in desc_seq:
+                    if s not in desc_seq and not is_reviewed(s):
                         nd += 1
                         todo_lines.append(f'- {ch} `{s}` (clips: {", ".join(sorted(seen[s]))[:160]})')
                 else:

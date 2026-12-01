@@ -198,6 +198,11 @@ SEQ:0501C_sShelterSeedBoxes/mStart=Connor egy galamb mellett egy polcra nyúl, �
 SEQ:0501C_sShelterGameover/START=Egy kis könyvespolcos szobában Hank Connor felé fordul.
 SEQ:0501C_sShelterGameover/LEAVE=Közeli Connor mozdulatlan arcáról. Hank elfordul tőle, Connor a válla fölött figyeli.
 
+# 05C A fészek - a deviáns lakása (22. munkamenet, a shots/capture/05C átnézése, 2026-12-01)
+SEQ:0501C_sHankShelterBreakIn/mStart=Connor az ajtókeret melletti repedezett, hámló falnak simul. A válla mögött, a sötét ajtónyílásban Hank előhúzott pisztollyal áll.
+SEQ:0501C_sHankShelterGetInDialog/SECURE=Hank továbbhalad a koromsötét folyosón, el egy mennyezetről lógó lámpaernyő mellett, egy sápadt, hámló ajtónyílás felé.
+SEQ:0501C_sShelterCardIDDialog/ANALYZE=Közelkép Connor nyugodt arcáról, ahogy felnéz a jogosítványról.
+
 # 06MA Ideje dönteni (megfigyelve: shots/capture/06MA, 2026-11-28)
 @06MA=Ideje dönteni. A hajó sötét rakterében Markus szakadt ingben egy zseblámpát tart a magasba. Körülötte kopott egyenruhás androidok állnak.
 THOUGHTS_0601M_SETTLEIN=Jericho raktere: vörös csíkos, rozsdás falak, víz a padlón, kis csoportokban androidok a homályban.
@@ -344,6 +349,18 @@ SEQ:0501K_sFinalRunForrest/COND00018=Lefegyverezve, bőrig ázva áll Zlatko az 
 SEQ:0501K_sFinalRunForrest/LUTHERHELPS=Zlatko végül a hátán fekszik a nedves fűben, Luther pedig leeresztett puskával áll fölötte. Aztán Luther visszamegy Karához és Alice-hez, és szembefordul velük az esőben.
 SEQ:0501K_sFinalRunForrest/LUTHERJOINS=Közeli Luther esőáztatta arcáról. Kara magához szorítja Alice-t, az ő arca is nedves. A végén hárman együtt állnak az ösvényen, Zlatko pedig a közelben fekszik a fűben.
 
+# 05K Zlatko - érkezés és az emeleti szoba (22. munkamenet, a shots/capture/05K átnézése, 2026-12-01)
+SEQ:0501K_sIntro/INTRO=Éjszaka. Egy utcai lámpa fölött a hold halványan dereng át a sűrű felhőkön. Kara és Alice kéz a kézben sétál egy ködös úton, amelyet utcai lámpák és sötét fák szegélyeznek.
+SEQ:0501K_sMeetZlatko/mStart_2=Kara egészen közel lép a sötét, kétszárnyú ajtóhoz. Közelkép az arcáról profilból, ahogy vár a félhomályban.
+SEQ:0501K_sResetWorkshopDoor/mOpenDoor=Kara magához szorítja a törzset, amelynek borotvált feje a vállán nyugszik, és belöki a kazettás ajtót, amely egy sötét szobába nyílik.
+SEQ:0501K_sNoMemoryFire/mStart=Félhomályos emeleti szoba, tele porvédő lepedőkkel letakart bútorokkal: terítővel borított kerek asztal, egy régi televízió fadobozban, egy vas kandeláber a függönyös ablakok előtt és egy nagy, faragott kőkandalló.
+SEQ:0501K_sNoMemoryFire/mIFSleptSquat=Kara leguggol egészen közel a kandallóhoz, és a tűzbe néz; az izzó fahasábokról szikrák szállnak fel.
+SEQ:0501K_sNoMemoryTV/mWatchTV_History=Kara bekapcsolja a faragott fakeretes régi televíziót. A képernyőn régi egyenruhás katonák vonulnak muskétákkal egy füves mezőn, gomolygó füstben. Közelkép Kara arcáról, ahogy nézi.
+SEQ:0501K_sNoMemoryTV/CAMSYS=Kara lesütött szemmel elfordul a képernyőtől, a félhomályos szoba letakart bútorai között.
+SEQ:0501K_sNoMemoryBooks/mBooks_2=Egy szék ülésén illusztrált gyerekkönyv fekszik, az Alice Csodaországban. Kara a könyv felé nyúl.
+SEQ:0501K_sNoMemoryBooks/mVideo=Szemcsés, pixelekre töredező emlék: egy kéz fekszik laposan ugyanannak az Alice Csodaországban könyvnek a borítóján.
+SEQ:0501K_sNoMemoryBooks/AFTERSEQGEN=Közelkép a könyv borítójáról a meleg fényben. Aztán Kara sziluettje a kandalló mellett, ahol most lobognak a fahasábok.
+
 # 06CA Orosz rulett (megfigyelve: shots/capture/06CA 155856-163106, 2026-11-29)
 @06CA=Orosz rulett. Eső hull egy különös, stilizált kertre: fehér, csiszolt kőből rakott ösvények, rózsaszín cseresznyefák, világító lámpaoszlopok és egy tó. Connor androidzakójában áll az ösvényen, kezében egy összecsukott esernyővel.
 SEQ:0601C_sIntroAmandaGarden/GARDEN_V2=Extrém közeli Connor szeméről a sötétben, arcán esőcseppek gördülnek le. A halántékán a gyűrű sárgán, majd kéken villódzik.
@@ -425,6 +442,23 @@ SEQ:0601M_sAftermathEpilogue/INJURED_3=Markus magához tér; a hátán fekszik a
 SEQ:0601M_sAftermathEpilogue/SPEECHM2_NO_JOHN=Markus egyedül áll a sötét raktérben szakadt, lelógó lepedők mellett, és maga elé mered.
 SEQ:0601M_sAftermathEpilogue/BLOODYHANDS=Felülről: Markus a nyitott tenyerére néz, amelyet vörös vér maszatol be, és a szeme előtt forgatja.
 
+# 06MB Pótalkatrészek - a konténerterminál (22. munkamenet, a shots/capture/06MB átnézése, 2026-12-01)
+SEQ:0601M_sEmergencyStop01Marla/TOCOVER=Markus egy sávhoz ér, ahol a nedves aszfalton nagy kék betűkkel „A2 zóna” világít. Balra egy nagy, narancssárga rakodójármű áll, az oldalán létrával; jobbra egy piros konténer magasodik.
+SEQ:0601M_sGoToBlock03Marla/TO NEXT BLOCK=Markus egy piros konténer mentén halad. Előtte a csapat két tagja surran át a következő sávon, a földön „A3 zóna” világít.
+SEQ:0601M_sEmergencyStop02Marla/TOCOVER=Markus átvág az A3-as zóna sávján, be egy sötét résbe a „legfeljebb öt szint magasan rakható” feliratú konténerek között, ahol a csapat két tagja lapul egy konténer falához, mélyen leguggolva.
+SEQ:0601M_sSimonParkourClimb250/Jump_LF=A csapat felkapaszkodik a konténerekre: az egyik felhúzza magát egy rozsdavörös konténerre, és a tetején fut egy darulláb felé, a másik a konténer tövében siet.
+SEQ:0601M_sParkourMarkusPreClimb03/Jump_LF=Markus felhúzza magát a konténertetőkre. Lent, a tornyosuló konténerrakások közötti, reflektorokkal megvilágított sávban két őr áll; mögötte a csapat egyik tagja mászik fel.
+SEQ:0601M_sDialMarlaWrongWay01/Movie=Markus a nedves konténertetőkön áll. Előtte egy magas, sötét rakás emelkedik egy daru kivilágított hídja alatt, mellette egy reflektoroszlop egy megvilágított sáv fölött; messze balra egy magányos alak áll egy távoli konténeren.
+SEQ:0601M_sParkourMarkusDown01/Jump_LF=Markus egy konténer tetejéről lenéz egy keskeny, megvilágított sávba: ott egy narancssárga rakodójármű világít, mellette két őr áll az esőben.
+SEQ:0601M_sParkourMarkusClimb03a/Jump_LF=Markus egy sárga konténer tetején lépdel, magasan a terminál fölött. A konténersorokon túl, egy hatalmas daru mellett a CYBERLIFE felirat világít át az esőn; lent jobbra North egy sor kék konténeren áll.
+SEQ:0601M_sParkourMovingContainerJosh/MOVINGJUMP_RF=Markus előtt a csapat egyik tagja széttárt karral elrugaszkodik a daru alatti konténerek felé. Lent balra egy piros konténerrel megrakott teherautó várakozik egy megvilágított sávban, egy őr mellett; mögötte a CYBERLIFE felirat világít.
+SEQ:0601M_sDialMarlaWarehouse/Movie=Markus egymásra rakott kék és rozsdanarancs konténerek szurdokában áll, az egyiken MORAX felirat. Magasan a túlsó rakáson a csapat egyik tagja kuporog a sötét ég előtt.
+SEQ:0601M_sSecondPreconstructJosh/PreconstructStart=Markus egy konténer tetején áll, magasabb konténerek fogják közre: balra egy piros, „szállítmányozási vállalat” felirattal, előtte egy zöld. Egy távoli darun piros figyelmeztető fények villognak.
+SEQ:0601M_sParkourMarkusClimb10b/Jump_LF=Markus felmászik az utolsó konténerrakásokra. Előtte, a sötét terminálon túl a hosszú CyberLife raktár áll, a neve nagy fehér betűkkel világít; jobbra reflektorok és egy daru kivilágított hídja fénylik.
+SEQ:0601M_sFenceCallBackDialog/REMINDER=A csapat két tagja elrohan a ködbe burkolózó területen át, előttük a párában piros és kék fényű drónok lebegnek. Messze a ködben az őrök apró alakjai közelednek.
+SEQ:0601M_sParkourMarkusClimb09/Jump_LF=Markus felhúzza magát egy konténer tetejére, amelyet minden oldalról magasabb konténerek fognak közre.
+SEQ:0601M_sParkourMarkusJump04/Jump_LF=Oldalnézet: Markus átugrik két rozsdás konténertető közötti résen, a reflektorok fényében, a ferdén zuhogó esőben.
+
 # 06CB Az Eden Club (megfigyelve: shots/capture/06CB 174227-204845, 2026-12-01)
 @06CB=Az Eden Club. Éjszaka, eső egy sötét belvárosi utcán; az aszfalt csúszós, helyenként hófoltos. Egy régi, sötét szedán égő fényszórókkal gördül egy kék neonnal szegélyezett épület felé. Bent az ősz hajú, szakállas, sötét kabátos Hank ül Connor mellett, akin a szürke, RK800 feliratú androidzakó van.
 @06CB:leaveCrimeScene=Connor és Hank elhagyták a tetthelyet, és a klub főtermében állnak.
@@ -485,6 +519,24 @@ SEQ:0601C_sAliasFemaleWitnessConnectionLeft/FemaleWitnessLeft=Connor megmarkolja
 SEQ:0601C_sDisconnectionsTraciFound/Witness08 (woman left)=Connor visszalép a terembe. Balra egy vörös és rózsaszín fényben úszó sarok; középen egy szőke táncosnő egy rudas színpadon a 12-es henger mellett; hátul egy kéken megvilágított helyiség egy magas, világító türkiz panellel.
 SEQ:0601C_sAliasFemalePoleWitnessConnection/FemalePole=Connor a terem közepére sétál a rudas színpadok közé; a legközelebbi rúdnál egy férfi táncos hajlik meg, egy másiknál, egy türkiz kijelző előtt, egy táncosnő guggol.
 SEQ:0601C_sAliasFemalePoleWitnessDisconnection/FemalePole=Újra a teremben: jobbra egy barna lófarkas táncosnő áll a kéken világító rúdja mellett, Connor pedig bal oldalt végignéz a termen a hátsó színpad felé.
+# 06CB Az Eden Club - a klub további részei, a személyzeti ajtó és a raktár (22. munkamenet, a shots/capture/06CB átnézése, 2026-12-01)
+SEQ:0601C_sFloydLeave/Movie=Az ősz hajú, sötét dzsekis férfi elfordul, és bemegy a klubba, Connort és Hanket a hengerek között hagyva.
+SEQ:0601C_sHankQuestionObjective/MOVIE=Connor a 15-ös és a 14-es henger előtt áll, a 14-esben a férfi android még mindig integet. A hengerek két oldalán egy-egy ajtó: a bal oldalin piros „foglalt”, a jobb oldalin „szabad” felirat.
+SEQ:0601C_sCloseAliasDoor/Movie=Az android emléke kamerafelvételként pereg. Előtte egy férfi táncos forog a rózsaszín fényben úszó rudas színpadán; mögötte a „foglalt” feliratú ajtó és egy magas HAPPY HOUR kijelző, a bal szélen pedig egy szürke dzsekis férfi vár.
+SEQ:0601C_sHankReactions03/REACT03H=Connor végignéz a termen: a legközelebbi rudas színpadon egy férfi táncos forog, hátul a kék fényben úszó színpadon egy táncosnő táncol a rúdon, balra pedig egy magas, „az alkalom rögzítése” feliratú kijelző világít. Connor mellett egy ősz hajú, sötét dzsekis férfi áll.
+SEQ:0601C_sEdenClubTimeOut/ROND CENTRE=Közelkép Connorról a hengerek kék fényében: az arca mozdulatlan, a halántékán a gyűrű kék. Hank a válla mellett áll, ősz haja az arcába hull, aztán elfordul, és a kép elsötétül.
+SEQ:0601C_sDisconnectionsTraciFound/Witness19=Fehér villanás, ahogy Connor megszakítja a kapcsolatot. A terem egy félhomályos, kékes sarkában áll, egy piros „csak a személyzet részére” feliratú ajtó előtt; tőle jobbra egy taktikai mellényes rendőr áll.
+SEQ:0601C_sGoodChoice02/MOVIE=Hank Connor mögé lép, és mindketten a személyzeti ajtó előtt állnak, egy magas HAPPY HOUR kijelző mellett.
+SEQ:0601C_sGoWarehouse/mFirstDoor=Hank megy elöl a személyzeti ajtóhoz, Connor a nyomában. Az ajtó mögött egy csupasz, fehérre festett téglafalú folyosó húzódik.
+SEQ:0601C_sEnterWarehouse/MOVIE=A fehér téglás folyosó végén Connor egy sötétkék fémajtóhoz ér, rajta sárga „vigyázat” tábla. Hank elmegy mellette, és elsőként lép be.
+SEQ:0601C_sWarehouseHankAgenda01/Movie=Sötét raktárhelyiség egy rövid, sárga korlátos lépcső alatt: a téglafal mentén ipari mosógépek sorakoznak, tetejükön ágyneműkupacok, mellettük egy fehér ruhákkal teli állvány. Hank a lépcső aljában áll, előhúzott fegyverét a helyiségbe szegezi; Connor fent vár a falnál. Az állvány közelében egy fehérneműs android áll mozdulatlanul.
+SEQ:0601C_sWarehouseAndroid04/MOVIE_2=Connor elhalad a sötétben mozdulatlanul álló androidok sora mellett, egy rozsdás oszlopnál, amelyen piros tűzoltó készülék lóg. Mögöttük egy lámpa függ egy munkapad fölött, amelyen egy android csupasz karja fekszik, sárga polcok és egy piros szerszámszekrény közelében.
+SEQ:0601C_sWarehouseBlueBlood01/mMOVIE=Connor elfordul a munkapados saroktól, és leguggol a raklapokra rakott kartondobozok mellé, a padlót nézve.
+SEQ:0601C_sWarehouseHankAgenda01Bis/Movie=Connor a dobozrakás mellett áll, szemben az Eden Club fehérneműs androidok sorával, akik mozdulatlanul állnak a sötét téglafal előtt: egy sötét hajú férfi, egy ezüstös kékesszürke hajú nő, egy hátrakötött hajú, sötét bőrű nő és egy vörös hajú nő. Mellettük összehajtott törölközőkkel megrakott drótkocsik.
+SEQ:0601C_sWarehouseHankAgenda02/Movie=Hank odasétál, a keze most már üres, és megáll Connor és az androidok sora között.
+SEQ:0601C_sWarehouseAndroid01/MOVIE=Connor végigmegy a sor mentén, és megáll az első android előtt, egy Eden Club alsónadrágos férfi előtt. A folyosó túloldalán, egy tűzoltó készülékes rozsdás oszlopon túl, egy második hosszú androidsor áll a sárga polcok előtt.
+SEQ:0601C_sWarehouseHankAgenda03/TIMER=Connor szemtől szemben áll az androidok sorával, mögötte a második sor mozdulatlanul vár a sárga polcok mentén. Hank nem látható.
+
 # 06CB területek (features/areas, scenes/areas.txt; megfigyelve 2026-12-01: shots/room_zplus, zplus_*, zminus_*, back_*)
 AREA:06CB:outside=A klub előtt. Esős utcasarok éjjel. A klub íves homlokzata kéken és lilán ragyog egy rózsaszín Eden club neonfelirat alatt; a járdaszegélynél egy rendőrautó és egy mentőautó áll.
 AREA:06CB:entrance=Bejárati folyosó. Óriási rózsaszín kivetítőkkel szegélyezett keskeny átjáró, amely a klubba vezet.

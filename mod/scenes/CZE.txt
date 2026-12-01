@@ -198,6 +198,11 @@ SEQ:0501C_sShelterSeedBoxes/mStart=Connor sáhne kolem holuba na polici a sundá
 SEQ:0501C_sShelterGameover/START=V pokoji s malou knihovnou se Hank otočí ke Connorovi.
 SEQ:0501C_sShelterGameover/LEAVE=Detail Connorovy nehybné tváře. Hank se od něj odvrací a Connor ho sleduje přes rameno.
 
+# 05C Hnízdo – byt devianta (22. sezení, revize shots/capture/05C, 2026-12-01)
+SEQ:0501C_sHankShelterBreakIn/mStart=Connor stojí přitisknutý k popraskané, oprýskané zdi vedle zárubně. Za jeho ramenem, v tmavém dveřním otvoru, drží Hank tasenou pistoli.
+SEQ:0501C_sHankShelterGetInDialog/SECURE=Hank postupuje dál chodbou tonoucí v naprosté tmě, kolem stínidla visícího ze stropu, k bledému, oprýskanému dveřnímu otvoru.
+SEQ:0501C_sShelterCardIDDialog/ANALYZE=Detail Connorovy klidné tváře, když zvedá oči od řidičského průkazu.
+
 # 06MA Čas rozhodnout (pozorováno v shots/capture/06MA, 2026-11-28)
 @06MA=Čas rozhodnout. V temném podpalubí lodi zvedá Markus v roztrhané košili baterku. Kolem něj stojí androidi v obnošených uniformách.
 THOUGHTS_0601M_SETTLEIN=Podpalubí Jericha: rezavé stěny s červenými šmouhami, voda na podlaze, v šeru malé hloučky androidů.
@@ -344,6 +349,18 @@ SEQ:0501K_sFinalRunForrest/COND00018=Odzbrojený a promočený Zlatko stojí v d
 SEQ:0501K_sFinalRunForrest/LUTHERHELPS=Zlatko nakonec leží na zádech v mokré trávě a Luther stojí nad ním se svěšenou brokovnicí. Pak se Luther vrátí ke Kaře a Alici a v dešti se k nim postaví čelem.
 SEQ:0501K_sFinalRunForrest/LUTHERJOINS=Detail Lutherovy deštěm zmáčené tváře. Kara tiskne Alici k sobě, i její tvář je mokrá. Nakonec všichni tři stojí spolu na cestičce a Zlatko leží opodál v trávě.
 
+# 05K Zlatko – příchod a pokoj v patře (22. sezení, revize shots/capture/05K, 2026-12-01)
+SEQ:0501K_sIntro/INTRO=Noc. Nad pouliční lampou matně prosvítá hustými mraky měsíc. Kara a Alice jdou ruku v ruce po mlhou zahalené silnici lemované lampami a temnými stromy.
+SEQ:0501K_sMeetZlatko/mStart_2=Kara přistoupí těsně k tmavým dvoukřídlým dveřím. Detail jejího profilu, jak čeká v šeru.
+SEQ:0501K_sResetWorkshopDoor/mOpenDoor=Kara tiskne k sobě trup, jehož oholená hlava jí spočívá u ramene, a strčí do kazetových dveří; ty se otevřou do tmavé místnosti.
+SEQ:0501K_sNoMemoryFire/mStart=Šerý pokoj v patře plný nábytku pod prachovými plachtami: kulatý stůl přehozený látkou, stará televize v dřevěné skříňce, železný svícen před zataženými okny a velký krb z tesaného kamene.
+SEQ:0501K_sNoMemoryFire/mIFSleptSquat=Kara si dřepne těsně ke krbu a hledí do ohně; ze žhnoucích polen stoupají jiskry.
+SEQ:0501K_sNoMemoryTV/mWatchTV_History=Kara zapne starou televizi ve vyřezávaném dřevěném rámu. Na obrazovce kráčejí vojáci ve starodávných uniformách s mušketami přes travnaté pole, přes které se valí kouř. Detail Kariny tváře, jak se dívá.
+SEQ:0501K_sNoMemoryTV/CAMSYS=Kara se se sklopenýma očima odvrací od obrazovky, mezi zakrytým nábytkem šerého pokoje.
+SEQ:0501K_sNoMemoryBooks/mBooks_2=Na sedadle židle leží ilustrovaná dětská kniha, Alenka v říši divů. Kara po ní sáhne.
+SEQ:0501K_sNoMemoryBooks/mVideo=Zrnitá, rozpadající se pixelová vzpomínka: ruka položená naplocho na obálce téže knihy, Alenky v říši divů.
+SEQ:0501K_sNoMemoryBooks/AFTERSEQGEN=Detail obálky knihy v teplém světle. Pak Kara stojí jako silueta u krbu, ve kterém teď plápolají polena.
+
 # 06CA Ruská ruleta (pozorováno v shots/capture/06CA 155856-163106, 2026-11-29)
 @06CA=Ruská ruleta. Na podivnou, stylizovanou zahradu padá déšť: cestičky z bílého broušeného kamene, růžové třešně, svítící sloupky s lampami a jezírko. Connor ve své androidí bundě stojí na cestičce se složeným deštníkem v ruce.
 SEQ:0601C_sIntroAmandaGarden/GARDEN_V2=Velký detail Connorových očí ve tmě, po tváři mu stékají kapky deště. Kroužek na spánku zabliká žlutě, pak modře.
@@ -425,6 +442,23 @@ SEQ:0601M_sAftermathEpilogue/INJURED_3=Markus přijde k sobě, leží na zádech
 SEQ:0601M_sAftermathEpilogue/SPEECHM2_NO_JOHN=Markus stojí sám v temném podpalubí u roztrhaných visících plachet a hledí před sebe.
 SEQ:0601M_sAftermathEpilogue/BLOODYHANDS=Shora: Markus se dívá na svou otevřenou dlaň potřísněnou červenou krví a otáčí ji před očima.
 
+# 06MB Náhradní díly – kontejnerový terminál (22. sezení, revize shots/capture/06MB, 2026-12-01)
+SEQ:0601M_sEmergencyStop01Marla/TOCOVER=Markus dojde k uličce, kde na mokrém asfaltu září velkými modrými písmeny nápis „zóna A2“. Vlevo stojí velké oranžové manipulační vozidlo se žebříkem na boku; vpravo se tyčí červený kontejner.
+SEQ:0601M_sGoToBlock03Marla/TO NEXT BLOCK=Markus jde podél červeného kontejneru. Před ním proklouznou dva členové skupiny přes další uličku, na zemi svítí nápis „zóna A3“.
+SEQ:0601M_sEmergencyStop02Marla/TOCOVER=Markus přejde uličku zóny A3 do tmavé mezery mezi kontejnery s nápisem „stohovat nejvýš pět na sebe“, kde se dva členové skupiny krčí přitisknutí ke stěně kontejneru.
+SEQ:0601M_sSimonParkourClimb250/Jump_LF=Skupina šplhá na kontejnery: jeden se vytáhne na rezavě červený kontejner a běží po jeho střeše k noze jeřábu, druhý spěchá podél jeho paty.
+SEQ:0601M_sParkourMarkusPreClimb03/Jump_LF=Markus se vytáhne na střechy kontejnerů. Dole, v uličce zalité světlem reflektorů mezi vysokými stohy kontejnerů, stojí dva hlídači; za Markusem šplhá nahoru někdo ze skupiny.
+SEQ:0601M_sDialMarlaWrongWay01/Movie=Markus stojí na mokrých střechách kontejnerů. Před ním se zvedá vysoký tmavý stoh pod osvětleným mostem jeřábu, vedle stožáru s reflektorem nad osvětlenou uličkou; daleko vlevo stojí na vzdáleném kontejneru osamělá postava.
+SEQ:0601M_sParkourMarkusDown01/Jump_LF=Markus se z vršku kontejneru dívá dolů do úzké osvětlené uličky: září v ní oranžové manipulační vozidlo a vedle něj stojí v dešti dva hlídači.
+SEQ:0601M_sParkourMarkusClimb03a/Jump_LF=Markus kráčí po střeše žlutého kontejneru vysoko nad překladištěm. Za řadami kontejnerů svítí deštěm nápis CYBERLIFE vedle obrovského jeřábu; dole vpravo stojí North na řadě modrých kontejnerů.
+SEQ:0601M_sParkourMovingContainerJosh/MOVINGJUMP_RF=Před Markusem vyskočí někdo ze skupiny s rozpřaženými pažemi ke kontejnerům pod jeřábem. Dole vlevo čeká v osvětlené uličce vedle hlídače nákladní auto naložené červeným kontejnerem; v dálce svítí nápis CYBERLIFE.
+SEQ:0601M_sDialMarlaWarehouse/Movie=Markus stojí v kaňonu z naskládaných kontejnerů, modrých a rezavě oranžových, na jednom je nápis MORAX. Vysoko na protějším stohu se proti tmavé obloze krčí někdo ze skupiny.
+SEQ:0601M_sSecondPreconstructJosh/PreconstructStart=Markus stojí na střeše kontejneru sevřený vyššími kontejnery: vlevo je červený s nápisem „přepravní společnost“, vpředu zelený. Na vzdáleném jeřábu blikají červená výstražná světla.
+SEQ:0601M_sParkourMarkusClimb10b/Jump_LF=Markus šplhá na poslední stohy kontejnerů. Za temným překladištěm před ním stojí dlouhý sklad CyberLife, jeho název září velkými bílými písmeny; vpravo svítí reflektory a osvětlený most jeřábu.
+SEQ:0601M_sFenceCallBackDialog/REMINDER=Dva členové skupiny prchají přes mlhou zahalené prostranství, před nimi v oparu visí drony s červenými a modrými světly. Daleko v mlze se blíží malé postavy hlídačů.
+SEQ:0601M_sParkourMarkusClimb09/Jump_LF=Markus se vyšvihne na střechu kontejneru, kterou ze všech stran obklopují vyšší kontejnery.
+SEQ:0601M_sParkourMarkusJump04/Jump_LF=Pohled z boku: Markus přeskakuje mezeru mezi střechami dvou rezavých kontejnerů, pod reflektory a v šikmém dešti.
+
 # 06CB Klub Eden (pozorováno v shots/capture/06CB 174227-204845, 2026-12-01)
 @06CB=Klub Eden. Noc a déšť v temné ulici v centru města; asfalt se leskne a místy na něm leží sníh. Starý tmavý sedan s rozsvícenými světly se blíží k budově lemované modrým neonem. Uvnitř sedí šedovlasý a vousatý Hank v tmavém kabátě vedle Connora v šedé androidí bundě s nápisem RK800.
 @06CB:leaveCrimeScene=Connor a Hank opustili místo činu a stojí v hlavním sále klubu.
@@ -485,6 +519,24 @@ SEQ:0601C_sAliasFemaleWitnessConnectionLeft/FemaleWitnessLeft=Connor sevře pře
 SEQ:0601C_sDisconnectionsTraciFound/Witness08 (woman left)=Connor se vrací do sálu. Vlevo roh zalitý rudým a růžovým světlem; uprostřed blonďatá tanečnice na pódiu s tyčí vedle válce 12; vzadu modře osvětlená místnost s vysokým zářícím tyrkysovým panelem.
 SEQ:0601C_sAliasFemalePoleWitnessConnection/FemalePole=Connor vchází doprostřed sálu mezi pódia s tyčemi; u nejbližší tyče se ohýbá tanečník a u další, před tyrkysovou obrazovkou, dřepí tanečnice.
 SEQ:0601C_sAliasFemalePoleWitnessDisconnection/FemalePole=Zpátky v sále: tanečnice s hnědým culíkem stojí vpravo u své modře zářící tyče a Connor vlevo se dívá sálem k pódiu vzadu.
+# 06CB Klub Eden – další části klubu, dveře pro personál a skladiště (22. sezení, revize shots/capture/06CB, 2026-12-01)
+SEQ:0601C_sFloydLeave/Movie=Šedovlasý muž v tmavé bundě se otočí a odejde do klubu; Connor a Hank zůstanou mezi válci.
+SEQ:0601C_sHankQuestionObjective/MOVIE=Connor stojí před válci 15 a 14, android ve válci 14 pořád mává. Po obou stranách válců jsou dveře: na levých svítí rudý nápis „obsazeno“, na pravých „volno“.
+SEQ:0601C_sCloseAliasDoor/Movie=Vzpomínka androida běží jako záznam z kamery. Před ním se na svém pódiu v růžovém světle točí kolem tyče tanečník; za tanečníkem jsou dveře s nápisem „obsazeno“ a vysoká obrazovka HAPPY HOUR a u levého okraje čeká muž v šedé bundě.
+SEQ:0601C_sHankReactions03/REACT03H=Connor se dívá podél sálu: na nejbližším pódiu se kolem tyče točí tanečník, na modře osvětleném pódiu vzadu tančí u tyče tanečnice a vlevo svítí vysoká obrazovka s nápisem „nahrávání sezení“. Vedle Connora stojí šedovlasý muž v tmavé bundě.
+SEQ:0601C_sEdenClubTimeOut/ROND CENTRE=Detail Connora v modrém světle válců, tvář nehybná, kroužek na spánku modrý. Hank stojí u jeho ramene, šedivé vlasy mu padají do obličeje, pak se odvrátí a obraz zčerná.
+SEQ:0601C_sDisconnectionsTraciFound/Witness19=Bílý záblesk: Connor přeruší spojení. Stojí v šerém, modře nasvíceném koutě sálu před dveřmi s rudým nápisem „pouze pro personál“; vpravo od něj stojí policista v taktické vestě.
+SEQ:0601C_sGoodChoice02/MOVIE=Hank přistoupí ke Connorovi zezadu a oba stojí před dveřmi pro personál vedle vysoké obrazovky HAPPY HOUR.
+SEQ:0601C_sGoWarehouse/mFirstDoor=Hank jde napřed ke dveřím pro personál, Connor mu je v patách. Za nimi je holá chodba z bíle natřených cihel.
+SEQ:0601C_sEnterWarehouse/MOVIE=Na konci chodby z bílých cihel dojde Connor k tmavomodrým kovovým dveřím se žlutou cedulí „pozor“. Hank ho obejde a vejde první.
+SEQ:0601C_sWarehouseHankAgenda01/Movie=Tmavá skladovací místnost pod krátkým schodištěm se žlutým zábradlím: podél cihlové zdi stojí průmyslové pračky s hromadami prádla navrchu, vedle stojan s bílým oblečením. Hank stojí u paty schodů s tasenou zbraní namířenou do místnosti; Connor čeká nahoře u zdi. U stojanu nehybně stojí android ve spodním prádle.
+SEQ:0601C_sWarehouseAndroid04/MOVIE_2=Connor prochází kolem řady androidů, kteří nehybně stojí ve tmě u rezavého sloupu s červeným hasicím přístrojem. Za nimi visí lampa nad pracovním stolem, na kterém leží holá paže androida, poblíž žlutých regálů a červené skříňky na nářadí.
+SEQ:0601C_sWarehouseBlueBlood01/mMOVIE=Connor se odvrátí od kouta s pracovním stolem a dřepne si u kartonových krabic naskládaných na paletách, pohled upřený na podlahu.
+SEQ:0601C_sWarehouseHankAgenda01Bis/Movie=Connor stojí u naskládaných krabic čelem k řadě androidů ve spodním prádle klubu Eden, kteří nehybně stojí seřazení u tmavé cihlové zdi: tmavovlasý muž, žena se stříbřitě modrošedými vlasy, žena tmavé pleti s vlasy staženými dozadu, zrzavá žena. Vedle nich drátěné vozíky na prádlo plné složených ručníků.
+SEQ:0601C_sWarehouseHankAgenda02/Movie=Hank přijde, ruce už má prázdné, a zastaví se mezi Connorem a řadou androidů.
+SEQ:0601C_sWarehouseAndroid01/MOVIE=Connor jde podél řady a zastaví se před jejím prvním androidem, mužem ve slipech klubu Eden. Na druhé straně uličky, za rezavým sloupem s hasicím přístrojem, stojí před žlutými regály druhá dlouhá řada androidů.
+SEQ:0601C_sWarehouseHankAgenda03/TIMER=Connor stojí tváří v tvář řadě androidů; druhá řada nehybně čeká za jeho zády podél žlutých regálů. Hank není vidět.
+
 # 06CB oblasti (features/areas, scenes/areas.txt; pozorováno 2026-12-01: shots/room_zplus, zplus_*, zminus_*, back_*)
 AREA:06CB:outside=Před klubem. Deštivé nároží v noci. Zaoblené průčelí klubu září modře a fialově pod růžovým neonovým nápisem Eden club; u obrubníku stojí policejní auto a sanitka.
 AREA:06CB:entrance=Vstupní chodba. Úzký průchod lemovaný obřími růžovými obrazovkami, který vede do klubu.

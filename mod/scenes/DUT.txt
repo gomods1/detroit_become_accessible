@@ -198,6 +198,11 @@ SEQ:0501C_sShelterSeedBoxes/mStart=Connor reikt langs een duif naar een plank en
 SEQ:0501C_sShelterGameover/START=In een kamer met een kleine boekenkast draait Hank zich naar Connor om.
 SEQ:0501C_sShelterGameover/LEAVE=Close-up van Connors onbewogen gezicht. Hank wendt zich van hem af, Connor kijkt hem over zijn schouder na.
 
+# 05C Het nest - de flat van de deviant (sessie 22, herziening van shots/capture/05C, 2026-12-01)
+SEQ:0501C_sHankShelterBreakIn/mStart=Connor staat tegen de gebarsten, afbladderende muur naast de deurpost. Voorbij zijn schouder, in de donkere deuropening, staat Hank met getrokken pistool.
+SEQ:0501C_sHankShelterGetInDialog/SECURE=Hank loopt verder door de pikdonkere gang, langs een lampenkap die aan het plafond hangt, naar een bleke deuropening met afbladderende verf.
+SEQ:0501C_sShelterCardIDDialog/ANALYZE=Close-up van Connors kalme gezicht terwijl hij opkijkt van het rijbewijs.
+
 # 06MA Tijd om te beslissen (waargenomen in shots/capture/06MA, 2026-11-28)
 @06MA=Tijd om te beslissen. In het donkere ruim van het schip houdt Markus, in een gescheurd shirt, een zaklamp omhoog. Om hem heen staan androids in versleten uniformen.
 THOUGHTS_0601M_SETTLEIN=Het ruim van Jericho: roestige wanden met rode strepen, water op de vloer, kleine groepjes androids in het halfdonker.
@@ -344,6 +349,18 @@ SEQ:0501K_sFinalRunForrest/COND00018=Ontwapend en doorweekt staat Zlatko in de r
 SEQ:0501K_sFinalRunForrest/LUTHERHELPS=Uiteindelijk ligt Zlatko op zijn rug in het natte gras, terwijl Luther met neergelaten geweer boven hem staat. Daarna loopt Luther terug naar Kara en Alice en staat hij tegenover hen in de regen.
 SEQ:0501K_sFinalRunForrest/LUTHERJOINS=Close-up van Luthers door de regen doorweekte gezicht. Kara houdt Alice tegen zich aan, haar eigen gezicht nat. Aan het eind staan ze met z'n drieën op het pad, met Zlatko vlakbij in het gras.
 
+# 05K Zlatko - aankomst en de kamer boven (sessie 22, herziening van shots/capture/05K, 2026-12-01)
+SEQ:0501K_sIntro/INTRO=Nacht. De maan schijnt flauw door zware wolken boven een straatlantaarn. Kara en Alice lopen hand in hand over een mistige weg met straatlantaarns en donkere bomen langs de kant.
+SEQ:0501K_sMeetZlatko/mStart_2=Kara gaat vlak voor de donkere dubbele deur staan. Close-up van haar gezicht en profil terwijl ze in het halfduister wacht.
+SEQ:0501K_sResetWorkshopDoor/mOpenDoor=Met de torso tegen zich aan geklemd, het kaalgeschoren hoofd ter hoogte van haar schouder, duwt Kara de paneeldeur open naar een donkere kamer.
+SEQ:0501K_sNoMemoryFire/mStart=Een schemerige kamer boven, vol meubels onder stoflakens: een ronde tafel met een kleed eroverheen, een oude televisie in een houten kast, een ijzeren kandelaar voor ramen met gordijnen en een grote, gebeeldhouwde stenen schouw.
+SEQ:0501K_sNoMemoryFire/mIFSleptSquat=Kara hurkt vlak bij de haard en tuurt in het vuur; vonken dwarrelen op van de gloeiende houtblokken.
+SEQ:0501K_sNoMemoryTV/mWatchTV_History=Kara zet de oude televisie in de gesneden houten lijst aan. Op het scherm trekken soldaten in ouderwetse uniformen met musketten over een grasveld, onder voortdrijvende rook. Close-up van Kara's gezicht terwijl ze kijkt.
+SEQ:0501K_sNoMemoryTV/CAMSYS=Kara wendt zich af van het scherm, met neergeslagen ogen, tussen de met lakens afgedekte meubels van de schemerige kamer.
+SEQ:0501K_sNoMemoryBooks/mBooks_2=Op de zitting van een stoel ligt een geïllustreerd kinderboek: Alice in Wonderland. Kara reikt ernaar.
+SEQ:0501K_sNoMemoryBooks/mVideo=Een korrelige, gepixelde herinnering: een hand ligt plat op de kaft van datzelfde boek, Alice in Wonderland.
+SEQ:0501K_sNoMemoryBooks/AFTERSEQGEN=Close-up van de kaft van het boek in het warme licht. Daarna staat Kara als silhouet bij de schouw, waar de houtblokken nu hoog oplaaien.
+
 # 06CA Russische roulette (waargenomen in shots/capture/06CA 155856-163106, 2026-11-29)
 @06CA=Russische roulette. Regen valt op een vreemde, gestileerde tuin: paden van wit, gefacetteerd steen, roze kersenbomen, oplichtende lichtpalen en een vijver. Connor, in zijn androidjasje, staat op het pad met een dichtgeklapte paraplu in zijn hand.
 SEQ:0601C_sIntroAmandaGarden/GARDEN_V2=Extreme close-up van Connors ogen in het donker, regendruppels lopen over zijn wang. De ring op zijn slaap flikkert geel en dan blauw.
@@ -425,6 +442,23 @@ SEQ:0601M_sAftermathEpilogue/INJURED_3=Markus komt bij, op zijn rug in het schem
 SEQ:0601M_sAftermathEpilogue/SPEECHM2_NO_JOHN=Markus staat alleen in het donkere ruim naast gescheurde, neerhangende lakens en staart voor zich uit.
 SEQ:0601M_sAftermathEpilogue/BLOODYHANDS=Van bovenaf gezien kijkt Markus neer op zijn open hand, besmeurd met rood bloed, en draait die voor zijn ogen.
 
+# 06MB Onderdelen - het containerterrein (sessie 22, herziening van shots/capture/06MB, 2026-12-01)
+SEQ:0601M_sEmergencyStop01Marla/TOCOVER=Markus komt bij een rijbaan waar ZONE A2 in grote blauwe letters op het natte asfalt oplicht. Links staat een groot oranje terreinvoertuig met een ladder langs de zijkant; rechts rijst een rode container op.
+SEQ:0601M_sGoToBlock03Marla/TO NEXT BLOCK=Markus loopt langs een rode container. Voor hem glippen twee kameraden over de volgende rijbaan, waar ZONE A3 op de grond oplicht.
+SEQ:0601M_sEmergencyStop02Marla/TOCOVER=Markus steekt de rijbaan van ZONE A3 over en duikt een donkere opening in tussen containers met het opschrift STACKING 5 HIGH, waar twee kameraden laag tegen een containerwand gedrukt zitten.
+SEQ:0601M_sSimonParkourClimb250/Jump_LF=De groep gaat de containers op: de een trekt zich op een roestrode container en rent er bovenover naar een kraanpoot, een ander haast zich langs de voet ervan.
+SEQ:0601M_sParkourMarkusPreClimb03/Jump_LF=Markus trekt zich op naar de containerdaken. Beneden, in een door schijnwerpers verlichte rijbaan tussen torenhoge stapels containers, staan twee bewakers; achter hem klimt een kameraad omhoog.
+SEQ:0601M_sDialMarlaWrongWay01/Movie=Markus staat op de natte containerdaken. Voor hem rijst een hoge, donkere stapel op onder het verlichte portaal van een kraan, naast een schijnwerpermast boven een verlichte rijbaan; ver weg links staat een eenzame gestalte op een container in de verte.
+SEQ:0601M_sParkourMarkusDown01/Jump_LF=Vanaf een container kijkt Markus neer in een smalle, verlichte rijbaan: daar licht een oranje terreinvoertuig op, en ernaast staan twee bewakers in de regen.
+SEQ:0601M_sParkourMarkusClimb03a/Jump_LF=Markus beent over een geel containerdak, hoog boven het terrein. Voorbij de rijen containers gloeit het bord met CYBERLIFE door de regen, naast een torenhoge kraan; beneden rechts staat North op een rij blauwe containers.
+SEQ:0601M_sParkourMovingContainerJosh/MOVINGJUMP_RF=Vóór Markus springt een kameraad met gespreide armen naar de containers onder de kraan. Beneden links wacht een vrachtwagen met een rode container in een verlichte rijbaan, naast een bewaker; daarachter gloeit het bord met CYBERLIFE.
+SEQ:0601M_sDialMarlaWarehouse/Movie=Markus staat in een kloof van opgestapelde containers, blauw en roestoranje, een ervan met het opschrift MORAX. Hoog op de stapel aan de overkant zit een kameraad gehurkt tegen de donkere lucht.
+SEQ:0601M_sSecondPreconstructJosh/PreconstructStart=Markus staat op een containerdak, ingesloten door hogere containers: links een rode met het opschrift TRANSPORT COMPANY, voor hem een groene. Op een kraan in de verte knipperen rode waarschuwingslichten.
+SEQ:0601M_sParkourMarkusClimb10b/Jump_LF=Markus klimt op de laatste stapels containers. Aan de overkant van het donkere terrein staat het lange pakhuis van CyberLife, met de naam in grote witte lichtletters; rechts gloeien schijnwerpers en het verlichte portaal van een kraan.
+SEQ:0601M_sFenceCallBackDialog/REMINDER=Twee kameraden sprinten weg over het in mist gehulde terrein; voor hen hangen drones met rode en blauwe lichten in de nevel. Ver weg in de mist komen de kleine gestalten van bewakers dichterbij.
+SEQ:0601M_sParkourMarkusClimb09/Jump_LF=Markus hijst zich op het dak van een container, ommuurd door hogere containers.
+SEQ:0601M_sParkourMarkusJump04/Jump_LF=Van opzij gezien springt Markus over de kloof tussen twee roestige containerdaken, onder de schijnwerpers en de schuin vallende regen.
+
 # 06CB De Eden Club (waargenomen in shots/capture/06CB 174227-204845, 2026-12-01)
 @06CB=De Eden Club. Nacht en regen in een donkere straat in het centrum, het asfalt glad en vol plekken sneeuw. Een oude, donkere sedan met brandende koplampen rijdt naar een gebouw met randen van blauw neon. Binnen zit Hank, grijs en bebaard, in een donkere jas, naast Connor in zijn grijze androidjack met het opschrift RK800.
 @06CB:leaveCrimeScene=Connor en Hank hebben de kamer van de plaats delict verlaten en staan in de grote zaal van de club.
@@ -485,6 +519,24 @@ SEQ:0601C_sAliasFemaleWitnessConnectionLeft/FemaleWitnessLeft=Connor grijpt de o
 SEQ:0601C_sDisconnectionsTraciFound/Witness08 (woman left)=Connor stapt terug de zaal in. Links een hoek in rood en roze licht; in het midden een blonde danseres op een paaldanspodium naast vitrine 12; achterin een blauw verlichte ruimte met een hoog, oplichtend cyaan paneel.
 SEQ:0601C_sAliasFemalePoleWitnessConnection/FemalePole=Connor loopt naar het midden van de zaal, tussen de paaldanspodia; een danser buigt zich bij de dichtstbijzijnde paal, en een danseres zit gehurkt bij een andere, voor een cyaan scherm.
 SEQ:0601C_sAliasFemalePoleWitnessDisconnection/FemalePole=Terug in de zaal: rechts staat een danseres met een bruine paardenstaart bij haar blauw oplichtende paal, terwijl Connor links door de zaal naar het achterste podium kijkt.
+# 06CB De Eden Club - meer van de club, de personeelsdeur en het magazijn (sessie 22, herziening van shots/capture/06CB, 2026-12-01)
+SEQ:0601C_sFloydLeave/Movie=De grijsharige man in het donkere jack draait zich om en loopt de club in, en laat Connor en Hank achter tussen de vitrines.
+SEQ:0601C_sHankQuestionObjective/MOVIE=Connor staat voor vitrine 15 en 14; de mannelijke android in 14 zwaait nog steeds. Aan weerszijden van de vitrines is een deur: op de linker staat OCCUPIED in rode letters, op de rechter AVAILABLE.
+SEQ:0601C_sCloseAliasDoor/Movie=Het geheugen van de android speelt af als camerabeeld. Ervoor draait een danser rond op zijn roze verlichte paaldanspodium; achter hem staan de deur met OCCUPIED en een hoog HAPPY HOUR-scherm, en aan de linkerrand wacht een man in een grijs jasje.
+SEQ:0601C_sHankReactions03/REACT03H=Connor kijkt de zaal in: een danser draait rond op het dichtstbijzijnde paaldanspodium, een danseres danst aan de paal op het blauw verlichte podium achterin, en links gloeit een hoog scherm met RECORD SESSION. Naast hem staat een grijsharige man in een donker jack.
+SEQ:0601C_sEdenClubTimeOut/ROND CENTRE=Close-up van Connor in het blauwe licht van de vitrines, zijn gezicht onbewogen, de ring op zijn slaap blauw. Hank staat bij zijn schouder, het grijze haar voor zijn gezicht; dan draait hij zich om en het beeld vervaagt naar zwart.
+SEQ:0601C_sDisconnectionsTraciFound/Witness19=Een witte flits als Connor de verbinding verbreekt. Hij staat in een schemerige blauwe hoek van de zaal, voor een deur met PRIVATE STAFF ONLY in rode letters; rechts van hem staat een agent in een tactisch vest.
+SEQ:0601C_sGoodChoice02/MOVIE=Hank komt achter Connor staan, en samen kijken ze naar de personeelsdeur naast een hoog HAPPY HOUR-scherm.
+SEQ:0601C_sGoWarehouse/mFirstDoor=Hank gaat voor naar de personeelsdeur, Connor op zijn hielen. Daarachter ligt een kale gang van witgeschilderde baksteen.
+SEQ:0601C_sEnterWarehouse/MOVIE=Aan het eind van de gang van witte baksteen komt Connor bij een donkerblauwe metalen deur met een geel bord met CAUTION. Hank stapt langs hem heen en gaat als eerste naar binnen.
+SEQ:0601C_sWarehouseHankAgenda01/Movie=Een donkere opslagruimte onder aan een korte trap met gele leuningen: langs de bakstenen muur staan industriële wasmachines met stapels linnengoed erop, naast een rek met witte kledingstukken. Hank staat onder aan de trap, zijn wapen getrokken en de ruimte in gericht; Connor wacht boven bij de muur. Bij het rek staat een android in ondergoed roerloos stil.
+SEQ:0601C_sWarehouseAndroid04/MOVIE_2=Connor loopt langs een rij androids die roerloos in het donker staan, bij een roestige pilaar met een rode brandblusser. Daarachter hangt een lamp boven een werkbank waarop de blote arm van een android ligt, vlak bij gele stellingkasten en een rode gereedschapskist.
+SEQ:0601C_sWarehouseBlueBlood01/mMOVIE=Connor draait zich weg van de hoek met de werkbank en hurkt bij kartonnen dozen die op pallets zijn gestapeld; hij kijkt naar de vloer.
+SEQ:0601C_sWarehouseHankAgenda01Bis/Movie=Connor staat bij de gestapelde dozen, tegenover een rij androids in Eden Club-ondergoed die roerloos tegen de donkere bakstenen muur staan opgesteld: een man met donker haar, een vrouw met zilverachtig blauwgrijs haar, een vrouw met een donkere huid en naar achteren gebonden haar, een vrouw met rood haar. Ernaast staan draadkarren voor wasgoed, vol opgevouwen handdoeken.
+SEQ:0601C_sWarehouseHankAgenda02/Movie=Hank komt erbij, zijn handen nu leeg, en blijft tussen Connor en de rij androids staan.
+SEQ:0601C_sWarehouseAndroid01/MOVIE=Connor loopt langs de rij en blijft staan voor de eerste android, een man in een slip van Eden Club. Aan de overkant van het gangpad, voorbij een roestige pilaar met een brandblusser, staat een tweede lange rij androids voor gele stellingkasten.
+SEQ:0601C_sWarehouseHankAgenda03/TIMER=Connor staat oog in oog met de rij androids; de tweede rij wacht roerloos langs de gele stellingkasten achter hem. Hank is niet in beeld.
+
 # 06CB ruimtes (features/areas, scenes/areas.txt; waargenomen 2026-12-01: shots/room_zplus, zplus_*, zminus_*, back_*)
 AREA:06CB:outside=Buiten de club. Een regenachtige straathoek bij nacht. De gebogen gevel van de club licht blauw en violet op onder een roze neonbord van Eden club; aan de stoeprand staan een politiewagen en een ambulance.
 AREA:06CB:entrance=Toegangsgang. Een smalle gang vol reusachtige roze videoschermen, die de club in leidt.

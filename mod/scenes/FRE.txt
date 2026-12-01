@@ -198,6 +198,11 @@ SEQ:0501C_sShelterSeedBoxes/mStart=Connor passe la main à côté d'un pigeon et
 SEQ:0501C_sShelterGameover/START=Dans une pièce où se trouve une petite bibliothèque, Hank se tourne vers Connor.
 SEQ:0501C_sShelterGameover/LEAVE=Gros plan sur le visage immobile de Connor. Hank se détourne de lui ; Connor le regarde par-dessus son épaule.
 
+# 05C Le nid - l'appartement du déviant (revue de la session 22 de shots/capture/05C, 2026-12-01)
+SEQ:0501C_sHankShelterBreakIn/mStart=Connor se tient plaqué contre le mur fissuré et écaillé, à côté du chambranle. Derrière lui, dans l'embrasure plongée dans le noir, Hank tient son pistolet dégainé.
+SEQ:0501C_sHankShelterGetInDialog/SECURE=Hank s'enfonce dans le couloir plongé dans le noir, passe sous un abat-jour suspendu au plafond et se dirige vers une porte pâle et écaillée.
+SEQ:0501C_sShelterCardIDDialog/ANALYZE=Gros plan sur le visage calme de Connor, qui lève les yeux du permis.
+
 # 06MA Mon destin (observé dans shots/capture/06MA, 2026-11-28)
 @06MA=Mon destin. Dans la cale obscure du navire, Markus, la chemise déchirée, brandit une lampe torche. Des androïdes en uniformes usés l'entourent.
 THOUGHTS_0601M_SETTLEIN=La cale de Jericho : murs rouillés striés de rouge, eau au sol, petits groupes d'androïdes dans la pénombre.
@@ -344,6 +349,18 @@ SEQ:0501K_sFinalRunForrest/COND00018=Désarmé et trempé, Zlatko se tient sous 
 SEQ:0501K_sFinalRunForrest/LUTHERHELPS=Zlatko finit étendu sur le dos dans l'herbe mouillée, Luther debout au-dessus de lui, le fusil baissé. Puis Luther revient vers Kara et Alice et leur fait face sous la pluie.
 SEQ:0501K_sFinalRunForrest/LUTHERJOINS=Gros plan sur le visage de Luther ruisselant de pluie. Kara serre Alice contre elle, le visage mouillé elle aussi. À la fin, tous les trois se tiennent ensemble dans l'allée, Zlatko étendu dans l'herbe tout près.
 
+# 05K Zlatko - l'arrivée et la pièce de l'étage (revue de la session 22 de shots/capture/05K, 2026-12-01)
+SEQ:0501K_sIntro/INTRO=La nuit. La lune luit faiblement à travers d'épais nuages, au-dessus d'un réverbère. Kara et Alice marchent main dans la main sur une route noyée de brouillard, bordée de réverbères et d'arbres sombres.
+SEQ:0501K_sMeetZlatko/mStart_2=Kara s'approche tout près de la sombre porte à deux battants. Gros plan sur son profil tandis qu'elle attend dans la pénombre.
+SEQ:0501K_sResetWorkshopDoor/mOpenDoor=Serrant le torse contre elle, sa tête rasée à hauteur de son épaule, Kara pousse la porte à panneaux, qui s'ouvre sur une pièce sombre.
+SEQ:0501K_sNoMemoryFire/mStart=Une pièce de l'étage, faiblement éclairée, remplie de meubles sous des housses : une table ronde drapée d'une nappe, un vieux téléviseur dans un meuble en bois, un candélabre en fer devant des fenêtres garnies de rideaux et une grande cheminée en pierre sculptée.
+SEQ:0501K_sNoMemoryFire/mIFSleptSquat=Kara s'accroupit tout près de l'âtre et scrute le feu ; des étincelles montent des bûches rougeoyantes.
+SEQ:0501K_sNoMemoryTV/mWatchTV_History=Kara allume le vieux téléviseur dans son cadre en bois sculpté. À l'écran, des soldats en uniformes d'autrefois traversent un champ, mousquet en main, dans des volutes de fumée. Gros plan sur le visage de Kara qui regarde.
+SEQ:0501K_sNoMemoryTV/CAMSYS=Kara se détourne de l'écran, les yeux baissés, parmi les meubles sous housse de la pièce sombre.
+SEQ:0501K_sNoMemoryBooks/mBooks_2=Sur l'assise d'une chaise est posé un livre illustré pour enfants, Alice au pays des merveilles. Kara tend la main vers lui.
+SEQ:0501K_sNoMemoryBooks/mVideo=Un souvenir granuleux et pixelisé : une main posée à plat sur la couverture du même livre, Alice au pays des merveilles.
+SEQ:0501K_sNoMemoryBooks/AFTERSEQGEN=Gros plan sur la couverture du livre, dans la lumière chaude. Puis Kara se tient en silhouette près de la cheminée, où des bûches flambent à présent.
+
 # 06CA Roulette russe (observé dans shots/capture/06CA 155856-163106, 2026-11-29)
 @06CA=Roulette russe. La pluie tombe sur un jardin étrange et stylisé : des allées de pierre blanche à facettes, des cerisiers roses, des lampadaires lumineux et un étang. Connor, dans sa veste d'androïde, se tient sur l'allée, un parapluie fermé à la main.
 SEQ:0601C_sIntroAmandaGarden/GARDEN_V2=Très gros plan sur les yeux de Connor dans l'obscurité, des gouttes de pluie ruisselant sur sa joue. L'anneau de sa tempe clignote en jaune, puis en bleu.
@@ -425,6 +442,23 @@ SEQ:0601M_sAftermathEpilogue/INJURED_3=Markus reprend connaissance, allongé sur
 SEQ:0601M_sAftermathEpilogue/SPEECHM2_NO_JOHN=Markus se tient seul dans la cale obscure, près de draps déchirés suspendus, le regard fixé droit devant lui.
 SEQ:0601M_sAftermathEpilogue/BLOODYHANDS=Vu d'en haut, Markus regarde sa main ouverte, maculée de sang rouge, et la tourne devant ses yeux.
 
+# 06MB L'entrepôt - le parc à conteneurs (revue de la session 22 de shots/capture/06MB, 2026-12-01)
+SEQ:0601M_sEmergencyStop01Marla/TOCOVER=Markus atteint une allée où ZONE A2 brille en grandes lettres bleues sur le bitume mouillé. Sur la gauche se dresse un gros engin de manutention orange, une échelle sur le flanc ; sur la droite s'élève un conteneur rouge.
+SEQ:0601M_sGoToBlock03Marla/TO NEXT BLOCK=Markus longe un conteneur rouge. Devant lui, deux compagnons se faufilent à travers l'allée suivante, où ZONE A3 brille au sol.
+SEQ:0601M_sEmergencyStop02Marla/TOCOVER=Markus traverse l'allée ZONE A3 et se glisse dans un passage sombre entre des conteneurs marqués STACKING 5 HIGH, où deux compagnons se plaquent, accroupis, contre la paroi d'un conteneur.
+SEQ:0601M_sSimonParkourClimb250/Jump_LF=Le groupe gagne les conteneurs : l'un se hisse sur un conteneur rouge rouille et court sur son toit vers un pied de la grue, un autre se hâte le long de sa base.
+SEQ:0601M_sParkourMarkusPreClimb03/Jump_LF=Markus se hisse sur les toits des conteneurs. En contrebas, dans une allée éclairée par des projecteurs entre de hautes piles de conteneurs, se tiennent deux gardes ; un compagnon grimpe derrière lui.
+SEQ:0601M_sDialMarlaWrongWay01/Movie=Markus se tient sur les toits mouillés des conteneurs. Devant lui, une haute pile sombre se dresse sous le portique éclairé d'une grue, à côté d'un mât de projecteurs qui surplombe une allée éclairée ; au loin sur la gauche, une silhouette solitaire se tient sur un conteneur éloigné.
+SEQ:0601M_sParkourMarkusDown01/Jump_LF=Du haut d'un conteneur, Markus regarde en contrebas une allée étroite et éclairée : un engin de manutention orange y luit, et deux gardes se tiennent à côté, sous la pluie.
+SEQ:0601M_sParkourMarkusClimb03a/Jump_LF=Markus traverse à grandes enjambées le toit d'un conteneur jaune, très haut au-dessus du parc. Au-delà des rangées de conteneurs, l'enseigne CYBERLIFE brille à travers la pluie à côté d'une grue gigantesque ; en contrebas à droite, North se tient sur une rangée de conteneurs bleus.
+SEQ:0601M_sParkourMovingContainerJosh/MOVINGJUMP_RF=Devant Markus, un compagnon s'élance, bras écartés, vers les conteneurs sous la grue. En contrebas à gauche, un camion chargé d'un conteneur rouge attend dans une allée éclairée, près d'un garde ; au loin brille l'enseigne CYBERLIFE.
+SEQ:0601M_sDialMarlaWarehouse/Movie=Markus se tient au fond d'un canyon de conteneurs empilés, bleus et orange rouille, dont l'un est marqué MORAX. Tout en haut de la pile d'en face, un compagnon est accroupi, découpé sur le ciel sombre.
+SEQ:0601M_sSecondPreconstructJosh/PreconstructStart=Markus se tient sur le toit d'un conteneur, cerné de conteneurs plus hauts : un rouge marqué TRANSPORT COMPANY à gauche, un vert devant. Sur une grue lointaine clignotent des feux d'alerte rouges.
+SEQ:0601M_sParkourMarkusClimb10b/Jump_LF=Markus grimpe sur les dernières piles de conteneurs. De l'autre côté du parc plongé dans l'obscurité s'étend le long entrepôt CyberLife, son nom éclairé en grandes lettres blanches ; à droite brillent des projecteurs et le portique éclairé d'une grue.
+SEQ:0601M_sFenceCallBackDialog/REMINDER=Deux compagnons traversent en courant le terrain noyé de brouillard ; devant eux, des drones aux lumières rouges et bleues flottent dans la brume. Au loin, dans le brouillard, les petites silhouettes des gardes se rapprochent.
+SEQ:0601M_sParkourMarkusClimb09/Jump_LF=Markus se hisse péniblement sur le toit d'un conteneur cerné de conteneurs plus hauts.
+SEQ:0601M_sParkourMarkusJump04/Jump_LF=Vu de profil, Markus saute par-dessus le vide entre les toits rouillés de deux conteneurs, sous les projecteurs et la pluie oblique.
+
 # 06CB Eden Club (observé dans shots/capture/06CB 174227-204845, 2026-12-01)
 @06CB=Eden Club. Nuit et pluie sur une rue sombre du centre-ville, à l'asphalte luisant et parsemé de neige. Une vieille berline sombre, phares allumés, roule vers un bâtiment bordé de néons bleus. À l'intérieur, Hank, cheveux gris et barbe, en manteau sombre, est assis à côté de Connor, vêtu de sa veste grise d'androïde marquée RK800.
 @06CB:leaveCrimeScene=Connor et Hank ont quitté la pièce du crime et se trouvent dans la grande salle du club.
@@ -485,6 +519,23 @@ SEQ:0601C_sAliasFemaleWitnessConnectionLeft/FemaleWitnessLeft=Connor saisit l'av
 SEQ:0601C_sDisconnectionsTraciFound/Witness08 (woman left)=Connor revient dans la salle. À gauche, un coin baigné de lumière rouge et rose ; au centre, un androïde blond qui danse sur une estrade à barre près du tube 12 ; au fond, une salle éclairée de bleu avec un haut panneau cyan lumineux.
 SEQ:0601C_sAliasFemalePoleWitnessConnection/FemalePole=Connor s'avance au milieu de la salle parmi les estrades à barre ; un danseur se penche sur la barre la plus proche, et une danseuse s'accroupit sur une autre devant un écran cyan.
 SEQ:0601C_sAliasFemalePoleWitnessDisconnection/FemalePole=De retour dans la salle : une danseuse à la queue de cheval brune se tient près de sa barre bleue lumineuse, à droite, tandis que Connor, à gauche, regarde le long de la salle vers la scène du fond.
+# 06CB Eden Club - le reste du club, la porte du personnel et l'entrepôt (revue de la session 22 de shots/capture/06CB, 2026-12-01)
+SEQ:0601C_sFloydLeave/Movie=L'homme aux cheveux gris en veste sombre se détourne et s'éloigne dans le club, laissant Connor et Hank parmi les tubes.
+SEQ:0601C_sHankQuestionObjective/MOVIE=Connor se tient devant les tubes 15 et 14 ; l'androïde masculin du 14 fait toujours signe de la main. Une porte se trouve de chaque côté des tubes : celle de gauche affiche OCCUPIED en rouge, celle de droite AVAILABLE.
+SEQ:0601C_sCloseAliasDoor/Movie=La mémoire de l'androïde défile comme une image de caméra. Devant lui, un danseur tourne sur son estrade à barre éclairée de rose ; derrière, la porte marquée OCCUPIED et un grand écran HAPPY HOUR, et un homme en veste grise attend sur le bord gauche.
+SEQ:0601C_sHankReactions03/REACT03H=Connor regarde le long de la salle : un danseur tourne sur l'estrade à barre la plus proche, une danseuse évolue autour de la barre sur la scène éclairée de bleu, au fond, et un grand écran RECORD SESSION brille sur la gauche. Un homme aux cheveux gris en veste sombre se tient à ses côtés.
+SEQ:0601C_sEdenClubTimeOut/ROND CENTRE=Gros plan sur Connor dans la lumière bleue des tubes, le visage immobile, l'anneau de sa tempe bleu. Hank se tient à son épaule, ses cheveux gris lui tombant sur le visage, puis se détourne, et l'image s'efface dans le noir.
+SEQ:0601C_sDisconnectionsTraciFound/Witness19=Un éclair blanc : Connor rompt la connexion. Il se tient dans un coin sombre et bleuté de la salle, devant une porte marquée PRIVATE STAFF ONLY en rouge ; un agent en gilet tactique se tient à sa droite.
+SEQ:0601C_sGoodChoice02/MOVIE=Hank arrive derrière Connor, et tous deux font face à la porte du personnel, à côté d'un grand écran HAPPY HOUR.
+SEQ:0601C_sGoWarehouse/mFirstDoor=Hank ouvre la marche jusqu'à la porte du personnel, Connor sur ses talons. Derrière s'étend un couloir nu aux murs de briques peints en blanc.
+SEQ:0601C_sEnterWarehouse/MOVIE=Au bout du couloir de briques blanches, Connor arrive devant une porte métallique bleu foncé portant un panneau jaune CAUTION. Hank passe devant lui et entre le premier.
+SEQ:0601C_sWarehouseHankAgenda01/Movie=Une réserve sombre au pied d'une courte volée de marches aux rampes jaunes : des lave-linge industriels alignés contre le mur de briques, surmontés de ballots de linge, à côté d'un portant de vêtements blancs. Hank se tient au pied des marches, arme au poing, braquée vers la pièce ; Connor attend en haut, près du mur. Un androïde en sous-vêtements se tient immobile près du portant.
+SEQ:0601C_sWarehouseAndroid04/MOVIE_2=Connor passe devant une rangée d'androïdes immobiles dans l'obscurité, près d'un pilier rouillé portant un extincteur rouge. Au-delà, une lampe pend au-dessus d'un établi où repose le bras nu d'un androïde, près d'étagères jaunes et d'un coffre à outils rouge.
+SEQ:0601C_sWarehouseBlueBlood01/mMOVIE=Connor se détourne du coin de l'établi et s'accroupit près de cartons empilés sur des palettes, les yeux baissés vers le sol.
+SEQ:0601C_sWarehouseHankAgenda01Bis/Movie=Connor se tient près des cartons empilés, face à une rangée d'androïdes en sous-vêtements de l'Eden Club, alignés et immobiles contre le mur de briques sombre : un homme aux cheveux bruns, une femme aux cheveux gris-bleu argentés, une femme à la peau foncée aux cheveux attachés, une femme rousse. À côté d'eux, des chariots à linge grillagés chargés de serviettes pliées.
+SEQ:0601C_sWarehouseHankAgenda02/Movie=Hank s'approche, les mains désormais vides, et s'arrête entre Connor et la rangée d'androïdes.
+SEQ:0601C_sWarehouseAndroid01/MOVIE=Connor longe la rangée et s'arrête devant le premier androïde, un homme en slip de l'Eden Club. De l'autre côté de l'allée, au-delà d'un pilier rouillé portant un extincteur, une seconde longue rangée d'androïdes se tient devant des étagères jaunes.
+SEQ:0601C_sWarehouseHankAgenda03/TIMER=Connor se tient face à la rangée d'androïdes ; derrière lui, la seconde rangée attend, immobile, le long des étagères jaunes. Hank est hors champ.
 # 06CB zones (features/areas, scenes/areas.txt ; observé le 2026-12-01 : shots/room_zplus, zplus_*, zminus_*, back_*)
 AREA:06CB:outside=Devant le club. Un coin de rue pluvieux, la nuit. La façade arrondie du club luit de bleu et de violet sous une enseigne au néon rose Eden club ; une voiture de police et une ambulance sont garées le long du trottoir.
 AREA:06CB:entrance=Couloir d'entrée. Un passage étroit bordé d'immenses écrans vidéo roses, qui mène à l'intérieur du club.

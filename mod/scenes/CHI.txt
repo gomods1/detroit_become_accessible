@@ -198,6 +198,11 @@ SEQ:0501C_sShelterSeedBoxes/mStart=康納越過一隻鴿子，伸手從架上拿
 SEQ:0501C_sShelterGameover/START=在一個擺著小書架的房間裡，漢克轉身面對康納。
 SEQ:0501C_sShelterGameover/LEAVE=康納面無表情的臉部特寫。漢克轉身背對他，康納越過肩膀看著他。
 
+# 05C 巢穴：異常仿生人的住處（於 shots/capture/05C 複查，第22次工作階段，2026-12-01）
+SEQ:0501C_sHankShelterBreakIn/mStart=康納背貼著龜裂剝落的牆，站在門框旁。越過他的肩膀，可以看到漢克在漆黑的門口拔槍戒備。
+SEQ:0501C_sHankShelterGetInDialog/SECURE=漢克沿著漆黑的走道繼續深入，經過一盞從天花板垂下的燈罩，走向一道蒼白、油漆剝落的門口。
+SEQ:0501C_sShelterCardIDDialog/ANALYZE=康納從駕照上抬起目光，他平靜臉龐的特寫。
+
 # 06MA 抉擇時刻（於 shots/capture/06MA 觀察，2026-11-28）
 @06MA=抉擇時刻。在船上黑暗的貨艙裡，穿著破襯衫的馬庫斯舉起手電筒。周圍站著穿破舊制服的仿生人。
 THOUGHTS_0601M_SETTLEIN=耶利哥的貨艙：生鏽的牆上滿是紅色條痕，地上積著水，昏暗中聚著一小群一小群的仿生人。
@@ -344,6 +349,18 @@ SEQ:0501K_sFinalRunForrest/COND00018=被繳了械、渾身濕透的茲拉科站�
 SEQ:0501K_sFinalRunForrest/LUTHERHELPS=最後茲拉科仰躺在濕漉漉的草地上，盧瑟放低霰彈槍，站在他上方。接著盧瑟走回卡菈和愛麗絲身邊，在雨中面對她們。
 SEQ:0501K_sFinalRunForrest/LUTHERJOINS=盧瑟被雨淋濕的臉部特寫。卡菈把愛麗絲摟在身前，她自己的臉也濕了。最後，三人一起站在小徑上，茲拉科則躺在附近的草地上。
 
+# 05K 茲拉科：抵達與樓上的房間（於 shots/capture/05K 複查，第22次工作階段，2026-12-01）
+SEQ:0501K_sIntro/INTRO=夜晚。一盞路燈上方，月亮在厚重的雲層後透出朦朧的光。卡菈和愛麗絲手牽著手，走在一條霧氣瀰漫的路上，路旁是一盞盞路燈和黑沉沉的樹。
+SEQ:0501K_sMeetZlatko/mStart_2=卡菈走到深色的雙扇門跟前。她在幽暗中等待，側臉的特寫。
+SEQ:0501K_sResetWorkshopDoor/mOpenDoor=卡菈把軀幹抱在身前，它剃光的頭靠在她肩上；她推開那扇鑲板門，門後是一個漆黑的房間。
+SEQ:0501K_sNoMemoryFire/mStart=樓上一間昏暗的房間，家具都蓋著防塵布：一張罩著布的圓桌、一台裝在木箱裡的老電視、拉著窗簾的窗前一座鐵燭台，還有一座雕花的大石砌壁爐。
+SEQ:0501K_sNoMemoryFire/mIFSleptSquat=卡菈蹲在壁爐前，凝視著爐火；火星從燒得通紅的木柴上飄起。
+SEQ:0501K_sNoMemoryTV/mWatchTV_History=卡菈打開那台雕花木框的老電視。螢幕上，穿著舊式軍服的士兵扛著火槍，在飄散的硝煙下穿過一片草地。卡菈看著畫面，臉部特寫。
+SEQ:0501K_sNoMemoryTV/CAMSYS=卡菈垂下目光，從螢幕前轉過身，四周是昏暗房間裡蓋著布的家具。
+SEQ:0501K_sNoMemoryBooks/mBooks_2=一張椅子的座面上放著一本有插圖的童書：《愛麗絲夢遊仙境》。卡菈伸手去拿。
+SEQ:0501K_sNoMemoryBooks/mVideo=一段畫面粗糙、像素破碎的記憶：一隻手平放在同一本《愛麗絲夢遊仙境》的封面上。
+SEQ:0501K_sNoMemoryBooks/AFTERSEQGEN=溫暖光線中書本封面的特寫。接著，卡菈的剪影站在壁爐旁，爐裡的木柴此刻正熊熊燃燒。
+
 # 06CA 俄羅斯輪盤（於 shots/capture/06CA 155856-163106 觀察，2026-11-29）
 @06CA=俄羅斯輪盤。雨落在一座奇特而風格化的庭園裡：白色多切面石塊鋪成的小徑、粉紅色的櫻花樹、發光的燈柱，還有一座池塘。穿著仿生人夾克的康納站在小徑上，手裡拿著一把收起的傘。
 SEQ:0601C_sIntroAmandaGarden/GARDEN_V2=黑暗中康納眼睛的大特寫，雨滴順著他的臉頰流下。他太陽穴上的圓環閃著黃光，接著轉為藍光。
@@ -425,6 +442,23 @@ SEQ:0601M_sAftermathEpilogue/INJURED_3=在船上昏暗、鏽蝕的貨艙裡，�
 SEQ:0601M_sAftermathEpilogue/SPEECHM2_NO_JOHN=馬庫斯獨自站在黑暗的貨艙裡，身旁垂掛著撕破的布單，直直望著前方。
 SEQ:0601M_sAftermathEpilogue/BLOODYHANDS=從上方俯瞰：馬庫斯低頭看著攤開的手，手上沾滿紅色的血，他在眼前翻轉著這隻手。
 
+# 06MB 備用零件：貨櫃場（於 shots/capture/06MB 複查，第22次工作階段，2026-12-01）
+SEQ:0601M_sEmergencyStop01Marla/TOCOVER=馬庫斯來到一條通道，濕漉漉的柏油地面上亮著巨大的藍色字樣 ZONE A2。左邊停著一輛側面裝有梯子的大型橘色場內車輛；右邊聳立著一個紅色貨櫃。
+SEQ:0601M_sGoToBlock03Marla/TO NEXT BLOCK=馬庫斯沿著一個紅色貨櫃走。前方，兩名同伴迅速溜過下一條通道，地面上亮著 ZONE A3 的字樣。
+SEQ:0601M_sEmergencyStop02Marla/TOCOVER=馬庫斯穿過 ZONE A3 通道，鑽進貨櫃之間一道漆黑的縫隙，貨櫃上標著 STACKING 5 HIGH；兩名同伴壓低身子，緊貼在一面貨櫃壁上。
+SEQ:0601M_sSimonParkourClimb250/Jump_LF=一行人爬上貨櫃：一人撐身爬上一個鏽紅色的貨櫃，沿著櫃頂朝吊車支腳跑去，另一人沿著貨櫃底部快步前進。
+SEQ:0601M_sParkourMarkusPreClimb03/Jump_LF=馬庫斯撐身爬上貨櫃頂。下方，在高聳的貨櫃堆之間，一條泛光燈照亮的通道上站著兩名警衛；一名同伴在他身後跟著爬上來。
+SEQ:0601M_sDialMarlaWrongWay01/Movie=馬庫斯站在濕漉漉的貨櫃頂上。前方，一座高大幽暗的貨櫃堆聳立在吊車亮著燈的橫樑下，旁邊是一根泛光燈柱，照著一條明亮的通道；左側遠處，一個孤零零的人影站在遠方的一個貨櫃上。
+SEQ:0601M_sParkourMarkusDown01/Jump_LF=馬庫斯從貨櫃頂上俯視一條狹窄明亮的通道：那裡有一輛橘色場內車輛亮著光，兩名警衛站在車旁的雨中。
+SEQ:0601M_sParkourMarkusClimb03a/Jump_LF=馬庫斯大步跨過高懸在貨櫃場上方的一個黃色貨櫃頂。一排排貨櫃的另一頭，CYBERLIFE 招牌在高聳的吊車旁穿透雨幕發光；右下方，諾絲站在一排藍色貨櫃上。
+SEQ:0601M_sParkourMovingContainerJosh/MOVINGJUMP_RF=馬庫斯前方，一名同伴張開雙臂，朝吊車下的貨櫃縱身躍出。左下方明亮的通道上，一輛載著紅色貨櫃的卡車停在一名警衛旁邊；更遠處，CYBERLIFE 招牌亮著光。
+SEQ:0601M_sDialMarlaWarehouse/Movie=馬庫斯站在一道由層層貨櫃堆成的峽谷裡，貨櫃有藍色也有鏽橘色，其中一個標著 MORAX。對面貨櫃堆的高處，一名同伴襯著漆黑的天空蹲伏著。
+SEQ:0601M_sSecondPreconstructJosh/PreconstructStart=馬庫斯站在一個貨櫃頂上，四周被更高的貨櫃圍住：左邊是一個標著 TRANSPORT COMPANY 的紅色貨櫃，前方是一個綠色貨櫃。遠處一座吊車上，紅色警示燈一閃一閃。
+SEQ:0601M_sParkourMarkusClimb10b/Jump_LF=馬庫斯爬上最後幾座貨櫃堆。前方漆黑的貨櫃場另一頭，矗立著狹長的模控生命倉庫，名字以巨大的白色字母亮著；右邊是泛光燈和一座亮著燈的吊車橫樑。
+SEQ:0601M_sFenceCallBackDialog/REMINDER=兩名同伴飛奔穿過霧氣瀰漫的空地，前方的霧靄中懸著亮著紅藍燈光的無人機。遠處霧中，警衛們小小的身影正逐漸逼近。
+SEQ:0601M_sParkourMarkusClimb09/Jump_LF=馬庫斯奮力撐身，爬上一個貨櫃頂，四周被更高的貨櫃像牆一樣圍住。
+SEQ:0601M_sParkourMarkusJump04/Jump_LF=從側面看，馬庫斯在泛光燈下、斜斜打落的雨中，躍過兩個生鏽貨櫃頂之間的空隙。
+
 # 06CB 伊甸園夜總會（於 shots/capture/06CB 174227-204845 觀察，2026-12-01）
 @06CB=伊甸園夜總會。夜晚，雨落在市中心一條昏暗的街道上，柏油路面濕滑，到處是殘雪。一輛亮著頭燈的深色老轎車，駛向一棟鑲著藍色霓虹邊的建築。車內，滿頭白髮、蓄著鬍子、穿深色大衣的漢克坐在康納身旁；康納穿著灰色的仿生人外套，上面標著 RK800。
 @06CB:leaveCrimeScene=康納和漢克已離開犯罪現場的房間，站在夜總會的大廳裡。
@@ -485,6 +519,24 @@ SEQ:0601C_sAliasFemaleWitnessConnectionLeft/FemaleWitnessLeft=康納抓住玻璃
 SEQ:0601C_sDisconnectionsTraciFound/Witness08 (woman left)=康納退回大廳。左邊是一個沐浴在紅色與粉紅燈光中的角落；中央，一名金髮舞者站在12號管旁的鋼管舞台上；後方是一個藍光照亮的房間，裡面有一塊高大發光的青色面板。
 SEQ:0601C_sAliasFemalePoleWitnessConnection/FemalePole=康納走進大廳中央，置身鋼管舞台之間；最近的鋼管旁，一名男舞者彎著身子，另一根鋼管旁，一名女舞者蹲在青色螢幕前。
 SEQ:0601C_sAliasFemalePoleWitnessDisconnection/FemalePole=回到大廳：右邊，一名綁著棕色馬尾的女舞者站在她發著藍光的鋼管旁；左邊的康納則望向大廳盡頭的後方舞台。
+# 06CB 伊甸園夜總會：夜總會的其他區域、員工出入口和倉庫（於 shots/capture/06CB 複查，第22次工作階段，2026-12-01）
+SEQ:0601C_sFloydLeave/Movie=穿深色夾克的白髮男子轉身走進夜總會深處，留下康納和漢克站在玻璃管之間。
+SEQ:0601C_sHankQuestionObjective/MOVIE=康納站在15號和14號管前，14號管裡的男性仿生人仍在揮手。玻璃管兩側各有一扇門：左邊的門以紅字標示「使用中」，右邊的則標示「空房」。
+SEQ:0601C_sCloseAliasDoor/Movie=仿生人的記憶像攝影機畫面一樣播放。畫面前方，一名男舞者在粉紅燈光的鋼管舞台上旋轉；他身後是標示「使用中」的門和一面高大的「歡樂時光」螢幕，畫面左緣有一個穿灰色夾克的男人在等候。
+SEQ:0601C_sHankReactions03/REACT03H=康納望向大廳深處：最近的鋼管舞台上，一名男舞者在旋轉；後方藍光照亮的舞台上，一名女舞者在跳鋼管舞；左邊一面高大的「錄影時段」螢幕發著光。一個穿深色夾克的白髮男子站在他身旁。
+SEQ:0601C_sEdenClubTimeOut/ROND CENTRE=玻璃管的藍光中康納的特寫，他面無表情，太陽穴上的圓環是藍色的。漢克站在他肩旁，白髮垂落在臉上，接著轉身離開，畫面淡出成一片黑。
+SEQ:0601C_sDisconnectionsTraciFound/Witness19=一道白光閃過，康納中斷了連結。他站在大廳一個昏暗的藍色角落，面前是一扇以紅字標示「員工專用」的門；他右邊站著一名穿戰術背心的警員。
+SEQ:0601C_sGoodChoice02/MOVIE=漢克從康納身後走過來，兩人一起面對一面高大「歡樂時光」螢幕旁的員工出入口。
+SEQ:0601C_sGoWarehouse/mFirstDoor=漢克帶頭走向員工出入口，康納緊跟在後。門後是一條空蕩蕩的走廊，兩側是漆成白色的磚牆。
+SEQ:0601C_sEnterWarehouse/MOVIE=在白磚走廊的盡頭，康納來到一扇深藍色的金屬門前，門上貼著黃色的「注意」標誌。漢克從他身旁越過，率先走了進去。
+SEQ:0601C_sWarehouseHankAgenda01/Movie=一段裝著黃色扶手的短樓梯下方，是一間昏暗的倉庫：工業用洗衣機沿著磚牆排成一列，上面堆著一捆捆布巾，旁邊是一排掛著白色衣物的衣架。漢克站在樓梯底下，拔槍瞄準房內；康納在樓梯頂端靠牆等著。一個穿內衣的仿生人一動也不動地站在衣架附近。
+SEQ:0601C_sWarehouseAndroid04/MOVIE_2=康納從一排在黑暗中一動也不動站著的仿生人旁走過，旁邊是一根掛著紅色滅火器的生鏽柱子。再過去，一盞燈吊在工作台上方，台上放著一條裸露的仿生人手臂，附近有黃色的層架和一個紅色工具箱。
+SEQ:0601C_sWarehouseBlueBlood01/mMOVIE=康納從工作台那個角落轉過身，蹲在堆放在棧板上的紙箱旁，低頭看著地面。
+SEQ:0601C_sWarehouseHankAgenda01Bis/Movie=康納站在堆疊的箱子旁，面對一排穿著伊甸園夜總會內衣、靠著昏暗磚牆一動也不動站成一列的仿生人：一個黑髮男人、一個銀藍灰色頭髮的女人、一個把頭髮往後紮起的深膚色女人、一個紅髮女人。他們旁邊是堆滿摺好毛巾的鐵絲洗衣推車。
+SEQ:0601C_sWarehouseHankAgenda02/Movie=漢克走過來，手上已經空了，停在康納和那排仿生人之間。
+SEQ:0601C_sWarehouseAndroid01/MOVIE=康納沿著隊列走，停在第一個仿生人面前，那是一個穿伊甸園夜總會三角褲的男人。走道對面，越過一根掛著滅火器的生鏽柱子，另一長排仿生人站在黃色層架前。
+SEQ:0601C_sWarehouseHankAgenda03/TIMER=康納與那排仿生人面對面站著，另一排仿生人在他身後沿著黃色層架一動也不動地等著。畫面中不見漢克。
+
 # 06CB 區域（features/areas、scenes/areas.txt；2026-12-01 觀察：shots/room_zplus、zplus_*、zminus_*、back_*）
 AREA:06CB:outside=夜總會外。夜晚，下著雨的街角。夜總會的弧形門面在粉紅色的伊甸園夜總會霓虹招牌下閃著藍紫色的光；路邊停著一輛警車和一輛救護車。
 AREA:06CB:entrance=入口走廊。一條狹窄的通道，兩側排滿巨大的粉紅色影像螢幕，通往夜總會內部。
