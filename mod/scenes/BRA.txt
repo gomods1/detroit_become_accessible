@@ -427,7 +427,7 @@ SEQ:0601M_sAftermathEpilogue/BLOODYHANDS=Visto de cima, Markus olha para a mão 
 
 # 06CB O Clube Éden (observado em shots/capture/06CB 174227-204845, 2026-12-01)
 @06CB=O Clube Éden. Noite e chuva numa rua escura do centro, com o asfalto molhado e salpicado de neve. Um sedã velho e escuro, de faróis acesos, avança em direção a um prédio contornado por neon azul. Lá dentro, Hank, grisalho e barbudo, de sobretudo escuro, está sentado ao lado de Connor, com sua jaqueta cinza de androide com a inscrição RK800.
-@06CB:leaveCrimeScene=Connor e Hank saíram do quarto do crime e estão de volta ao salão principal do clube, entre os tubos de vidro e os palcos com barra.
+@06CB:leaveCrimeScene=Connor e Hank saíram do quarto do crime e estão no salão principal do clube.
 SEQ:0601C_sIntroEden/mOutCar=Pelo para-brisa: Connor está sentado no carro estacionado, com uma pequena estatueta de dançarina no painel, à sua frente. Ele espera.
 SEQ:0601C_sBadMood/MOVIE=Lá fora, na chuva: o Clube Éden, uma fachada curva que brilha em azul e violeta sob um letreiro de neon rosa onde se lê Eden club, na esquina da State Street. Um policial vigia a entrada, por onde Hank já está entrando; mais adiante na rua, uma viatura pisca as luzes e uma ambulância espera. Connor está na calçada, visto de costas.
 SEQ:0601C_sDoubleDoorOpen01/Movie=Connor passa sob a marquise, ao lado do policial. Depois da entrada, uma fita amarela da polícia atravessa uma passagem iluminada de rosa.
@@ -494,3 +494,5 @@ AREA:06CB:redroom=Quarto vermelho. Uma sala lateral banhada de luz rosa e vermel
 AREA:06CB:blueroom=Quarto azul. O fundo do clube, iluminado de ciano e azul elétrico: uma parede curva e alta de luzes azuis, tubos de exposição iluminados de azul e um palco com barra.
 AREA:06CB:violetroom=Quarto violeta. Uma sala lateral mergulhada numa luz violeta intensa, com linhas de luz branca nas paredes, tubos de exposição e as portas dos quartos privativos, com a inscrição OCCUPIED ou AVAILABLE.
 AREA:06CB:privaterooms=Quartos privativos. Uma passagem com cortinas rosa sob um letreiro de neon Eden club, ladeada pelas portas dos quartos privativos.
+AREA:06CB:staffcorridor=Corredor dos funcionários. Atrás da porta dos funcionários, uma passagem vazia entre paredes de tijolo pintadas de branco.
+AREA:06CB:warehouse=Depósito. Um cômodo escuro nos fundos, alguns degraus abaixo, atrás de um corrimão amarelo: paredes de tijolo, máquinas de lavar industriais, carrinhos de lavanderia cheios de toalhas, araras de roupas, paletes embalados em plástico e fileiras de androides, homens e mulheres de roupa íntima do Clube Éden, de pé e imóveis.

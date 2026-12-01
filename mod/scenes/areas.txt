@@ -5,10 +5,14 @@
 # 06CB Eden Club (2026-12-01): colours from screenshots (shots/room_zplus, zplus_*, zminus_*, back_*) and the
 # level's lighting hub zones (zPinkHub 14 x 14 m around (-19, 13.3), zBlueHub 16 x 16 m around (-25.6, 0.3),
 # zPurpleHub 14 x 14 m around (-19.3, -11.8)). The game's objectives name the red and blue rooms.
+06CB warehouse -46.0 -34.0 -23.0 -14.0 -2.0 -0.25
 06CB redroom -26.5 7.0 -11.5 21.0
 06CB violetroom -26.5 -19.5 -11.5 -6.0
 06CB crimescene -11.0 -13.0 -2.0 -4.8
-06CB privaterooms -40.0 -18.0 -28.0 10.0 -0.3 3.0
+# Behind the staff door (shots/staffdoor, corridor1, corridor2, wh1): a brick corridor, then steps down (y -0.6) into
+# the warehouse. The pink-curtain passage of private rooms is north of the staff door.
+06CB staffcorridor -40.0 -15.0 -28.3 -3.5 -0.25 3.0
+06CB privaterooms -40.0 -3.5 -28.0 10.0 -0.3 3.0
 06CB blueroom -28.0 -7.5 -17.5 8.5
 06CB hall -17.5 -6.0 5.0 7.0
 06CB entrance 5.0 -4.0 15.5 5.0

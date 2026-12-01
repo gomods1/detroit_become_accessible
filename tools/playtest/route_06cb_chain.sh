@@ -28,6 +28,6 @@ python tools/playtest/bot.py --timeout 2400 --until "MISIÓN FALLIDA|SANGRE AZUL
   "Se ve al sospechoso\. Intro=>wait1000 enter" \
   "No hay nada que marcar=>wait1000 bksp" \
   "HAS ENCONTRADO LA POS=>wait4000 bksp arm" \
-  "Tienes el control\.=>wait1500 devnext enter" \
+  "Tienes el control\.=>wait1500 devnext wait7000 enter" \
   "NO ESTÁ A LA VISTA=>wait3000 bksp" \
   "ESCANEAR, pulsa Intro=>enter" | tee "${TMP:-/tmp}/06cb_chain.txt"

@@ -68,7 +68,8 @@ authored from tools/playtest/capture.py screenshots + subtitle logs (observed, n
 - [x] Subtitle-anchored description verified in game (main menu pattern, 02K lines and objectives, 2026-11-27)
 - [x] Prefix patterns and chapter-scoped anchors (objectives) in tools/scenes.py (2026-11-27)
 - [x] Chapter intro also when a chapter streams in without a loading bar (01MB, 2026-11-27)
-- [ ] Room descriptions (anchor on entering a room: zone / storey / nearby point of interest) - script zones are readable now (world::Zones; Ortiz house has room zones 'Living', 'Corridor')
+- [~] Room descriptions: features/areas (authored boxes per chapter, scenes/areas.txt; entry description then name;
+  scanner lines name other areas). 06CB club done (8 areas, 25 languages; hall entry verified 2026-12-01); other chapters TODO
 - [x] Cutscenes without dialogue: sequence-start hook, SEQ:<sequence>/<clip> keys (verified 2026-11-28)
 - [~] Videos (TV channels, screens): Bink fingerprints, VID:<id> keys (built 2026-11-28)
 - [ ] Replay chapters 01C-03M and describe every story cinematic by SEQ key (they have subtitle anchors only)

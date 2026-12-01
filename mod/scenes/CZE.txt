@@ -427,7 +427,7 @@ SEQ:0601M_sAftermathEpilogue/BLOODYHANDS=Shora: Markus se dívá na svou otevře
 
 # 06CB Klub Eden (pozorováno v shots/capture/06CB 174227-204845, 2026-12-01)
 @06CB=Klub Eden. Noc a déšť v temné ulici v centru města; asfalt se leskne a místy na něm leží sníh. Starý tmavý sedan s rozsvícenými světly se blíží k budově lemované modrým neonem. Uvnitř sedí šedovlasý a vousatý Hank v tmavém kabátě vedle Connora v šedé androidí bundě s nápisem RK800.
-@06CB:leaveCrimeScene=Connor a Hank odešli z pokoje, kde došlo k vraždě, a jsou zpátky v hlavním sále klubu, mezi prosklenými výstavními válci a pódii s tyčemi.
+@06CB:leaveCrimeScene=Connor a Hank opustili místo činu a stojí v hlavním sále klubu.
 SEQ:0601C_sIntroEden/mOutCar=Pohled přes přední sklo: Connor sedí v zaparkovaném autě, před ním na palubní desce stojí malá figurka tanečnice. Čeká.
 SEQ:0601C_sBadMood/MOVIE=Venku v dešti: klub Eden, zaoblené průčelí zářící modře a fialově pod růžovým neonovým nápisem Eden club, na rohu State Street. Vchod hlídá policista a Hank už vchází dovnitř; dál v ulici bliká policejní auto a čeká sanitka. Connor stojí na chodníku, vidíme ho zezadu.
 SEQ:0601C_sDoubleDoorOpen01/Movie=Connor prochází pod markýzou kolem policisty. Za vchodem je napříč průchodem zalitým růžovým světlem natažená žlutá policejní páska.
@@ -494,3 +494,5 @@ AREA:06CB:redroom=Rudý pokoj. Boční místnost zalitá růžovým a rudým sv�
 AREA:06CB:blueroom=Modrý pokoj. Zadní část klubu v tyrkysovém a jasně modrém světle: vysoká zakřivená stěna modrých světel, modře osvětlené výstavní válce a pódium s tyčí.
 AREA:06CB:violetroom=Fialový pokoj. Boční místnost v sytém fialovém světle, po stěnách bílé světelné linky, výstavní válce a dveře soukromých pokojů s nápisy „obsazeno“ nebo „volno“.
 AREA:06CB:privaterooms=Soukromé pokoje. Průchod ověšený růžovými závěsy pod neonem klubu Eden, lemovaný dveřmi soukromých pokojů.
+AREA:06CB:staffcorridor=Chodba pro zaměstnance. Za vstupem pro zaměstnance holý průchod mezi bíle natřenými cihlovými zdmi.
+AREA:06CB:warehouse=Skladiště. Tmavá zadní místnost o pár schodů níž, za žlutým zábradlím: cihlové zdi, průmyslové pračky, vozíky na prádlo plné ručníků, stojany s oblečením, palety zabalené do fólie a řady nehybně stojících androidů, mužů i žen ve spodním prádle klubu Eden.

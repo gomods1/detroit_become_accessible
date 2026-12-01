@@ -427,7 +427,7 @@ SEQ:0601M_sAftermathEpilogue/BLOODYHANDS=Z góry: Markus patrzy na swoją otwart
 
 # 06CB Klub Eden (zaobserwowano w shots/capture/06CB 174227-204845, 2026-12-01)
 @06CB=Klub Eden. Noc i deszcz na ciemnej ulicy w centrum miasta; asfalt jest śliski, miejscami leżą płaty śniegu. Stary ciemny sedan z włączonymi reflektorami toczy się w stronę budynku obrysowanego niebieskim neonem. W środku Hank, siwy i brodaty, w ciemnym płaszczu, siedzi obok Connora w szarej kurtce androida z napisem RK800.
-@06CB:leaveCrimeScene=Connor i Hank wyszli z pokoju, w którym doszło do zbrodni, i wrócili do głównej sali klubu, między szklane tuby wystawowe i podesty z rurami do tańca.
+@06CB:leaveCrimeScene=Connor i Hank wyszli z pokoju zbrodni i stoją w głównej sali klubu.
 SEQ:0601C_sIntroEden/mOutCar=Widok przez przednią szybę: Connor siedzi w zaparkowanym samochodzie, przed nim na desce rozdzielczej stoi mała figurka tancerki. Czeka.
 SEQ:0601C_sBadMood/MOVIE=Na zewnątrz, w deszczu: klub Eden, zaokrąglona fasada świecąca na niebiesko i fioletowo pod różowym neonem z napisem Eden club, na rogu State Street. Policjant pilnuje wejścia, przez które wchodzi już Hank; dalej na ulicy błyska radiowóz i czeka karetka. Connor stoi na chodniku, widziany od tyłu.
 SEQ:0601C_sDoubleDoorOpen01/Movie=Connor przechodzi pod daszkiem obok policjanta. Za wejściem w poprzek korytarza skąpanego w różowym świetle rozciągnięto żółtą policyjną taśmę.
@@ -494,3 +494,5 @@ AREA:06CB:redroom=Czerwony pokój. Boczne pomieszczenie skąpane w różowym i c
 AREA:06CB:blueroom=Niebieski pokój. Tył klubu w turkusowym i jaskrawoniebieskim świetle: wysoka, wygięta ściana niebieskich świateł, podświetlone na niebiesko tuby wystawowe i podest z rurą.
 AREA:06CB:violetroom=Fioletowy pokój. Boczne pomieszczenie w głębokim fioletowym świetle, z białymi liniami światła na ścianach, tubami wystawowymi i drzwiami do prywatnych pokoi z napisami „zajęte” albo „wolne”.
 AREA:06CB:privaterooms=Prywatne pokoje. Przejście obwieszone różowymi zasłonami pod neonem klubu Eden, wzdłuż którego ciągną się drzwi prywatnych pokoi.
+AREA:06CB:staffcorridor=Korytarz dla personelu. Za drzwiami dla personelu surowe przejście między pomalowanymi na biało ceglanymi ścianami.
+AREA:06CB:warehouse=Magazyn. Ciemne pomieszczenie na zapleczu, kilka stopni niżej, za żółtą poręczą: ceglane ściany, przemysłowe pralki, wózki na pranie wyładowane ręcznikami, wieszaki z ubraniami, palety owinięte folią i rzędy nieruchomo stojących androidów, mężczyzn i kobiet w bieliźnie klubu Eden.

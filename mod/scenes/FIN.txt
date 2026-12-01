@@ -427,7 +427,7 @@ SEQ:0601M_sAftermathEpilogue/BLOODYHANDS=Ylhäältä nähtynä Markus katsoo avo
 
 # 06CB Eden-klubi (havaittu: shots/capture/06CB 174227-204845, 2026-12-01)
 @06CB=Eden-klubi. Yö ja sade pimeällä keskustan kadulla; asfaltti kiiltää märkänä, ja siellä täällä on lunta. Vanha tumma sedan ajovalot päällä rullaa kohti rakennusta, jota reunustaa sininen neonvalo. Autossa harmaahiuksinen, parrakas Hank istuu tummassa takissa Connorin vieressä, jolla on yllään harmaa androiditakki ja siinä merkintä RK800.
-@06CB:leaveCrimeScene=Connor ja Hank ovat lähteneet rikospaikkahuoneesta ja palanneet klubin pääsaliin lasivitriinien ja tankotanssilavojen keskelle.
+@06CB:leaveCrimeScene=Connor ja Hank ovat lähteneet rikospaikkahuoneesta ja seisovat klubin pääsalissa.
 SEQ:0601C_sIntroEden/mOutCar=Tuulilasin läpi: Connor istuu pysäköidyssä autossa, ja kojelaudalla hänen edessään on pieni tanssityttöhahmo. Hän odottaa.
 SEQ:0601C_sBadMood/MOVIE=Ulkona sateessa: Eden-klubi, kaareva julkisivu, joka hehkuu sinisenä ja violettina vaaleanpunaisen Eden club -neonkyltin alla State Streetin kulmassa. Poliisi vartioi sisäänkäyntiä, josta Hank on jo menossa sisään; kauempana kadulla poliisiauton valot vilkkuvat ja ambulanssi odottaa. Connor seisoo jalkakäytävällä selin kameraan.
 SEQ:0601C_sDoubleDoorOpen01/Movie=Connor kävelee katoksen alle poliisin ohi. Sisäänkäynnin takana keltainen poliisinauha on vedetty vaaleanpunaisena hehkuvan käytävän poikki.
@@ -494,3 +494,5 @@ AREA:06CB:redroom=Punainen huone. Sivuhuone vaaleanpunaisessa ja punaisessa valo
 AREA:06CB:blueroom=Sininen huone. Klubin perä syaanin ja sähkönsinisen valon valaisemana: korkea, kaareva sinisten valojen seinä, sinisinä hehkuvia lasivitriinejä ja tankotanssilava.
 AREA:06CB:violetroom=Violetti huone. Sivuhuone syvässä violetissa valossa; seinien poikki kulkee valkoisia valojuovia, ja siellä on lasivitriinejä sekä yksityishuoneiden ovia, joissa lukee OCCUPIED tai AVAILABLE.
 AREA:06CB:privaterooms=Yksityishuoneet. Käytävä, jossa riippuu vaaleanpunaisia verhoja Eden club -neonkyltin alla ja jonka varrella ovat yksityishuoneiden ovet.
+AREA:06CB:staffcorridor=Henkilökunnan käytävä. Henkilökunnan oven takana paljas käytävä valkoiseksi maalattujen tiiliseinien välissä.
+AREA:06CB:warehouse=Varasto. Hämärä takahuone muutaman askelman alempana keltaisen kaiteen takana: tiiliseiniä, teollisuuspesukoneita, pyyhkeillä kuormattuja pyykkikärryjä, vaaterekkejä, muoviin käärittyjä kuormalavoja ja rivittäin liikkumattomina seisovia mies- ja naisandroideja Eden-klubin alusasuissa.

@@ -427,7 +427,7 @@ SEQ:0601M_sAftermathEpilogue/BLOODYHANDS=Von oben gesehen: Markus blickt auf sei
 
 # 06CB Eden Club (beobachtet in shots/capture/06CB 174227-204845, 2026-12-01)
 @06CB=Eden Club. Nacht und Regen auf einer dunklen Straße in der Innenstadt, der Asphalt nass glänzend und mit Schneeflecken. Eine alte dunkle Limousine mit eingeschalteten Scheinwerfern rollt auf ein Gebäude mit blauen Neonkanten zu. Im Wagen sitzt Hank, grauhaarig und bärtig, in dunklem Mantel, neben Connor in seiner grauen Androidenjacke mit der Aufschrift RK800.
-@06CB:leaveCrimeScene=Connor und Hank haben das Tatortzimmer verlassen und sind wieder im Hauptsaal des Clubs, zwischen den gläsernen Schauröhren und den Tanzpodesten mit Stangen.
+@06CB:leaveCrimeScene=Connor und Hank haben das Tatortzimmer verlassen und stehen im Hauptsaal des Clubs.
 SEQ:0601C_sIntroEden/mOutCar=Durch die Windschutzscheibe: Connor sitzt im geparkten Auto, vor ihm auf dem Armaturenbrett eine kleine Tänzerinnenfigur. Er wartet.
 SEQ:0601C_sBadMood/MOVIE=Draußen im Regen: der Eden Club, eine geschwungene Fassade, die blau und violett leuchtet, unter einem rosa Neonschild mit der Aufschrift Eden club, an der Ecke State Street. Ein Polizist bewacht den Eingang, durch den Hank gerade hineingeht; weiter unten in der Straße blinkt ein Streifenwagen, und ein Krankenwagen wartet. Connor steht auf dem Gehweg, von hinten zu sehen.
 SEQ:0601C_sDoubleDoorOpen01/Movie=Connor geht unter dem Vordach am Polizisten vorbei. Hinter dem Eingang spannt sich gelbes Absperrband quer über einen rosa leuchtenden Durchgang.
@@ -494,3 +494,5 @@ AREA:06CB:redroom=Roter Raum. Ein Seitenraum in rosa und rotem Licht, mit einem 
 AREA:06CB:blueroom=Blauer Raum. Der hintere Teil des Clubs in Cyan und Elektrisch-Blau: eine hohe geschwungene Wand aus blauen Lichtern, blau beleuchtete Schauröhren und ein Tanzpodest.
 AREA:06CB:violetroom=Violetter Raum. Ein Seitenraum in tiefem violettem Licht, mit weißen Lichtlinien an den Wänden, Schauröhren und den Türen der Separees mit der Aufschrift OCCUPIED oder AVAILABLE.
 AREA:06CB:privaterooms=Separees. Ein Gang mit rosa Vorhängen unter einem Eden-club-Neonschild, gesäumt von den Türen der Separees.
+AREA:06CB:staffcorridor=Mitarbeiterflur. Hinter dem Mitarbeitereingang ein kahler Gang zwischen weiß gestrichenen Backsteinwänden.
+AREA:06CB:warehouse=Lager. Ein dunkler Hinterraum ein paar Stufen tiefer, hinter einem gelben Geländer: Backsteinwände, Industriewaschmaschinen, mit Handtüchern beladene Wäschewagen, Kleiderständer, in Folie gewickelte Paletten und Reihen von Androiden, Männer und Frauen in Eden-Club-Unterwäsche, die reglos dastehen.

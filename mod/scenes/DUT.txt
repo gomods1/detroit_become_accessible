@@ -427,7 +427,7 @@ SEQ:0601M_sAftermathEpilogue/BLOODYHANDS=Van bovenaf gezien kijkt Markus neer op
 
 # 06CB De Eden Club (waargenomen in shots/capture/06CB 174227-204845, 2026-12-01)
 @06CB=De Eden Club. Nacht en regen in een donkere straat in het centrum, het asfalt glad en vol plekken sneeuw. Een oude, donkere sedan met brandende koplampen rijdt naar een gebouw met randen van blauw neon. Binnen zit Hank, grijs en bebaard, in een donkere jas, naast Connor in zijn grijze androidjack met het opschrift RK800.
-@06CB:leaveCrimeScene=Connor en Hank hebben de kamer van de plaats delict verlaten en zijn terug in de grote zaal van de club, tussen de glazen vitrines en de paaldanspodia.
+@06CB:leaveCrimeScene=Connor en Hank hebben de kamer van de plaats delict verlaten en staan in de grote zaal van de club.
 SEQ:0601C_sIntroEden/mOutCar=Door de voorruit: Connor zit in de geparkeerde auto, met een klein beeldje van een danseresje op het dashboard voor zich. Hij wacht.
 SEQ:0601C_sBadMood/MOVIE=Buiten in de regen: de Eden Club, een gebogen gevel die blauw en violet oplicht onder een roze neonbord met Eden club erop, op de hoek van State Street. Een agent bewaakt de ingang, waar Hank al naar binnen loopt; verderop in de straat knippert een politiewagen en staat een ambulance te wachten. Connor staat op de stoep, van achteren gezien.
 SEQ:0601C_sDoubleDoorOpen01/Movie=Connor loopt onder de luifel langs de agent. Voorbij de ingang is geel politielint gespannen over een roze verlichte gang.
@@ -494,3 +494,5 @@ AREA:06CB:redroom=Rode kamer. Een zijkamer in roze en rood licht, met een neonbo
 AREA:06CB:blueroom=Blauwe kamer. Het achterste deel van de club, in cyaan en elektrisch blauw licht: een hoge, gebogen wand van blauwe lampen, blauw verlichte vitrines en een paaldanspodium.
 AREA:06CB:violetroom=Violette kamer. Een zijkamer in diep violet licht, met witte lichtlijnen over de muren, glazen vitrines en de deuren van de privékamers, met OCCUPIED of AVAILABLE erop.
 AREA:06CB:privaterooms=Privékamers. Een gang met roze gordijnen onder een neonbord van Eden club, met aan weerszijden de deuren van de privékamers.
+AREA:06CB:staffcorridor=Personeelsgang. Achter de personeelsuitgang een kale gang tussen witgeschilderde bakstenen muren.
+AREA:06CB:warehouse=Magazijn. Een donkere achterruimte een paar treden lager, achter een gele leuning: bakstenen muren, industriële wasmachines, wasgoedkarren vol handdoeken, kledingrekken, in plastic verpakte pallets en rijen roerloos staande androids, mannen en vrouwen in Eden Club-ondergoed.

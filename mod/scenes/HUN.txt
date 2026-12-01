@@ -427,7 +427,7 @@ SEQ:0601M_sAftermathEpilogue/BLOODYHANDS=Felülről: Markus a nyitott tenyerére
 
 # 06CB Az Eden Club (megfigyelve: shots/capture/06CB 174227-204845, 2026-12-01)
 @06CB=Az Eden Club. Éjszaka, eső egy sötét belvárosi utcán; az aszfalt csúszós, helyenként hófoltos. Egy régi, sötét szedán égő fényszórókkal gördül egy kék neonnal szegélyezett épület felé. Bent az ősz hajú, szakállas, sötét kabátos Hank ül Connor mellett, akin a szürke, RK800 feliratú androidzakó van.
-@06CB:leaveCrimeScene=Connor és Hank kijöttek a szobából, ahol a gyilkosság történt, és visszatértek a klub főtermébe, az üveg bemutatóhengerek és a rudas színpadok közé.
+@06CB:leaveCrimeScene=Connor és Hank elhagyták a tetthelyet, és a klub főtermében állnak.
 SEQ:0601C_sIntroEden/mOutCar=A szélvédőn át: Connor a leparkolt autóban ül, előtte a műszerfalon egy kis táncosnőfigura. Vár.
 SEQ:0601C_sBadMood/MOVIE=Kint, az esőben: az Eden Club íves homlokzata kéken és lilán ragyog egy rózsaszín Eden club neonfelirat alatt, a State Street sarkán. A bejáratot egy rendőr őrzi, Hank már belép rajta; lejjebb az utcán egy rendőrautó villog, és egy mentőautó várakozik. Connor a járdán áll, hátulról látjuk.
 SEQ:0601C_sDoubleDoorOpen01/Movie=Connor az előtető alatt elhalad a rendőr mellett. A bejáraton túl sárga rendőrségi szalag feszül keresztben egy rózsaszínben izzó folyosón.
@@ -494,3 +494,5 @@ AREA:06CB:redroom=A vörös szoba. Rózsaszín és vörös fényben úszó oldal
 AREA:06CB:blueroom=A kék szoba. A klub hátsó része türkiz és villanykék fényben: magas, íves kék fényfal, kéken megvilágított bemutatóhengerek és egy rudas színpad.
 AREA:06CB:violetroom=A lila szoba. Mélylila fényben úszó oldalsó helyiség, a falain fehér fénycsíkok, bemutatóhengerek és a különszobák ajtajai „foglalt” vagy „szabad” felirattal.
 AREA:06CB:privaterooms=Különszobák. Rózsaszín függönyökkel szegélyezett átjáró egy Eden Club neonfelirat alatt, mentén a különszobák ajtajaival.
+AREA:06CB:staffcorridor=Személyzeti folyosó. A személyzeti ajtó mögött csupasz átjáró fehérre festett téglafalak között.
+AREA:06CB:warehouse=Raktár. Sötét hátsó helyiség néhány lépcsőfokkal lejjebb, egy sárga korlát mögött: téglafalak, ipari mosógépek, törölközőkkel megrakott szennyeskocsik, ruhaállványok, fóliába csomagolt raklapok, és mozdulatlanul álló férfi és női androidok sorai Eden Club fehérneműben.

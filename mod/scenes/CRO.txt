@@ -427,7 +427,7 @@ SEQ:0601M_sAftermathEpilogue/BLOODYHANDS=Odozgo: Markus gleda svoj otvoreni dlan
 
 # 06CB Klub Eden (opaženo u shots/capture/06CB 174227-204845, 2026-12-01)
 @06CB=Klub Eden. Noć i kiša na mračnoj ulici u središtu grada; asfalt je sklizak i mjestimice prekriven snijegom. Stari tamni sedan s upaljenim farovima kotrlja se prema zgradi obrubljenoj plavim neonom. Unutra sijedi, bradati Hank u tamnom kaputu sjedi pokraj Connora, odjevenog u sivu androidsku jaknu s oznakom RK800.
-@06CB:leaveCrimeScene=Connor i Hank izašli su iz sobe u kojoj je počinjen zločin i vratili se u glavnu dvoranu kluba, među staklene izložbene cilindre i pozornice sa šipkama.
+@06CB:leaveCrimeScene=Connor i Hank napustili su mjesto zločina i stoje u glavnoj dvorani kluba.
 SEQ:0601C_sIntroEden/mOutCar=Kroz vjetrobransko staklo: Connor sjedi u parkiranom automobilu, pred njim na armaturnoj ploči stoji mala figurica plesačice. Čeka.
 SEQ:0601C_sBadMood/MOVIE=Vani, na kiši: klub Eden, zaobljeno pročelje koje svijetli plavo i ljubičasto pod ružičastim neonskim natpisom Eden club, na uglu State Streeta. Policajac čuva ulaz, kroz koji Hank već ulazi; niže niz ulicu bljeska policijski automobil i čeka hitna pomoć. Connor stoji na pločniku, vidimo ga s leđa.
 SEQ:0601C_sDoubleDoorOpen01/Movie=Connor prolazi ispod nadstrešnice pokraj policajca. Iza ulaza je preko prolaza obasjanog ružičastim svjetlom razvučena žuta policijska traka.
@@ -494,3 +494,5 @@ AREA:06CB:redroom=Crvena prostorija. Bočna prostorija okupana ružičastim i cr
 AREA:06CB:blueroom=Plava prostorija. Stražnji dio kluba u tirkiznom i jarkoplavom svjetlu: visok zakrivljeni zid od plavih svjetala, plavo osvijetljeni izložbeni cilindri i pozornica sa šipkom.
 AREA:06CB:violetroom=Ljubičasta prostorija. Bočna prostorija u dubokom ljubičastom svjetlu, s bijelim svjetlosnim linijama po zidovima, izložbenim cilindrima i vratima privatnih soba s natpisima „zauzeto” ili „slobodno”.
 AREA:06CB:privaterooms=Privatne sobe. Prolaz zastrt ružičastim zavjesama pod neonom kluba Eden, uz koji se nižu vrata privatnih soba.
+AREA:06CB:staffcorridor=Hodnik za osoblje. Iza vrata za osoblje, gol prolaz između bijelo obojenih zidova od opeke.
+AREA:06CB:warehouse=Skladište. Mračna stražnja prostorija nekoliko stepenica niže, iza žute ograde: zidovi od opeke, industrijske perilice, kolica za rublje puna ručnika, stalci s odjećom, palete omotane plastikom i redovi nepomičnih androida, muškaraca i žena u donjem rublju kluba Eden.

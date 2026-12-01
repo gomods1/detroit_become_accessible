@@ -427,7 +427,7 @@ SEQ:0601M_sAftermathEpilogue/BLOODYHANDS=Sett ovanifrån tittar Markus ner på s
 
 # 06CB Klubb Eden (observerat i shots/capture/06CB 174227-204845, 2026-12-01)
 @06CB=Klubb Eden. Natt och regn på en mörk gata i centrum, asfalten blank och fläckvis täckt av snö. En gammal mörk sedan med strålkastarna tända rullar mot en byggnad kantad av blått neon. I bilen sitter Hank, gråhårig och skäggig i mörk rock, bredvid Connor i hans grå androidjacka märkt RK800.
-@06CB:leaveCrimeScene=Connor och Hank har lämnat brottsplatsen och är tillbaka i klubbens stora sal, bland glasmontrarna och poledance-scenerna.
+@06CB:leaveCrimeScene=Connor och Hank har lämnat brottsplatsen och står i klubbens stora sal.
 SEQ:0601C_sIntroEden/mOutCar=Genom vindrutan: Connor sitter i den parkerade bilen med en liten figur av en dansande flicka på instrumentbrädan framför sig. Han väntar.
 SEQ:0601C_sBadMood/MOVIE=Ute i regnet: Klubb Eden, en svängd fasad som lyser blått och violett under en rosa neonskylt med texten Eden club, i hörnet av State Street. En polis vaktar ingången, där Hank redan är på väg in; längre ner på gatan blinkar en polisbil och en ambulans väntar. Connor står på trottoaren, sedd bakifrån.
 SEQ:0601C_sDoubleDoorOpen01/Movie=Connor går in under baldakinen förbi polisen. Innanför ingången är gula avspärrningsband spända tvärs över en rosa upplyst korridor.
@@ -494,3 +494,5 @@ AREA:06CB:redroom=Det röda rummet. Ett sidorum som badar i rosa och rött ljus,
 AREA:06CB:blueroom=Det blå rummet. Klubbens bakre del, upplyst i cyan och elektriskt blått: en hög, svängd vägg av blå lampor, blåupplysta glasmontrar och en poledance-scen.
 AREA:06CB:violetroom=Det violetta rummet. Ett sidorum i djupt violett ljus, med vita ljuslinjer över väggarna, glasmontrar och dörrarna till de privata rummen, märkta OCCUPIED eller AVAILABLE.
 AREA:06CB:privaterooms=De privata rummen. En korridor med rosa draperier under en Eden club-neonskylt, kantad av dörrarna till de privata rummen.
+AREA:06CB:staffcorridor=Personalkorridoren. Bakom personaldörren en kal gång mellan vitmålade tegelväggar.
+AREA:06CB:warehouse=Lagret. Ett mörkt bakre rum några trappsteg ner, bakom ett gult räcke: tegelväggar, industritvättmaskiner, tvättvagnar fulla av handdukar, klädställningar, inplastade lastpallar och rader av manliga och kvinnliga androider i underkläder från Klubb Eden som står orörliga.

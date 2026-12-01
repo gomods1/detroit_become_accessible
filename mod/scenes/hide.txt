@@ -29,3 +29,9 @@ zEMpTuto
 zPointOfInterrest
 zGravesGen
 zSqueegeeBlocker
+# 06CB: the two deviant Tracis are listed by name wherever they stand: invisibly along the chain (1 m from Connor at
+# the staff door, 2026-12-01) and in the warehouse among the stored Traci props they pretend to be; the fight
+# trigger zone stands on them. A sighted player sees only rows of identical androids.
+TraciBlueHair
+TraciAccomplice
+zEStartFight

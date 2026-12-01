@@ -1,5 +1,61 @@
 # STATUS
 
+## SESSION 22 (2026-12-01) - 06CB described (59 + 8 areas, 25 languages); named areas; silent objectives
+
+**Story position**: unchanged (06CB replayed from chapter select at "ABANDONA LA ESCENA DEL CRIMEN", GUARDAR, several
+times; runs end in MISION FALLIDA or at the staff door). Game launched directly, speech_log_only.
+
+- **New, VERIFIED**: 06CB scene descriptions: 59 lines (@06CB, @06CB:leaveCrimeScene, 57 SEQ clips: arrival, crime
+  scene, reconstruction, repair, Traci, hall, witnesses, memory videos, ghost) authored by an agent from
+  shots/capture/06CB (4690 frames; observed only, no puzzle answers) and translated by 4 translator agents (validator
+  24/24). Heard in Spanish through the chain. Not captured yet: interrogation end, staff door, warehouse, endings.
+- **New, VERIFIED (entry)**: features/areas: authored named areas per chapter (scenes/areas.txt boxes; names + looks
+  AREA:<ch>:<id> in scenes/<LANG>.txt, first sentence = name). Walking in (player free 1 s): the description the
+  first time per load, then the name. Scanner lines name the area of a thing in another area (built, check).
+  06CB: outside, entrance, hall, crime scene, red room (z+ side room, zPinkHub), violet room (z- side room,
+  zPurpleHub), blue room (back of the club, zBlueHub), private rooms (pink-curtain corridor). Colours from screenshots
+  shots/room_zplus, zplus_*, zminus_*, back_*.
+- **Fixed, VERIFIED**: a chapter-select checkpoint load described the save's last state (06CB "ABANDONA" ->
+  endMissionFailedBeforeWarehouse): the level's flowchart states cleared the chosen checkpoint; now kept until the
+  main menu takes the focus again. Resume now "@06CB:leaveCrimeScene".
+- **Fixed, VERIFIED**: objectives written without the pending flag (06CB EYE after Hank's talk: states 0-4, no flag)
+  were never spoken: 2 minutes of silence until the game's own tutorial. objectives.cpp captures them too (about 10
+  writes per chapter, none at load; texts the HUD said are skipped). "BUSCA EN LOS RECUERDOS DE LOS ANDROIDES" now
+  right after HABLAR, helper points at the witness.
+- **Fixed, VERIFIED**: the scanner grouped the game's interaction points by name ("EWitness (4)": only the nearest
+  could be chosen); interaction points are now listed one by one ("EWitness 02 ... 6 de 12").
+- hide.txt: 06CB crowd paths, colour hubs, zone sections, compass cells, tutorial triggers (Places 12, was ~25).
+- Memory video two-step Enter VERIFIED twice (session 21 item 1). "LOCALIZA AL SOSPECHOSO. Salir": the "Salir" is
+  still read on the tracking timeline's first frame.
+- Test tooling: bot.py "arm" / "devnext" (dev channel pick of the next witness, retried until it exists; keys after
+  it wait for success); dev "select" marks the item chosen like Tab. Enter right after a pick still goes to a newer
+  prompt (ghost ESCANEAR): by design (newest wins).
+
+- **VERIFIED (chain run 4, route_06cb_chain.sh, all 6 memories to "HUYÓ POR LA PUERTA DEL PERSONAL")**: scanner area
+  tags match the game's words: after "VOLVIÓ A LA SALA ROJA" -> "EWitness 10, 14 metros, delante a la izquierda,
+  Sala roja"; after "VOLVIÓ A LA SALA AZUL" -> "EWitness 18, 10 metros, delante, Sala azul". Entries: Sala roja / Sala
+  azul / Reservados described on first entry. Flapped 6 times in 20 s on the red/blue border while a walk struggled:
+  hysteresis added (current area holds until 1.5 m out of it) - built, not verified.
+- After the chain (player keys): O -> helper "EGo Warehouse" -> ENTRAR (staff door) -> walk -> "REGISTRA EL ALMACÉN"
+  -> helper "EStart Blue Blood" -> ANALIZAR (flecha abajo) -> "GOTAS DE SANGRE AZUL. MODELO WR400" -> "BUSCA UN RASTRO
+  DE SANGRE AZUL". Game left in the warehouse (capture.py running: shots/capture/06CB).
+- Found and fixed (built, not verified): People listed the deviants "Traci Blue Hair" / "Traci Accomplice" by name
+  (invisible, 1 m from Connor at the staff door; in the warehouse among the stored androids) and Places the fight
+  trigger "EStart Fight" on them: hide.txt TraciBlueHair, TraciAccomplice, zEStartFight. The ghost is a separate
+  entity (TraciBlueHairGhost, filtered as noise "ghost").
+- New areas (built, not verified): staff corridor (white-painted brick), warehouse (washing machines, trolleys of
+  towels, pallets, lines of androids); "private rooms" box no longer covers the staff corridor.
+
+**Next (session 22 onward, in order)**
+1. 06CB warehouse: what a sighted player sees of the blue blood trail (scan-highlighted drops? decals?) -> perception
+   for the player (never the answer); verify the hidden deviants, new areas and hysteresis; capture the fight, the
+   NO DISPARES / DISPARA endings and the other branches (abandon, failures) and describe them (coverage: 25 seen
+   06CB sequences still undescribed).
+2. Ghost heading in the scanner ("Traci Blue Hair": where she walks) and witness names a player can use (tube
+   numbers / pole dancers instead of "EWitness 02").
+3. "Salir" on the tracking timeline's first frame; control cue fires during the ghost ESCANEAR (harmless?).
+4. Session-19 built items; flowchart Tab statistics. Then 07K (describe as it is played: capture.py running).
+
 ## SESSION 21 (2026-12-01) - "control is back" cue (camera director)
 
 **Story position**: unchanged (06CB replays from chapter select: "INVESTIGA EL CLUB EDÉN" and "ABANDONA LA ESCENA DEL

@@ -31,6 +31,9 @@ std::string g_chapter;     // chapter the state above belongs to
 
 constexpr DWORD kHoldMs = 1000;  // stay this long in a new area before it is announced (doorways, corners)
 constexpr DWORD kPollMs = 250;
+// The current area holds until the player is this far out of it: walking along a border (06CB, 2026-12-01: a walk
+// stuck between the red and blue rooms said "Sala roja" / "Sala azul" six times in 20 s).
+constexpr float kLeaveMargin = 1.5f;
 
 void Load() {  // g_mu held
     if (g_loaded) return;
@@ -61,6 +64,15 @@ std::string IdAt(const std::string& chapter, const world::Vec3& p) {  // g_mu he
         if (b.chapter == chapter && p.x >= b.x1 && p.x <= b.x2 && p.z >= b.z1 && p.z <= b.z2 && p.y >= b.y1 && p.y <= b.y2)
             return b.id;
     return {};
+}
+
+// Is p inside one of area `id`'s boxes grown by `margin` metres (horizontally)?
+bool Near(const std::string& chapter, const std::string& id, const world::Vec3& p, float margin) {  // g_mu held
+    for (auto& b : g_boxes)
+        if (b.chapter == chapter && b.id == id && p.x >= b.x1 - margin && p.x <= b.x2 + margin &&
+            p.z >= b.z1 - margin && p.z <= b.z2 + margin && p.y >= b.y1 && p.y <= b.y2)
+            return true;
+    return false;
 }
 
 std::string Key(const std::string& chapter, const std::string& id) { return "AREA:" + chapter + ":" + id; }
@@ -109,6 +121,7 @@ void Tick() {
             g_candidate.clear();
         }
         id = IdAt(ch, me.pos);
+        if (!g_current.empty() && id != g_current && Near(ch, g_current, me.pos, kLeaveMargin)) id = g_current;
         // Only while the player walks the character: cinematics move it too, and a menu freezes the game.
         bool free = !screens::MenuOpen() && world::CinematicCameraLayers() == 0 && world::GameplayCameraInput() == 1;
         if (id == g_current || !free) {

@@ -427,7 +427,7 @@ SEQ:0601M_sAftermathEpilogue/BLOODYHANDS=Yukarıdan: Markus kırmızı kana bula
 
 # 06CB Eden Club (shots/capture/06CB 174227-204845 içinde gözlemlendi, 2026-12-01)
 @06CB=Eden Club. Şehir merkezinde karanlık bir sokakta gece, yağmur yağıyor; asfalt ıslak ve yer yer karla kaplı. Farları yanan eski, koyu renk bir sedan, kenarları mavi neonla çevrili bir binaya doğru ilerliyor. İçeride kır saçlı, sakallı, koyu renk paltolu Hank oturuyor; yanında, üzerinde RK800 yazan gri android ceketiyle Connor.
-@06CB:leaveCrimeScene=Connor ve Hank olay yeri odasından çıkıp kulübün ana salonuna, cam vitrin tüplerinin ve direk dansı sahnelerinin arasına geri dönmüşler.
+@06CB:leaveCrimeScene=Connor ve Hank olay yeri odasından çıkmış, kulübün ana salonunda duruyorlar.
 SEQ:0601C_sIntroEden/mOutCar=Ön camın ardından: Connor park hâlindeki arabada oturuyor, önündeki torpidonun üstünde dans eden küçük bir kız biblosu var. Bekliyor.
 SEQ:0601C_sBadMood/MOVIE=Dışarıda, yağmurun altında: State Street'in köşesindeki Eden Club; kavisli cephesi, Eden club yazan pembe neon tabelanın altında mavi ve mor ışıl ışıl parlıyor. Girişi bir polis memuru bekliyor, Hank çoktan içeri giriyor; sokağın ilerisinde bir polis arabasının ışıkları yanıp sönüyor, bir ambulans bekliyor. Connor kaldırımda duruyor, arkadan görülüyor.
 SEQ:0601C_sDoubleDoorOpen01/Movie=Connor sundurmanın altından, polis memurunun yanından geçiyor. Girişin ötesinde, pembe ışıklı bir geçidin önüne sarı bir polis şeridi gerilmiş.
@@ -494,3 +494,5 @@ AREA:06CB:redroom=Kırmızı oda. Pembe ve kırmızı ışığa boğulmuş bir y
 AREA:06CB:blueroom=Mavi oda. Kulübün arka kısmı, camgöbeği ve elektrik mavisi ışıklarla aydınlanmış: mavi ışıklardan uzun, kavisli bir duvar, mavi ışıklı vitrin tüpleri ve bir direk sahnesi.
 AREA:06CB:violetroom=Mor oda. Koyu mor ışıklı bir yan oda; duvarlarında beyaz ışık çizgileri, vitrin tüpleri ve üzerinde DOLU ya da BOŞ yazan özel odaların kapıları.
 AREA:06CB:privaterooms=Özel odalar. Bir Eden club neon tabelasının altında, pembe perdelerle donatılmış, iki yanında özel odaların kapıları dizili bir geçit.
+AREA:06CB:staffcorridor=Personel koridoru. Personel kapısının ardında, beyaza boyanmış tuğla duvarlar arasında çıplak bir geçit.
+AREA:06CB:warehouse=Depo. Birkaç basamak aşağıda, sarı bir korkuluğun ardında karanlık bir arka oda: tuğla duvarlar, endüstriyel çamaşır makineleri, havlularla dolu çamaşır arabaları, giysi askılıkları, plastiğe sarılı paletler ve Eden Club iç çamaşırları giymiş, kımıltısız duran sıra sıra kadın ve erkek androidler.

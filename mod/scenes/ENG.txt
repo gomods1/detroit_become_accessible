@@ -494,3 +494,5 @@ AREA:06CB:redroom=Red room. A side room bathed in pink and red light, with an Ed
 AREA:06CB:blueroom=Blue room. The back of the club, lit cyan and electric blue: a tall curved wall of blue lights, blue-lit display tubes and a pole stage.
 AREA:06CB:violetroom=Violet room. A side room in deep violet light, white lines of light across its walls, display tubes and the doors of private rooms marked OCCUPIED or AVAILABLE.
 AREA:06CB:privaterooms=Private rooms. A passage hung with pink curtains under an Eden club neon sign, lined with the doors of the private rooms.
+AREA:06CB:staffcorridor=Staff corridor. Behind the staff door, a bare passage between white-painted brick walls.
+AREA:06CB:warehouse=Warehouse. A dark back room down a few steps, behind a yellow handrail: brick walls, industrial washing machines, laundry trolleys piled with towels, racks of clothes, plastic-wrapped pallets, and lines of male and female androids in Eden Club underwear standing motionless.

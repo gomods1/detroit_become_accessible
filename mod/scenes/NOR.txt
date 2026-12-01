@@ -427,7 +427,7 @@ SEQ:0601M_sAftermathEpilogue/BLOODYHANDS=Sett ovenfra ser Markus ned på den åp
 
 # 06CB Eden Club (observert i shots/capture/06CB 174227-204845, 2026-12-01)
 @06CB=Eden Club. Natt og regn i en mørk gate i sentrum, asfalten glatt og flekkete av snø. En gammel mørk sedan med lysene på ruller mot en bygning innrammet av blått neon. I bilen sitter Hank, gråhåret og skjeggete i mørk frakk, ved siden av Connor i den grå androidejakken merket RK800.
-@06CB:leaveCrimeScene=Connor og Hank har forlatt åstedsrommet og er tilbake i klubbens hovedsal, blant glassmontrene og poledance-scenene.
+@06CB:leaveCrimeScene=Connor og Hank har forlatt åstedsrommet og står i klubbens hovedsal.
 SEQ:0601C_sIntroEden/mOutCar=Gjennom frontruten: Connor sitter i den parkerte bilen med en liten danserinnefigur på dashbordet foran seg. Han venter.
 SEQ:0601C_sBadMood/MOVIE=Ute i regnet: Eden Club, en buet fasade som lyser blått og fiolett under et rosa neonskilt med teksten Eden club, på hjørnet av State Street. En politibetjent vokter inngangen, der Hank allerede er på vei inn; lenger nede i gaten blinker en politibil, og en ambulanse venter. Connor står på fortauet, sett bakfra.
 SEQ:0601C_sDoubleDoorOpen01/Movie=Connor går inn under baldakinen forbi betjenten. Innenfor inngangen er gult sperrebånd fra politiet strukket på tvers av en rosa opplyst gang.
@@ -494,3 +494,5 @@ AREA:06CB:redroom=Det røde rommet. Et siderom badet i rosa og rødt lys, med et
 AREA:06CB:blueroom=Det blå rommet. Den bakre delen av klubben, opplyst i cyan og elektrisk blått: en høy, buet vegg av blå lys, blått opplyste glassmontre og en poledance-scene.
 AREA:06CB:violetroom=Det fiolette rommet. Et siderom i dypt fiolett lys, med hvite lysstriper over veggene, glassmontre og dørene til de private rommene, merket OCCUPIED eller AVAILABLE.
 AREA:06CB:privaterooms=De private rommene. En gang med rosa forheng under et Eden club-neonskilt, med dørene til de private rommene på begge sider.
+AREA:06CB:staffcorridor=Ansattkorridoren. Bak ansattinngangen en naken gang mellom hvitmalte murvegger.
+AREA:06CB:warehouse=Lageret. Et mørkt bakrom noen trinn ned, bak et gult rekkverk: murvegger, industrivaskemaskiner, tøyvogner lastet med håndklær, klesstativer, plastinnpakkede paller og rekker av mannlige og kvinnelige androider i Eden Club-undertøy som står helt stille.

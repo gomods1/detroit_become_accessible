@@ -427,7 +427,7 @@ SEQ:0601M_sAftermathEpilogue/BLOODYHANDS=Dall'alto, Markus guarda la sua mano ap
 
 # 06CB L'Eden Club (osservato in shots/capture/06CB 174227-204845, 2026-12-01)
 @06CB=L'Eden Club. Notte e pioggia su una strada buia del centro, con l'asfalto lucido e chiazzato di neve. Una vecchia berlina scura a fari accesi avanza verso un edificio bordato di neon blu. A bordo, Hank, capelli grigi e barba, con un cappotto scuro, siede accanto a Connor, nella sua giacca grigia da androide con la scritta RK800.
-@06CB:leaveCrimeScene=Connor e Hank hanno lasciato la stanza del delitto e sono tornati nella sala principale del club, tra le teche di vetro e le pedane con il palo.
+@06CB:leaveCrimeScene=Connor e Hank hanno lasciato la stanza del delitto e si trovano nella sala principale del club.
 SEQ:0601C_sIntroEden/mOutCar=Attraverso il parabrezza: Connor è seduto nell'auto parcheggiata, con una piccola statuina di ballerina sul cruscotto davanti a sé. Aspetta.
 SEQ:0601C_sBadMood/MOVIE=Fuori, sotto la pioggia: l'Eden Club, una facciata curva che risplende di blu e di viola sotto un'insegna al neon rosa con la scritta Eden club, all'angolo di State Street. Un agente di polizia sorveglia l'ingresso, dove Hank sta già entrando; più avanti lungo la strada lampeggia un'auto della polizia e aspetta un'ambulanza. Connor è sul marciapiede, ripreso di spalle.
 SEQ:0601C_sDoubleDoorOpen01/Movie=Connor passa sotto la pensilina, accanto all'agente. Oltre l'ingresso, un nastro giallo della polizia attraversa un passaggio illuminato di rosa.
@@ -494,3 +494,5 @@ AREA:06CB:redroom=Stanza rossa. Una sala laterale inondata di luce rosa e rossa,
 AREA:06CB:blueroom=Stanza blu. Il fondo del club, illuminato di ciano e di blu elettrico: un'alta parete curva di luci blu, teche espositive illuminate di blu e una pedana con il palo.
 AREA:06CB:violetroom=Stanza viola. Una sala laterale immersa in una luce viola intensa, con linee di luce bianca sulle pareti, teche espositive e le porte dei privé, con la scritta OCCUPIED o AVAILABLE.
 AREA:06CB:privaterooms=Privé. Un passaggio drappeggiato di tende rosa sotto un'insegna al neon Eden club, fiancheggiato dalle porte dei privé.
+AREA:06CB:staffcorridor=Corridoio di servizio. Oltre la porta di servizio, un passaggio spoglio tra pareti di mattoni dipinte di bianco.
+AREA:06CB:warehouse=Magazzino. Una stanza buia sul retro, qualche gradino più in basso, oltre un corrimano giallo: pareti di mattoni, lavatrici industriali, carrelli della biancheria carichi di asciugamani, rastrelliere di vestiti, pallet avvolti nella plastica e file di androidi immobili, uomini e donne in biancheria dell'Eden Club.
