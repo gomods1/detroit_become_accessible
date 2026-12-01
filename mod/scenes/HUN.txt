@@ -14,6 +14,7 @@ X5002X_MAINMENU_*=Főmenü. Chloe, egy szőke android, halántékán világító
 @01KA=Bevezető. Kara, egy háztartási android, megérkezik gazdája, Todd Williams lepusztult házához; Todd a lányával, Alice-szel él.
 @01KB=Új otthon. Kara elvégzi a házimunkát Todd házában. Todd visszatért a videojátékaihoz; Alice fent, egyedül marad.
 @01MB=A festő. Markus egy csomag festékkel hazatér gazdája, Carl Manfred festő nagy, régi házába; Carl idős, kerekesszékes férfi.
+@02C=Társak. Esős éjszaka Detroitban. Connor, a rendőrségi android, egy bárba érkezik, hogy megkeresse Hank Anderson hadnagyot, a nyomozót, akivel együtt kell dolgoznia.
 
 # 01C A túsz (megfigyelve: shots/capture/01C, 2026-12-01)
 SEQ:0101_sIntro/Performance_capture=Egy lift emelkedik. Connor háttal áll nekünk: sötétszürke zakó, a vállán ANDROID felirat, világító kék háromszög és az RK800-as szám. Egy ezüst negyeddollárost forgat az ujjai között, a lift kijelzőjén pedig kék emeletszámok világítanak. Közeli az arcáról: fiatal, barna szemű, rendezett sötét hajú, jobb halántékán kis kék fénygyűrű.
@@ -97,6 +98,41 @@ SEQ:0101M_sMarkusPainting/ShutEyes_4=Új, üres vászon áll a festőállványon
 SEQ:0101M_sMarkusPainting/CHOOSESUBJECT=Markus háttal áll nekünk az üres vászon előtt, kezében a palettával.
 SEQ:0101M_sMarkusPainting/PAINTGP=Közeli Markus ecsetet szorító kezéről, mögötte elmosódva a festékes paletta. Gyors vonásokkal fest, Carl a festőállvány mellől figyeli.
 SEQ:0101M_sMarkusPainting/END=Markus csukott szemmel leengedi az ecsetet és a palettát; Carl a vászonra néz, aztán rá. Ekkor a műterem kétszárnyú faajtaján belép egy fiatalember: Leo, borostásan, kékeszöld dzsekiben és sötét kötött sapkában.
+
+# 02C Társak (megfigyelve: shots/capture/02C, 2026-12-01)
+SEQ:0201C_sBarIntro02/mIntroV2=Éjszaka, esőben. Connor egy bár ajtaja előtt áll, a sötét kirakatban neonfelirat világít.
+SEQ:0201C_sBarIntro02/mEnterV2 PART 1=A bár ajtaján kopott piros tábla egy kék háromszög alatt: NO ANDROIDS ALLOWED, vagyis androidoknak tilos a belépés. Alatta kerek, kutyát tiltó tábla.
+SEQ:0201C_sBarIntro02/mEnterV2 PART2=Connor belép. Szűk, félhomályos bár: hosszú fapult bárszékekkel, piros bokszok a fal mentén, hátul világító játékgépek. A pultnál ülő vendégek megfordulnak és megbámulják, köztük egy szürke sapkás férfi.
+SEQ:0201C_sBarMeetHank/mEmptyStart=Connor szürke szkennelő nézetében tekintete végigpásztázza a bárt, és megáll egy férfin, aki a pult túlsó végén görnyed, háttal: hosszú ősz haj, kopott bőrdzseki.
+SEQ:0201C_sBarMeetHank/HELLO=Connor odaáll a pulthoz Hank mellé, aki továbbra is az itala fölé görnyed, és fel sem néz: ötvenes férfi hosszú, kócos ősz hajjal és ősz szakállal, kopott barna bőrdzsekiben, alatta mintás ing.
+SEQ:0201C_sBarMeetHank/REASON=A pult mögött a csapos, egy hosszú raszta hajú, szakállas férfi figyeli kettejüket; mögötte a polcokon türkizesen világítanak az üvegek.
+SEQ:0201C_sBarMeetHank/UNDERSTANDING=Hank felemeli a poharát és iszik, Connorra rá sem pillant. Connor nyugodtan áll mellette, szürke zakóban és sötét nyakkendőben.
+SEQ:0201C_sBarMeetHank/DIPLOMACY=Connor közelebb hajol, hogy megszólaljon. Hank most először emeli fel a fejét, és ránéz: fáradt, nehéz pillájú szemek egy barázdált arcban.
+SEQ:0201C_sDistrictIntro/Arrival_alpha=Éjszaka, zuhog az eső. Felülről: lepusztult utca régi faházakkal. Egy rendőrautó villogója pirosan és kéken villog, a járdán esernyős bámészkodók tolonganak. Egy parkoló autóban Connor ül Hank mellett, mindkettejüket kék fény világítja meg.
+SEQ:0201C_sDistrictIntro/ArrivalHankTalk=A sötét autóban Hank Connor felé fordul; közeli Connorról, aki figyelmesen hallgat, halántékán világít a gyűrű.
+SEQ:0201C_sDistrictIntro/mDiplomatic=Hank megfordul az ülésen, és ráförmed Connorra; szakállas arca kemény a kék fényben.
+SEQ:0201C_sDistrictIntro/ArrivalHankLeave=Hank kiszáll az esőbe. Connor egyedül marad az anyósülésen, a szélvédőn át látjuk, mögötte elmosódnak a bámészkodók és a villogó fények.
+SEQ:0201C_sDistrictIntro/ConnorExit=Connor is kiszáll az autóból, és elindul az esernyős bámészkodók felé; a rendőrautó fényszórói vakítanak a nedves úttesten.
+SEQ:0201C_sDistrictCordon/CONDITION GAUCHE=A ház előtti rendőrkordonnál egy android rendőr fekete DETROIT POLICE egyenruhában és sapkában, mellén PC200 felirattal, elállja Connor útját; Hank, akinek ősz hajáról és szakállából csöpög az eső, visszafordul feléjük.
+SEQ:0201C_sDistrictCordon2/mAlways=A háznál egy termetes, ősz bajszú nyomozó vár, sötét kabátban, alatta fekete garbó, arcán folyik az eső.
+SEQ:0201C_sDistrictCordon2/mAlways_2=Felülről a ház előkertje: szeméttel teli, gazos földdarab a rendőrségi reflektorok fényében, két fehér kuka az ösvény mellett, a kerítésen túl pedig a bámészkodók tömege és egy kisbusz nyitott hátsó ajtókkal.
+SEQ:0201C_sHouseAgendaNew01/START=Egy megroggyant fatornácon át a házba: sötét, mocskos szobák hámló falakkal, a padlón szemét, egy összecsukható asztal alatt zsákok és régi ruhák halmai. A rendőrségi reflektorok átvágják a homályt, amelyben fényes CSI-overallos helyszínelők dolgoznak.
+SEQ:0201C_sLivingBody/mStart=Közeli a holttestről: egy testes, hosszú sötét hajú, bajuszos férfi ül a falnak roskadva, csukott szemmel, szürke bőrrel. Sötét pólóját számos szúrt seb szaggatja; a fal mögötte csupa vér.
+SEQ:0201C_sLivingKnife/AnalyzeKnife=Közeli egy konyhakésről, amely a szőnyegen fekszik egy sárga bizonyítékjelölő mellett; pengéjén sötét, rászáradt vér.
+SEQ:0201C_sLivingCoke/mStart_withCSI_2=Közeli egy zsúfolt asztalról: dobozok, befőttesüvegek és palackok között egy kis műanyag zacskó és szétszórt piros kristályok.
+SEQ:0201C_sLivingBlood/ConnorTaste=Connor leguggol egy sárga jelölő mellé, két ujjával megérinti a padlón lévő vért, és az ajkához emeli. Aztán felemelt két ujjal Hank felé fordul.
+SEQ:0201C_sLivingInscriptions/SMOOTH=Közeli a holttest melletti falról: nagy fekete nagybetűk, csorgó ecsetvonásokkal festve, kiadják a feliratot: I AM ALIVE, vagyis „élek”.
+SEQ:0201C_sNewReconstructBody/mReconstruct=Rekonstrukció: a nappali szemcsés, szürkéskék képpé dermed. A férfi fehér, drótvázas körvonala a véres falnak roskadva ül, ott, ahol a holtteste van, mellette üres üvegek; Connor egészen közel guggol.
+SEQ:0201C_sUnlockReconCarlosblood0/Analysis=A rekonstrukcióban a drótvázas férfi széttárt karokkal végigtántorog a szobán, aztán összegörnyed, és a padló felé zuhan.
+SEQ:0201C_sUnlockReconCarlosblood1/Analysis=A rekonstrukció egy másik pillanata: két drótvázas alak szorosan egymásba kapaszkodik, a termetes férfi előrehajol a másik fölé.
+SEQ:0201C_sUnlockReconCarlosblood2/Analysis=A rekonstrukció eljut a szoba hátsó ajtajáig: az ajtóban egy drótvázas alak áll, mögötte csempézett padló; a kezében valami pirossal körvonalazott tárgy.
+SEQ:0201C_sHouseHankLeave=A félhomályos nappaliban Hank fáradtan, megviselten indulni készül, mögötte a falon az I AM ALIVE felirat. Aztán Connor egyedül áll a homályban.
+SEQ:0201C_sKitchenFallenChair/mStart=A konyha: szűk helyiség, amelyet egyetlen fali lámpa és egy rendőrségi reflektor világít meg; régi hűtő fotókkal és cetlikkel teleragasztva, egy naptár, egy radiátor. Egy faszék felborulva hever; mellette egy maszkos rendőr áll.
+SEQ:0201C_sKitchenBaseballBat/mStart=A konyha padlóján, a 9-es sárga jelölő mellett egy sötét baseballütő hever; Connor keze felé nyúl.
+SEQ:0201C_sNewReconstructBat/mReconstruct=Rekonstrukció a konyhában, szemcsés szürkéskékben: egy pirossal körvonalazott baseballütő a padlóra zuhan, egy drótvázas alak pedig elterülve fekszik a szétszórt holmik között.
+SEQ:0201C_sUnlockReconBatKnife/Analysis=A rekonstrukcióban egy termetes drótvázas alak a válla fölött hátralendíti a pirossal körvonalazott ütőt; vele szemben egy másik alak felemeli nyitott tenyerét.
+SEQ:0201C_sUnlockReconBatAndroid/Analysis=Egy másik pillanat: egy drótvázas alak egy széken a tűzhely mellett, felemelt ököllel, mögötte a fali tartón egy pirossal körvonalazott kés; a közelben a másik alak a piros ütőt markolja.
+SEQ:0201C_sShowerCurtain/CamIco=Connor elhúz egy mocskos zuhanyfüggönyt. A mögötte lévő csempét ugyanaz a firka borítja, rA9, újra és újra leírva sötét, remegő betűkkel.
 
 # 01KB Új otthon (megfigyelve: shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alice szobája. Alice bemászik a sarokban álló, lepedőkből épített sátorba, amelyet színes fényfüzérek világítanak meg.

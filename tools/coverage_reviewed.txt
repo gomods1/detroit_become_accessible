@@ -103,3 +103,22 @@
 0101M_sStarvingDialog Carl's remark under the play camera
 0101M_sWaiting0* Carl's impatient remarks under the play camera
 0101M_sTvAds channel switches to ads while the camera stays on the breakfast tray; the ads are not on screen
+# 02C Partners: look-at hints, prompts and the forensic team's, Chris's and Hank's routines under the play camera
+# (voices only), clips that start with a described shot, conversation close-ups (shots/capture/02C, 2026-12-01).
+0201C_sFaceScanMPAR scan prompt behind Connor under the play camera (the bar is described on sBarIntro02/mEnterV2 PART2)
+0201C_sHokami* look-at (Q) hints under the play camera (bar faces, blood traces, wall writing)
+0201C_sDistrictIntro_ReporterEnd reporter's question off screen while the camera stays on Connor in the car
+0201C_sLookAtDialog look-at prompt under the play camera during Hank's briefing
+0201C_sBathroomDoor bathroom door registered under the play camera at the house entry
+0201C_sCorridorBackyardDoor door prompt under the play camera
+0201C_sHouseCSI* forensic officers' routines and remarks under the play camera
+0201C_sHouseChris* officer Chris's moves and remarks under the play camera
+0201C_sHouseHankAgenda* Hank's moves and remarks while the player searches (play camera; voices only)
+0201C_sConnorBodyReactStart Connor's reaction under the reconstruction transition (sNewReconstructBody described)
+0201C_sConnorBatReact Connor's reaction under the reconstruction transition (sNewReconstructBat described)
+0201C_sBodyMPAR leaving the body close-up, back to the play camera
+0201C_sBatMPAR leaving the bat close-up, back to the play camera
+0201C_sResetObjectPos bat put back after the examination, play camera
+0201C_sWound conversation close-ups by the body after the examination (body on sLivingBody)
+0201C_sDistrictHankEnd Hank off screen while the play camera stays on Connor in the living room
+0201C_sHankWaitInLiving play camera on Connor in the living room, Hank off screen

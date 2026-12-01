@@ -14,6 +14,7 @@ X5002X_MAINMENU_*=Main menu. Chloe, a blond android with a glowing ring on her t
 @01KA=Opening. Kara, a household android, arrives at the run-down house of her owner Todd Williams, who lives with his daughter Alice.
 @01KB=A New Home. Kara does the housework in Todd's house. Todd has gone back to his video games; Alice keeps to herself upstairs.
 @01MB=The Painter. Markus comes home with a parcel of paints to the big old house of his owner, the painter Carl Manfred, an elderly man who uses a wheelchair.
+@02C=Partners. A rainy night in Detroit. Connor, the police android, comes to a bar looking for Lieutenant Hank Anderson, the detective he is to work with.
 
 # 01C The Hostage (observed in shots/capture/01C, 2026-12-01)
 SEQ:0101_sIntro/Performance_capture=A lift, rising. Connor stands with his back to us: a dark grey jacket with ANDROID across the shoulders, a glowing blue triangle and the number RK800. He turns a silver quarter between his fingers while blue floor numbers glow on the lift's display. Close on his face: young, brown-eyed, neat dark hair, a small ring of blue light on his right temple.
@@ -97,6 +98,41 @@ SEQ:0101M_sMarkusPainting/ShutEyes_4=A fresh blank canvas stands on the easel. E
 SEQ:0101M_sMarkusPainting/CHOOSESUBJECT=Markus stands with his back to us before the blank canvas, palette in hand.
 SEQ:0101M_sMarkusPainting/PAINTGP=Close on Markus's hand tight around the brush, the loaded palette blurred behind. He paints in quick strokes while Carl watches from beside the easel.
 SEQ:0101M_sMarkusPainting/END=Markus lowers brush and palette, eyes shut; Carl gazes at the canvas, then at him. Then a young man walks in through the studio's wooden double doors: Leo, unshaven, in a teal jacket and a dark knit cap.
+
+# 02C Partners (observed in shots/capture/02C, 2026-12-01)
+SEQ:0201C_sBarIntro02/mIntroV2=Night, in the rain. Connor stands at the door of a bar, a neon sign glowing in its dark window.
+SEQ:0201C_sBarIntro02/mEnterV2 PART 1=On the bar door, a worn red sign under a blue triangle: NO ANDROIDS ALLOWED. Below it, a round no-dogs sign.
+SEQ:0201C_sBarIntro02/mEnterV2 PART2=Connor walks in. A narrow, dim bar: a long wooden counter lined with stools, red booths along the wall, arcade machines glowing at the back. Customers at the counter turn to stare at him, among them a man in a grey beanie.
+SEQ:0201C_sBarMeetHank/mEmptyStart=In Connor's grey scan view, his gaze sweeps the bar and settles on a man hunched at the far end of the counter, his back turned: long grey hair, a worn leather jacket.
+SEQ:0201C_sBarMeetHank/HELLO=Connor stands at the counter beside Hank, who stays hunched over his drink and does not look up: a man in his fifties with long, untidy grey hair, a grey beard and a worn brown leather jacket over a patterned shirt.
+SEQ:0201C_sBarMeetHank/REASON=Behind the counter, the bartender, a man with long dreadlocks and a beard, watches the two of them, bottles glowing teal on the shelves behind him.
+SEQ:0201C_sBarMeetHank/UNDERSTANDING=Hank lifts his glass and drinks without a glance at Connor, who stands calmly at his shoulder in his grey jacket and dark tie.
+SEQ:0201C_sBarMeetHank/DIPLOMACY=Connor leans in to speak. For the first time Hank raises his head and looks at him: tired, heavy-lidded eyes in a lined face.
+SEQ:0201C_sDistrictIntro/Arrival_alpha=Night, pouring rain. From above, a run-down street of old wooden houses: a police car's lights flash red and blue, and onlookers under umbrellas crowd the pavement. Inside a parked car, Connor sits beside Hank, both lit blue.
+SEQ:0201C_sDistrictIntro/ArrivalHankTalk=In the dark car, Hank turns toward Connor; close on Connor, the ring at his temple glowing, as he listens.
+SEQ:0201C_sDistrictIntro/mDiplomatic=Hank twists round in his seat and snaps at Connor, his bearded face hard in the blue light.
+SEQ:0201C_sDistrictIntro/ArrivalHankLeave=Hank gets out into the rain. Connor stays alone in the passenger seat, seen through the windscreen, onlookers and flashing lights blurred behind him.
+SEQ:0201C_sDistrictIntro/ConnorExit=Connor gets out of the car too and walks toward the onlookers under their umbrellas, the police car's headlights glaring on the wet street.
+SEQ:0201C_sDistrictCordon/CONDITION GAUCHE=At the police line in front of the house, an android officer in a black DETROIT POLICE uniform and cap, PC200 on his chest, bars Connor's way; Hank, rain dripping from his grey hair and beard, turns back to them.
+SEQ:0201C_sDistrictCordon2/mAlways=By the house waits a heavyset detective with a grey moustache, in a dark jacket over a black roll-neck, rain running down his face.
+SEQ:0201C_sDistrictCordon2/mAlways_2=From above, the front yard of the house: a littered patch of weeds lit by police floodlights, two white bins by the path, and beyond the fence the crowd of onlookers and a van with its back doors open.
+SEQ:0201C_sHouseAgendaNew01/START=Up a sagging wooden porch and into the house: dark, filthy rooms with peeling walls, the floor strewn with rubbish, bin bags and old clothes heaped under a folding table. Police floodlights cut the gloom, where forensic officers in shiny CSI overalls work.
+SEQ:0201C_sLivingBody/mStart=Close on the body: a heavy man with long dark hair and a moustache lies slumped against the wall, eyes closed, skin grey. His dark T-shirt is torn by many stab wounds; the wall behind him is smeared with blood.
+SEQ:0201C_sLivingKnife/AnalyzeKnife=Close on a kitchen knife lying on the carpet beside a yellow evidence marker, its blade crusted with dark, dried blood.
+SEQ:0201C_sLivingCoke/mStart_withCSI_2=Close on a cluttered table: among cans, jars and bottles lie a small plastic bag and a scatter of red crystals.
+SEQ:0201C_sLivingBlood/ConnorTaste=Connor crouches by a yellow evidence marker, touches two fingers to the blood on the floor and raises them to his lips. Then he holds the two fingers up as he turns to Hank.
+SEQ:0201C_sLivingInscriptions/SMOOTH=Close on the wall by the body: big black capital letters, painted in dripping strokes, spell out I AM ALIVE.
+SEQ:0201C_sNewReconstructBody/mReconstruct=Reconstruction: the living room freezes in grainy grey-blue. A white wireframe outline of the man sits slumped against the bloodied wall where his body is, empty bottles beside him; Connor crouches close by.
+SEQ:0201C_sUnlockReconCarlosblood0/Analysis=In the reconstruction, the wireframe man stumbles across the room, arms flung out, then doubles over and drops toward the floor.
+SEQ:0201C_sUnlockReconCarlosblood1/Analysis=Another moment of the reconstruction: two wireframe figures locked close together, the big man bent forward over the other.
+SEQ:0201C_sUnlockReconCarlosblood2/Analysis=The reconstruction reaches a door at the back of the room: a wireframe figure stands in the doorway, a tiled floor beyond; in its hand, something outlined in red.
+SEQ:0201C_sHouseHankLeave=In the dim living room, Hank turns to leave, tired and drawn, the words I AM ALIVE painted on the wall behind him. Then Connor stands alone in the gloom.
+SEQ:0201C_sKitchenFallenChair/mStart=The kitchen: a cramped room lit by a single wall lamp and a police floodlight, an old fridge covered in photos and notes, a calendar, a radiator. A wooden chair lies tipped over; a masked police officer stands by.
+SEQ:0201C_sKitchenBaseballBat/mStart=On the kitchen floor, beside yellow evidence marker 9, lies a dark baseball bat; Connor's hand reaches toward it.
+SEQ:0201C_sNewReconstructBat/mReconstruct=Reconstruction in the kitchen, grainy grey-blue: a baseball bat outlined in red tumbles to the floor, and a wireframe figure lies sprawled among scattered things.
+SEQ:0201C_sUnlockReconBatKnife/Analysis=In the reconstruction, a heavy wireframe figure swings the red-outlined bat back over its shoulder; facing it, another figure throws up an open hand.
+SEQ:0201C_sUnlockReconBatAndroid/Analysis=Another moment: a wireframe figure on a chair by the cooker, fists raised, a knife outlined in red on the wall rack behind it; nearby, the other figure grips the red bat.
+SEQ:0201C_sShowerCurtain/CamIco=Connor draws back a grimy shower curtain. The tiles behind are covered with the same scrawl, rA9, written over and over in dark, shaky letters.
 
 # 01KB A New Home (observed in shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alice's room. Alice crawls into a tent of sheets in the corner, lit by strings of coloured lights.

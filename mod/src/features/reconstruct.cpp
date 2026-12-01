@@ -9,6 +9,7 @@
 #include <string>
 #include <thread>
 
+#include "core/input.h"
 #include "core/log.h"
 #include "core/speech.h"
 #include "core/text.h"
@@ -174,6 +175,48 @@ bool SweepForPrompt(int job) {
             for (int w = 0; w < 40 && facing::Busy() && !prompts::AnyVisible(); ++w) Sleep(50);
             for (int w = 0; w < 12 && !prompts::AnyVisible(); ++w) Sleep(50);  // drawn a moment after it comes into view
         }
+    if (prompts::AnyVisible()) return true;
+    // The reconstruction camera is an orbit with yaw / pitch limits, not the gameplay camera: the world-point turns
+    // above push one way into a limit and never try the other side (02C, 2026-12-01: "VINIERON DE LA COCINA" showed
+    // only with the view turned left and down; every ring point asked for a right turn). Scan the camera itself:
+    // left then right at three heights, back to the start, stopping as soon as a prompt is drawn.
+    LOG("reconstruct: rings found nothing; scanning the camera");
+    auto mouse = [](int dx, int dy) {
+        INPUT in{};
+        in.type = INPUT_MOUSE;
+        in.mi.dx = dx;
+        in.mi.dy = dy;
+        in.mi.dwFlags = MOUSEEVENTF_MOVE;
+        SendInput(1, &in, sizeof in);
+    };
+    auto seen = [&] {
+        for (int w = 0; w < 6; ++w) {
+            if (prompts::AnyVisible()) return true;
+            Sleep(50);
+        }
+        return prompts::AnyVisible();
+    };
+    const int kStep = 120, kSteps = 18;  // ~5 degrees a step (24 counts per degree), ~90 degrees each way
+    for (int dyLevel : {0, 160, 160, -480}) {  // level, lower, lower still, then up above the start
+        if (g_job != job || !Active()) return false;
+        if (dyLevel) {
+            mouse(0, dyLevel);
+            if (seen()) return true;
+        }
+        for (int dir : {-1, 1}) {
+            for (int k = 0; k < kSteps; ++k) {
+                if (g_job != job || !Active() || !input::GameInFront()) return false;
+                mouse(dir * kStep, 0);
+                if (seen()) {
+                    LOG("reconstruct: prompt drawn after a camera scan step (%d, level %d)", dir * (k + 1), dyLevel);
+                    return true;
+                }
+            }
+            mouse(-dir * kStep * kSteps, 0);  // back to the middle before the other side
+            Sleep(150);
+        }
+    }
+    mouse(0, 160);  // the starting height again
     return prompts::AnyVisible();
 }
 

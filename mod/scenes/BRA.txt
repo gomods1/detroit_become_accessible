@@ -14,6 +14,7 @@ X5002X_MAINMENU_*=Menu principal. Chloe, uma androide loira com um anel luminoso
 @01KA=Abertura. Kara, uma androide doméstica, chega à casa malcuidada de seu dono, Todd Williams, que mora com a filha, Alice.
 @01KB=Novo lar. Kara faz o serviço da casa de Todd. Todd voltou para os videogames; Alice fica na dela, no andar de cima.
 @01MB=O pintor. Markus volta com um pacote de tintas para a casa grande e antiga de seu dono, o pintor Carl Manfred, um homem idoso que usa cadeira de rodas.
+@02C=Parceiros. Uma noite chuvosa em Detroit. Connor, o androide da polícia, vai a um bar procurar o tenente Hank Anderson, o detetive com quem vai trabalhar.
 
 # 01C A refém (observado em shots/capture/01C, 2026-12-01)
 SEQ:0101_sIntro/Performance_capture=Um elevador subindo. Connor está de costas: uma jaqueta cinza-escura com ANDROID escrito nos ombros, um triângulo azul luminoso e o número RK800. Ele gira entre os dedos uma moeda prateada de vinte e cinco centavos enquanto, no painel do elevador, os números dos andares brilham em azul. Close no rosto dele: jovem, olhos castanhos, cabelo escuro bem penteado e um pequeno anel de luz azul na têmpora direita.
@@ -97,6 +98,41 @@ SEQ:0101M_sMarkusPainting/ShutEyes_4=Uma tela nova, em branco, está no cavalete
 SEQ:0101M_sMarkusPainting/CHOOSESUBJECT=Markus está de costas diante da tela em branco, de paleta na mão.
 SEQ:0101M_sMarkusPainting/PAINTGP=Close na mão de Markus apertando o pincel, com a paleta cheia de tinta desfocada atrás. Ele pinta com traços rápidos enquanto Carl observa ao lado do cavalete.
 SEQ:0101M_sMarkusPainting/END=Markus abaixa o pincel e a paleta, de olhos fechados; Carl contempla a tela e depois olha para ele. Então um rapaz entra pelas portas duplas de madeira do ateliê: Leo, com a barba por fazer, jaqueta verde-azulada e gorro de tricô escuro.
+
+# 02C Parceiros (observado em shots/capture/02C, 2026-12-01)
+SEQ:0201C_sBarIntro02/mIntroV2=Noite, na chuva. Connor está parado na porta de um bar, com um letreiro de neon aceso na vitrine escura.
+SEQ:0201C_sBarIntro02/mEnterV2 PART 1=Na porta do bar, uma placa vermelha gasta sob um triângulo azul: NO ANDROIDS ALLOWED, proibida a entrada de androides. Embaixo, uma placa redonda de proibido cães.
+SEQ:0201C_sBarIntro02/mEnterV2 PART2=Connor entra. Um bar estreito e escuro: um balcão comprido de madeira cheio de banquetas, mesas com bancos estofados vermelhos junto à parede, máquinas de fliperama acesas no fundo. Os clientes no balcão se viram para encará-lo, entre eles um homem de gorro cinza.
+SEQ:0201C_sBarMeetHank/mEmptyStart=Na visão de análise de Connor, toda em cinza, o olhar dele percorre o bar e para em um homem curvado no fim do balcão, de costas: cabelo comprido e grisalho, uma jaqueta de couro surrada.
+SEQ:0201C_sBarMeetHank/HELLO=Connor para no balcão ao lado de Hank, que continua debruçado sobre a bebida, sem levantar os olhos: um homem de uns cinquenta anos, de cabelo comprido, grisalho e desgrenhado, barba grisalha e uma jaqueta de couro marrom surrada sobre uma camisa estampada.
+SEQ:0201C_sBarMeetHank/REASON=Atrás do balcão, o barman, um homem de barba e dreads compridos, observa os dois; atrás dele, as garrafas brilham em verde-azulado nas prateleiras.
+SEQ:0201C_sBarMeetHank/UNDERSTANDING=Hank levanta o copo e bebe sem olhar para Connor, que continua calmo ao lado dele, de jaqueta cinza e gravata escura.
+SEQ:0201C_sBarMeetHank/DIPLOMACY=Connor se inclina para falar com ele. Pela primeira vez, Hank levanta a cabeça e olha para ele: olhos cansados, de pálpebras pesadas, num rosto marcado.
+SEQ:0201C_sDistrictIntro/Arrival_alpha=Noite, chuva forte. Vista de cima, uma rua decadente de casas velhas de madeira: as luzes de uma viatura piscam em vermelho e azul, e curiosos com guarda-chuvas se aglomeram na calçada. Dentro de um carro estacionado, Connor está sentado ao lado de Hank, os dois banhados de luz azul.
+SEQ:0201C_sDistrictIntro/ArrivalHankTalk=No carro escuro, Hank se vira para Connor; close em Connor, com o anel da têmpora aceso, enquanto ele escuta.
+SEQ:0201C_sDistrictIntro/mDiplomatic=Hank se vira no banco e fala com Connor de um jeito ríspido, o rosto barbudo duro sob a luz azul.
+SEQ:0201C_sDistrictIntro/ArrivalHankLeave=Hank sai para a chuva. Connor fica sozinho no banco do passageiro, visto através do para-brisa, com os curiosos e as luzes piscando desfocados atrás dele.
+SEQ:0201C_sDistrictIntro/ConnorExit=Connor também sai do carro e caminha em direção aos curiosos com seus guarda-chuvas, enquanto os faróis da viatura ofuscam na rua molhada.
+SEQ:0201C_sDistrictCordon/CONDITION GAUCHE=No cordão de isolamento em frente à casa, um policial androide de uniforme e quepe pretos da DETROIT POLICE, com PC200 no peito, bloqueia a passagem de Connor; Hank, com a chuva pingando do cabelo e da barba grisalhos, se vira para os dois.
+SEQ:0201C_sDistrictCordon2/mAlways=Perto da casa, espera um detetive corpulento de bigode grisalho, de jaqueta escura sobre uma blusa preta de gola alta, com a chuva escorrendo pelo rosto.
+SEQ:0201C_sDistrictCordon2/mAlways_2=Vista de cima, o quintal da frente da casa: um pedaço de mato cheio de lixo, iluminado pelos holofotes da polícia, duas lixeiras brancas junto ao caminho e, depois da cerca, a multidão de curiosos e uma van com as portas traseiras abertas.
+SEQ:0201C_sHouseAgendaNew01/START=Pela varanda de madeira empenada, entra-se na casa: cômodos escuros e imundos de paredes descascadas, o chão coberto de lixo, sacos de lixo e roupas velhas amontoados debaixo de uma mesa dobrável. Os holofotes da polícia cortam a penumbra, onde peritos trabalham de macacões brilhantes da CSI.
+SEQ:0201C_sLivingBody/mStart=Close no corpo: um homem corpulento de cabelo comprido escuro e bigode está caído contra a parede, de olhos fechados e pele acinzentada. A camiseta escura está rasgada por muitas facadas; a parede atrás dele está manchada de sangue.
+SEQ:0201C_sLivingKnife/AnalyzeKnife=Close em uma faca de cozinha caída no carpete, ao lado de um marcador amarelo de evidência, com a lâmina coberta de sangue escuro e seco.
+SEQ:0201C_sLivingCoke/mStart_withCSI_2=Close em uma mesa bagunçada: entre latas, potes e garrafas, há um saquinho plástico e uns cristais vermelhos espalhados.
+SEQ:0201C_sLivingBlood/ConnorTaste=Connor se agacha ao lado de um marcador amarelo, toca o sangue no chão com dois dedos e os leva aos lábios. Depois, com os dois dedos erguidos, se vira para Hank.
+SEQ:0201C_sLivingInscriptions/SMOOTH=Close na parede ao lado do corpo: grandes letras maiúsculas pretas, pintadas em traços escorridos, formam as palavras I AM ALIVE, estou vivo.
+SEQ:0201C_sNewReconstructBody/mReconstruct=Reconstituição: a sala congela num cinza-azulado granulado. Uma silhueta branca do homem, em malha de arame, está caída contra a parede ensanguentada, onde está o corpo dele, com garrafas vazias ao lado; Connor está agachado bem perto.
+SEQ:0201C_sUnlockReconCarlosblood0/Analysis=Na reconstituição, o homem de arame atravessa a sala cambaleando, de braços abertos, depois se curva e despenca em direção ao chão.
+SEQ:0201C_sUnlockReconCarlosblood1/Analysis=Outro momento da reconstituição: duas figuras de arame grudadas uma na outra, o homem corpulento curvado para a frente sobre a outra.
+SEQ:0201C_sUnlockReconCarlosblood2/Analysis=A reconstituição chega a uma porta no fundo da sala: uma figura de arame está parada na entrada, com um piso de azulejos atrás; na mão, algo contornado em vermelho.
+SEQ:0201C_sHouseHankLeave=Na sala escura, Hank se vira para ir embora, cansado e abatido, com as palavras I AM ALIVE pintadas na parede atrás dele. Depois, Connor fica sozinho na penumbra.
+SEQ:0201C_sKitchenFallenChair/mStart=A cozinha: um cômodo apertado, iluminado por uma única luminária de parede e um holofote da polícia, uma geladeira velha coberta de fotos e bilhetes, um calendário, um aquecedor. Uma cadeira de madeira está tombada; ao lado, há um policial de máscara.
+SEQ:0201C_sKitchenBaseballBat/mStart=No chão da cozinha, ao lado do marcador amarelo número 9, está um taco de beisebol escuro; a mão de Connor se estende até ele.
+SEQ:0201C_sNewReconstructBat/mReconstruct=Reconstituição na cozinha, em cinza-azulado granulado: um taco de beisebol contornado em vermelho cai no chão, e uma figura de arame está estirada entre objetos espalhados.
+SEQ:0201C_sUnlockReconBatKnife/Analysis=Na reconstituição, uma figura de arame corpulenta leva o taco contornado em vermelho para trás, por cima do ombro; de frente para ela, outra figura ergue a mão aberta.
+SEQ:0201C_sUnlockReconBatAndroid/Analysis=Outro momento: uma figura de arame numa cadeira ao lado do fogão, de punhos erguidos, com uma faca contornada em vermelho no suporte da parede atrás dela; perto, a outra figura segura firme o taco vermelho.
+SEQ:0201C_sShowerCurtain/CamIco=Connor puxa uma cortina de chuveiro imunda. Os azulejos atrás estão cobertos do mesmo rabisco, rA9, escrito sem parar em letras escuras e trêmulas.
 
 # 01KB Novo lar (observado em shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=O quarto de Alice. Alice entra engatinhando numa cabana de lençóis no canto, iluminada por cordões de luzinhas coloridas.

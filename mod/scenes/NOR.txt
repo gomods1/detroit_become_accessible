@@ -14,6 +14,7 @@ X5002X_MAINMENU_*=Hovedmeny. Chloe, en blond androide med en lysende ring ved ti
 @01KA=Åpningen. Husholdningsandroiden Kara kommer til det forfalne huset til eieren sin, Todd Williams, som bor der med datteren Alice.
 @01KB=Et nytt hjem. Kara gjør husarbeidet i Todds hus. Todd sitter med videospillene sine igjen; Alice holder seg for seg selv i andre etasje.
 @01MB=Maleren. Markus kommer hjem med en pakke maling til det store, gamle huset til eieren sin, maleren Carl Manfred, en eldre mann i rullestol.
+@02C=Partnere. En regnfull natt i Detroit. Politiandroiden Connor kommer til en bar for å lete etter overbetjent Hank Anderson, etterforskeren han skal jobbe sammen med.
 
 # 01C Gisselet (observert i shots/capture/01C, 2026-12-01)
 SEQ:0101_sIntro/Performance_capture=En heis på vei opp. Connor står med ryggen til oss: en mørkegrå jakke med ANDROID over skuldrene, en lysende blå trekant og nummeret RK800. Han lar en sølvfarget kvartdollar vandre mellom fingrene mens blå etasjetall lyser på heisens display. Nærbilde av ansiktet hans: ung, brune øyne, velstelt mørkt hår og en liten ring av blått lys ved høyre tinning.
@@ -97,6 +98,41 @@ SEQ:0101M_sMarkusPainting/ShutEyes_4=Et nytt, tomt lerret står på staffeliet. 
 SEQ:0101M_sMarkusPainting/CHOOSESUBJECT=Markus står med ryggen til oss foran det tomme lerretet, med paletten i hånden.
 SEQ:0101M_sMarkusPainting/PAINTGP=Nærbilde av hånden til Markus som griper hardt om penselen, med den fulle paletten uskarp bak. Han maler med raske strøk mens Carl ser på fra siden av staffeliet.
 SEQ:0101M_sMarkusPainting/END=Markus senker pensel og palett med lukkede øyne; Carl betrakter lerretet og så ham. Så kommer en ung mann inn gjennom de doble tredørene til atelieret: Leo, ubarbert, i en blågrønn jakke og en mørk strikkelue.
+
+# 02C Partnere (observert i shots/capture/02C, 2026-12-01)
+SEQ:0201C_sBarIntro02/mIntroV2=Natt, i regnet. Connor står ved døra til en bar, med et neonskilt som lyser i det mørke vinduet.
+SEQ:0201C_sBarIntro02/mEnterV2 PART 1=På bardøra et slitt rødt skilt under en blå trekant: NO ANDROIDS ALLOWED, ingen adgang for androider. Under det et rundt skilt med forbud mot hunder.
+SEQ:0201C_sBarIntro02/mEnterV2 PART2=Connor går inn. En trang, dunkel bar: en lang bardisk av tre med barkrakker, røde båser langs veggen og lysende arkademaskiner innerst. Gjestene ved disken snur seg og stirrer på ham, blant dem en mann med grå lue.
+SEQ:0201C_sBarMeetHank/mEmptyStart=I Connors grå skannevisning glir blikket hans gjennom baren og stanser ved en mann som sitter sammensunket innerst ved disken, med ryggen til: langt grått hår, en slitt skinnjakke.
+SEQ:0201C_sBarMeetHank/HELLO=Connor stiller seg ved disken ved siden av Hank, som blir sittende bøyd over drinken sin uten å se opp: en mann i femtiårene med langt, rufsete grått hår, grått skjegg og en slitt brun skinnjakke over en mønstret skjorte.
+SEQ:0201C_sBarMeetHank/REASON=Bak disken holder bartenderen, en mann med lange dreadlocks og skjegg, øye med de to; bak ham lyser flaskene blågrønt i hyllene.
+SEQ:0201C_sBarMeetHank/UNDERSTANDING=Hank løfter glasset og drikker uten å se på Connor, som står rolig ved skulderen hans i grå jakke og mørkt slips.
+SEQ:0201C_sBarMeetHank/DIPLOMACY=Connor lener seg inn for å snakke. For første gang løfter Hank hodet og ser på ham: slitne øyne med tunge øyelokk i et furete ansikt.
+SEQ:0201C_sDistrictIntro/Arrival_alpha=Natt, øsende regn. Ovenfra en forfallen gate med gamle trehus: lysene på en politibil blinker rødt og blått, og nysgjerrige under paraplyer stimler sammen på fortauet. I en parkert bil sitter Connor ved siden av Hank, begge badet i blått lys.
+SEQ:0201C_sDistrictIntro/ArrivalHankTalk=I den mørke bilen snur Hank seg mot Connor; nærbilde av Connor, ringen ved tinningen lyser, mens han lytter.
+SEQ:0201C_sDistrictIntro/mDiplomatic=Hank vrir seg rundt i setet og freser til Connor, det skjeggete ansiktet hardt i det blå lyset.
+SEQ:0201C_sDistrictIntro/ArrivalHankLeave=Hank går ut i regnet. Connor blir sittende alene i passasjersetet, sett gjennom frontruta, med de nysgjerrige og blinklysene uskarpe bak seg.
+SEQ:0201C_sDistrictIntro/ConnorExit=Connor går også ut av bilen og mot de nysgjerrige under paraplyene, mens frontlyktene på politibilen blender på den våte gata.
+SEQ:0201C_sDistrictCordon/CONDITION GAUCHE=Ved politisperringen foran huset sperrer en androidebetjent i svart DETROIT POLICE-uniform og uniformslue, PC200 på brystet, veien for Connor; Hank, med regnet dryppende fra det grå håret og skjegget, snur seg mot dem.
+SEQ:0201C_sDistrictCordon2/mAlways=Ved huset venter en kraftig etterforsker med grå bart, i mørk jakke over en svart høyhalset genser, med regnet rennende nedover ansiktet.
+SEQ:0201C_sDistrictCordon2/mAlways_2=Ovenfra forhagen til huset: en flekk ugress full av søppel, opplyst av politiets lyskastere, to hvite søppeldunker ved stien, og bak gjerdet mengden av nysgjerrige og en varebil med åpne bakdører.
+SEQ:0201C_sHouseAgendaNew01/START=Opp en sammensunket treveranda og inn i huset: mørke, skitne rom med flassende vegger, gulvet strødd med søppel, søppelsekker og gamle klær dynget opp under et klappbord. Politiets lyskastere skjærer gjennom halvmørket, der krimteknikere i blanke CSI-drakter arbeider.
+SEQ:0201C_sLivingBody/mStart=Nærbilde av liket: en tung mann med langt mørkt hår og bart sitter sammensunket mot veggen, med lukkede øyne og grå hud. Den mørke T-skjorten er flerret opp av mange knivstikk; veggen bak ham er innsmurt med blod.
+SEQ:0201C_sLivingKnife/AnalyzeKnife=Nærbilde av en kjøkkenkniv som ligger på teppet ved siden av en gul bevismarkør, med bladet dekket av mørkt, inntørket blod.
+SEQ:0201C_sLivingCoke/mStart_withCSI_2=Nærbilde av et rotete bord: mellom bokser, glass og flasker ligger en liten plastpose og noen spredte røde krystaller.
+SEQ:0201C_sLivingBlood/ConnorTaste=Connor setter seg på huk ved en gul bevismarkør, rører ved blodet på gulvet med to fingre og fører dem til leppene. Så holder han de to fingrene opp mens han snur seg mot Hank.
+SEQ:0201C_sLivingInscriptions/SMOOTH=Nærbilde av veggen ved liket: store svarte blokkbokstaver, malt med rennende strøk, danner ordene I AM ALIVE, jeg lever.
+SEQ:0201C_sNewReconstructBody/mReconstruct=Rekonstruksjon: Stua fryser i kornete gråblått. En hvit trådmodell av mannen sitter sammensunket mot den blodige veggen, der liket hans er, med tomme flasker ved siden av; Connor sitter på huk like ved.
+SEQ:0201C_sUnlockReconCarlosblood0/Analysis=I rekonstruksjonen sjangler trådmannen gjennom rommet med armene ut til siden, før han bøyer seg dobbel og faller mot gulvet.
+SEQ:0201C_sUnlockReconCarlosblood1/Analysis=Et annet øyeblikk i rekonstruksjonen: to trådfigurer tett sammenfiltret, den store mannen bøyd forover over den andre.
+SEQ:0201C_sUnlockReconCarlosblood2/Analysis=Rekonstruksjonen når en dør innerst i rommet: en trådfigur står i døråpningen med et flislagt gulv bak seg; i hånden noe som er omrisset i rødt.
+SEQ:0201C_sHouseHankLeave=I den dunkle stua snur Hank seg for å gå, sliten og tæret, med ordene I AM ALIVE malt på veggen bak seg. Så står Connor alene i mørket.
+SEQ:0201C_sKitchenFallenChair/mStart=Kjøkkenet: et trangt rom opplyst av én enkelt vegglampe og en lyskaster fra politiet, et gammelt kjøleskap dekket av bilder og lapper, en kalender, en radiator. En trestol ligger veltet; en politibetjent med munnbind står ved siden av.
+SEQ:0201C_sKitchenBaseballBat/mStart=På kjøkkengulvet, ved siden av gul bevismarkør nummer 9, ligger et mørkt balltre; Connors hånd strekker seg etter det.
+SEQ:0201C_sNewReconstructBat/mReconstruct=Rekonstruksjon på kjøkkenet, kornete gråblått: et rødt omrisset balltre faller i gulvet, og en trådfigur ligger utstrakt blant spredte ting.
+SEQ:0201C_sUnlockReconBatKnife/Analysis=I rekonstruksjonen svinger en tung trådfigur det rødt omrissede balltreet bakover over skulderen; overfor den løfter en annen figur en åpen hånd.
+SEQ:0201C_sUnlockReconBatAndroid/Analysis=Et annet øyeblikk: en trådfigur på en stol ved komfyren, med knyttnevene hevet og en rødt omrisset kniv i veggstativet bak seg; like ved holder den andre figuren hardt rundt det røde balltreet.
+SEQ:0201C_sShowerCurtain/CamIco=Connor trekker til side et skittent dusjforheng. Flisene bak er fulle av det samme, rA9, rablet ned om og om igjen med mørke, skjelvende bokstaver.
 
 # 01KB Et nytt hjem (observert i shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alices rom. Alice kryper inn i et telt av laken i hjørnet, opplyst av fargede lysslynger.

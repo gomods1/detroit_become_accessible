@@ -14,6 +14,7 @@ X5002X_MAINMENU_*=Hoofdmenu. Chloe, een blonde android met een oplichtende ring 
 @01KA=Opening. Kara, een huishoudandroid, komt aan bij het vervallen huis van haar eigenaar Todd Williams, die er met zijn dochter Alice woont.
 @01KB=Een nieuw thuis. Kara doet het huishouden in het huis van Todd. Todd zit weer achter zijn videogames; Alice blijft boven op zichzelf.
 @01MB=De schilder. Markus komt thuis met een pakket verf, in het grote oude huis van zijn eigenaar, de schilder Carl Manfred, een oudere man in een rolstoel.
+@02C=Partners. Een regenachtige nacht in Detroit. Connor, de politieandroid, komt naar een bar op zoek naar inspecteur Hank Anderson, de rechercheur met wie hij moet samenwerken.
 
 # 01C De gijzelaar (waargenomen in shots/capture/01C, 2026-12-01)
 SEQ:0101_sIntro/Performance_capture=Een lift, op weg naar boven. Connor staat met zijn rug naar ons toe: een donkergrijs jasje met ANDROID over de schouders, een oplichtende blauwe driehoek en het nummer RK800. Hij laat een zilveren kwartdollar tussen zijn vingers ronddraaien terwijl op het display van de lift blauwe verdiepingsnummers oplichten. Close-up van zijn gezicht: jong, bruine ogen, keurig donker haar en een klein ringetje blauw licht op zijn rechterslaap.
@@ -97,6 +98,41 @@ SEQ:0101M_sMarkusPainting/ShutEyes_4=Een nieuw leeg doek staat op de ezel. Extre
 SEQ:0101M_sMarkusPainting/CHOOSESUBJECT=Markus staat met zijn rug naar ons voor het lege doek, het palet in de hand.
 SEQ:0101M_sMarkusPainting/PAINTGP=Close-up van Markus' hand die het penseel stevig vastklemt, het volle palet wazig erachter. Hij schildert met snelle streken terwijl Carl naast de ezel toekijkt.
 SEQ:0101M_sMarkusPainting/END=Markus laat penseel en palet zakken, zijn ogen dicht; Carl kijkt naar het doek, dan naar hem. Dan komt er een jonge man door de houten dubbele deuren het atelier binnen: Leo, ongeschoren, in een blauwgroen jack en een donkere gebreide muts.
+
+# 02C Partners (waargenomen in shots/capture/02C, 2026-12-01)
+SEQ:0201C_sBarIntro02/mIntroV2=Nacht, in de regen. Connor staat bij de deur van een bar, met een neonbord dat oplicht in het donkere raam.
+SEQ:0201C_sBarIntro02/mEnterV2 PART 1=Op de deur van de bar een versleten rood bord onder een blauwe driehoek: NO ANDROIDS ALLOWED, verboden voor androids. Daaronder een rond bord: honden verboden.
+SEQ:0201C_sBarIntro02/mEnterV2 PART2=Connor gaat naar binnen. Een smalle, schemerige kroeg: een lange houten bar met een rij krukken, rode zitjes langs de muur, oplichtende arcadekasten achterin. De klanten aan de bar draaien zich om en staren hem aan, onder wie een man met een grijze muts.
+SEQ:0201C_sBarMeetHank/mEmptyStart=In Connors grijze scanweergave glijdt zijn blik door de kroeg en blijft rusten op een man die voorovergebogen aan het eind van de bar zit, met zijn rug naar hem toe: lang grijs haar, een versleten leren jack.
+SEQ:0201C_sBarMeetHank/HELLO=Connor gaat aan de bar naast Hank staan, die over zijn glas gebogen blijft zitten en niet opkijkt: een man van in de vijftig met lang, slordig grijs haar, een grijze baard en een versleten bruin leren jack over een bedrukt overhemd.
+SEQ:0201C_sBarMeetHank/REASON=Achter de bar houdt de barman, een man met lange dreadlocks en een baard, de twee in de gaten; achter hem lichten flessen blauwgroen op in de schappen.
+SEQ:0201C_sBarMeetHank/UNDERSTANDING=Hank heft zijn glas en drinkt zonder Connor een blik waardig te keuren; Connor staat rustig naast hem, in zijn grijze jasje en donkere das.
+SEQ:0201C_sBarMeetHank/DIPLOMACY=Connor buigt zich naar hem toe om iets te zeggen. Voor het eerst heft Hank zijn hoofd en kijkt hem aan: vermoeide ogen met zware oogleden in een doorgroefd gezicht.
+SEQ:0201C_sDistrictIntro/Arrival_alpha=Nacht, stromende regen. Van bovenaf een vervallen straat met oude houten huizen: de zwaailichten van een politieauto flitsen rood en blauw, en omstanders onder paraplu's verdringen zich op de stoep. In een geparkeerde auto zit Connor naast Hank, allebei in blauw licht gehuld.
+SEQ:0201C_sDistrictIntro/ArrivalHankTalk=In de donkere auto draait Hank zich naar Connor; close-up van Connor, de ring op zijn slaap verlicht, terwijl hij luistert.
+SEQ:0201C_sDistrictIntro/mDiplomatic=Hank draait zich om op zijn stoel en snauwt Connor toe, zijn bebaarde gezicht hard in het blauwe licht.
+SEQ:0201C_sDistrictIntro/ArrivalHankLeave=Hank stapt uit in de regen. Connor blijft alleen achter op de passagiersstoel, gezien door de voorruit, met de omstanders en de zwaailichten wazig achter hem.
+SEQ:0201C_sDistrictIntro/ConnorExit=Ook Connor stapt uit en loopt naar de omstanders onder hun paraplu's, terwijl de koplampen van de politieauto fel schijnen op de natte straat.
+SEQ:0201C_sDistrictCordon/CONDITION GAUCHE=Bij het politielint voor het huis verspert een androidagent in een zwart uniform van de DETROIT POLICE met pet, PC200 op zijn borst, Connor de weg; Hank, met regen die uit zijn grijze haar en baard druipt, draait zich naar hen om.
+SEQ:0201C_sDistrictCordon2/mAlways=Bij het huis wacht een gezette rechercheur met een grijze snor, in een donker jasje over een zwarte coltrui, de regen loopt over zijn gezicht.
+SEQ:0201C_sDistrictCordon2/mAlways_2=Van bovenaf de voortuin van het huis: een stuk onkruid vol rommel, verlicht door de schijnwerpers van de politie, twee witte vuilnisbakken bij het pad en achter het hek de menigte omstanders en een busje met open achterdeuren.
+SEQ:0201C_sHouseAgendaNew01/START=Via een doorgezakte houten veranda het huis in: donkere, smerige kamers met afbladderende muren, de vloer bezaaid met afval, vuilniszakken en oude kleren opgestapeld onder een klaptafel. Politieschijnwerpers snijden door het halfduister, waar forensisch rechercheurs in glimmende CSI-overalls aan het werk zijn.
+SEQ:0201C_sLivingBody/mStart=Close-up van het lichaam: een zware man met lang donker haar en een snor zit onderuitgezakt tegen de muur, met gesloten ogen en een grauwe huid. Zijn donkere T-shirt is opengereten door talloze messteken; de muur achter hem zit onder het bloed.
+SEQ:0201C_sLivingKnife/AnalyzeKnife=Close-up van een keukenmes op het tapijt naast een geel bewijsbordje, het lemmet aangekoekt met donker, opgedroogd bloed.
+SEQ:0201C_sLivingCoke/mStart_withCSI_2=Close-up van een volgestouwde tafel: tussen blikjes, potten en flessen liggen een plastic zakje en verspreide rode kristallen.
+SEQ:0201C_sLivingBlood/ConnorTaste=Connor hurkt bij een geel bewijsbordje, raakt met twee vingers het bloed op de vloer aan en brengt ze naar zijn lippen. Dan houdt hij de twee vingers omhoog terwijl hij zich naar Hank omdraait.
+SEQ:0201C_sLivingInscriptions/SMOOTH=Close-up van de muur bij het lichaam: grote zwarte hoofdletters, geschilderd met druipende halen, vormen de woorden I AM ALIVE, ik leef.
+SEQ:0201C_sNewReconstructBody/mReconstruct=Reconstructie: de woonkamer bevriest in korrelig grijsblauw. Een wit draadmodel van de man zit onderuitgezakt tegen de bebloede muur, op de plek waar zijn lichaam is, met lege flessen ernaast; Connor hurkt vlak bij hem.
+SEQ:0201C_sUnlockReconCarlosblood0/Analysis=In de reconstructie strompelt het draadmodel van de man door de kamer, de armen wijd, klapt dan dubbel en zakt naar de vloer.
+SEQ:0201C_sUnlockReconCarlosblood1/Analysis=Een ander moment van de reconstructie: twee draadfiguren dicht tegen elkaar aan, de zware man voorovergebogen over de ander.
+SEQ:0201C_sUnlockReconCarlosblood2/Analysis=De reconstructie komt bij een deur achter in de kamer: een draadfiguur staat in de deuropening, met een tegelvloer erachter; in zijn hand iets rood omlijnds.
+SEQ:0201C_sHouseHankLeave=In de schemerige woonkamer draait Hank zich om om te vertrekken, moe en afgetobd, met de woorden I AM ALIVE achter hem op de muur. Dan staat Connor alleen in het donker.
+SEQ:0201C_sKitchenFallenChair/mStart=De keuken: een krappe ruimte verlicht door één wandlamp en een politieschijnwerper, een oude koelkast vol foto's en briefjes, een kalender, een radiator. Een houten stoel ligt omver; er staat een agent met een mondkapje bij.
+SEQ:0201C_sKitchenBaseballBat/mStart=Op de keukenvloer, naast geel bewijsbordje 9, ligt een donkere honkbalknuppel; Connors hand reikt ernaar.
+SEQ:0201C_sNewReconstructBat/mReconstruct=Reconstructie in de keuken, korrelig grijsblauw: een rood omlijnde honkbalknuppel valt op de grond, en een draadfiguur ligt languit tussen verspreide spullen.
+SEQ:0201C_sUnlockReconBatKnife/Analysis=In de reconstructie haalt een zware draadfiguur met de rood omlijnde knuppel uit over zijn schouder; tegenover hem steekt een andere figuur een open hand op.
+SEQ:0201C_sUnlockReconBatAndroid/Analysis=Een ander moment: een draadfiguur op een stoel bij het fornuis, de vuisten geheven, met achter hem een rood omlijnd mes in het wandrek; vlakbij houdt de andere figuur de rode knuppel stevig vast.
+SEQ:0201C_sShowerCurtain/CamIco=Connor schuift een smerig douchegordijn opzij. De tegels erachter zijn bedekt met hetzelfde gekrabbel, rA9, steeds opnieuw geschreven in donkere, beverige letters.
 
 # 01KB Een nieuw thuis (waargenomen in shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=De kamer van Alice. Alice kruipt in de hoek in een tent van lakens, verlicht door snoeren met gekleurde lampjes.

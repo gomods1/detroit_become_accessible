@@ -161,3 +161,6 @@ checked by `python -I tools/validate_lang.py` (all 25 languages present since se
   are thin strips: walk the way a sighted player does when a scene does not start. (2026-12-01)
 - Injected keys (SendInput arrows / Enter) were once swallowed system-wide by another program's hook while F-keys
   passed: probe with GetAsyncKeyState (scratchpad asyncprobe) before blaming the mod; it cleared by itself.
+- When the game seems to ignore keys or the mouse, first check that its window is in front (user, 2026-12-01: "the
+  game had lost focus"): a 02C reconstruction looked impossible to leave or turn; with focus, Backspace and mouse
+  turns worked. Never probe input with SendInput while another window is in front (it types there).

@@ -83,6 +83,11 @@ DWORD g_bestAt = 0;
 // a thing on a table: the navmesh projection snaps it onto an island on top of the furniture). The walk is retried
 // toward the floor below it, then toward points around it, before doors are tried.
 int g_alt = 0;  // 0 = the target itself, 1.. = approach point index
+// A walk that found no path without the character moving at all is tried once more 2 s later: right after a
+// scripted move (getting out of a car, 02C 2026-12-01) the engine finds no path from where it set the character;
+// the same B a few seconds later walked into Ortiz's yard. Main thread.
+bool g_pathRetried = false;
+DWORD g_pathRetryAt = 0;
 bool g_altMoved = false;  // the player moved during the current approach-point walk
 // Floor below + 8 points at 1 m + 8 at 2.5 m (~7 s before doors / steering). The outer ring: 06MA Jericho
 // (2026-11-28), Lucy sits in a cable-hung nook; no path to her or 1 m around her, the straight steer got stuck.
@@ -544,6 +549,8 @@ void Frame(void*) {
         g_bestDist = 1e9f;
         g_alt = 0;
         g_viaTried = g_inVia = false;
+        g_pathRetried = false;
+        g_pathRetryAt = 0;
         g_via.clear();  // a stale route disabled the door search of the next walk (05K storeroom door)
         g_active = true;
         world::Pose p;
@@ -560,6 +567,13 @@ void Frame(void*) {
     DWORD now = GetTickCount();
     if (now - lastCheck < 150) return;
     lastCheck = now;
+    if (g_pathRetryAt) {
+        if (LONG(now - g_pathRetryAt) < 0) return;
+        g_pathRetryAt = 0;
+        LOG("autowalk: trying the path again");
+        if (!Resubmit(g_walkTarget, now)) Stop("restart failed", "walk_failed");
+        return;
+    }
     bool err = false, pre = false;
     int st = StatusRaw(g_loco, g_req, err, pre);
     world::Pose p;
@@ -664,6 +678,13 @@ void Frame(void*) {
         } else {
             g_alt = kAlts;
         }
+    }
+    else if (err && now - g_started > (g_alt ? 350u : 1500u) && !g_pathRetried && havePose && g_via.empty() &&
+             std::hypot(p.pos.x - g_startPos.x, p.pos.z - g_startPos.z) < 0.3f) {
+        g_pathRetried = true;
+        LOG("autowalk: no path and not moved; trying again in 2 s");
+        CancelRaw(g_loco, g_req);
+        g_pathRetryAt = now + 2000;
     }
     else if (err && now - g_started > (g_alt ? 350u : 1500u)) {
         Stop("path error", nullptr);

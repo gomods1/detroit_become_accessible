@@ -17,6 +17,8 @@
 #include "core/speech.h"
 #include "core/text.h"
 #include "features/areas.h"
+#include "features/analysis.h"
+#include "features/reconstruct.h"
 #include "features/autowalk.h"
 #include "features/facing.h"
 #include "features/choices.h"
@@ -325,6 +327,7 @@ DWORD g_objNewAt = 0;                 // g_objMu: when the game last gave a new 
 // points at it again (2026-12-01: O re-read "ADMINISTRALE A CARL SU MEDICINA" but only hinted objectives were
 // pointed at again).
 std::string g_lastGoal;
+DWORD g_lastGoalAt = 0;  // g_objMu
 
 // Words of a developer name that may name the objective's subject ("Bus", "Alice", "Light"): 3+ letters, not filler.
 std::vector<std::string> NameWords(const std::string& name) {
@@ -333,7 +336,9 @@ std::vector<std::string> NameWords(const std::string& name) {
         "the", "and", "for", "with", "from", "room", "floor", "big", "small", "take", "get", "put", "find", "use",
         "open", "close", "turn", "reach", "follow", "hide", "save", "check", "protect", "serve", "look", "talk",
         "leave", "stop", "help", "wait", "run", "call", "read", "pick", "give", "push", "pull", "fix", "clean",
-        "enter", "exit", "lock", "search", "make", "bring", "play", "go", "back", "join", "escape", "avoid", "keep"};
+        "enter", "exit", "lock", "search", "make", "bring", "play", "go", "back", "join", "escape", "avoid", "keep",
+        // directions and pace (02C, 2026-12-01: the reconstruction result FELLDOWN picked the zone "Connor Slow Down")
+        "down", "slow", "fast", "out", "over", "under"};
     std::vector<std::string> out;
     std::string w;
     for (size_t i = 0; i <= name.size(); ++i) {
@@ -439,6 +444,7 @@ bool SuggestFor(std::vector<std::string> keys) {
         {
             std::lock_guard lk(g_objMu);
             g_lastGoal = k;
+            g_lastGoalAt = GetTickCount();
         }
         speech::Say(text::Format("objective_target", Describe(me, chosen)));
         return false;
@@ -502,6 +508,12 @@ bool SuggestFor(std::vector<std::string> keys) {
     }
     if (!best) {
         LOG("scanner: objective %s: nothing nearby named after it", keys.empty() ? "" : keys[0].c_str());
+        // A later objective naming nothing: the old goal is done (02C, 2026-12-01: O pointed at Hank all through
+        // the crime scene), unless it came with it (a sub-step: 01MB "VE AL PISO DE ARRIBA" right after "OCUPATE DE
+        // CARL"). Results ("...VALIDATED") change nothing.
+        bool result = !keys.empty() && keys[0].size() > 9 && keys[0].compare(keys[0].size() - 9, 9, "VALIDATED") == 0;
+        std::lock_guard lk(g_objMu);
+        if (!result && !keys.empty() && keys[0] != g_lastGoal && GetTickCount() - g_lastGoalAt > 5000) g_lastGoal.clear();
         return false;
     }
     Item chosen = *best;
@@ -516,6 +528,7 @@ bool SuggestFor(std::vector<std::string> keys) {
     {
         std::lock_guard lk(g_objMu);
         g_lastGoal = why;
+        g_lastGoalAt = GetTickCount();
     }
     speech::Say(text::Format("objective_target", Describe(me, chosen)));
     return false;
@@ -611,6 +624,12 @@ void Tick() {
             newAt = g_objNewAt;
         }
         if (newAt) prompts::EndPlaceSearch(newAt);
+    }
+    // Inside a reconstruction or a clue close-up the game's thoughts are results ("EL DIVERGENTE COGIO UN CUCHILLO",
+    // 02C 2026-12-01): pointing at "knife" there turned the player's next Enter into a walk out of the view.
+    if (reconstruct::Active() || analysis::Active()) {
+        LOG("scanner: objective %s during a reconstruction / analysis view: not a goal", keys[0].c_str());
+        return;
     }
     // The player is already going somewhere: keep the objective for when the walk / search ends (06MA, 2026-11-28:
     // "PROPONLE UN PLAN A SIMON" arrived while the crate's search was finishing and was dropped).

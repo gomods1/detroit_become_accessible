@@ -14,6 +14,7 @@ X5002X_MAINMENU_*=Menu principale. Chloe, un'androide bionda con un anello lumin
 @01KA=Introduzione. Kara, un'androide domestica, arriva nella casa fatiscente del suo proprietario, Todd Williams, che vive con la figlia Alice.
 @01KB=Una nuova casa. Kara sbriga le faccende in casa di Todd. Todd è tornato ai suoi videogiochi; Alice se ne sta per conto suo al piano di sopra.
 @01MB=Il pittore. Markus rientra con un pacco di colori nella grande casa d'epoca del suo proprietario, il pittore Carl Manfred, un anziano su una sedia a rotelle.
+@02C=Colleghi. Una notte di pioggia a Detroit. Connor, l'androide della polizia, va in un bar a cercare il tenente Hank Anderson, il detective con cui dovrà lavorare.
 
 # 01C L'ostaggio (osservato in shots/capture/01C, 2026-12-01)
 SEQ:0101_sIntro/Performance_capture=Un ascensore che sale. Connor è di spalle: una giacca grigio scuro con la scritta ANDROID sulle spalle, un triangolo blu luminoso e il numero RK800. Fa roteare tra le dita un quarto di dollaro argentato, mentre sul display dell'ascensore brillano in blu i numeri dei piani. Primo piano del suo viso: giovane, occhi castani, capelli scuri in ordine e un piccolo anello di luce blu sulla tempia destra.
@@ -97,6 +98,41 @@ SEQ:0101M_sMarkusPainting/ShutEyes_4=Sul cavalletto c'è una nuova tela bianca. 
 SEQ:0101M_sMarkusPainting/CHOOSESUBJECT=Markus è di spalle davanti alla tela bianca, la tavolozza in mano.
 SEQ:0101M_sMarkusPainting/PAINTGP=Primo piano della mano di Markus stretta sul pennello, la tavolozza carica sfocata dietro. Dipinge a pennellate rapide mentre Carl lo guarda da accanto al cavalletto.
 SEQ:0101M_sMarkusPainting/END=Markus abbassa pennello e tavolozza, gli occhi chiusi; Carl contempla la tela, poi guarda lui. Entra quindi un giovane dalla doppia porta di legno dello studio: Leo, con la barba di qualche giorno, una giacca verde petrolio e un berretto di lana scuro.
+
+# 02C Colleghi (osservato in shots/capture/02C, 2026-12-01)
+SEQ:0201C_sBarIntro02/mIntroV2=Notte, sotto la pioggia. Connor è davanti alla porta di un bar, con un'insegna al neon accesa nella vetrina buia.
+SEQ:0201C_sBarIntro02/mEnterV2 PART 1=Sulla porta del bar, un cartello rosso consunto sotto un triangolo blu: NO ANDROIDS ALLOWED, vietato l'ingresso agli androidi. Sotto, un cartello rotondo di divieto per i cani.
+SEQ:0201C_sBarIntro02/mEnterV2 PART2=Connor entra. Un bar stretto e in penombra: un lungo bancone di legno con una fila di sgabelli, separé rossi lungo la parete, cabinati arcade illuminati in fondo. I clienti al bancone si girano a fissarlo, tra loro un uomo con un berretto di lana grigio.
+SEQ:0201C_sBarMeetHank/mEmptyStart=Nella visuale di scansione grigia di Connor, il suo sguardo percorre il bar e si ferma su un uomo curvo in fondo al bancone, di spalle: lunghi capelli grigi, una giacca di pelle consumata.
+SEQ:0201C_sBarMeetHank/HELLO=Connor si ferma al bancone accanto a Hank, che resta chino sul bicchiere senza alzare lo sguardo: un uomo sulla cinquantina, con lunghi capelli grigi spettinati, la barba grigia e una giacca di pelle marrone consumata sopra una camicia fantasia.
+SEQ:0201C_sBarMeetHank/REASON=Dietro il bancone, il barista, un uomo con lunghi dreadlock e la barba, osserva i due; alle sue spalle, le bottiglie sugli scaffali brillano di luce verde azzurra.
+SEQ:0201C_sBarMeetHank/UNDERSTANDING=Hank alza il bicchiere e beve senza degnare Connor di uno sguardo; Connor resta tranquillo al suo fianco, con la giacca grigia e la cravatta scura.
+SEQ:0201C_sBarMeetHank/DIPLOMACY=Connor si sporge per parlargli. Per la prima volta Hank alza la testa e lo guarda: occhi stanchi, dalle palpebre pesanti, in un viso segnato.
+SEQ:0201C_sDistrictIntro/Arrival_alpha=Notte, pioggia battente. Dall'alto, una strada degradata di vecchie case di legno: i lampeggianti di un'auto della polizia brillano di rosso e di blu, e i curiosi, sotto gli ombrelli, si accalcano sul marciapiede. In un'auto parcheggiata, Connor siede accanto a Hank, entrambi illuminati di blu.
+SEQ:0201C_sDistrictIntro/ArrivalHankTalk=Nell'auto buia, Hank si gira verso Connor; primo piano di Connor, con l'anello sulla tempia acceso, mentre ascolta.
+SEQ:0201C_sDistrictIntro/mDiplomatic=Hank si volta sul sedile e sbotta contro Connor, il viso barbuto indurito dalla luce blu.
+SEQ:0201C_sDistrictIntro/ArrivalHankLeave=Hank scende sotto la pioggia. Connor resta da solo sul sedile del passeggero, visto attraverso il parabrezza, con i curiosi e i lampeggianti sfocati alle spalle.
+SEQ:0201C_sDistrictIntro/ConnorExit=Anche Connor scende dall'auto e si avvia verso i curiosi con gli ombrelli, mentre i fari dell'auto della polizia abbagliano sull'asfalto bagnato.
+SEQ:0201C_sDistrictCordon/CONDITION GAUCHE=Al cordone della polizia davanti alla casa, un agente androide in uniforme e berretto neri DETROIT POLICE, con PC200 sul petto, sbarra la strada a Connor; Hank, con la pioggia che gli gocciola dai capelli e dalla barba grigi, si volta verso di loro.
+SEQ:0201C_sDistrictCordon2/mAlways=Accanto alla casa aspetta un detective robusto con i baffi grigi, giacca scura sopra un dolcevita nero, la pioggia che gli scorre sul viso.
+SEQ:0201C_sDistrictCordon2/mAlways_2=Dall'alto, il cortile davanti alla casa: un fazzoletto di erbacce pieno di rifiuti, illuminato dai fari della polizia, due bidoni bianchi accanto al vialetto e, oltre la recinzione, la folla di curiosi e un furgone con le porte posteriori aperte.
+SEQ:0201C_sHouseAgendaNew01/START=Su per un portico di legno sbilenco, dentro la casa: stanze buie e sudicie dai muri scrostati, il pavimento ingombro di rifiuti, sacchi della spazzatura e vestiti vecchi ammucchiati sotto un tavolo pieghevole. I fari della polizia squarciano la penombra, dove lavorano agenti della scientifica in tute lucide con la scritta CSI.
+SEQ:0201C_sLivingBody/mStart=Primo piano del cadavere: un uomo robusto con lunghi capelli scuri e baffi giace accasciato contro il muro, gli occhi chiusi, la pelle grigia. La maglietta scura è squarciata da molte coltellate; il muro dietro di lui è imbrattato di sangue.
+SEQ:0201C_sLivingKnife/AnalyzeKnife=Primo piano di un coltello da cucina a terra sulla moquette, accanto a un segnaprove giallo, la lama incrostata di sangue scuro e secco.
+SEQ:0201C_sLivingCoke/mStart_withCSI_2=Primo piano di un tavolo ingombro: tra lattine, barattoli e bottiglie ci sono una bustina di plastica e dei cristalli rossi sparsi.
+SEQ:0201C_sLivingBlood/ConnorTaste=Connor si accovaccia accanto a un segnaprove giallo, tocca con due dita il sangue sul pavimento e le porta alle labbra. Poi solleva le due dita voltandosi verso Hank.
+SEQ:0201C_sLivingInscriptions/SMOOTH=Primo piano del muro accanto al cadavere: grandi lettere maiuscole nere, dipinte a tratti che colano, formano le parole I AM ALIVE, io sono vivo.
+SEQ:0201C_sNewReconstructBody/mReconstruct=Ricostruzione: il soggiorno si blocca in un grigio azzurro sgranato. Una sagoma bianca dell'uomo, tracciata a fil di ferro, siede accasciata contro il muro insanguinato, dove si trova il corpo, con delle bottiglie vuote accanto; Connor è accovacciato lì vicino.
+SEQ:0201C_sUnlockReconCarlosblood0/Analysis=Nella ricostruzione, l'uomo a fil di ferro attraversa barcollando la stanza, le braccia spalancate, poi si piega in due e crolla verso il pavimento.
+SEQ:0201C_sUnlockReconCarlosblood1/Analysis=Un altro momento della ricostruzione: due figure a fil di ferro avvinghiate, l'uomo robusto chino in avanti sull'altra.
+SEQ:0201C_sUnlockReconCarlosblood2/Analysis=La ricostruzione arriva a una porta in fondo alla stanza: una figura a fil di ferro è sulla soglia, oltre c'è un pavimento piastrellato; in mano ha qualcosa contornato di rosso.
+SEQ:0201C_sHouseHankLeave=Nel soggiorno in penombra, Hank si volta per andarsene, stanco e tirato, con le parole I AM ALIVE dipinte sul muro alle sue spalle. Poi Connor resta solo nel buio.
+SEQ:0201C_sKitchenFallenChair/mStart=La cucina: una stanza angusta illuminata da un'unica applique e da un faro della polizia, un vecchio frigorifero coperto di foto e biglietti, un calendario, un termosifone. Una sedia di legno è rovesciata; lì accanto c'è un agente con la mascherina.
+SEQ:0201C_sKitchenBaseballBat/mStart=Sul pavimento della cucina, accanto al segnaprove giallo numero 9, c'è una mazza da baseball scura; la mano di Connor si allunga verso di essa.
+SEQ:0201C_sNewReconstructBat/mReconstruct=Ricostruzione in cucina, in un grigio azzurro sgranato: una mazza da baseball contornata di rosso cade a terra, e una figura a fil di ferro giace scomposta tra oggetti sparsi.
+SEQ:0201C_sUnlockReconBatKnife/Analysis=Nella ricostruzione, una massiccia figura a fil di ferro carica all'indietro, sopra la spalla, la mazza contornata di rosso; di fronte, un'altra figura alza una mano aperta.
+SEQ:0201C_sUnlockReconBatAndroid/Analysis=Un altro momento: una figura a fil di ferro su una sedia accanto ai fornelli, i pugni alzati, e alle sue spalle, sulla rastrelliera a muro, un coltello contornato di rosso; lì vicino, l'altra figura impugna la mazza rossa.
+SEQ:0201C_sShowerCurtain/CamIco=Connor scosta una lurida tenda della doccia. Le piastrelle dietro sono coperte dello stesso scarabocchio, rA9, scritto più e più volte in lettere scure e tremolanti.
 
 # 01KB Una nuova casa (osservato in shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=La stanza di Alice. Alice si infila carponi in una tenda di lenzuola nell'angolo, illuminata da fili di lucine colorate.

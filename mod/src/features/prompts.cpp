@@ -829,7 +829,9 @@ std::vector<ActEntry> ActionEntriesLocked() {
         e.text = LabelFor(a.label) + (e.name.empty() ? "" : " (" + e.name + ")") + ", " +
                  text::Plural("distance_m", int(std::lround(d))) + ", " + text::Mod(rel);
         bool dup = false;
-        for (auto& o : more) dup |= o.text == e.text;
+        // Same text at another spot is another action (02C, 2026-12-01: the body's EXAMINAR and the inscriptions'
+        // EXAMINAR both took the nearest locator's name; one of them was dropped from the list).
+        for (auto& o : more) dup |= o.text == e.text && std::hypot(o.pos.x - e.pos.x, o.pos.z - e.pos.z) < 0.5f;
         if (!dup) more.push_back(e);
     }
     DWORD now = GetTickCount();
@@ -857,7 +859,9 @@ std::vector<ActEntry> ActionEntriesLocked() {
         e.text = sn.label + (e.name.empty() ? "" : " (" + e.name + ")") + ", " +
                  text::Plural("distance_m", int(std::lround(d))) + ", " + text::Mod(rel);
         bool dup = false;
-        for (auto& o : more) dup |= o.text == e.text;
+        // Same text at another spot is another action (02C, 2026-12-01: the body's EXAMINAR and the inscriptions'
+        // EXAMINAR both took the nearest locator's name; one of them was dropped from the list).
+        for (auto& o : more) dup |= o.text == e.text && std::hypot(o.pos.x - e.pos.x, o.pos.z - e.pos.z) < 0.5f;
         if (!dup) more.push_back(e);
     }
     std::sort(more.begin(), more.end(), [](auto& a, auto& b) { return a.dist < b.dist; });
@@ -1000,11 +1004,14 @@ bool AnchorNamed(const std::string& spoken, world::Interaction& out) {
 
 bool DoorKey(const std::string& k);
 
-const Prompt* FocusPromptLocked(void*& movie) {
+// maxD: how far from the focus a prompt's action may sit. While walking only one on the spot counts (02C, 2026-12-01:
+// a search for "Living Body" performed the knife's EXAMINAR, drawn first on the way, 1 m from the body); on arrival
+// the nearest within 1.5 m.
+const Prompt* FocusPromptLocked(void*& movie, float maxD = 1.5f) {
     auto acts = world::Interactions();
     world::Pose me;
     const bool haveMe = world::PlayerPose(me);
-    float bestD = 1.5f;
+    float bestD = maxD;
     const Prompt* best = nullptr;
     for (auto& [m, p] : g_prompts) {
         if (!p.visible || p.key.size() < 2) continue;
@@ -1056,6 +1063,10 @@ const Prompt* FocusPromptLocked(void*& movie) {
             // A place (point of interest) has its own prompt: one naming another place is a neighbour's. An object or a
             // person is often named differently by its prompt (object "Todd Room Guitar", prompt "(Guitare)").
             bool other = !named && p.spoken.find(" (") != std::string::npos;
+            // A prompt naming another thing counts only when its action sits on the chosen spot (02C, 2026-12-01: the
+            // bat's search took "EXAMINAR (Kitchen Fallen Chair)" 1 m away; the body's own prompt, named after the
+            // inscriptions locator, sits on the body and still counts).
+            if (other && !related && raw > 0.6f) continue;
             if (g_focusKey.empty() && !named && !(related && raw <= 2.5f) &&
                 (g_focusIsPlace ? (raw > 0.6f || other) : raw > 1.2f))
                 continue;
@@ -1458,7 +1469,7 @@ void Tick() {
         DWORD st = autowalk::StartedAt();
         if (st && st - g_focusAt < 2000 && now - st > 600) {
             void* m = nullptr;
-            const Prompt* fp = FocusPromptLocked(m);
+            const Prompt* fp = FocusPromptLocked(m, 0.6f);
             world::Interaction act;
             if (fp && fp->visible && !fp->spoken.empty() && (!ActionFor(fp->key, act) || act.interactive)) {
                 LOG("walk: '%s' drawn on the way to '%s'; stopping here", fp->spoken.c_str(), g_focusName.c_str());
@@ -1500,7 +1511,7 @@ void Tick() {
         // The prompt appeared on the way and the game would take it now: stop walking and perform it.
         if (moving && now - g_search.since > 600) {
             void* m = nullptr;
-            const Prompt* fp = FocusPromptLocked(m);
+            const Prompt* fp = FocusPromptLocked(m, 0.6f);
             world::Interaction act;
             if (fp && fp->visible && !fp->spoken.empty() && (!ActionFor(fp->key, act) || act.interactive)) {
                 LOG("search: prompt drawn while walking (attempt %d)", g_search.attempt);

@@ -35,7 +35,7 @@ def main():
         print(line.rstrip()[:200], flush=True)
         said = line.split('Spoke (event): ', 1)[-1] if 'Spoke (event): ' in line else ''
         if 'Tienes el control' in line or re.match(r'1: ', said): return
-        k = key_for(said) if said else None
+        k = key_for(said) if said and len(said) < 80 else None  # prompts are short; tutorials name keys too
         if k:
             time.sleep(0.5)
             print('>>>', k, flush=True)

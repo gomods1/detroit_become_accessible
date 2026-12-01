@@ -14,6 +14,7 @@ X5002X_MAINMENU_*=Ana menü. Şakağında parlayan bir halka olan sarışın bir
 @01KA=Açılış. Bir ev androidi olan Kara, kızı Alice'le yaşayan sahibi Todd Williams'ın bakımsız evine geliyor.
 @01KB=Yeni bir ev. Kara, Todd'un evinde ev işlerini yapıyor. Todd video oyunlarının başına dönmüş; Alice yukarıda kendi başına kalıyor.
 @01MB=Ressam. Markus, bir paket boyayla sahibi ressam Carl Manfred'in büyük, eski evine dönüyor; Carl tekerlekli sandalye kullanan yaşlı bir adam.
+@02C=Ortaklar. Detroit'te yağmurlu bir gece. Polis androidi Connor, birlikte çalışacağı dedektif Teğmen Hank Anderson'ı bulmak için bir bara geliyor.
 
 # 01C Rehine (shots/capture/01C içinde gözlemlendi, 2026-12-01)
 SEQ:0101_sIntro/Performance_capture=Yükselen bir asansör. Connor sırtı bize dönük duruyor: omuzlarında ANDROID yazan koyu gri bir ceket, parlayan mavi bir üçgen ve RK800 numarası. Parmaklarının arasında 25 sentlik gümüş bir madeni para çeviriyor; asansörün ekranında mavi kat numaraları parlıyor. Yüzüne yakın çekim: genç, kahverengi gözlü, düzgün taranmış koyu saçlı; sağ şakağında küçük, mavi ışıklı bir halka.
@@ -97,6 +98,41 @@ SEQ:0101M_sMarkusPainting/ShutEyes_4=Şövalede yeni, boş bir tuval duruyor. Ma
 SEQ:0101M_sMarkusPainting/CHOOSESUBJECT=Markus, elinde palet, sırtı bize dönük, boş tuvalin önünde duruyor.
 SEQ:0101M_sMarkusPainting/PAINTGP=Markus'un fırçayı sıkıca kavrayan eline yakın çekim; arkada boyalı palet bulanık. Hızlı darbelerle resim yapıyor, Carl da şövalenin yanından izliyor.
 SEQ:0101M_sMarkusPainting/END=Markus gözleri kapalı, fırçayı ve paleti indiriyor; Carl tuvale, sonra ona bakıyor. Derken atölyenin ahşap çift kanatlı kapısından genç bir adam giriyor: Leo; tıraşsız, petrol mavisi bir ceket ve koyu renk örgü bere giymiş.
+
+# 02C Ortaklar (shots/capture/02C içinde gözlemlendi, 2026-12-01)
+SEQ:0201C_sBarIntro02/mIntroV2=Gece, yağmur altında. Connor bir barın kapısında duruyor; karanlık vitrinde bir neon tabela parlıyor.
+SEQ:0201C_sBarIntro02/mEnterV2 PART 1=Bar kapısında, mavi bir üçgenin altında eskimiş kırmızı bir levha: NO ANDROIDS ALLOWED, yani androidler giremez. Altında yuvarlak bir köpek yasağı işareti.
+SEQ:0201C_sBarIntro02/mEnterV2 PART2=Connor içeri giriyor. Dar, loş bir bar: önünde tabureler dizili uzun ahşap bir tezgâh, duvar boyunca kırmızı localar, arkada ışıl ışıl oyun makineleri. Tezgâhtaki müşteriler dönüp gözlerini ona dikiyor; aralarında gri bereli bir adam var.
+SEQ:0201C_sBarMeetHank/mEmptyStart=Connor'ın gri tarama görüşünde bakışları barı tarıyor ve tezgâhın en ucunda, sırtı dönük, kamburunu çıkarmış oturan bir adamda duruyor: uzun kır saçlar, eskimiş deri bir ceket.
+SEQ:0201C_sBarMeetHank/HELLO=Connor tezgâhta Hank'in yanında duruyor; Hank içkisinin üzerine kapanmış, başını kaldırmıyor bile: elli yaşlarında, uzun, dağınık kır saçlı, kır sakallı, desenli bir gömleğin üzerine eskimiş kahverengi deri ceket giymiş bir adam.
+SEQ:0201C_sBarMeetHank/REASON=Tezgâhın arkasında, uzun rasta saçlı, sakallı barmen ikisini izliyor; arkasındaki raflarda şişeler turkuaz parlıyor.
+SEQ:0201C_sBarMeetHank/UNDERSTANDING=Hank kadehini kaldırıp içiyor, Connor'a bir kez bile bakmadan. Connor gri ceketi ve koyu kravatıyla hemen yanında sakin sakin duruyor.
+SEQ:0201C_sBarMeetHank/DIPLOMACY=Connor konuşmak için eğiliyor. Hank ilk kez başını kaldırıp ona bakıyor: kırışık bir yüzde yorgun, ağır gözkapaklı gözler.
+SEQ:0201C_sDistrictIntro/Arrival_alpha=Gece, sağanak yağmur. Yukarıdan, eski ahşap evlerin sıralandığı bakımsız bir sokak: bir polis arabasının ışıkları kırmızı ve mavi yanıp sönüyor, şemsiyeli meraklılar kaldırımda toplanmış. Park etmiş bir arabanın içinde Connor, Hank'in yanında oturuyor; ikisi de mavi ışıkta.
+SEQ:0201C_sDistrictIntro/ArrivalHankTalk=Karanlık arabada Hank, Connor'a dönüyor; dinleyen Connor'a yakın çekim, şakağındaki halka parlıyor.
+SEQ:0201C_sDistrictIntro/mDiplomatic=Hank koltuğunda sertçe dönüp Connor'a çıkışıyor; sakallı yüzü mavi ışıkta sert.
+SEQ:0201C_sDistrictIntro/ArrivalHankLeave=Hank yağmura çıkıyor. Connor yolcu koltuğunda yalnız kalıyor, ön camdan görünüyor; arkasında meraklılar ve yanıp sönen ışıklar bulanık.
+SEQ:0201C_sDistrictIntro/ConnorExit=Connor da arabadan iniyor ve şemsiyeli meraklılara doğru yürüyor; polis arabasının farları ıslak sokakta göz alıyor.
+SEQ:0201C_sDistrictCordon/CONDITION GAUCHE=Evin önündeki polis şeridinde, siyah DETROIT POLICE üniforması ve şapkası giymiş, göğsünde PC200 yazan bir android polis Connor'ın yolunu kesiyor; kır saçından ve sakalından yağmur damlayan Hank onlara dönüyor.
+SEQ:0201C_sDistrictCordon2/mAlways=Evin yanında, siyah balıkçı yaka kazağın üzerine koyu renk ceket giymiş, kır bıyıklı, iri yapılı bir dedektif bekliyor; yüzünden yağmur süzülüyor.
+SEQ:0201C_sDistrictCordon2/mAlways_2=Yukarıdan evin ön bahçesi: polis projektörleriyle aydınlanan, çöplerle dolu, ot bürümüş bir toprak parçası, patikanın yanında iki beyaz çöp kutusu; çitin ötesinde meraklı kalabalığı ve arka kapıları açık bir minibüs.
+SEQ:0201C_sHouseAgendaNew01/START=Çökmüş ahşap bir verandadan evin içine: sıvaları dökülen karanlık, pis odalar, yer çöple dolu, katlanır bir masanın altına çöp torbaları ve eski giysiler yığılmış. Polis projektörleri karanlığı yarıyor; içeride parlak CSI tulumları giymiş olay yeri inceleme ekibi çalışıyor.
+SEQ:0201C_sLivingBody/mStart=Cesede yakın çekim: uzun koyu saçlı, bıyıklı, iri yapılı bir adam duvara yığılmış oturuyor; gözleri kapalı, teni griye dönmüş. Koyu tişörtü çok sayıda bıçak yarasıyla delik deşik; arkasındaki duvar kana bulanmış.
+SEQ:0201C_sLivingKnife/AnalyzeKnife=Halının üzerinde, sarı bir delil işaretinin yanında duran bir mutfak bıçağına yakın çekim; bıçağın ağzı koyu, kurumuş kanla kaplı.
+SEQ:0201C_sLivingCoke/mStart_withCSI_2=Dağınık bir masaya yakın çekim: kutular, kavanozlar ve şişeler arasında küçük plastik bir poşet ve etrafa saçılmış kırmızı kristaller.
+SEQ:0201C_sLivingBlood/ConnorTaste=Connor sarı bir delil işaretinin yanına çömeliyor, iki parmağıyla yerdeki kana dokunup dudaklarına götürüyor. Sonra iki parmağını havada tutarak Hank'e dönüyor.
+SEQ:0201C_sLivingInscriptions/SMOOTH=Cesedin yanındaki duvara yakın çekim: akan fırça darbeleriyle boyanmış iri siyah büyük harfler I AM ALIVE yazıyor, yani "yaşıyorum".
+SEQ:0201C_sNewReconstructBody/mReconstruct=Yeniden oluşturma: oturma odası grenli, mavimsi gri bir görüntüde donuyor. Adamın beyaz, tel kafes silüeti, cesedinin bulunduğu yerde, kanlı duvara yığılmış oturuyor, yanında boş şişeler; Connor hemen yakınında çömelmiş.
+SEQ:0201C_sUnlockReconCarlosblood0/Analysis=Yeniden oluşturmada, tel kafes adam kollarını iki yana savurarak sendeleye sendeleye odayı geçiyor, sonra iki büklüm olup yere doğru yığılıyor.
+SEQ:0201C_sUnlockReconCarlosblood1/Analysis=Yeniden oluşturmanın başka bir anı: birbirine kenetlenmiş iki tel kafes figür; iri adam öne eğilmiş, diğerinin üzerine kapanmış.
+SEQ:0201C_sUnlockReconCarlosblood2/Analysis=Yeniden oluşturma odanın arkasındaki bir kapıya ulaşıyor: kapı eşiğinde tel kafes bir figür duruyor, ötesinde fayanslı bir zemin; elinde kırmızıyla çizilmiş bir şey.
+SEQ:0201C_sHouseHankLeave=Loş oturma odasında Hank, yorgun ve bitkin, gitmek için dönüyor; arkasındaki duvarda I AM ALIVE yazısı. Sonra Connor karanlıkta yalnız kalıyor.
+SEQ:0201C_sKitchenFallenChair/mStart=Mutfak: tek bir duvar lambası ve bir polis projektörüyle aydınlanan dar bir oda; fotoğraflar ve notlarla kaplı eski bir buzdolabı, bir takvim, bir kalorifer peteği. Ahşap bir sandalye devrilmiş; yanında maskeli bir polis duruyor.
+SEQ:0201C_sKitchenBaseballBat/mStart=Mutfak zemininde, 9 numaralı sarı delil işaretinin yanında koyu renk bir beyzbol sopası duruyor; Connor'ın eli ona uzanıyor.
+SEQ:0201C_sNewReconstructBat/mReconstruct=Mutfakta yeniden oluşturma, grenli mavimsi gri: kırmızıyla çizilmiş bir beyzbol sopası yere düşüyor, tel kafes bir figür de etrafa saçılmış eşyaların arasında boylu boyunca yatıyor.
+SEQ:0201C_sUnlockReconBatKnife/Analysis=Yeniden oluşturmada, iri yapılı tel kafes bir figür kırmızıyla çizilmiş sopayı omzunun üzerinden geriye kaldırıyor; karşısındaki diğer figür açık elini kaldırıyor.
+SEQ:0201C_sUnlockReconBatAndroid/Analysis=Başka bir an: ocağın yanında bir sandalyede, yumrukları havada tel kafes bir figür; arkasındaki duvar askısında kırmızıyla çizilmiş bir bıçak; yakınında diğer figür kırmızı sopayı sıkıca tutuyor.
+SEQ:0201C_sShowerCurtain/CamIco=Connor kirli bir duş perdesini çekiyor. Arkasındaki fayanslar aynı karalamayla kaplı: rA9, koyu, titrek harflerle tekrar tekrar yazılmış.
 
 # 01KB Yeni bir ev (shots/capture/01KB içinde gözlemlendi, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alice'in odası. Alice, köşede çarşaflardan yapılmış, renkli ışık zincirleriyle aydınlatılmış bir çadırın içine emekleyerek giriyor.

@@ -14,6 +14,7 @@ X5002X_MAINMENU_*=Päävalikko. Chloe, vaalea androidi, jonka ohimossa hehkuu re
 @01KA=Aloitus. Kotiapulaisandroidi Kara saapuu omistajansa Todd Williamsin rapistuneeseen taloon, jossa tämä asuu tyttärensä Alicen kanssa.
 @01KB=Uusi koti. Kara tekee kotitöitä Toddin talossa. Todd on palannut videopeliensä ääreen; Alice pysyttelee omissa oloissaan yläkerrassa.
 @01MB=Maalari. Markus palaa maalipaketin kanssa omistajansa, taidemaalari Carl Manfredin, suureen vanhaan taloon. Carl on iäkäs mies, joka liikkuu pyörätuolilla.
+@02C=Parit. Sateinen yö Detroitissa. Poliisin androidi Connor tulee baariin etsimään komisario Hank Andersonia, etsivää, jonka kanssa hänen on määrä työskennellä.
 
 # 01C Panttivanki (havaittu: shots/capture/01C, 2026-12-01)
 SEQ:0101_sIntro/Performance_capture=Hissi nousee ylöspäin. Connor seisoo selin meihin: tummanharmaa takki, jonka olkien poikki lukee ANDROID, hehkuva sininen kolmio ja numero RK800. Hän pyörittelee hopeista neljännesdollaria sormiensa välissä, kun hissin näytöllä hehkuvat siniset kerrosnumerot. Lähikuva hänen kasvoistaan: nuori, ruskeasilmäinen, siisti tumma tukka ja oikeassa ohimossa pieni sinisen valon rengas.
@@ -97,6 +98,41 @@ SEQ:0101M_sMarkusPainting/ShutEyes_4=Telineellä on uusi tyhjä kangas. Ääril�
 SEQ:0101M_sMarkusPainting/CHOOSESUBJECT=Markus seisoo selin meihin tyhjän kankaan edessä paletti kädessään.
 SEQ:0101M_sMarkusPainting/PAINTGP=Lähikuva Markuksen kädestä, joka puristaa sivellintä tiukasti, taustalla sumeana maalia täynnä oleva paletti. Hän maalaa nopein vedoin, ja Carl katselee telineen vierestä.
 SEQ:0101M_sMarkusPainting/END=Markus laskee siveltimen ja paletin silmät kiinni; Carl katsoo maalausta ja sitten häntä. Sitten ateljeen puisista pariovista astuu sisään nuori mies: Leo, parransänkinen, sinivihreässä takissa ja tummassa neulepipossa.
+
+# 02C Parit (havaittu: shots/capture/02C, 2026-12-01)
+SEQ:0201C_sBarIntro02/mIntroV2=Yö, sade. Connor seisoo baarin ovella, ja sen pimeässä ikkunassa hehkuu neonkyltti.
+SEQ:0201C_sBarIntro02/mEnterV2 PART 1=Baarin ovessa kulunut punainen kyltti sinisen kolmion alla: NO ANDROIDS ALLOWED, androideilta pääsy kielletty. Sen alla pyöreä koirakieltomerkki.
+SEQ:0201C_sBarIntro02/mEnterV2 PART2=Connor astuu sisään. Kapea, hämärä baari: pitkä puinen tiski ja sen vieressä rivi baarijakkaroita, punaisia looseja seinän vierellä, hehkuvia pelikoneita perällä. Tiskin asiakkaat kääntyvät tuijottamaan häntä, heidän joukossaan mies harmaassa pipossa.
+SEQ:0201C_sBarMeetHank/mEmptyStart=Connorin harmaassa skannausnäkymässä hänen katseensa pyyhkäisee baarin läpi ja pysähtyy tiskin perällä kumarassa istuvaan mieheen, joka on selin: pitkät harmaat hiukset, kulunut nahkatakki.
+SEQ:0201C_sBarMeetHank/HELLO=Connor asettuu tiskille Hankin viereen. Hank pysyy kumarassa juomansa yllä eikä nosta katsettaan: viisikymppinen mies, jolla on pitkät, pörröiset harmaat hiukset, harmaa parta ja kulunut ruskea nahkatakki kuviollisen paidan päällä.
+SEQ:0201C_sBarMeetHank/REASON=Tiskin takana baarimikko, pitkähiuksinen rastapää ja parrakas mies, tarkkailee kaksikkoa; hänen takanaan hyllyillä pullot hehkuvat sinivihreinä.
+SEQ:0201C_sBarMeetHank/UNDERSTANDING=Hank nostaa lasinsa ja juo vilkaisemattakaan Connoria, joka seisoo rauhallisena hänen vierellään harmaassa takissaan ja tummassa solmiossaan.
+SEQ:0201C_sBarMeetHank/DIPLOMACY=Connor kumartuu puhumaan. Ensimmäistä kertaa Hank nostaa päänsä ja katsoo häntä: väsyneet, raskasluomiset silmät uurteisissa kasvoissa.
+SEQ:0201C_sDistrictIntro/Arrival_alpha=Yö, rankkasade. Ylhäältä nähtynä rapistunut katu vanhoine puutaloineen: poliisiauton valot vilkkuvat punaisina ja sinisinä, ja uteliaat tungeksivat sateenvarjoineen jalkakäytävällä. Pysäköidyssä autossa Connor istuu Hankin vieressä, molemmat sinisessä valossa.
+SEQ:0201C_sDistrictIntro/ArrivalHankTalk=Pimeässä autossa Hank kääntyy Connoriin päin; lähikuva Connorista, ohimon rengas hehkuu, kun hän kuuntelee.
+SEQ:0201C_sDistrictIntro/mDiplomatic=Hank kiertyy istuimellaan ja tiuskaisee Connorille, partaiset kasvot kovina sinisessä valossa.
+SEQ:0201C_sDistrictIntro/ArrivalHankLeave=Hank nousee autosta sateeseen. Connor jää yksin apukuskin paikalle, tuulilasin läpi nähtynä, uteliaat ja vilkkuvat valot sumeina hänen takanaan.
+SEQ:0201C_sDistrictIntro/ConnorExit=Myös Connor nousee autosta ja kävelee kohti sateenvarjojen alla seisovia uteliaita, poliisiauton ajovalot häikäisevinä märällä kadulla.
+SEQ:0201C_sDistrictCordon/CONDITION GAUCHE=Talon edessä poliisin eristysnauhalla androidipoliisi mustassa DETROIT POLICE -univormussa ja lakissa, rinnassa PC200, estää Connorin tien; Hank, sade valuen harmaista hiuksista ja parrasta, kääntyy heihin päin.
+SEQ:0201C_sDistrictCordon2/mAlways=Talon luona odottaa tanakka etsivä, jolla on harmaat viikset ja tumma takki mustan poolopaidan päällä; sade valuu pitkin hänen kasvojaan.
+SEQ:0201C_sDistrictCordon2/mAlways_2=Ylhäältä nähtynä talon etupiha: roskainen rikkaruohotilkku poliisin valonheittimien valossa, kaksi valkoista roska-astiaa polun varrella, ja aidan takana uteliaiden joukko ja pakettiauto, jonka takaovet ovat auki.
+SEQ:0201C_sHouseAgendaNew01/START=Notkahtaneen puukuistin kautta sisälle taloon: pimeitä, saastaisia huoneita, joiden seinistä maali hilseilee, lattia täynnä roskaa, jätesäkkejä ja vanhoja vaatteita kasattuna kokoontaitettavan pöydän alle. Poliisin valonheittimet halkovat hämärää, jossa rikosteknikot työskentelevät kiiltävissä CSI-haalareissa.
+SEQ:0201C_sLivingBody/mStart=Lähikuva ruumiista: kookas mies, jolla on pitkät tummat hiukset ja viikset, istuu lysähtäneenä seinää vasten silmät kiinni, iho harmaana. Hänen tumma T-paitansa on monien puukoniskujen repimä; seinä hänen takanaan on veren tahrima.
+SEQ:0201C_sLivingKnife/AnalyzeKnife=Lähikuva keittiöveitsestä, joka lojuu kokolattiamatolla keltaisen todistemerkin vieressä, terä tumman, kuivuneen veren peitossa.
+SEQ:0201C_sLivingCoke/mStart_withCSI_2=Lähikuva täpötäydestä pöydästä: tölkkien, purkkien ja pullojen seassa on pieni muovipussi ja sinne tänne siroteltuja punaisia kiteitä.
+SEQ:0201C_sLivingBlood/ConnorTaste=Connor kyykistyy keltaisen todistemerkin viereen, koskettaa kahdella sormella lattialla olevaa verta ja vie sormet huulilleen. Sitten hän nostaa kaksi sormeaan pystyyn kääntyessään Hankin puoleen.
+SEQ:0201C_sLivingInscriptions/SMOOTH=Lähikuva seinästä ruumiin vieressä: suuret mustat suuraakkoset, maalattu valuvin vedoin, muodostavat sanat I AM ALIVE, olen elossa.
+SEQ:0201C_sNewReconstructBody/mReconstruct=Rekonstruktio: olohuone jähmettyy rakeiseksi harmaansiniseksi. Miehen valkoinen rautalankahahmo istuu lysähtäneenä veristä seinää vasten siinä, missä hänen ruumiinsa on, tyhjiä pulloja vieressään; Connor on kyykyssä aivan lähellä.
+SEQ:0201C_sUnlockReconCarlosblood0/Analysis=Rekonstruktiossa rautalankamies hoipertelee huoneen poikki kädet levällään, taittuu sitten kaksinkerroin ja lyyhistyy kohti lattiaa.
+SEQ:0201C_sUnlockReconCarlosblood1/Analysis=Toinen hetki rekonstruktiossa: kaksi rautalankahahmoa tiiviisti toisissaan kiinni, iso mies kumartuneena toisen ylle.
+SEQ:0201C_sUnlockReconCarlosblood2/Analysis=Rekonstruktio etenee huoneen perällä olevalle ovelle: rautalankahahmo seisoo oviaukossa, takanaan laatoitettu lattia; sen kädessä on jotakin punaisella ääriviivalla merkittyä.
+SEQ:0201C_sHouseHankLeave=Hämärässä olohuoneessa Hank kääntyy lähteäkseen, väsyneenä ja riutuneena, takanaan seinään maalatut sanat I AM ALIVE. Sitten Connor seisoo yksin pimeässä.
+SEQ:0201C_sKitchenFallenChair/mStart=Keittiö: ahdas huone, jota valaisevat yksi seinävalaisin ja poliisin valonheitin, vanha jääkaappi täynnä valokuvia ja lappuja, kalenteri, patteri. Puutuoli lojuu kumoon kaatuneena; maskipäinen poliisi seisoo vieressä.
+SEQ:0201C_sKitchenBaseballBat/mStart=Keittiön lattialla keltaisen todistemerkin numero 9 vieressä lojuu tumma baseballmaila; Connorin käsi ojentuu sitä kohti.
+SEQ:0201C_sNewReconstructBat/mReconstruct=Rekonstruktio keittiössä, rakeinen harmaansininen: punaisella ääriviivalla merkitty baseballmaila putoaa lattialle, ja rautalankahahmo makaa pitkin pituuttaan hajallaan olevien tavaroiden keskellä.
+SEQ:0201C_sUnlockReconBatKnife/Analysis=Rekonstruktiossa tanakka rautalankahahmo heilauttaa punaisella ääriviivalla merkityn mailan taakse olkansa yli; sitä vastapäätä toinen hahmo nostaa avoimen kämmenensä.
+SEQ:0201C_sUnlockReconBatAndroid/Analysis=Toinen hetki: rautalankahahmo tuolilla lieden vieressä nyrkit koholla, takanaan seinätelineessä punaisella ääriviivalla merkitty veitsi; lähellä toinen hahmo puristaa punaista mailaa.
+SEQ:0201C_sShowerCurtain/CamIco=Connor vetää syrjään likaisen suihkuverhon. Sen takana laatat ovat täynnä samaa töherrystä, rA9, kirjoitettuna yhä uudelleen tummin, vapisevin kirjaimin.
 
 # 01KB Uusi koti (havaittu: shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alicen huone. Alice ryömii nurkassa lakanoista tehtyyn telttaan, jota valaisevat värikkäät valosarjat.

@@ -14,6 +14,7 @@ X5002X_MAINMENU_*=主選單。金髮仿生人克蘿伊近距離面對著你說�
 @01KA=開場。家用仿生人卡菈來到主人陶德‧威廉斯破舊的家。陶德和女兒愛麗絲住在這裡。
 @01KB=新家。卡菈在陶德家做家事。陶德又跑回去打電動；愛麗絲則獨自躲在樓上。
 @01MB=畫家。馬庫斯帶著一包顏料，回到主人、畫家卡爾‧曼費德那棟古老的大宅。卡爾是一位坐輪椅的老人。
+@02C=絕佳搭檔。底特律一個下雨的夜晚。警方的仿生人康納來到一家酒吧，尋找即將與他共事的警探漢克‧安德森副隊長。
 
 # 01C 人質（於 shots/capture/01C 觀察，2026-12-01）
 SEQ:0101_sIntro/Performance_capture=一部正在上升的電梯。康納背對著我們站著，深灰色夾克的肩上印著 ANDROID 字樣、一個發著藍光的三角形和編號 RK800。他用手指翻轉著一枚銀色的二十五分硬幣，電梯顯示螢幕上亮著藍色的樓層數字。他的臉部特寫：年輕，棕色眼睛，整齊的深色頭髮，右邊太陽穴上有一個小小的藍色光環。
@@ -97,6 +98,41 @@ SEQ:0101M_sMarkusPainting/ShutEyes_4=畫架上立著一張全新的空白畫布�
 SEQ:0101M_sMarkusPainting/CHOOSESUBJECT=馬庫斯背對著我們，手拿調色盤，站在空白畫布前。
 SEQ:0101M_sMarkusPainting/PAINTGP=馬庫斯緊握畫筆的手部特寫，後方沾滿顏料的調色盤模糊一片。他以快速的筆觸作畫，卡爾在畫架旁看著。
 SEQ:0101M_sMarkusPainting/END=馬庫斯閉著眼放下畫筆和調色盤；卡爾凝視畫布，接著看向他。這時一個年輕男子從畫室的木製雙扇門走進來：是李奧，鬍子沒刮，穿著藍綠色夾克，戴著深色針織帽。
+
+# 02C 絕佳搭檔（於 shots/capture/02C 觀察，2026-12-01）
+SEQ:0201C_sBarIntro02/mIntroV2=夜晚，雨中。康納站在一家酒吧門口，昏暗的櫥窗裡亮著霓虹招牌。
+SEQ:0201C_sBarIntro02/mEnterV2 PART 1=酒吧門上，藍色三角形下方有一塊褪色的紅色告示牌：NO ANDROIDS ALLOWED，仿生人禁止進入。下面還有一個圓形的禁止攜帶狗標誌。
+SEQ:0201C_sBarIntro02/mEnterV2 PART2=康納走了進去。狹窄昏暗的酒吧：一張長長的木頭吧檯，前面排著高腳凳，牆邊是紅色卡座，最裡面的大型電玩機台閃著光。吧檯前的客人轉頭盯著他看，其中有個戴灰色毛帽的男人。
+SEQ:0201C_sBarMeetHank/mEmptyStart=在康納灰色的掃描視野中，他的目光掃過酒吧，停在吧檯最裡端一個背對著他、弓著身子的男人身上：灰白長髮，一件穿舊的皮夾克。
+SEQ:0201C_sBarMeetHank/HELLO=康納站到吧檯前，在漢克身旁。漢克依舊弓著身子對著酒杯，頭也不抬：一個五十來歲的男人，灰白長髮亂糟糟的，留著灰白鬍子，花紋襯衫外套著一件穿舊的棕色皮夾克。
+SEQ:0201C_sBarMeetHank/REASON=吧檯後面，留著長長的髒辮和鬍子的酒保看著他們兩個，身後架子上的酒瓶泛著藍綠色的光。
+SEQ:0201C_sBarMeetHank/UNDERSTANDING=漢克舉杯喝酒，看都不看康納一眼。康納穿著灰色夾克，打著深色領帶，平靜地站在他身旁。
+SEQ:0201C_sBarMeetHank/DIPLOMACY=康納湊近說話。漢克第一次抬起頭看他：滿是皺紋的臉上，一雙眼皮沉重的疲倦眼睛。
+SEQ:0201C_sDistrictIntro/Arrival_alpha=夜晚，大雨滂沱。從高處俯瞰，一條破舊的街道上盡是老舊的木屋：一輛警車的燈閃著紅藍光，撐傘的圍觀群眾擠在人行道上。一輛停著的車裡，康納坐在漢克身旁，兩人都籠罩在藍光中。
+SEQ:0201C_sDistrictIntro/ArrivalHankTalk=昏暗的車內，漢克轉向康納；康納的特寫，他正在聆聽，太陽穴上的光環亮著。
+SEQ:0201C_sDistrictIntro/mDiplomatic=漢克在座位上猛地轉身，對康納厲聲說話，滿是鬍子的臉在藍光下顯得冷硬。
+SEQ:0201C_sDistrictIntro/ArrivalHankLeave=漢克下車走進雨中。康納獨自留在副駕駛座上，畫面透過擋風玻璃看著他，身後的圍觀群眾和閃爍的燈光一片模糊。
+SEQ:0201C_sDistrictIntro/ConnorExit=康納也下了車，朝撐著傘的圍觀群眾走去，警車的車頭燈在濕漉漉的街上亮得刺眼。
+SEQ:0201C_sDistrictCordon/CONDITION GAUCHE=在屋前的警方封鎖線，一名仿生人警員擋住了康納的去路，他穿著黑色的 DETROIT POLICE 制服，戴著警帽，胸前印著 PC200；漢克的灰白頭髮和鬍子滴著雨水，他轉身面向他們。
+SEQ:0201C_sDistrictCordon2/mAlways=屋子旁邊等著一名身材魁梧、留著灰白八字鬍的警探，黑色高領毛衣外穿著深色夾克，雨水順著他的臉流下。
+SEQ:0201C_sDistrictCordon2/mAlways_2=從高處俯瞰屋子的前院：一片長滿雜草、散落著垃圾的空地被警方的探照燈照亮，小路旁有兩個白色垃圾桶，圍籬外是圍觀的人群和一輛後門敞開的廂型車。
+SEQ:0201C_sHouseAgendaNew01/START=走上塌陷的木頭門廊，進入屋內：牆面剝落、昏暗骯髒的房間，地板上滿是垃圾，摺疊桌下堆著垃圾袋和舊衣服。警方的探照燈劃破昏暗，穿著亮面 CSI 連身工作服的鑑識人員正在工作。
+SEQ:0201C_sLivingBody/mStart=屍體的特寫：一個留著深色長髮和八字鬍的壯碩男人癱靠在牆邊，雙眼緊閉，皮膚灰白。他的深色T恤被許多刀傷刺破，身後的牆上沾滿了血。
+SEQ:0201C_sLivingKnife/AnalyzeKnife=一把菜刀的特寫，躺在地毯上，旁邊是一個黃色證物標示牌，刀刃上結著暗色的乾涸血跡。
+SEQ:0201C_sLivingCoke/mStart_withCSI_2=一張雜亂桌子的特寫：在罐子、玻璃罐和瓶子之間，有一個小塑膠袋和散落的紅色結晶。
+SEQ:0201C_sLivingBlood/ConnorTaste=康納蹲在一個黃色證物標示牌旁，用兩根手指沾了地上的血，送到唇邊。接著他舉著那兩根手指，轉向漢克。
+SEQ:0201C_sLivingInscriptions/SMOOTH=屍體旁牆面的特寫：粗大的黑色大寫字母，筆畫還淌著顏料，寫著 I AM ALIVE，意思是「我有生命」。
+SEQ:0201C_sNewReconstructBody/mReconstruct=重建：客廳凝結在顆粒粗糙的藍灰色畫面中。男人的白色線框輪廓癱坐在沾血的牆邊，正是他屍體所在的位置，旁邊有空酒瓶；康納就蹲在附近。
+SEQ:0201C_sUnlockReconCarlosblood0/Analysis=重建畫面中，線框男人張著雙臂，踉蹌地穿過房間，接著彎下身子，朝地板倒下。
+SEQ:0201C_sUnlockReconCarlosblood1/Analysis=重建的另一個片刻：兩個線框人影緊緊纏在一起，那個壯碩的男人向前彎身壓在另一人上方。
+SEQ:0201C_sUnlockReconCarlosblood2/Analysis=重建來到房間後方的一扇門：一個線框人影站在門口，後面是鋪著磁磚的地板；它手裡有個以紅色勾勒的東西。
+SEQ:0201C_sHouseHankLeave=昏暗的客廳裡，漢克轉身要走，神情疲憊憔悴，身後的牆上漆著 I AM ALIVE。接著，康納獨自站在昏暗之中。
+SEQ:0201C_sKitchenFallenChair/mStart=廚房：一個狹小的房間，只靠一盞壁燈和一盞警用探照燈照明，一台貼滿照片和便條的舊冰箱、一本月曆、一具暖氣片。一把木椅翻倒在地；旁邊站著一名戴口罩的警員。
+SEQ:0201C_sKitchenBaseballBat/mStart=廚房地板上，9號黃色證物標示牌旁邊，躺著一根深色的棒球棍；康納的手朝它伸去。
+SEQ:0201C_sNewReconstructBat/mReconstruct=廚房裡的重建，顆粒粗糙的藍灰色：一根以紅色勾勒的棒球棍掉落地面，一個線框人影四肢攤開，倒在散落的東西之間。
+SEQ:0201C_sUnlockReconBatKnife/Analysis=重建畫面中，一個壯碩的線框人影把紅色勾勒的球棍往後掄過肩頭；對面另一個人影舉起張開的手。
+SEQ:0201C_sUnlockReconBatAndroid/Analysis=另一個片刻：一個線框人影坐在爐台旁的椅子上，舉著拳頭，身後牆上的刀架有一把紅色勾勒的刀；附近，另一個人影緊握著紅色球棍。
+SEQ:0201C_sShowerCurtain/CamIco=康納拉開一道髒汙的浴簾。後面的磁磚上寫滿了同樣的塗鴉 rA9，一遍又一遍，字跡深暗而顫抖。
 
 # 01KB 新家（於 shots/capture/01KB 觀察，2026-11-27）
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=愛麗絲的房間。愛麗絲鑽進角落用床單搭成的帳篷裡，帳篷被一串串彩色小燈照亮。

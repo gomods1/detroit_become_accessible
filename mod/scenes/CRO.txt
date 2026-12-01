@@ -14,6 +14,7 @@ X5002X_MAINMENU_*=Glavni izbornik. Chloe, android plave kose sa svjetlećim prst
 @01KA=Uvod. Kara, kućni android, dolazi u oronulu kuću svojeg vlasnika Todda Williamsa, koji živi s kćeri Alice.
 @01KB=Novi dom. Kara obavlja kućanske poslove u Toddovoj kući. Todd se vratio svojim videoigrama; Alice se drži po strani, gore na katu.
 @01MB=Slikar. Markus se s paketom boja vraća u veliku staru kuću svojeg vlasnika, slikara Carla Manfreda, starijeg čovjeka u invalidskim kolicima.
+@02C=Partneri. Kišna noć u Detroitu. Connor, policijski android, dolazi u bar potražiti poručnika Hanka Andersona, detektiva s kojim treba raditi.
 
 # 01C Taokinja (opaženo u shots/capture/01C, 2026-12-01)
 SEQ:0101_sIntro/Performance_capture=Dizalo se penje. Connor stoji leđima okrenut prema nama: tamnosivi sako s natpisom ANDROID preko ramena, svijetlećim plavim trokutom i brojem RK800. Među prstima okreće srebrnu kovanicu od četvrt dolara, a na zaslonu dizala svijetle plavi brojevi katova. Krupni plan lica: mlad, smeđih očiju, uredne tamne kose, s malim prstenom plavog svjetla na desnoj sljepoočnici.
@@ -97,6 +98,41 @@ SEQ:0101M_sMarkusPainting/ShutEyes_4=Na štafelaju stoji novo, prazno platno. Ek
 SEQ:0101M_sMarkusPainting/CHOOSESUBJECT=Markus stoji leđima okrenut prema nama pred praznim platnom, s paletom u ruci.
 SEQ:0101M_sMarkusPainting/PAINTGP=Krupni plan Markusove ruke čvrsto stisnute oko kista, iza nje mutna paleta puna boje. Slika brzim potezima, a Carl ga promatra sa strane štafelaja.
 SEQ:0101M_sMarkusPainting/END=Markus spušta kist i paletu, zatvorenih očiju; Carl gleda platno, a zatim njega. Tada kroz drvena dvokrilna vrata ateljea ulazi mladić: Leo, neobrijan, u plavozelenoj jakni i tamnoj pletenoj kapi.
+
+# 02C Partneri (opaženo u shots/capture/02C, 2026-12-01)
+SEQ:0201C_sBarIntro02/mIntroV2=Noć, kiša. Connor stoji pred vratima bara; u mračnom izlogu svijetli neonski natpis.
+SEQ:0201C_sBarIntro02/mEnterV2 PART 1=Na vratima bara izlizana crvena pločica ispod plavog trokuta: NO ANDROIDS ALLOWED, androidima zabranjen ulaz. Ispod nje okrugli znak zabrane ulaska psima.
+SEQ:0201C_sBarIntro02/mEnterV2 PART2=Connor ulazi. Uzak, polumračan bar: dugačak drveni šank s nizom barskih stolaca, crveni separei uz zid, u dnu svijetle arkadni automati. Gosti za šankom okreću se i bulje u njega, među njima muškarac sa sivom kapom.
+SEQ:0201C_sBarMeetHank/mEmptyStart=U Connorovu sivom prikazu skeniranja pogled mu klizi po baru i zaustavlja se na muškarcu pogrbljenom na samom kraju šanka, okrenutom leđima: duga sijeda kosa, iznošena kožna jakna.
+SEQ:0201C_sBarMeetHank/HELLO=Connor staje za šank pokraj Hanka, koji ostaje pogrbljen nad pićem i ne podiže pogled: muškarac u pedesetima, duge neuredne sijede kose i sijede brade, u iznošenoj smeđoj kožnoj jakni preko košulje s uzorkom.
+SEQ:0201C_sBarMeetHank/REASON=Iza šanka konobar, muškarac s dugim dreadlocksima i bradom, promatra njih dvojicu; iza njega na policama tirkizno svijetle boce.
+SEQ:0201C_sBarMeetHank/UNDERSTANDING=Hank podiže čašu i pije, a da Connora ni ne pogleda. Connor mirno stoji uz njega, u sivom sakou i tamnoj kravati.
+SEQ:0201C_sBarMeetHank/DIPLOMACY=Connor se naginje da progovori. Hank prvi put podiže glavu i gleda ga: umorne oči teških kapaka na izboranom licu.
+SEQ:0201C_sDistrictIntro/Arrival_alpha=Noć, pljušti kiša. Odozgo: zapuštena ulica starih drvenih kuća. Svjetla policijskog automobila bljeskaju crveno i plavo, a znatiželjnici pod kišobranima tiskaju se na pločniku. U parkiranom automobilu Connor sjedi pokraj Hanka, obojica obasjani plavim.
+SEQ:0201C_sDistrictIntro/ArrivalHankTalk=U mračnom automobilu Hank se okreće prema Connoru; krupni plan Connora dok sluša, prsten na sljepoočnici mu svijetli.
+SEQ:0201C_sDistrictIntro/mDiplomatic=Hank se naglo okrene na sjedalu i obrecne se na Connora; bradato lice mu je tvrdo u plavom svjetlu.
+SEQ:0201C_sDistrictIntro/ArrivalHankLeave=Hank izlazi na kišu. Connor ostaje sam na suvozačkom sjedalu, vidimo ga kroz vjetrobran, a iza njega su mutni znatiželjnici i trepćuća svjetla.
+SEQ:0201C_sDistrictIntro/ConnorExit=I Connor izlazi iz automobila i hoda prema znatiželjnicima pod kišobranima, dok farovi policijskog automobila blješte na mokroj ulici.
+SEQ:0201C_sDistrictCordon/CONDITION GAUCHE=Kod policijske vrpce pred kućom android policajac u crnoj uniformi DETROIT POLICE i kapi, s oznakom PC200 na prsima, prepriječi Connoru put; Hank, kojemu kiša kaplje sa sijede kose i brade, okreće se prema njima.
+SEQ:0201C_sDistrictCordon2/mAlways=Kraj kuće čeka krupan detektiv sijedih brkova, u tamnoj jakni preko crne dolčevite, a kiša mu se slijeva niz lice.
+SEQ:0201C_sDistrictCordon2/mAlways_2=Odozgo: dvorište ispred kuće, korovom obrasla krpica zemlje puna smeća, obasjana policijskim reflektorima, dvije bijele kante kraj staze, a iza ograde gomila znatiželjnika i kombi otvorenih stražnjih vrata.
+SEQ:0201C_sHouseAgendaNew01/START=Preko ulegnutog drvenog trijema u kuću: mračne, prljave sobe oljuštenih zidova, pod posut smećem, vreće i stara odjeća nagomilane ispod sklopivog stola. Policijski reflektori paraju polumrak u kojem rade forenzičari u sjajnim kombinezonima CSI.
+SEQ:0201C_sLivingBody/mStart=Krupni plan tijela: krupan muškarac duge tamne kose i brkova sjedi klonuo uza zid, zatvorenih očiju, sive kože. Tamna majica razderana mu je brojnim ubodnim ranama; zid iza njega umrljan je krvlju.
+SEQ:0201C_sLivingKnife/AnalyzeKnife=Krupni plan kuhinjskog noža koji leži na tepihu pokraj žute oznake za dokaze; oštrica mu je prekrivena tamnom, zasušenom krvlju.
+SEQ:0201C_sLivingCoke/mStart_withCSI_2=Krupni plan pretrpanog stola: među limenkama, staklenkama i bocama leže mala plastična vrećica i razasuti crveni kristali.
+SEQ:0201C_sLivingBlood/ConnorTaste=Connor čučne kraj žute oznake, dotakne dvama prstima krv na podu i prinese ih usnama. Zatim se, s podignuta dva prsta, okrene prema Hanku.
+SEQ:0201C_sLivingInscriptions/SMOOTH=Krupni plan zida pokraj tijela: velika crna tiskana slova, naslikana potezima s kojih curi boja, ispisuju I AM ALIVE, to jest „živ sam”.
+SEQ:0201C_sNewReconstructBody/mReconstruct=Rekonstrukcija: dnevna soba zamrzne se u zrnatoj sivoplavoj boji. Bijeli žičani obris muškarca sjedi klonuo uz krvavi zid, ondje gdje mu je tijelo, pokraj njega prazne boce; Connor čuči posve blizu.
+SEQ:0201C_sUnlockReconCarlosblood0/Analysis=U rekonstrukciji žičani muškarac tetura preko sobe raširenih ruku, zatim se presavije i pada prema podu.
+SEQ:0201C_sUnlockReconCarlosblood1/Analysis=Drugi trenutak rekonstrukcije: dva žičana lika čvrsto isprepletena, krupni muškarac nagnut nad drugim.
+SEQ:0201C_sUnlockReconCarlosblood2/Analysis=Rekonstrukcija stiže do vrata u dnu sobe: na pragu stoji žičani lik, iza njega popločan pod; u ruci mu je nešto ocrtano crvenom.
+SEQ:0201C_sHouseHankLeave=U polumračnoj dnevnoj sobi Hank se, umoran i iscrpljen, okreće da ode, a iza njega na zidu piše I AM ALIVE. Zatim Connor stoji sam u polumraku.
+SEQ:0201C_sKitchenFallenChair/mStart=Kuhinja: tijesna prostorija koju osvjetljavaju jedna zidna svjetiljka i policijski reflektor, stari hladnjak prekriven fotografijama i porukama, kalendar, radijator. Drvena stolica leži prevrnuta; pokraj nje stoji policajac s maskom.
+SEQ:0201C_sKitchenBaseballBat/mStart=Na kuhinjskom podu, pokraj žute oznake broj 9, leži tamna bejzbolska palica; Connorova ruka poseže za njom.
+SEQ:0201C_sNewReconstructBat/mReconstruct=Rekonstrukcija u kuhinji, u zrnatoj sivoplavoj boji: bejzbolska palica ocrtana crvenom pada na pod, a žičani lik leži opružen među razbacanim stvarima.
+SEQ:0201C_sUnlockReconBatKnife/Analysis=U rekonstrukciji krupni žičani lik zamahuje crveno ocrtanom palicom iza ramena; nasuprot njemu drugi lik podiže otvoren dlan.
+SEQ:0201C_sUnlockReconBatAndroid/Analysis=Drugi trenutak: žičani lik na stolici kraj štednjaka, podignutih šaka, iza njega na zidnom stalku nož ocrtan crvenom; u blizini drugi lik steže crvenu palicu.
+SEQ:0201C_sShowerCurtain/CamIco=Connor razgrne prljavu zavjesu tuša. Pločice iza nje prekrivene su istom škrabotinom, rA9, ispisanom iznova i iznova tamnim, drhtavim slovima.
 
 # 01KB Novi dom (opaženo u shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Aliceina soba. Alice se uvlači u šator od plahti u kutu, osvijetljen nizovima šarenih lampica.

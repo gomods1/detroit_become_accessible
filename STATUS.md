@@ -1,5 +1,66 @@
 # STATUS
 
+## SESSION 24 (2026-12-01) - 01MB replayed + described (25 languages); 02C replayed (captured); many walk / helper fixes
+
+**Story position**: unchanged in intent (07K next), but chapter-select replays of 01MB and 02C overwrote the saves:
+restore saves/session24_start (cp -rp both folders, then touch newer than any 01MB/02C file) before CONTINUAR.
+Game launched directly, speech_log_only. CLAUDE.md had been deleted by accident in 9c5def9: restored (2aafd70).
+
+- **01MB The Painter** replayed twice with capture.py (new branches: identity / despair painting, table painting,
+  empathy; 63 % then 72 %). Described: 54 lines (ENG + SPA by a describer agent from shots/capture/01MB, 23 other
+  languages by translator agents; validator 24/24). VERIFIED in game: @01MB, bus arrival and hall lines spoken.
+- **02C Partners** replayed (bar -> Hank -> crime scene, 4 runs; captures in shots/capture/02C, seqmap_run1-4.tsv,
+  logs dumps/logs/s24_02C_run1-4.log). Described: 34 lines (bar, arrival, cordon, house, body / bat
+  reconstructions, shower), 25 languages (validator 24/24); COVERAGE 02C 75/126 seen, 0 undescribed. Not heard in
+  game yet. The attic / ending were not reached: 02C still needs a replay past the clues (capture + describe).
+- Crash loop after the session's changes (choices.cpp touches gfx values): crashloop.sh 10 "EL PINTOR": 10 loaded, 0
+  crashed.
+- VERIFIED fixes (01MB / 02C):
+  - Door detour: a door with no prompt (Carl's house doors slide open by themselves) resumes the walk once; a
+    fruitless full door search goes on to the destination instead of looking around.
+  - Stairs: approach points after a stairs chain that ends on the upper flight (Carl's bed from the hall).
+  - Objective hints 01MB (package -> entrance table, curtains, dining table, studio, clean); helper skips
+    direction words ("FELLDOWN" picked "Connor Slow Down").
+  - Task-hook "...VALIDATED" result slots not spoken at creation (were said before they happened).
+  - Objective banner right after the task hook said it: not repeated.
+  - O: reads the list in full even right after the HUD said it, and points at the last goal again (also goals
+    chosen by name). A later objective naming nothing clears an old goal (unless within 5 s: a sub-step).
+  - A new objective ends a running place search (trigger zones: dining table).
+  - Same choice rebuilt by the game (speed chess): said once ("same offer again").
+  - Reconstruction: when the ring turns find nothing, a raw camera scan (left / right at 3 heights) finds the event:
+    02C "VINIERON DE LA COCINA" (only visible turned left and down) found after 6 steps. Earlier "can't leave the
+    reconstruction" was the game window losing focus (user), not the mod: Backspace leaves ("view closed").
+  - Place search: prompts drawn while walking count only on the spot (0.6 m): the body search no longer performs the
+    knife; the body's own (mis-named) prompt is taken.
+  - 02C spoilers / noise hidden: "Attic Android" (the hidden deviant, was in People), CSI / Connor / Hank script
+    zones, pace zone. Police cordon zones kept (the way in).
+- Built, NOT verified yet: Backspace leaves any close-up (exit prompt, else the game's Tab); prompts naming another
+  thing count only on the spot (bat search took the chair); Actions view keeps two same-named actions at different
+  spots (body + inscriptions EXAMINAR); unnamed Actions focus uses its label; deferred objectives no longer end a
+  fresh search; validated choice option dropped from the next offer (painting listed the chosen theme); helper
+  ignores thoughts inside reconstruction / analysis views (pointed at "knife" and walked out of the view); one 2 s
+  path retry when a walk fails without moving (did NOT help the 02C car exit); prop words (People listed Pillow,
+  Stair Lift, Curtains in 01MB); in_look now "press Enter to look ..." (25 languages).
+- Refuted: real characters vs props by the locomotion component (null for everyone until they walk).
+
+**Open findings**
+1. 02C car exit: the first B to Hank finds no path from Connor's spot by the car (also after 2 s); a second B, after
+   the steer moved him a little, walks in. Needs a step off the spot before re-pathing (Nudge), not a time retry.
+2. The reconstruction rings cost ~15 s before the camera scan; the camera scan could go first in reconstructions.
+3. "Salir" (exit label) spoken as an event in reconstructions; walk names include prompt text ("Caminando hacia
+   COGER (Bedroom Injection), flecha izquierda"; "Para mirar: Activities Chess").
+4. 01MB stair lift: walks fail while Carl rides the lift (game blocks the stairs); a later B works.
+5. "Clues Carlos 01-4" analysis points stay in Places after the body view closes (noise?).
+6. The game's camera-angle tutorial (THOUGHTS_0101M_TUTO_CAMSWITCH_PC) is read with the game key E: fine by the
+   rule (game keyboard key), but useless to a blind player; a tuto_ text could say so.
+
+**Next (session 24 onward, in order)**
+1. Verify the built items above (02C crime scene: Backspace on a clue close-up, bat search, Actions list).
+2. 02C: replay to the end (attic, deviant) with capture.py and describe; hear the new 02C lines in game.
+3. 03M replay + describe (description debt), then 01C other endings, 01KA shop intro, 05K areas, 06CB warehouse.
+4. Restore saves/session24_start, then 07K (capture + describe as played).
+5. Session 23 list items 3-4 (open findings, ROADMAP M9).
+
 ## SESSION 23 (2026-12-01) - playbook START_HERE.md adopted; F1 help per mode; dev helpers out of release
 
 **Story position**: unchanged (07K next by CONTINUAR). Saves at the start: saves/session23_start (cp -rp).

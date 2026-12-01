@@ -35,3 +35,15 @@ zSqueegeeBlocker
 TraciBlueHair
 TraciAccomplice
 zEStartFight
+# 02C Ortiz's house: script zones that move Hank and Connor and the CSI extras; nothing to do there.
+zConnorEnter*
+zConnorReachHank
+zCSI*
+zHankChadCyc
+zHouseFront
+# 02C Ortiz's house: the deviant hiding in the attic is listed as "Attic Android" (upstairs, unseen): finding him is
+# the chapter's discovery. A sighted player sees nothing of him until the attic.
+AtticAndroid*
+# 02C: Connor's pace zone in the house; nothing there.
+zConnorSlowDown
+zConnorIsIn*

@@ -14,6 +14,7 @@ X5002X_MAINMENU_*=Hlavní nabídka. Chloe, blonďatá androidka se svítícím k
 @01KA=Úvod. Kara, domácí androidka, přijíždí do zchátralého domu svého majitele Todda Williamse, který tu žije s dcerou Alice.
 @01KB=Nový domov. Kara dělá v Toddově domě domácí práce. Todd se vrátil ke svým videohrám; Alice se nahoře drží stranou.
 @01MB=Malíř. Markus se vrací s balíkem barev do velkého starého domu svého majitele, malíře Carla Manfreda, postaršího muže na invalidním vozíku.
+@02C=Partneři. Deštivá noc v Detroitu. Connor, policejní android, přichází do baru hledat poručíka Hanka Andersona, detektiva, se kterým má spolupracovat.
 
 # 01C Rukojmí (pozorováno v shots/capture/01C, 2026-12-01)
 SEQ:0101_sIntro/Performance_capture=Výtah stoupá. Connor stojí zády k nám: tmavě šedé sako s nápisem ANDROID přes ramena, svítícím modrým trojúhelníkem a číslem RK800. Otáčí mezi prsty stříbrným čtvrťákem a na displeji výtahu svítí modrá čísla pater. Zblízka jeho tvář: mladý, hnědooký, s upravenými tmavými vlasy a malým kroužkem modrého světla na pravém spánku.
@@ -97,6 +98,41 @@ SEQ:0101M_sMarkusPainting/ShutEyes_4=Na stojanu stojí nové prázdné plátno. 
 SEQ:0101M_sMarkusPainting/CHOOSESUBJECT=Markus stojí zády k nám před prázdným plátnem, paletu v ruce.
 SEQ:0101M_sMarkusPainting/PAINTGP=Detail Markusovy ruky pevně svírající štětec, za ní rozmazaná paleta plná barev. Maluje rychlými tahy a Carl ho sleduje vedle stojanu.
 SEQ:0101M_sMarkusPainting/END=Markus spustí štětec a paletu, oči zavřené; Carl se zahledí na plátno, pak na něj. Vtom dřevěnými dvoukřídlými dveřmi ateliéru vejde mladý muž: Leo, neoholený, v modrozelené bundě a tmavé pletené čepici.
+
+# 02C Partneři (pozorováno v shots/capture/02C, 2026-12-01)
+SEQ:0201C_sBarIntro02/mIntroV2=Noc, déšť. Connor stojí u dveří baru, v jehož tmavém okně svítí neon.
+SEQ:0201C_sBarIntro02/mEnterV2 PART 1=Na dveřích baru ošuntělá červená cedule pod modrým trojúhelníkem: NO ANDROIDS ALLOWED, androidům vstup zakázán. Pod ní kulatá značka zákazu vstupu se psy.
+SEQ:0201C_sBarIntro02/mEnterV2 PART2=Connor vchází. Úzký, šerý bar: dlouhý dřevěný pult lemovaný barovými židlemi, červené boxy podél zdi, vzadu svítí herní automaty. Hosté u pultu se otáčejí a zírají na něj, mezi nimi muž v šedé čepici.
+SEQ:0201C_sBarMeetHank/mEmptyStart=V Connorově šedém skenovacím pohledu přejede jeho zrak bar a zastaví se na muži, který se hrbí na samém konci pultu zády k němu: dlouhé šedivé vlasy, obnošená kožená bunda.
+SEQ:0201C_sBarMeetHank/HELLO=Connor se postaví k pultu vedle Hanka, který zůstává shrbený nad sklenkou a ani nevzhlédne: muž kolem padesátky s dlouhými rozcuchanými šedivými vlasy a šedivými vousy, v obnošené hnědé kožené bundě přes vzorovanou košili.
+SEQ:0201C_sBarMeetHank/REASON=Za pultem je oba pozoruje barman, muž s dlouhými dredy a vousy; za ním na policích modrozeleně svítí láhve.
+SEQ:0201C_sBarMeetHank/UNDERSTANDING=Hank zvedne sklenici a napije se, aniž by na Connora pohlédl. Connor stojí klidně po jeho boku v šedém saku a tmavé kravatě.
+SEQ:0201C_sBarMeetHank/DIPLOMACY=Connor se nakloní, aby promluvil. Hank poprvé zvedne hlavu a podívá se na něj: unavené oči s těžkými víčky ve vrásčité tváři.
+SEQ:0201C_sDistrictIntro/Arrival_alpha=Noc, leje jako z konve. Shora zanedbaná ulice se starými dřevěnými domy: majáky policejního auta blikají červeně a modře a na chodníku se tlačí čumilové pod deštníky. V zaparkovaném autě sedí Connor vedle Hanka, oba v modrém světle.
+SEQ:0201C_sDistrictIntro/ArrivalHankTalk=V temném autě se Hank otočí ke Connorovi; detail Connora, který naslouchá, kroužek na spánku mu svítí.
+SEQ:0201C_sDistrictIntro/mDiplomatic=Hank se na sedadle prudce otočí a vyjede na Connora; jeho vousatá tvář je v modrém světle tvrdá.
+SEQ:0201C_sDistrictIntro/ArrivalHankLeave=Hank vystoupí do deště. Connor zůstane sám na sedadle spolujezdce, vidíme ho přes čelní sklo, za ním rozmazaní čumilové a blikající světla.
+SEQ:0201C_sDistrictIntro/ConnorExit=Connor vystoupí z auta také a jde k čumilům pod deštníky; světlomety policejního auta oslňují na mokré ulici.
+SEQ:0201C_sDistrictCordon/CONDITION GAUCHE=U policejního kordonu před domem zastoupí Connorovi cestu android policista v černé uniformě DETROIT POLICE s čepicí a nápisem PC200 na hrudi; Hank, jemuž z šedivých vlasů a vousů kape déšť, se k nim otočí.
+SEQ:0201C_sDistrictCordon2/mAlways=U domu čeká statný detektiv s šedivým knírem, v tmavé bundě přes černý rolák, po tváři mu stéká déšť.
+SEQ:0201C_sDistrictCordon2/mAlways_2=Shora předzahrádka domu: zaneřáděný plácek plevele osvětlený policejními reflektory, u cestičky dvě bílé popelnice a za plotem dav čumilů a dodávka s otevřenými zadními dveřmi.
+SEQ:0201C_sHouseAgendaNew01/START=Po prověšené dřevěné verandě dovnitř domu: tmavé, špinavé místnosti s oprýskanými zdmi, podlaha posetá odpadky, pytle a staré oblečení navršené pod skládacím stolem. Policejní reflektory protínají šero, v němž pracují technici v lesklých kombinézách CSI.
+SEQ:0201C_sLivingBody/mStart=Detail těla: statný muž s dlouhými tmavými vlasy a knírem sedí sesunutý u zdi, oči zavřené, kůži šedou. Tmavé tričko má rozervané mnoha bodnými ranami; zeď za ním je potřísněná krví.
+SEQ:0201C_sLivingKnife/AnalyzeKnife=Detail kuchyňského nože na koberci vedle žluté značky stopy; čepel je pokrytá tmavou zaschlou krví.
+SEQ:0201C_sLivingCoke/mStart_withCSI_2=Detail zaneřáděného stolu: mezi plechovkami, sklenicemi a lahvemi leží malý igelitový sáček a rozsypané červené krystalky.
+SEQ:0201C_sLivingBlood/ConnorTaste=Connor se přikrčí u žluté značky, dotkne se dvěma prsty krve na podlaze a přiloží je ke rtům. Pak se se zdviženými dvěma prsty otočí k Hankovi.
+SEQ:0201C_sLivingInscriptions/SMOOTH=Detail zdi u těla: velká černá písmena, namalovaná stékajícími tahy, tvoří nápis I AM ALIVE, tedy „jsem živý“.
+SEQ:0201C_sNewReconstructBody/mReconstruct=Rekonstrukce: obývák zamrzne v zrnité šedomodré. Bílý drátěný obrys muže sedí sesunutý u zakrvácené zdi, tam, kde leží jeho tělo, vedle něj prázdné lahve; Connor se krčí kousek od něj.
+SEQ:0201C_sUnlockReconCarlosblood0/Analysis=V rekonstrukci drátěný muž vrávorá přes pokoj s rozhozenýma rukama, pak se zlomí v pase a padá k zemi.
+SEQ:0201C_sUnlockReconCarlosblood1/Analysis=Další okamžik rekonstrukce: dvě drátěné postavy těsně do sebe zaklesnuté, statný muž předkloněný nad tou druhou.
+SEQ:0201C_sUnlockReconCarlosblood2/Analysis=Rekonstrukce dojde ke dveřím v zadní části pokoje: ve dveřích stojí drátěná postava, za ní dlaždičková podlaha; v ruce drží něco obtaženého červeně.
+SEQ:0201C_sHouseHankLeave=V šerém obýváku se Hank, unavený a strhaný, otočí k odchodu; na zdi za ním je nápis I AM ALIVE. Pak Connor stojí v šeru sám.
+SEQ:0201C_sKitchenFallenChair/mStart=Kuchyně: stísněná místnost osvětlená jedinou nástěnnou lampou a policejním reflektorem, stará lednice polepená fotkami a lístečky, kalendář, radiátor. Dřevěná židle leží převržená; vedle stojí policista v roušce.
+SEQ:0201C_sKitchenBaseballBat/mStart=Na podlaze kuchyně vedle žluté značky číslo 9 leží tmavá baseballová pálka; Connorova ruka se k ní natahuje.
+SEQ:0201C_sNewReconstructBat/mReconstruct=Rekonstrukce v kuchyni, v zrnité šedomodré: baseballová pálka obtažená červeně padá na zem a drátěná postava leží rozvalená mezi rozházenými věcmi.
+SEQ:0201C_sUnlockReconBatKnife/Analysis=V rekonstrukci se statná drátěná postava napřahuje červeně obtaženou pálkou přes rameno; proti ní druhá postava zvedá otevřenou dlaň.
+SEQ:0201C_sUnlockReconBatAndroid/Analysis=Další okamžik: drátěná postava na židli u sporáku se zdviženými pěstmi, za ní na nástěnném stojanu nůž obtažený červeně; opodál druhá postava svírá červenou pálku.
+SEQ:0201C_sShowerCurtain/CamIco=Connor odhrne špinavý sprchový závěs. Dlaždice za ním pokrývá stále týž nápis, rA9, psaný znovu a znovu tmavými, roztřesenými písmeny.
 
 # 01KB Nový domov (pozorováno v shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alicin pokoj. Alice leze do stanu z prostěradel v rohu, osvětleného řetězy barevných světýlek.
