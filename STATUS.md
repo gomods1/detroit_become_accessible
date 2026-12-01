@@ -1,5 +1,34 @@
 # STATUS
 
+## SESSION 23 (2026-12-01) - playbook START_HERE.md adopted; F1 help per mode; dev helpers out of release
+
+**Story position**: unchanged (07K next by CONTINUAR). Saves at the start: saves/session23_start (cp -rp).
+**No game test this session**: Claude Code ran as a service in session 0 (over sshd); the game it launched had no
+desktop ("game not in front"). A one-shot scheduled task to run the harness in the desktop session was refused by
+the permission check: needs the user's permission, or Claude Code started from the desktop (CLAUDE.md pitfall).
+
+- Playbook: template_generic.md became starting_points/START_HERE.md (rules 0-25; new: 22 assists opt-in and
+  disclosed, 23 ask the engine, 24 build on the game's own accessibility, 25 offline first; SCREENS.md with play
+  modes, CUES.md, gamepad 12.4, cues 13.7, speech scheduler 13.8). Copied into the repo; CLAUDE.md names it.
+- New docs: SCREENS.md (46 screens: 11 verified; 31 play modes: 15 verified; gaps list), PLAYTEST.md (blindfold
+  chain + edge-case matrix), CUES.md (mapping + the 3 cues in use). ROADMAP M9 lists the playbook additions.
+- CLAUDE.md: the game's own accessibility (subtitles + size, difficulty, key bindings; no narration / TTS / AD) and
+  online parts (survey statistics only).
+- Built, NOT verified in game: F1 help (features/help.cpp): a list for the current mode (route preview >
+  reconstruction > analysis > choices > menus > exploring); Up/Down/Home/End read, F1/Escape/Enter close; while open
+  difilter::SetModal hides arrows, Home, End, Enter, Escape from the game (menus too). 14 strings in 25 languages
+  (translator agents, validator 24/24 + new '|' entry-count check). help_keys removed.
+- Built (both configurations compile): CMake option DBHA_DEV (default ON); -DDBHA_DEV=OFF compiles out dev_cmd.txt,
+  dev_flags.txt and Ctrl+Shift+F12 (release build dir mod/build-release, ignored).
+
+**Next (session 23 onward, in order)**
+1. In game: F1 in exploring, a choice, analysis, reconstruction, route preview and a menu; check that arrows and
+   Escape do not reach the game while the help is open (menus may read keys outside DirectInput: HYPOTHESIS);
+   release build loads and speaks.
+2. Then session 22's list: 01C / 01MB / 02C / 03M capture replays and descriptions; 05K named areas; 06CB warehouse.
+3. ROADMAP M9 in order of player impact: mod settings in the game's options (rule 18), gamepad (12.4), speech
+   scheduler (13.8), audio glossary.
+
 ## SESSION 22 (2026-12-01) - 06CB described (59 + 8 areas, 25 languages); named areas; silent objectives
 
 **Story position**: unchanged (06CB replayed from chapter select at "ABANDONA LA ESCENA DEL CRIMEN", GUARDAR, several
