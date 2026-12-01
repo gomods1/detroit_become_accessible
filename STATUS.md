@@ -3,7 +3,7 @@
 ## SESSION 24 (2026-12-01) - 01MB replayed + described (25 languages); 02C replayed (captured); many walk / helper fixes
 
 **Story position**: unchanged in intent (07K next), but chapter-select replays of 01MB and 02C overwrote the saves:
-restore saves/session24_start (cp -rp both folders, then touch newer than any 01MB/02C file) before CONTINUAR.
+restored at the end of the session from saves/session24_start (newest chapter file: 0701K, so CONTINUAR -> 07K).
 Game launched directly, speech_log_only. CLAUDE.md had been deleted by accident in 9c5def9: restored (2aafd70).
 
 - **01MB The Painter** replayed twice with capture.py (new branches: identity / despair painting, table painting,
@@ -66,7 +66,7 @@ Game launched directly, speech_log_only. CLAUDE.md had been deleted by accident 
 1. Verify the built items above (02C crime scene: Backspace on a clue close-up, bat search, Actions list).
 2. 02C: replay to the end (attic, deviant) with capture.py and describe; hear the new 02C lines in game.
 3. 03M replay + describe (description debt), then 01C other endings, 01KA shop intro, 05K areas, 06CB warehouse.
-4. Restore saves/session24_start, then 07K (capture + describe as played).
+4. 07K by CONTINUAR (capture + describe as played).
 5. Session 23 list items 3-4 (open findings, ROADMAP M9).
 
 ## SESSION 23 (2026-12-01) - playbook START_HERE.md adopted; F1 help per mode; dev helpers out of release
