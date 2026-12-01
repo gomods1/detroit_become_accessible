@@ -49,6 +49,10 @@ unsigned long FocusTick();  // when the current Enter destination was set (0: no
 // Mod thread, every tick: drives the search around a focused place whose prompt is not drawn.
 void Tick();
 void CancelSearch();  // the player moved by hand
+// A new objective arrived while a search walks around a place with no prompt drawn (a trigger zone: 01MB, 2026-12-01,
+// the wheelchair reached the dining table, the breakfast scene played and the search walked on around the table).
+// Ends the search and its walk; door detours go on. Any thread.
+bool EndPlaceSearch(unsigned long objectiveAt);  // objectiveAt: GetTickCount when the objective arrived
 bool Searching();
 // A reading / close-up view is open (its "exit" prompt is drawn): performs the exit and returns true.
 bool LeaveView();     // a focus search (or a door detour) is running

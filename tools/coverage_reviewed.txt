@@ -90,3 +90,16 @@
 0101_sLivingGoTerrace terrace-door prompt and exit choice on Connor's face (OutIntro describes the terrace)
 0101_sOkami* look-at (Q) targets registered on the terrace, no shot of their own
 0101_sOutDialPart2 terrace dialogue on the play camera, Daniel far off at the ledge (OutDialPart1 describes him)
+# 01MB The Painter: doors sliding and prompts under the play camera, remarks while the play camera holds, a TV channel
+# never on screen (shots/capture/01MB, 2026-12-01).
+0101M_sLivingDoors* hall doors sliding under the play camera
+0101M_sKitchenEntDoor* hall door sliding under the play camera
+0101M_sBedroomDoor* bedroom door sliding under the play camera
+0101M_sLivingKitDoor* kitchen door sliding under the play camera
+0101M_sWorkshopDoor* studio door sliding under the play camera (the studio reveal is on sCurtainsStudioOpening)
+0101M_sCanary birdcage prompt under the play camera (the cage is described on sRemoveCoat/ENTRY_6)
+0101M_sOKAMIMirror look hint at the hall console, same shot as sRemoveCoat/ENTRY_6 (described)
+0101M_sTodayDialog conversation while the play camera stays on Markus at the bedroom fireplace
+0101M_sStarvingDialog Carl's remark under the play camera
+0101M_sWaiting0* Carl's impatient remarks under the play camera
+0101M_sTvAds channel switches to ads while the camera stays on the breakfast tray; the ads are not on screen

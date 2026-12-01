@@ -193,6 +193,8 @@ struct Route {
     DWORD at = 0;
     std::vector<world::Vec3> doors;
     int nearDoors = 0;  // NearDoorLocked steps on this route (05K: two unreachable doors alternated forever)
+    bool quickResumed = false;  // went on once from a door with no prompt (doors that open by themselves)
+    bool gaveUpResumed = false;  // went on once after a door search found nothing
 } g_route;
 constexpr size_t kMaxRouteDoors = 3;
 // Prompts drawn recently, with their engine action's position: the Actions view lists them while they are off
@@ -889,7 +891,7 @@ void SelectStep(int delta) {
         g_selected = nullptr;
         g_focusKey = e.key;
         g_focusPos = e.pos;
-        g_focusName = e.name;
+        g_focusName = e.name.empty() ? LabelFor(e.key) : e.name;  // an unnamed prompt: its label (01MB "COGER")
         g_focusAt = GetTickCount();
         g_search = {};
     }
@@ -1536,7 +1538,32 @@ void Tick() {
         PerformFound(lk, movie);
         return;
     }
+    // At the door with no prompt drawn: doors that open by themselves when someone comes near (01MB, Carl's house,
+    // 2026-12-01: the detour stood at "Liv Entrance Door", which slid open, then circled it and looked around; the
+    // coffee table walk was dropped). Go on to the destination once; a door that stays shut fails the path again and
+    // gets the full search then.
+    if (g_search.door && g_search.attempt == 0 && !g_route.quickResumed && (!g_resume.name.empty() ||
+                                                                             !g_resume.walkName.empty())) {
+        g_route.quickResumed = true;
+        const world::Vec3 door = g_focusPos;
+        std::erase_if(g_route.doors, [&](const world::Vec3& d) {
+            return std::hypot(d.x - door.x, d.z - door.z) < 1.0f && std::fabs(d.y - door.y) < 2.0f;
+        });
+        LOG("search: no prompt at door '%s' (may open by itself); going on", g_focusName.c_str());
+        g_search.active = false;
+        g_resume.at = now + 500;
+        return;
+    }
     if (++g_search.attempt > kSearchSides) {
+        // A door search that found nothing: the way on may be open anyway (the door opened by itself while the
+        // search went round it). Go on rather than look around.
+        if (g_search.door && (!g_resume.name.empty() || !g_resume.walkName.empty()) && !g_route.gaveUpResumed) {
+            g_route.gaveUpResumed = true;
+            LOG("search: door '%s' not found; going on to the destination", g_focusName.c_str());
+            g_search.active = false;
+            g_resume.at = now + 500;
+            return;
+        }
         LOG("search: gave up");
         g_search.active = false;
         g_focusAt = 0;
@@ -1574,6 +1601,21 @@ void CancelSearch() {
     std::lock_guard lk(g_mu);
     g_search.active = false;
     g_resume = {};
+}
+
+bool EndPlaceSearch(unsigned long objectiveAt) {
+    {
+        std::lock_guard lk(g_mu);
+        // Only an objective that came after the search began (a deferred older one is not news: 01MB, 2026-12-01,
+        // it ended the wheelchair search 0.3 s after Enter).
+        if (!g_search.active || g_search.door || LONG(objectiveAt - g_focusAt) < 1000) return false;
+        LOG("search: a new objective while searching around '%s'; search ended", g_focusName.c_str());
+        g_search.active = false;
+        g_focusAt = 0;
+    }
+    autowalk::Cancel(true);
+    facing::CancelSteer();
+    return true;
 }
 
 namespace {
@@ -2038,9 +2080,11 @@ std::string LabelFor(const std::string& rawKey) {
 }
 
 void SetFocus(const std::string& key, const world::Vec3& pos, const std::string& name, bool place) {
+    // A prompt with no engine name (01MB wheelchair "COGER"): its label names it ("Caminando hacia ." before).
+    std::string label = name.empty() && !key.empty() ? LabelFor(key) : std::string();
     std::lock_guard lk(g_mu);
     g_focusIsPlace = place;
-    g_focusName = name;
+    g_focusName = name.empty() ? label : name;
     g_focusKey = key.size() > 1 && key[0] == '$' ? key.substr(1) : key;
     g_focusPos = pos;
     g_focusAt = GetTickCount();

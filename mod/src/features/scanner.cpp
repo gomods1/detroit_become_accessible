@@ -320,6 +320,11 @@ namespace {
 std::mutex g_objMu;
 std::vector<std::string> g_objQueue;  // g_objMu
 DWORD g_objAt = 0;                    // g_objMu: last queued
+DWORD g_objNewAt = 0;                 // g_objMu: when the game last gave a new objective (not a retry or O)
+// g_objMu: the latest objective that named a place (a hint, or a thing named after it chosen by SuggestFor): O
+// points at it again (2026-12-01: O re-read "ADMINISTRALE A CARL SU MEDICINA" but only hinted objectives were
+// pointed at again).
+std::string g_lastGoal;
 
 // Words of a developer name that may name the objective's subject ("Bus", "Alice", "Light"): 3+ letters, not filler.
 std::vector<std::string> NameWords(const std::string& name) {
@@ -431,6 +436,10 @@ bool SuggestFor(std::vector<std::string> keys) {
         g_view = g_cat + 1;
         g_chosenAt = GetTickCount();
         LOG("scanner: objective %s -> '%s' (hint '%s')", k.c_str(), chosen.name.c_str(), h->second.c_str());
+        {
+            std::lock_guard lk(g_objMu);
+            g_lastGoal = k;
+        }
         speech::Say(text::Format("objective_target", Describe(me, chosen)));
         return false;
     }
@@ -504,6 +513,10 @@ bool SuggestFor(std::vector<std::string> keys) {
     g_view = g_cat + 1;
     g_chosenAt = GetTickCount();
     LOG("scanner: objective %s -> '%s' (%.1f m), selected", why.c_str(), chosen.name.c_str(), chosen.dist);
+    {
+        std::lock_guard lk(g_objMu);
+        g_lastGoal = why;
+    }
     speech::Say(text::Format("objective_target", Describe(me, chosen)));
     return false;
 }
@@ -511,21 +524,22 @@ bool SuggestFor(std::vector<std::string> keys) {
 
 bool HasHint(const std::string& key) { return Hints().count(key) > 0; }
 
-std::string g_lastHinted;  // g_objMu: the latest objective whose hint names a place
-
 void QueueObjective(const std::string& key) {
     std::lock_guard lk(g_objMu);
     g_objQueue.push_back(key);
     g_objAt = GetTickCount();
+    if (key.size() < 9 || key.compare(key.size() - 9, 9, "VALIDATED") != 0) g_objNewAt = g_objAt;
     auto h = Hints().find(key);
-    if (h != Hints().end() && h->second != "-") g_lastHinted = key;
+    // A new objective naming nothing nearby keeps the last goal: it is often a step of it (01MB: "VE AL PISO DE ARRIBA
+    // A DESPERTAR A CARL" under "OCUPATE DE CARL" -> Carl).
+    if (h != Hints().end() && h->second != "-") g_lastGoal = key;
 }
 
 void RepeatObjective() {
     std::lock_guard lk(g_objMu);
-    if (g_lastHinted.empty()) return;
-    LOG("scanner: objective %s again (O)", g_lastHinted.c_str());
-    g_objQueue.push_back(g_lastHinted);
+    if (g_lastGoal.empty()) return;
+    LOG("scanner: objective %s again (O)", g_lastGoal.c_str());
+    g_objQueue.push_back(g_lastGoal);
     g_objAt = GetTickCount();
 }
 
@@ -590,6 +604,14 @@ void Tick() {
         if (g_objQueue.empty() || int(GetTickCount() - g_objAt) < 400) return;  // signed: retries set it ahead
         keys.swap(g_objQueue);
     }
+    {
+        DWORD newAt;
+        {
+            std::lock_guard lk(g_objMu);
+            newAt = g_objNewAt;
+        }
+        if (newAt) prompts::EndPlaceSearch(newAt);
+    }
     // The player is already going somewhere: keep the objective for when the walk / search ends (06MA, 2026-11-28:
     // "PROPONLE UN PLAN A SIMON" arrived while the crate's search was finishing and was dropped).
     if (autowalk::Active() || facing::Steering() || prompts::Searching()) {
@@ -634,7 +656,8 @@ namespace {
 // The CHARACTER class also holds props and animals: collectible magazines ("Magazine The Nest"), cars ("Hank Car"),
 // doors ("Wardrobe Door"), spare body parts in Jericho ("Arms R (2)", "Leg L 02"), pigeons, placeholders ("Empty
 // Character Hamburger") - observed 05C / 06MA / 05K, 2026-11-28. Those are objects, not people. (No structural
-// flag found yet; HYPOTHESIS for later: real characters own a locomotion component, kRvaGetLoco with create = 0.)
+// flag found yet. Refuted 2026-12-01, 01MB: the locomotion component (kRvaGetLoco, create = 0) is null for every
+// CHARACTER instance, Markus and Carl included, until one walks.)
 bool PropName(const std::string& pretty) {
     static const char* kWords[] = {"magazine", "car", "door", "arms", "arm", "leg", "legs", "head", "torso",
                                    "pigeon", "pigeons", "bird", "fish", "feathers", "debris",
@@ -646,7 +669,11 @@ bool PropName(const std::string& pretty) {
                                    // 06MB docks: "Bag Simon", "Bag Josh", "Crane Dock Normal 01"
                                    "bag", "crane",
                                    // 06CB Eden Club: "Victim Wallet", "Customer Traci Out Path (4)" (route markers)
-                                   "wallet", "path"};
+                                   "wallet", "path",
+                                   // 01MB Carl's house: "Pillow", "Stair Lift", "Painting Sheet Left", "Package Vasari",
+                                   // "Wheelchair Painter", "Paint Arm", "Tv Speaker", "Bus Local", "Test Car"
+                                   "pillow", "lift", "sheet", "package", "wheelchair", "painting", "paint", "speaker",
+                                   "tv", "bus"};
     std::string lower = pretty;
     for (auto& ch : lower) ch = char(std::tolower(static_cast<unsigned char>(ch)));
     if (lower.rfind("empty character", 0) == 0) return true;
@@ -656,8 +683,10 @@ bool PropName(const std::string& pretty) {
             word += c;
             continue;
         }
+        // Plurals too ("Bedroom Curtains", "Pigeons").
+        std::string single = word.size() > 3 && word.back() == 's' ? word.substr(0, word.size() - 1) : word;
         for (const char* w : kWords)
-            if (word == w) return true;
+            if (word == w || single == w) return true;
         word.clear();
     }
     return false;

@@ -48,6 +48,9 @@ struct Choice {
 };
 
 std::mutex g_mu;
+std::string g_lastLine;  // g_mu: the last offer said, and when (or when it was last rebuilt)
+DWORD g_lastLineAt = 0;
+
 std::map<void*, Choice> g_choices;
 DWORD g_batchAt = 0;  // when the pending batch is read
 
@@ -132,6 +135,11 @@ void OnTrace(void* movie, const gfx::Value* a, unsigned n) {
             if (!g_batchAt) g_batchAt = c.since + kReadDelayMs;
         } else if (st == "onValidate") {
             if (!c.label.empty()) speech::SayEvent(text::Format("choice_picked", c.label));
+            g_lastLine.clear();  // the next offer is new even with the same options
+            // The chosen option is not "hidden" before the next offer reuses the other option movies (01MB painting,
+            // 2026-12-01: "1: RABIA. 2: HUMANIDAD. 2: CONFORT..." kept the theme just chosen): it is gone.
+            c.visible = false;
+            c.DropRoot();
         } else if (st == "hide") {
             c.visible = false;
             c.DropRoot();
@@ -178,6 +186,16 @@ void Frame(void* cur) {
     auto v = VisibleSorted();
     std::string line = Line(v);
     LOG("choices: %d read, '%s'", read, line.c_str());
+    // The game rebuilds an open choice now and then with its options in another order (01MB speed chess, 2026-12-01:
+    // "1: GANA. 2: PIERDE. 3: EMPATA" said every 1.5 s for 12 s). The same line while nothing was picked is not new.
+    const DWORD now = GetTickCount();
+    if (!line.empty() && line == g_lastLine && now - g_lastLineAt < 20000) {
+        g_lastLineAt = now;
+        LOG("choices: same offer again; not repeated");
+        return;
+    }
+    g_lastLine = line;
+    g_lastLineAt = now;
     if (!line.empty()) speech::SayEvent(line);
     // An optional single offer ("1: HABLAR" while passing Alice, 03K) is not a decision point: the walk it stopped
     // goes on (the offer stays available while in range).

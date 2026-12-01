@@ -646,7 +646,9 @@ void Frame(void*) {
     // and stuck for 30 s of the countdown, while an approach point beside the cupboard was reachable): approach
     // points are tried first once on the target's storey (failures cost 350 ms each).
     else if (err && g_alt + 1 < kAlts + int(g_extra.size()) &&
-             (g_via.empty() || (havePose && std::fabs(g_walkTarget.y - p.pos.y) <= 2.2f)) &&
+             // 3.5 m: a stairs chain can end on the upper flight, short of the landing (01MB, 2026-12-01: last
+             // waypoint y 5.1, Carl's floor 6.5; the walk steered at Carl's bed from the stairs and stuck).
+             (g_via.empty() || (havePose && std::fabs(g_walkTarget.y - p.pos.y) <= 3.5f)) &&
              now - g_started > (g_alt ? 350u : 1500u)) {
         // Next approach point (the old request is left to the engine: it may still reference it).
         world::Vec3 a = AltPoint(g_walkTarget, ++g_alt);

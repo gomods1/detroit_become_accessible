@@ -233,6 +233,8 @@ std::vector<std::pair<DWORD, std::string>> g_recentHud;
 // Objective lines already said (scenes::Hash of the text: the list's TextField and the loc text differ in line
 // breaks and markup). Fed by the objective list and by objective changes caught while the list is hidden.
 std::set<uint64_t> g_heardObjectives;
+// When the task hook (ProcessObjectives) said an objective: the big banner the game draws a moment later says the same.
+std::map<uint64_t, DWORD> g_objSaidAt;
 
 void SpeakNewTexts(const gfx::Value& root, void* movie, const char* why, bool event, bool silent = false,
                    const std::vector<std::string>* stable = nullptr) {
@@ -299,14 +301,18 @@ void SpeakNewTexts(const gfx::Value& root, void* movie, const char* why, bool ev
             if (NearSame(u, t)) return true;
         return false;
     };
+    const bool listAsked = (GetAsyncKeyState(VK_RBUTTON) & 0x8000) != 0 || GetTickCount() < g_objReviewUntil;
     std::vector<std::string> added, keep;
     for (auto& t : now) {
         bool unstable = stable && !has(*stable, t);
         if (!unstable) keep.push_back(t);
         if (unstable || has(prev, t) || IsPrefixOfAny(t, now) || IsPrefixOfAny(t, prev)) continue;
         bool glitch = nearAny(added, t) || nearAny(prev, t);
-        for (auto& r : g_recentHud)
-            if (NearSame(r.second, t)) glitch = true;
+        // Lines heard lately are not new, unless the player asked for the objectives (O): the list is then read
+        // whole (01MB, 2026-12-01: O 5 s after "VE AL PISO DE ARRIBA..." was shown said nothing).
+        if (!(listAsked && ClassName(root) == "MP_TASK_LIST"))
+            for (auto& r : g_recentHud)
+                if (NearSame(r.second, t)) glitch = true;
         if (!glitch) added.push_back(t);
     }
     prev = std::move(keep);
@@ -350,6 +356,15 @@ void SpeakNewTexts(const gfx::Value& root, void* movie, const char* why, bool ev
             std::erase_if(added, [&](const std::string& t) { return g_heardObjectives.count(scenes::Hash(t)) != 0; });
         for (auto& t : now) g_heardObjectives.insert(scenes::Hash(t));
     }
+    // An objective the task hook already said comes back as the game's banner a second later (01MB, 2026-12-01:
+    // "ADMINISTRALE. A CARL SU MEDICINA" from the hook, then the banner "ADMINISTRALE A CARL SU MEDICINA").
+    // Never while the player asked for the list (O): it is read in full then.
+    const bool asked = (GetAsyncKeyState(VK_RBUTTON) & 0x8000) != 0 || GetTickCount() < g_objReviewUntil;
+    if (!asked)
+        std::erase_if(added, [&](const std::string& t) {
+            auto it = g_objSaidAt.find(scenes::Hash(t));
+            return it != g_objSaidAt.end() && tick - it->second < 8000;
+        });
     // The timer movie can stay up between two reads: its label is then not new, but the clock is (05K, 2026-11-29: O
     // showed the view and nothing was said). A clock that changed and was not said in the last 5 s brings it back.
     if (timer && !clock.empty() && added.empty() && !now.empty() && clock != g_lastClock &&
@@ -399,7 +414,9 @@ void ReviewObjectivesImpl() {
         // The game shows no objectives during a talk or a cutscene (06CB, 2026-11-30: O during Hank's line right
         // after CONTINUA said nothing, and the 60 s ran out): never leave the key silent.
         Sleep(1000);
-        if (int(g_taskListSeenAt.load() - pressed) < 0) scanner::RepeatObjective();
+        // Point at the current goal's place again, whether or not the game showed its list (it was said only the
+        // first time: 01C / 01MB, 2026-12-01).
+        scanner::RepeatObjective();
         if (int(g_objListSeenAt.load() - pressed) < 0) {
             std::string last = history::Last(history::kObjectives);
             LOG("objectives: the game showed none; last '%s'", last.c_str());
@@ -1039,6 +1056,7 @@ void ProcessObjectives() {
         uint64_t h = scenes::Hash(t);
         if (h && !g_heardObjectives.count(h)) {
             g_heardObjectives.insert(h);
+            g_objSaidAt[h] = GetTickCount();
             LOG("objectives: '%s' -> '%s'", it->key.c_str(), t.c_str());
             speech::SayEvent(t);
         }
