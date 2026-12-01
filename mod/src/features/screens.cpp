@@ -245,6 +245,20 @@ void SpeakNewTexts(const gfx::Value& root, void* movie, const char* why, bool ev
     // The breakout timer's flip-clock digits are separate texts ("-0", "0:", ".", "9:" ...; 05K, 2026-11-29) whose
     // joined order is not the clock's: only its label is read, followed by the clock from the movie's whole-time
     // fields ("-00:10:00" (the previous second) and "-00:09:59", partly hidden; the smaller is now).
+    // Reconstruction / memory video timelines (06CB): the game draws its scrub keys as letters ("A", "D"), the running
+    // time ("00:000", "01:627", "18:25:47") and its exit label ($GUI_ACTION_EXIT, the game's Tab). They were read as
+    // "LOCALIZA AL SOSPECHOSO. A. D. 18:25:47. Salir"; features/reconstruct says the mod's keys: the title only.
+    if (ClassName(root) == "MP_TIMELINE_01" || ClassName(root) == "MP_TIMELINE_TRACKING") {
+        std::string exitLabel = text::Clean(loc::Translate("GUI_ACTION_EXIT"));
+        std::erase_if(now, [&](const std::string& t) {
+            std::string c = text::Clean(t);
+            if (c.size() <= 1) return true;
+            if (!exitLabel.empty() && _stricmp(c.c_str(), exitLabel.c_str()) == 0) return true;
+            for (unsigned char ch : c)
+                if (!isdigit(ch) && ch != ':' && ch != '.' && ch != ' ') return false;
+            return true;
+        });
+    }
     const bool timer = ClassName(root) == "GLOBAL_BREAKOUT_TIMER";
     std::string clock;
     if (timer) {
@@ -1166,6 +1180,7 @@ void Init() {
     as3::On("DBHA_fcnode", OnFlowNode);
   // QDPopup.show: title + message, then its first button gets focus
     uiframe::On(Frame);
+    loc::Prefetch("GUI_ACTION_EXIT");  // the timelines' exit label (SpeakNewTexts drops it)
 }
 
 }  // namespace dbha::screens

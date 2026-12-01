@@ -18,12 +18,14 @@ CRIMEN" loaded several times, GUARDAR; 02K, 02C, 05M first checkpoints loaded fo
   (was 60 s silent) cue 0.6 s after the load; 05M train intro no cue (Markus never free). None at start-up, for O
   (scan / objectives view) or the pause menu.
 - Not yet checked: reconstruction / analysis close-ups, QTE / fight cameras, Markus' preconstruction.
-- Built, NOT verified: reconstruction / memory-video timelines (MP_TIMELINE_01 / _TRACKING) no longer read their
-  scrub key letters, running time and exit label ("LOCALIZA AL SOSPECHOSO. A. D. 18:25:47. Salir" -> the title).
+- Fixed, VERIFIED (memory video, 06CB witness 00): reconstruction / memory-video timelines (MP_TIMELINE_01 /
+  _TRACKING) no longer read their scrub key letters, running time and exit label: "LOCALIZA AL SOSPECHOSO. A. D.
+  18:25:47. Salir" is now "LOCALIZA AL SOSPECHOSO". The victim reconstruction (MP_TIMELINE_01) shares the filter,
+  not re-heard. tools/playtest/route_06cb_chain.sh still uses one Enter per memory (needs the two-step).
 
 **Next (session 21 onward, in order)**
-1. Verify the timeline readout fix in the 06CB crime scene (victim reconstruction) and the memory video; check the
-   control cue there too.
+1. Update route_06cb_chain.sh for the two-step Enter, replay the chain, check the control cue around the memory
+   videos and the reconstruction.
 2. 06CB chain perception (session 20 item 1: ghost heading, area descriptions, 05M graffiti, warehouse blood trail).
 3. Stale resumed-state description (endMissionFailedBeforeWarehouse at an "ABANDONA" load, seen again today).
 4. Built, not verified: analysis-view hold release after 3 s full; session-19 items.
