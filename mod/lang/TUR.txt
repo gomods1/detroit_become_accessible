@@ -36,6 +36,7 @@ rel_7=sol önde
 walk_to=Varış noktası: {1}. Yürünüyor.
 walk_arrived=Varıldı.
 walk_cancelled=Yürüme iptal edildi.
+control_back=Kontrol yeniden sende.
 walk_failed=Şu anda yürünemiyor.
 walk_unreachable=Oraya giden yol yok.
 walk_stuck=Takılıp kaldın.

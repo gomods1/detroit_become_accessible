@@ -36,6 +36,7 @@ rel_7=vasemmalla edessä
 walk_to=Kävellään kohteeseen {1}.
 walk_arrived=Perillä.
 walk_cancelled=Kävely peruttu.
+control_back=Ohjat ovat taas sinulla.
 walk_failed=Kävely ei onnistu nyt.
 walk_unreachable=Sinne ei ole reittiä.
 walk_stuck=Jumissa.

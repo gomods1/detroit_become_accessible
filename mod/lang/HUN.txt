@@ -36,6 +36,7 @@ rel_7=elöl balra
 walk_to=Úti cél: {1}. Séta indul.
 walk_arrived=Megérkeztél.
 walk_cancelled=Séta megszakítva.
+control_back=Újra te irányítasz.
 walk_failed=Most nem lehet sétálni.
 walk_unreachable=Nincs odavezető út.
 walk_stuck=Elakadtál.

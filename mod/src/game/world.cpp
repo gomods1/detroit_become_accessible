@@ -303,3 +303,31 @@ std::vector<Entity> Instances(uint32_t cid) {
 }
 
 }  // namespace dbha::world
+
+namespace dbha::world {
+
+int CinematicCameraLayers() {
+    uintptr_t ds = ClassDesc(0x106c);  // CAMERA_DIRECTOR
+    if (!ds) return -1;
+    uintptr_t arr = P(ds + 0x200);
+    uint32_t n = U(ds + 0x208);
+    if (!arr || n > 4096) return -1;
+    for (uint32_t j = 0; j < n; ++j) {
+        uintptr_t start = P(arr + j * 8);
+        for (uintptr_t link : {uintptr_t(0x10), uintptr_t(0x18)}) {
+            int guard = 0;
+            for (uintptr_t r = start; r && guard < 64; r = P(r + link), ++guard) {
+                if (!((U(r) >> 21) & 1)) continue;
+                uintptr_t dir = P(r + 0x30);
+                if (!dir) continue;
+                int set = 0;
+                for (int i = 0; i < 4; ++i)
+                    if (P(dir + 0x530 + i * 0x78 + 0x10)) ++set;
+                return set;
+            }
+        }
+    }
+    return -1;
+}
+
+}  // namespace dbha::world

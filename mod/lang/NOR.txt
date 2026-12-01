@@ -36,6 +36,7 @@ rel_7=foran til venstre
 walk_to=Går til {1}.
 walk_arrived=Fremme.
 walk_cancelled=Gange avbrutt.
+control_back=Du har kontrollen igjen.
 walk_failed=Kan ikke gå nå.
 walk_unreachable=Ingen vei dit.
 walk_stuck=Sitter fast.

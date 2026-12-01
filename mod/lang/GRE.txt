@@ -36,6 +36,7 @@ rel_7=μπροστά αριστερά
 walk_to=Περπάτημα προς: {1}.
 walk_arrived=Έφτασες.
 walk_cancelled=Το περπάτημα ακυρώθηκε.
+control_back=Έχεις τον έλεγχο.
 walk_failed=Δεν μπορείς να περπατήσεις τώρα.
 walk_unreachable=Δεν υπάρχει δρόμος ως εκεί.
 walk_stuck=Κόλλησες.

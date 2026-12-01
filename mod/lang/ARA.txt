@@ -38,6 +38,7 @@ rel_7=أمامك إلى اليسار
 walk_to=جارٍ المشي نحو {1}.
 walk_arrived=تم الوصول.
 walk_cancelled=تم إلغاء المشي.
+control_back=عاد التحكم إليك.
 walk_failed=لا يمكن المشي الآن.
 walk_unreachable=لا يوجد طريق إلى هناك.
 walk_stuck=تعذّر التقدم.

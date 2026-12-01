@@ -37,6 +37,8 @@ Menus (`screens::MenuOpen`): every key goes to the game; the mod only speaks foc
 - `preconstruct`: Markus' route preview timeline.
 - `screens`: menus, HUD text watcher (objectives, tutorials, gauges; running percentages throttled).
 - `scenes`: audio descriptions (anchors: subtitles, objectives, SEQ:, VID:, @chapter), objective -> helper.
+- `control`: "You're in control" chime + line when the gameplay camera takes the view back after a cinematic
+  camera (1 s) or a level load (10 s); world::CinematicCameraLayers reads the engine's camera director.
 - `subtitles`: subtitle history (not spoken by default), tutorial key names, last tutorial loc key (screens speaks
   `tuto_<key>` mod strings instead of mouse tutorials).
 

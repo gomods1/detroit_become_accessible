@@ -1,5 +1,7 @@
 #include "features/scenes.h"
 
+#include "features/control.h"
+
 #include <windows.h>
 
 #include <algorithm>
@@ -263,6 +265,7 @@ void OnTrace(void*, const gfx::Value* a, unsigned n) {
                     g_seqLogged.clear();
                 }
                 LOG("scenes: chapter %s started", ch.c_str());
+                control::LevelLoaded();
                 trail::Reset();
                 FireChapter(ch);
             }).detach();
@@ -283,6 +286,7 @@ void OnTrace(void*, const gfx::Value* a, unsigned n) {
             g_seqLogged.clear();
         }
         LOG("scenes: chapter %s loaded", ch.c_str());
+        control::LevelLoaded();
         trail::Reset();
         FireChapter(ch);
     } else if (tag == "GLOBAL_SUBTITLES_01.QDF_createText" && n >= 3 && gfx::IsObject(a[2])) {

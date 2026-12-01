@@ -37,6 +37,7 @@ rel_7=vpředu vlevo
 walk_to=Jdu k cíli: {1}.
 walk_arrived=Na místě.
 walk_cancelled=Chůze zrušena.
+control_back=Ovládání je opět na vás.
 walk_failed=Teď nelze jít.
 walk_unreachable=Tam nevede žádná cesta.
 walk_stuck=Dál to nejde.

@@ -65,5 +65,11 @@ struct Zone {
 };
 std::vector<Zone> Zones(int samplesPerShape = 0);
 bool EntityPose(uintptr_t entity, Pose& out);
+// Who drives the camera. The CAMERA_DIRECTOR object (class 0x106c, one per level, ctor FUN_1409cd6d0; it owns the
+// CAMERA_DIRECTOR_ciGameplayTriggerEntity locator) holds 4 camera layers of 0x78 bytes at +0x530; a layer's +0x10
+// is the camera object a cinematic sequence pushed. All four null = the gameplay camera system has the view
+// (verified 2026-12-01: 06CB intro and car exit, 02K intro, crime-scene argument; mind palace and pause menu leave
+// them null). Returns how many layers are set, or -1 when there is no director (loading, menus).
+int CinematicCameraLayers();
 
 }  // namespace dbha::world

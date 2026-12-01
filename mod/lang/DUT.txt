@@ -36,6 +36,7 @@ rel_7=linksvoor
 walk_to=Onderweg naar {1}.
 walk_arrived=Aangekomen.
 walk_cancelled=Lopen geannuleerd.
+control_back=Je hebt weer de controle.
 walk_failed=Lopen kan nu niet.
 walk_unreachable=Geen pad daarheen.
 walk_stuck=Vastgelopen.

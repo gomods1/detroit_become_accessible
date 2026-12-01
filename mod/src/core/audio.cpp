@@ -62,6 +62,7 @@ std::vector<CueDef> kCues = {
     {"detent", "guidance", Click, 1800, 5, 0, 3, 0, 0.45f},
     {"ui_ok", "ui", Sine, 1046, 70, 2, 50, 0.1f, 0.4f, 1318},
     {"ui_error", "ui", Square, 300, 140, 3, 60, -0.3f, 0.3f},
+    {"control", "ui", Bell, 784, 220, 2, 160, 0, 0.45f, 1175},  // gameplay camera back after a cinematic
 };
 
 struct VoiceState {

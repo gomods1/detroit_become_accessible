@@ -39,6 +39,7 @@ rel_7=впереди слева
 walk_to=Иду к цели: {1}.
 walk_arrived=На месте.
 walk_cancelled=Движение отменено.
+control_back=Управление снова у вас.
 walk_failed=Сейчас идти нельзя.
 walk_unreachable=Туда нет пути.
 walk_stuck=Дальше не пройти.

@@ -36,6 +36,7 @@ rel_7=왼쪽 앞
 walk_to=걸어가는 중: {1}.
 walk_arrived=도착했습니다.
 walk_cancelled=걷기를 취소했습니다.
+control_back=다시 조작할 수 있습니다.
 walk_failed=지금은 걸을 수 없습니다.
 walk_unreachable=그곳으로 가는 길이 없습니다.
 walk_stuck=막혀서 움직일 수 없습니다.

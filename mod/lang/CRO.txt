@@ -38,6 +38,7 @@ rel_7=naprijed lijevo
 walk_to=Hodam prema cilju: {1}.
 walk_arrived=Na odredištu.
 walk_cancelled=Hodanje otkazano.
+control_back=Ponovno imaš kontrolu.
 walk_failed=Sada nije moguće hodati.
 walk_unreachable=Nema puta do tamo.
 walk_stuck=Dalje se ne može.

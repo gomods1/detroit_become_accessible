@@ -1,5 +1,35 @@
 # STATUS
 
+## SESSION 21 (2026-12-01) - "control is back" cue (camera director)
+
+**Story position**: unchanged (06CB replays from chapter select: "INVESTIGA EL CLUB EDÉN" and "ABANDONA LA ESCENA DEL
+CRIMEN" loaded several times, GUARDAR). Game launched directly (DBH_LAUNCH=direct), speech_log_only.
+
+- **New, VERIFIED (build 20261201-053935)**: features/control. When the gameplay camera takes the view back after a
+  cinematic camera (1 s settle) or after a level load (10 s settle), a chime ("control" cue) and "Tienes el control."
+  (queued; 25 languages, translator agent). Engine signal found this session: the CAMERA_DIRECTOR object (class
+  0x106c) holds 4 camera layers whose +0x10 is the camera a sequence pushed; all null = gameplay camera
+  (PATCH_TARGETS.md "Camera director"; world::CinematicCameraLayers). Verified: 06CB intro -> car wait -> SALIR ->
+  car exit: one cue at 167.7 s, together with "SIGUE A HANK", none during the date card / intro / car wait;
+  "ABANDONA" checkpoint (loads straight into gameplay, was 60 s silent): cue 10 s after the load; no cue at start-up
+  on the main menu (fixed after the first try), none for O (Connor's scan / objectives view) or the pause menu.
+  Ground truth: W moved Connor 0.54 m with layers null; 02K intro: layers set until 101.3 s, Kara walked at 110 s.
+- Caveat seen once: 02K intro, Kara's dinner call ran ~8 s in the gameplay camera before she could walk (the cue says
+  control a few seconds early there). Not yet checked: reconstruction / analysis close-ups (they may push a camera
+  layer: then the cue would also mark leaving them), QTE / fight cameras, Markus' preconstruction.
+- Rejected leads (documented in PATCH_TARGETS.md): singleton +0xf40 of FUN_140a88780, PLAYER_INPUT_CONTROLLER,
+  THIRD_PERSON_GAMEPLAY_CONTROLLER records, GC_CAMERA_SYSTEM service. Frida tracer of engine events (FUN_1405991f0)
+  is in the session scratchpad only.
+
+**Next (session 21 onward, in order)**
+1. Play a stretch with many cutscenes (06CB crime scene to the chain, or 07K) and check every cue against what
+   happens (early / late / missing / during reconstructions and QTEs).
+2. 06CB chain perception (session 20 item 1: ghost heading, area descriptions, 05M graffiti, warehouse blood trail).
+3. Reconstruction view raw readouts ("A. D. ... 00:000. Salir", "01:627"); stale resumed-state description
+   (endMissionFailedBeforeWarehouse at an "ABANDONA" load, seen again today).
+4. Built, not verified: analysis-view hold release after 3 s full; session-19 items.
+5. Flowchart world / friends statistics (Tab) not spoken. Then 07K.
+
 ## SESSION 20 (2026-11-30) - 06CB entrance blocker fixed; direct launch
 
 **Story position**: 06CB replayed from chapter select again (checkpoint "INVESTIGA EL CLUB EDÉN", GUARDAR): Connor is

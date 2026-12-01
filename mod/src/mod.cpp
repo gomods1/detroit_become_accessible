@@ -18,6 +18,7 @@
 #include "features/preconstruct.h"
 #include "features/reconstruct.h"
 #include "features/choices.h"
+#include "features/control.h"
 #include "features/subtitles.h"
 #include "core/history.h"
 #include <thread>
@@ -142,6 +143,7 @@ void Tick() {
     analysis::Tick();
     preconstruct::Tick();
     scanner::Tick();
+    control::Tick();
     if (!input::GameInFront()) return;
     const bool ctrl = input::Ctrl(), alt = input::Alt(), shift = input::Shift();
     if (ctrl && !alt) {

@@ -36,6 +36,7 @@ rel_7=vorne links
 walk_to=Unterwegs zu {1}.
 walk_arrived=Angekommen.
 walk_cancelled=Gehen abgebrochen.
+control_back=Du hast wieder die Kontrolle.
 walk_failed=Gehen ist gerade nicht möglich.
 walk_unreachable=Kein Weg dorthin.
 walk_stuck=Festgefahren.
