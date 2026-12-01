@@ -202,20 +202,28 @@ void Tick() {
     if (input::Pressed(VK_BACK)) {
         if (preconstruct::Active()) preconstruct::Rewind();
         else if (reconstruct::Active()) reconstruct::Leave();
-        else if (analysis::SelectionView()) analysis::RequestLeave();
-        // A clue close-up or a scripted look (02C, 2026-12-01: after the bat and the shower clues the camera stayed on
-        // the bathroom wall and nothing left it): its exit prompt when drawn, otherwise the game's own exit key (Tab,
-        // hidden from the game by the mod) held briefly. The game ignores Tab where nothing can be left.
-        else if (!prompts::LeaveView()) {
-            LOG("keys: Backspace: the game's Tab (leave a view)");
-            gesture::Spec g;
-            g.kind = gesture::kKey;
-            g.behavior = gesture::kHold;
-            g.key = "Tab";
-            g.scan = 0x0F;
-            g.maxHoldMs = 1200;
-            gesture::Perform(g);
-            speech::Say(text::Mod("leave_view"));
+        else {
+            // The mod's own right-button views (05M graffiti symbols) let go of the button; a clue close-up the game
+            // opened (02C bat, 2026-12-01) has no such hold and needs the game's exit too.
+            if (analysis::SelectionView()) analysis::RequestLeave();
+            // A clue close-up or a scripted look (02C, 2026-12-01: after the bat and the shower clues the camera stayed on
+            // the bathroom wall and nothing left it): its exit prompt when drawn, otherwise the game's own exit key (Tab,
+            // hidden from the game by the mod) held briefly. The game ignores Tab where nothing can be left.
+            // Free play (gameplay camera, player in control): nothing to leave, say nothing.
+            const bool freePlay = world::CinematicCameraLayers() == 0 && world::GameplayCameraInput() == 1;
+            if (freePlay && !analysis::SelectionView()) {
+                LOG("keys: Backspace in free play: nothing to leave");
+            } else if (!prompts::LeaveView()) {
+                LOG("keys: Backspace: the game's Tab (leave a view)");
+                gesture::Spec g;
+                g.kind = gesture::kKey;
+                g.behavior = gesture::kHold;
+                g.key = "Tab";
+                g.scan = 0x0F;
+                g.maxHoldMs = 1200;
+                gesture::Perform(g);
+                speech::Say(text::Mod("leave_view"));
+            }
         }
     }
     // Virtual keyboard: Enter performs the chosen / current prompt's gesture (drag, rotation, hold, mash, key).

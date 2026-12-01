@@ -133,6 +133,8 @@ SEQ:0201C_sNewReconstructBat/mReconstruct=Reconstructie in de keuken, korrelig g
 SEQ:0201C_sUnlockReconBatKnife/Analysis=In de reconstructie haalt een zware draadfiguur met de rood omlijnde knuppel uit over zijn schouder; tegenover hem steekt een andere figuur een open hand op.
 SEQ:0201C_sUnlockReconBatAndroid/Analysis=Een ander moment: een draadfiguur op een stoel bij het fornuis, de vuisten geheven, met achter hem een rood omlijnd mes in het wandrek; vlakbij houdt de andere figuur de rode knuppel stevig vast.
 SEQ:0201C_sShowerCurtain/CamIco=Connor schuift een smerig douchegordijn opzij. De tegels erachter zijn bedekt met hetzelfde gekrabbel, rA9, steeds opnieuw geschreven in donkere, beverige letters.
+SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor staat met zijn rug naar ons toe in de donkere gang, RK800 oplichtend op zijn jack, met zijn gezicht naar de keukendeur; daarachter verlicht een klein lampje de muur.
+SEQ:0201C_sTimerHankLeave/ENDING2=Close-up van Connors gezicht, de blauwe ring op zijn slaap verlicht. Hank, met grijs haar en een baard, staat vlak bij zijn schouder en draait dan zijn hoofd weg.
 
 # 01KB Een nieuw thuis (waargenomen in shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=De kamer van Alice. Alice kruipt in de hoek in een tent van lakens, verlicht door snoeren met gekleurde lampjes.

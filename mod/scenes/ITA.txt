@@ -133,6 +133,8 @@ SEQ:0201C_sNewReconstructBat/mReconstruct=Ricostruzione in cucina, in un grigio 
 SEQ:0201C_sUnlockReconBatKnife/Analysis=Nella ricostruzione, una massiccia figura a fil di ferro carica all'indietro, sopra la spalla, la mazza contornata di rosso; di fronte, un'altra figura alza una mano aperta.
 SEQ:0201C_sUnlockReconBatAndroid/Analysis=Un altro momento: una figura a fil di ferro su una sedia accanto ai fornelli, i pugni alzati, e alle sue spalle, sulla rastrelliera a muro, un coltello contornato di rosso; lì vicino, l'altra figura impugna la mazza rossa.
 SEQ:0201C_sShowerCurtain/CamIco=Connor scosta una lurida tenda della doccia. Le piastrelle dietro sono coperte dello stesso scarabocchio, rA9, scritto più e più volte in lettere scure e tremolanti.
+SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor è in piedi di spalle nel corridoio buio, la scritta RK800 illuminata sulla giacca, rivolto verso la porta della cucina; più in là, una piccola lampada illumina la parete.
+SEQ:0201C_sTimerHankLeave/ENDING2=Primo piano del volto di Connor, con l'anello blu acceso sulla tempia. Hank, capelli e barba grigi, gli sta proprio accanto alla spalla, poi volta la testa dall'altra parte.
 
 # 01KB Una nuova casa (osservato in shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=La stanza di Alice. Alice si infila carponi in una tenda di lenzuola nell'angolo, illuminata da fili di lucine colorate.

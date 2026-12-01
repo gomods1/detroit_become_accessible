@@ -133,6 +133,8 @@ SEQ:0201C_sNewReconstructBat/mReconstruct=Mutfakta yeniden oluşturma, grenli ma
 SEQ:0201C_sUnlockReconBatKnife/Analysis=Yeniden oluşturmada, iri yapılı tel kafes bir figür kırmızıyla çizilmiş sopayı omzunun üzerinden geriye kaldırıyor; karşısındaki diğer figür açık elini kaldırıyor.
 SEQ:0201C_sUnlockReconBatAndroid/Analysis=Başka bir an: ocağın yanında bir sandalyede, yumrukları havada tel kafes bir figür; arkasındaki duvar askısında kırmızıyla çizilmiş bir bıçak; yakınında diğer figür kırmızı sopayı sıkıca tutuyor.
 SEQ:0201C_sShowerCurtain/CamIco=Connor kirli bir duş perdesini çekiyor. Arkasındaki fayanslar aynı karalamayla kaplı: rA9, koyu, titrek harflerle tekrar tekrar yazılmış.
+SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor karanlık koridorda sırtı bize dönük duruyor, ceketinde RK800 yazısı parlıyor; yüzü mutfak kapısına dönük, ötede küçük bir lamba duvarı aydınlatıyor.
+SEQ:0201C_sTimerHankLeave/ENDING2=Connor'ın yüzüne yakın çekim, şakağındaki mavi halka parlıyor. Kır saçlı, sakallı Hank tam omzunun dibinde duruyor, sonra başını öbür yana çeviriyor.
 
 # 01KB Yeni bir ev (shots/capture/01KB içinde gözlemlendi, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alice'in odası. Alice, köşede çarşaflardan yapılmış, renkli ışık zincirleriyle aydınlatılmış bir çadırın içine emekleyerek giriyor.

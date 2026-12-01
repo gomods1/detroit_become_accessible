@@ -133,6 +133,8 @@ SEQ:0201C_sNewReconstructBat/mReconstruct=Rekonstruktion in der Küche, körnige
 SEQ:0201C_sUnlockReconBatKnife/Analysis=In der Rekonstruktion holt eine massige Drahtgitterfigur mit dem rot umrissenen Schläger über die Schulter aus; ihr gegenüber reißt eine andere Figur die offene Hand hoch.
 SEQ:0201C_sUnlockReconBatAndroid/Analysis=Ein weiterer Moment: eine Drahtgitterfigur auf einem Stuhl am Herd, die Fäuste erhoben, hinter ihr an der Wandleiste ein rot umrissenes Messer; daneben hält die andere Figur den roten Schläger fest umklammert.
 SEQ:0201C_sShowerCurtain/CamIco=Connor zieht einen schmuddeligen Duschvorhang zurück. Die Fliesen dahinter sind mit demselben Gekritzel bedeckt, rA9, immer und immer wieder in dunklen, zittrigen Buchstaben geschrieben.
+SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor steht mit dem Rücken zu uns im dunklen Flur, RK800 leuchtet auf seiner Jacke, den Blick zur Küchentür; dahinter beleuchtet eine kleine Lampe die Wand.
+SEQ:0201C_sTimerHankLeave/ENDING2=Nahaufnahme von Connors Gesicht, der blaue Ring an seiner Schläfe leuchtet. Hank, grauhaarig und bärtig, steht direkt an seiner Schulter und wendet dann den Kopf ab.
 
 # 01KB Ein neues Zuhause (beobachtet in shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alices Zimmer. Alice krabbelt in der Ecke in ein Zelt aus Laken, beleuchtet von bunten Lichterketten.

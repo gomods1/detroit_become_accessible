@@ -43,6 +43,14 @@ Game launched directly, speech_log_only. CLAUDE.md had been deleted by accident 
   Stair Lift, Curtains in 01MB); in_look now "press Enter to look ..." (25 languages).
 - Refuted: real characters vs props by the locomotion component (null for everyone until they walk).
 
+- Later in session 24: 02C played to its time-out ending ("CRIMEN SIN RESOLVER": Hank leaves; 02C 77/126 seen, 36
+  descriptions, 0 undescribed, 25 languages). VERIFIED: the new 02C lines are spoken; the Actions view lists both
+  EXAMINAR prompts by the body; the bat search takes the bat's own prompt (after the room-word fix: built, the
+  chair case re-tested only before it); Backspace closed nothing when no view was open -> now silent in free play
+  (built, not verified).
+- At the end the main menu ignored Left / Right (Up / Down and the mouse worked; buttons hidden, Chloe close-up)
+  after two relaunches; injected keys reach other windows. Not understood; check the menu by hand first next time.
+
 **Open findings**
 1. 02C car exit: the first B to Hank finds no path from Connor's spot by the car (also after 2 s); a second B, after
    the steer moved him a little, walks in. Needs a step off the spot before re-pathing (Nudge), not a time retry.

@@ -133,6 +133,8 @@ SEQ:0201C_sNewReconstructBat/mReconstruct=부엌의 재구성, 거친 입자의 
 SEQ:0201C_sUnlockReconBatKnife/Analysis=재구성 속에서 덩치 큰 와이어프레임 형체가 빨간 윤곽선의 방망이를 어깨 뒤로 치켜든다. 맞은편의 다른 형체는 손바닥을 펴서 들어 올린다.
 SEQ:0201C_sUnlockReconBatAndroid/Analysis=또 다른 순간. 가스레인지 옆 의자에 앉은 와이어프레임 형체가 주먹을 치켜들고 있고, 뒤쪽 벽걸이 선반에는 빨간 윤곽선의 칼이 있다. 근처에서 다른 형체가 빨간 방망이를 움켜쥐고 있다.
 SEQ:0201C_sShowerCurtain/CamIco=코너가 때 묻은 샤워 커튼을 걷는다. 그 뒤의 타일은 똑같은 낙서, rA9로 뒤덮여 있다. 거무스름하고 떨리는 글씨로 몇 번이고 되풀이해 쓴 것이다.
+SEQ:0201C_sCorridorLivingDorBlood/Movie=어두운 복도에서 코너가 등을 보인 채 서 있다. 재킷의 RK800이 빛나고, 그는 부엌 문간 쪽을 향하고 있다. 그 너머로 작은 램프가 벽을 비춘다.
+SEQ:0201C_sTimerHankLeave/ENDING2=코너의 얼굴 클로즈업. 관자놀이의 파란 고리가 빛나고 있다. 회색 머리에 수염을 기른 행크가 바로 어깨 옆에 서 있다가 고개를 돌린다.
 
 # 01KB 새로운 집 (shots/capture/01KB에서 확인, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=앨리스의 방. 앨리스가 구석에 시트로 만든 텐트 안으로 기어 들어간다. 텐트는 알록달록한 줄 조명으로 빛나고 있다.

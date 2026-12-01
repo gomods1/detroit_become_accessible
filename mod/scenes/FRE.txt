@@ -133,6 +133,8 @@ SEQ:0201C_sNewReconstructBat/mReconstruct=Reconstitution dans la cuisine, en gri
 SEQ:0201C_sUnlockReconBatKnife/Analysis=Dans la reconstitution, une silhouette filaire massive arme la batte cernée de rouge par-dessus son épaule ; face à elle, une autre silhouette lève une main ouverte.
 SEQ:0201C_sUnlockReconBatAndroid/Analysis=Un autre moment : une silhouette filaire sur une chaise près de la cuisinière, les poings levés, un couteau cerné de rouge sur le support mural derrière elle ; tout près, l'autre silhouette serre la batte rouge.
 SEQ:0201C_sShowerCurtain/CamIco=Connor tire un rideau de douche crasseux. Derrière, le carrelage est couvert du même gribouillis, rA9, écrit encore et encore en lettres sombres et tremblantes.
+SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor, de dos dans le couloir sombre, RK800 lumineux sur sa veste, fait face à la porte de la cuisine ; au fond, une petite lampe éclaire le mur.
+SEQ:0201C_sTimerHankLeave/ENDING2=Gros plan sur le visage de Connor, l'anneau bleu allumé à sa tempe. Hank, cheveux et barbe gris, se tient tout contre son épaule, puis détourne la tête.
 
 # 01KB Un nouveau foyer (observé dans shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=La chambre d'Alice. Alice se glisse à quatre pattes sous une tente de draps dressée dans un coin, éclairée de guirlandes lumineuses multicolores.

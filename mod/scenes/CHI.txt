@@ -133,6 +133,8 @@ SEQ:0201C_sNewReconstructBat/mReconstruct=廚房裡的重建，顆粒粗糙的�
 SEQ:0201C_sUnlockReconBatKnife/Analysis=重建畫面中，一個壯碩的線框人影把紅色勾勒的球棍往後掄過肩頭；對面另一個人影舉起張開的手。
 SEQ:0201C_sUnlockReconBatAndroid/Analysis=另一個片刻：一個線框人影坐在爐台旁的椅子上，舉著拳頭，身後牆上的刀架有一把紅色勾勒的刀；附近，另一個人影緊握著紅色球棍。
 SEQ:0201C_sShowerCurtain/CamIco=康納拉開一道髒汙的浴簾。後面的磁磚上寫滿了同樣的塗鴉 rA9，一遍又一遍，字跡深暗而顫抖。
+SEQ:0201C_sCorridorLivingDorBlood/Movie=康納背對著我們站在昏暗的走廊裡，外套上的 RK800 字樣發著光，面朝廚房門口；更遠處，一盞小燈照亮牆面。
+SEQ:0201C_sTimerHankLeave/ENDING2=康納臉部的特寫，太陽穴上的藍色光環亮著。漢克緊挨在他肩旁，頭髮灰白、留著鬍子，接著把頭轉開。
 
 # 01KB 新家（於 shots/capture/01KB 觀察，2026-11-27）
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=愛麗絲的房間。愛麗絲鑽進角落用床單搭成的帳篷裡，帳篷被一串串彩色小燈照亮。

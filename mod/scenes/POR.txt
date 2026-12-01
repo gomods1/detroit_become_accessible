@@ -133,6 +133,8 @@ SEQ:0201C_sNewReconstructBat/mReconstruct=Reconstrução na cozinha, num cinzent
 SEQ:0201C_sUnlockReconBatKnife/Analysis=Na reconstrução, uma figura de arame corpulenta leva o bastão contornado a vermelho atrás do ombro; à frente dela, outra figura ergue uma mão aberta.
 SEQ:0201C_sUnlockReconBatAndroid/Analysis=Outro momento: uma figura de arame numa cadeira junto ao fogão, de punhos erguidos, com uma faca contornada a vermelho no suporte da parede atrás dela; perto, a outra figura agarra o bastão vermelho.
 SEQ:0201C_sShowerCurtain/CamIco=O Connor puxa uma cortina de duche imunda. Os azulejos por trás estão cobertos do mesmo rabisco, rA9, escrito vezes sem conta em letras escuras e trémulas.
+SEQ:0201C_sCorridorLivingDorBlood/Movie=O Connor está de costas no corredor às escuras, com RK800 aceso no casaco, virado para a porta da cozinha; ao fundo, um pequeno candeeiro ilumina a parede.
+SEQ:0201C_sTimerHankLeave/ENDING2=Grande plano do rosto do Connor, com o anel azul aceso na têmpora. O Hank, grisalho e de barba, está mesmo encostado ao ombro dele e depois desvia a cabeça.
 
 # 01KB Um novo lar (observado em shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=O quarto da Alice. A Alice entra de gatas numa tenda de lençóis ao canto, iluminada por fios de luzes coloridas.

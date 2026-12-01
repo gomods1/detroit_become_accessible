@@ -133,6 +133,8 @@ SEQ:0201C_sNewReconstructBat/mReconstruct=Rekonstruktion i køkkenet, kornet gr�
 SEQ:0201C_sUnlockReconBatKnife/Analysis=I rekonstruktionen svinger en tung trådfigur det rødt omridsede bat tilbage over skulderen; over for den rækker en anden figur en åben hånd i vejret.
 SEQ:0201C_sUnlockReconBatAndroid/Analysis=Et andet øjeblik: en trådfigur på en stol ved komfuret med løftede næver og en rødt omridset kniv i vægstativet bag sig; tæt ved griber den anden figur om det røde bat.
 SEQ:0201C_sShowerCurtain/CamIco=Connor trækker et snavset badeforhæng til side. Fliserne bag det er dækket af den samme kradsede tekst, rA9, skrevet igen og igen med mørke, rystende bogstaver.
+SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor står med ryggen til os i den mørke gang med RK800 lysende på jakken, vendt mod køkkendøren; længere inde lyser en lille lampe væggen op.
+SEQ:0201C_sTimerHankLeave/ENDING2=Tæt på Connors ansigt, den blå ring ved tindingen lyser. Hank står helt tæt ved hans skulder, gråhåret og skægget, og vender så hovedet væk.
 
 # 01KB Et nyt hjem (observeret i shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alices værelse. Alice kravler ind i et telt af lagner i hjørnet, oplyst af kulørte lyskæder.

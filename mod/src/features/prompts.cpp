@@ -969,7 +969,11 @@ bool SharesWord(const std::string& a, const std::string& b) {
             else {
                 // Not the level designers' state prefixes: 05K names its spots "No Memory ...", "Lost ...", "Reset
                 // ..." (2026-11-29: a search for "No Memory Alice Closet Door" took "No Memory Big Room Door 02A").
-                static const char* kStop[] = {"memory", "reset", "hokami", "watch", "first", "floor", "second"};
+                // Nor room names: everything in a room carries it (02C, 2026-12-01: "Kitchen Fallen Chair" passed for
+                // "Kitchen Baseball Bat").
+                static const char* kStop[] = {"memory", "reset", "hokami", "watch", "first", "floor", "second",
+                                              "kitchen", "living", "bedroom", "corridor", "bathroom", "house", "studio",
+                                              "entrance", "garden", "basement", "office", "street", "garage"};
                 bool stop = std::find_if(std::begin(kStop), std::end(kStop), [&](const char* s) { return cur == s; }) !=
                             std::end(kStop);
                 if (cur.size() >= 5 && !stop) w.push_back(cur);
@@ -1044,7 +1048,9 @@ const Prompt* FocusPromptLocked(void*& movie, float maxD = 1.5f) {
             // does not say where it belongs: take it for a destination within 8 m, if it appeared after that
             // destination was chosen (one already up belongs to where the player stands: Qr Code 04's EXAMINAR stopped
             // a walk to the plank behind the fence).
-            if (haveMe && p.shownAt >= g_focusAt && std::hypot(a.pos.x - me.pos.x, a.pos.z - me.pos.z) < 0.6f &&
+            // Not a prompt that names another thing (02C: the chair's EXAMINAR, anchored by Connor walking past it).
+            const bool namesOther = !named && !related && p.spoken.find(" (") != std::string::npos;
+            if (haveMe && !namesOther && p.shownAt >= g_focusAt && std::hypot(a.pos.x - me.pos.x, a.pos.z - me.pos.z) < 0.6f &&
                 std::fabs(a.pos.y - me.pos.y) < 2.0f && std::hypot(g_focusPos.x - me.pos.x, g_focusPos.z - me.pos.z) < 8.0f) {
                 raw = 0.5f;
                 dyRef = 0;

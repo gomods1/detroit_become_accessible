@@ -134,6 +134,8 @@ SEQ:0201C_sNewReconstructBat/mReconstruct=Reconstrucción en la cocina, en un gr
 SEQ:0201C_sUnlockReconBatKnife/Analysis=En la reconstrucción, una figura de líneas corpulenta echa hacia atrás el bat delineado en rojo, por encima del hombro; frente a ella, otra figura levanta una mano abierta.
 SEQ:0201C_sUnlockReconBatAndroid/Analysis=Otro momento: una figura de líneas en una silla junto a la estufa, con los puños en alto y un cuchillo delineado en rojo en el soporte de la pared, detrás; cerca, la otra figura empuña el bat rojo.
 SEQ:0201C_sShowerCurtain/CamIco=Connor corre una cortina de regadera mugrosa. Los azulejos de atrás están cubiertos del mismo garabato, rA9, escrito una y otra vez con letras oscuras y temblorosas.
+SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor, de espaldas en el pasillo a oscuras, con RK800 iluminado en el saco, mira hacia la puerta de la cocina; al fondo, una lamparita ilumina la pared.
+SEQ:0201C_sTimerHankLeave/ENDING2=Primer plano del rostro de Connor, con el anillo azul encendido en la sien. Hank, canoso y con barba, está pegado a su hombro y luego voltea la cabeza hacia otro lado.
 
 # 01KB Un nuevo hogar (observado en shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=La habitación de Alice. Alice se mete gateando en una casita de sábanas en el rincón, iluminada con series de luces de colores.

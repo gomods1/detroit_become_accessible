@@ -133,6 +133,8 @@ SEQ:0201C_sNewReconstructBat/mReconstruct=Rekonstrukce v kuchyni, v zrnité šed
 SEQ:0201C_sUnlockReconBatKnife/Analysis=V rekonstrukci se statná drátěná postava napřahuje červeně obtaženou pálkou přes rameno; proti ní druhá postava zvedá otevřenou dlaň.
 SEQ:0201C_sUnlockReconBatAndroid/Analysis=Další okamžik: drátěná postava na židli u sporáku se zdviženými pěstmi, za ní na nástěnném stojanu nůž obtažený červeně; opodál druhá postava svírá červenou pálku.
 SEQ:0201C_sShowerCurtain/CamIco=Connor odhrne špinavý sprchový závěs. Dlaždice za ním pokrývá stále týž nápis, rA9, psaný znovu a znovu tmavými, roztřesenými písmeny.
+SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor stojí v temné chodbě zády k nám, na bundě mu svítí RK800, a hledí ke dveřím do kuchyně; za nimi malá lampa osvětluje zeď.
+SEQ:0201C_sTimerHankLeave/ENDING2=Detail Connorovy tváře, modrý kroužek na spánku mu svítí. Hank, šedivý a vousatý, stojí těsně u jeho ramene a pak odvrátí hlavu.
 
 # 01KB Nový domov (pozorováno v shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alicin pokoj. Alice leze do stanu z prostěradel v rohu, osvětleného řetězy barevných světýlek.

@@ -133,6 +133,8 @@ SEQ:0201C_sNewReconstructBat/mReconstruct=Rekonstrukcja w kuchni, w ziarnistej s
 SEQ:0201C_sUnlockReconBatKnife/Analysis=W rekonstrukcji postawna postać z linii bierze zamach czerwono obrysowanym kijem znad ramienia; naprzeciw niej druga postać unosi otwartą dłoń.
 SEQ:0201C_sUnlockReconBatAndroid/Analysis=Inny moment: postać z linii na krześle przy kuchence, z uniesionymi pięściami, za nią na ściennym wieszaku nóż obrysowany na czerwono; nieopodal druga postać ściska czerwony kij.
 SEQ:0201C_sShowerCurtain/CamIco=Connor odsuwa brudną zasłonę prysznicową. Kafelki za nią pokrywa wciąż ten sam bazgroł, rA9, wypisany raz po raz ciemnymi, drżącymi literami.
+SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor stoi tyłem do nas w ciemnym korytarzu, zwrócony w stronę drzwi do kuchni, a na jego kurtce świeci napis RK800; w głębi mała lampka oświetla ścianę.
+SEQ:0201C_sTimerHankLeave/ENDING2=Zbliżenie na twarz Connora, niebieski pierścień na jego skroni świeci. Hank, siwy i brodaty, stoi tuż przy jego ramieniu, a potem odwraca głowę.
 
 # 01KB Nowy dom (zaobserwowano w shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Pokój Alice. Alice wczołguje się do namiotu z prześcieradeł w kącie, oświetlonego girlandami kolorowych lampek.

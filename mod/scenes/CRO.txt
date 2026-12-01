@@ -133,6 +133,8 @@ SEQ:0201C_sNewReconstructBat/mReconstruct=Rekonstrukcija u kuhinji, u zrnatoj si
 SEQ:0201C_sUnlockReconBatKnife/Analysis=U rekonstrukciji krupni žičani lik zamahuje crveno ocrtanom palicom iza ramena; nasuprot njemu drugi lik podiže otvoren dlan.
 SEQ:0201C_sUnlockReconBatAndroid/Analysis=Drugi trenutak: žičani lik na stolici kraj štednjaka, podignutih šaka, iza njega na zidnom stalku nož ocrtan crvenom; u blizini drugi lik steže crvenu palicu.
 SEQ:0201C_sShowerCurtain/CamIco=Connor razgrne prljavu zavjesu tuša. Pločice iza nje prekrivene su istom škrabotinom, rA9, ispisanom iznova i iznova tamnim, drhtavim slovima.
+SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor stoji u mračnom hodniku, okrenut nam leđima, s oznakom RK800 koja mu svijetli na jakni, gledajući prema vratima kuhinje; u dubini mala svjetiljka osvjetljava zid.
+SEQ:0201C_sTimerHankLeave/ENDING2=Krupni plan Connorova lica, plavi prsten na sljepoočnici mu svijetli. Hank, sijede kose i brade, stoji tik uz njegovo rame, a zatim okrene glavu u stranu.
 
 # 01KB Novi dom (opaženo u shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Aliceina soba. Alice se uvlači u šator od plahti u kutu, osvijetljen nizovima šarenih lampica.

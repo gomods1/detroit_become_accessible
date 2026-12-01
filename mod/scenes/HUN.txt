@@ -133,6 +133,8 @@ SEQ:0201C_sNewReconstructBat/mReconstruct=Rekonstrukció a konyhában, szemcsés
 SEQ:0201C_sUnlockReconBatKnife/Analysis=A rekonstrukcióban egy termetes drótvázas alak a válla fölött hátralendíti a pirossal körvonalazott ütőt; vele szemben egy másik alak felemeli nyitott tenyerét.
 SEQ:0201C_sUnlockReconBatAndroid/Analysis=Egy másik pillanat: egy drótvázas alak egy széken a tűzhely mellett, felemelt ököllel, mögötte a fali tartón egy pirossal körvonalazott kés; a közelben a másik alak a piros ütőt markolja.
 SEQ:0201C_sShowerCurtain/CamIco=Connor elhúz egy mocskos zuhanyfüggönyt. A mögötte lévő csempét ugyanaz a firka borítja, rA9, újra és újra leírva sötét, remegő betűkkel.
+SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor háttal nekünk áll a sötét folyosón, zakóján világít az RK800 felirat, és a konyhaajtó felé néz; az ajtón túl egy kis lámpa világítja meg a falat.
+SEQ:0201C_sTimerHankLeave/ENDING2=Közeli Connor arcáról, halántékán világít a kék gyűrű. Hank, ősz hajjal és szakállal, közvetlenül a válla mellett áll, aztán elfordítja a fejét.
 
 # 01KB Új otthon (megfigyelve: shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alice szobája. Alice bemászik a sarokban álló, lepedőkből épített sátorba, amelyet színes fényfüzérek világítanak meg.
