@@ -141,6 +141,15 @@ SEQ:0201C_sLookAtWindow3/mLookat=Smugi bladego światła przecinają ukośnie mg
 SEQ:0201C_sDefaultShot/Movie=W salonie Connor stoi tyłem do nas przed fotelem przykrytym czerwonym kocem, obok piętrzą się worki na śmieci, a u jego boku stoi Hank; nieopodal policjant przegląda tablet w ostrym świetle reflektora.
 SEQ:0201C_sBedroomCloset/mStart=W sypialni, pod amerykańską flagą zawieszoną na ścianie, technik w białym kombinezonie CSI stoi przy gołym materacu. Connor chwyta drzwi szafy, otwiera je na oścież i zagląda do środka.
 SEQ:0201C_sBedroomMagazine/Movie=Na stoliku oświetlonym lampką biurkową Connor przegląda stos błyszczących magazynów, z blondynką na okładce pierwszego, i unosi jeden z lśniącą fioletową okładką i różowym napisem pełnym zawijasów.
+SEQ:0201C_sShowerCurtain/mStatuMpar=Connor kuca pod prysznicem. Na brudnej, wyłożonej kafelkami podłodze, obok miski, świecącej rurki i kilku drobnych porozrzucanych przedmiotów, stoi mała rudobrązowa figurka: toporna, łysa ludzka postać o wydłużonym ciele, jakby owiniętym w szatę. Connor podkłada pod nią dłoń i ją ogląda.
+SEQ:0201C_sKitchenMissingKnife/Movie_2=W kuchni Connor stoi tyłem do nas przy kuchence. Na wyłożonej kafelkami ścianie nad nią, oświetlonej policyjną lampą, listwa magnetyczna trzyma rząd noży kuchennych i nożyczki, z szeroką luką za pierwszym nożem; na blacie poniżej stoi żółty znacznik dowodowy.
+SEQ:0201C_sNewReconIntroTalkTo/mStart=W pogrążonym w półmroku salonie Connor podchodzi i zatrzymuje się obok Hanka, ciemnej sylwetki na pierwszym planie; za nimi technik w błyszczącym kombinezonie pracuje przy jasnym oknie.
+SEQ:0201C_sNewReconIntroKitchen/INTROLiving=Zbliżenie na spokojną twarz Connora na tle okna z żaluzjami. Potem zbliżenie na Hanka, opartego ramieniem o ścianę, w skórzanej kurtce narzuconej na wzorzystą koszulę.
+SEQ:0201C_sNewReconIntroKitchen/mRight=Przebitka kuchni: okno nad zlewem zasłonięte siatką, rząd szuflad, stara biała kuchenka, a na kafelkach obok nóż na ściennym wieszaku nad żółtym znacznikiem dowodowym.
+SEQ:0201C_sNewReconIntroKitchen/mGoToKitchen=Białe błyski między zbliżeniami: znacznik dowodowy numer 9 obok kija baseballowego na podłodze, potem listwa na noże na kafelkach, z szeroką luką za pierwszym nożem. Potem Connor i Hank w drzwiach kuchni, Hank tuż za ramieniem Connora, a na ścianie za nimi przypięte zdjęcia.
+SEQ:0201C_sNewReconMain2/BEGIN2=Connor i Hank stoją obok siebie w mrocznej kuchni, obaj z profilu na tle okna: pierścień na skroni Connora świeci na niebiesko; Hank patrzy w dół.
+SEQ:0201C_sNewReconMain2/TAKE1=Zbliżenie na brodatą twarz Hanka, do połowy w cieniu, potem na twarz Connora.
+SEQ:0201C_sNewReconFail/FAIL=Hank stoi tuż naprzeciw Connora, siwe włosy opadają mu na czoło, wzrok ma w nim utkwiony. Na koniec Connor stoi sam przy oknie z żaluzjami.
 
 # 01KB Nowy dom (zaobserwowano w shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Pokój Alice. Alice wczołguje się do namiotu z prześcieradeł w kącie, oświetlonego girlandami kolorowych lampek.

@@ -1,5 +1,59 @@
 # STATUS
 
+## SESSION 26 (2026-12-02) - 02C shower lock solved; stale-object crash; search / naming fixes; 02C report reached
+
+**Story position**: unchanged (saves restored from saves/session26_start at the end; newest chapter file 0701K;
+CONTINUAR resumes the checkpoint file, 06CB warehouse). Four 02C runs from chapter select ("SOCIOS" / "LLEGAN A LA
+ESCENA"), game launched directly, speech_log_only. Logs dumps/logs/s26_02C_run1-4.log (run2 = the crash).
+
+- **Shower lock (finding 1) solved**: the look-around view's clue (the statue) is drawn only with the camera tilted
+  ~1000 mouse counts down; the old scan rows reached 320. The scan now sweeps serpentine rows (eye level, +400, +800,
+  +1200, -400, -800; 240-count steps) and stops when a prompt is SHOWN (unlabelled prompts are read 2.5 s later; the
+  scan used to turn past them). VERIFIED twice: found in 17 s (row 800), "Shower Statue, flecha abajo", Enter ->
+  "¿OFRENDA RELIGIOSA?", control back. The look icon's angle is always 330 (not a direction; the backyard door clue
+  was down-left, the statue down): spoken now "pulsa Intro para mirar alrededor" + "Buscando en la vista." / "No se
+  ha encontrado nada en esta vista." (in_look_around, look_scan, look_scan_none; 25 languages). The camera tutorial
+  (THOUGHTS_01C_TUTO_CAMERAMP_PC, also in 01MB's painting view) now says Enter looks around (25 languages).
+- **Crash** (DINPUT8 +0xe0d5c, gesture::Spec::~Spec, after leaving a reconstruction with Tab): reconstruct.cpp.obj was
+  stale (Spec gained a member in gesture.h). ninja had **no header dependencies** for ~10 objects (cl's Spanish
+  /showIncludes prefix garbled by some consoles). Clean rebuild; mod/build.bat now rebuilds from scratch if any
+  object lacks deps (build with `cmd //c mod\build.bat`). The same exit afterwards, twice: no crash. Earlier
+  unexplained crashes may have had this cause. Addresses resolved with dbghelp + the deployed pdb (SYMOPT 0x40).
+- VERIFIED: unnamed actions named by 3D distance ("EXAMINAR (Living Body)" / "(Living Inscriptions)"); unlabelled
+  prompts name their engine action ("Shower Statue, flecha abajo"); 02C objective hints (victim -> "Para el objetivo:
+  Living Body"; result thoughts like INDICIOS DE LUCHA are not goals); a search does not perform a prompt while
+  another drawn prompt takes the same input (body vs knife, both "down": it waited 0.4 s until the knife's hid, then
+  the body analysis opened; before, the drag failed the body and opened the knife); a raised target (Talk To Hank
+  Recon, y 1.38) is retried at floor height (reached the living room, stopped 2 m short).
+- **Report to Hank (session 25 finding 2) reached**: "1: HABLAR" appears when Connor stands in a zone ~1.6 m from
+  Talk To Hank Recon (from the hall side, e.g. (1.90, -1.75)); walks to "Hank" stop at 2.5 m, outside it. Hint REPORT
+  -> "talk to hank recon". The report is a chain of **5-second timed choices** (where it began, how the victim
+  attacked, what the android did...): the spoken list ("1: ... 2: ... 3: ... Con tiempo límite; por defecto ...")
+  takes about as long as the timer. The defaults gave a wrong account -> MISIÓN FALLIDA (63 %).
+- 9 new 02C descriptions (statue close-up, missing knife, report intro and dialogue shots, fail) by a describer agent
+  from shots/capture/02C (seqmap_s26run1/3.tsv), 25 languages; validator 24/24. tools/seqmap.py --since HHMMSS: a
+  chapter played several times a day mixed the runs' clock offsets (frames came from other days).
+- Built, NOT verified: a search started inside a close-up that has no exit yet says leave_stuck instead of walking
+  (the bat search walked 5 times from inside the inscriptions close-up, "Detenido a 11 metros"); no unlabelled names
+  on analysis markers / reconstruction events ("Clues Carlos 02, pulsa Intro", "Living Body, pulsa Intro" were said).
+
+**Open findings (02C)**
+1. Timed report choices (5 s) are too short to hear the options: the game's Casual difficulty timer factor
+   (SetDifficulty*TimerFactor) or an opt-in assist (rule 22); user to decide.
+2. Talk zone: a walk to Talk To Hank Recon from the east stopped 2 m short (outside the zone); from the hall it works.
+3. "1" was ignored at HABLAR when the mod had cancelled the walk 1.6 m into the zone (choices stop the walk); after a
+   walk that arrived, 1 worked. Not understood.
+4. ANALIZAR in the inscriptions / knife close-ups is named "(Clues Carlos 02)" (nearest analysis point); People lists
+   "Hank Doppel"; O spoke "Para el objetivo" twice; attic items (floor 1: trap door, attic chair, curtain) are in
+   Places from the start: a spoiler? User to decide (with the ladder trace).
+5. Knife rack clue (THOUGHTS_0201C_EXAMINERACK02): no prompt found at Kitchen Missing Knife (the search gave up).
+
+**Next (in order)**
+1. Verify the two built items (02C: Enter for a place while a close-up waits; analysis markers without names).
+2. 02C to the end: report with chosen answers (play the timed choices quickly), blue-blood scan, ladder, attic,
+   deviant; capture + describe. Ask the user about open findings 1 (timed choices) and 4 (attic in Places).
+3. Session 24 list: 03M replay + describe, 01C other endings, 01KA shop intro, 05K areas, 06CB warehouse, 07K.
+
 ## SESSION 25 (2026-12-02) - focus click fixes "swallowed keys"; 02C cordon, look-around views, close-ups
 
 **Story position**: unchanged. CONTINUAR resumes from the checkpoint file, which holds **06CB's warehouse**

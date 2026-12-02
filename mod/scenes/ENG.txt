@@ -141,6 +141,15 @@ SEQ:0201C_sLookAtWindow3/mLookat=Shafts of pale light slant through the haze in 
 SEQ:0201C_sDefaultShot/Movie=In the living room, Connor stands with his back to us before an armchair draped with a red blanket, bin bags heaped beside it, Hank at his side; nearby, a police officer studies a tablet in the glare of a floodlight.
 SEQ:0201C_sBedroomCloset/mStart=In the bedroom, under an American flag hung on the wall, a CSI officer in white overalls stands by a bare mattress. Connor grips the closet doors, pulls them open and looks in.
 SEQ:0201C_sBedroomMagazine/Movie=On a small table lit by a desk lamp, Connor leafs through a pile of glossy magazines, a blonde woman on the top cover, and holds up one with a shiny purple cover lettered in swirling pink.
+SEQ:0201C_sShowerCurtain/mStatuMpar=Connor crouches in the shower. On the dirty tiled floor, beside a bowl, a glowing light tube and a few small scattered objects, stands a little reddish-brown figurine: a crude, bald human shape whose long body looks wrapped in a robe. Connor holds his hand beneath it and studies it.
+SEQ:0201C_sKitchenMissingKnife/Movie_2=In the kitchen, Connor stands with his back to us by the cooker. On the tiled wall above it, lit by a police lamp, a magnetic strip holds a row of kitchen knives and a pair of scissors, with a wide gap after the first knife; a yellow evidence marker stands on the worktop below.
+SEQ:0201C_sNewReconIntroTalkTo/mStart=In the gloomy living room, Connor walks up and stops beside Hank, a dark figure in the foreground; behind them, a CSI officer in shiny overalls works by a bright window.
+SEQ:0201C_sNewReconIntroKitchen/INTROLiving=Close on Connor's face, calm, before a window with blinds. Then close on Hank, his shoulder against the wall, his leather jacket over a patterned shirt.
+SEQ:0201C_sNewReconIntroKitchen/mRight=A flash of the kitchen: the window covered with wire mesh above the sink, a row of drawers, the old white cooker and, on the tiles beside it, a knife on the wall rack above a yellow evidence marker.
+SEQ:0201C_sNewReconIntroKitchen/mGoToKitchen=White flashes cut between close-ups: evidence marker 9 beside the baseball bat on the floor, then the knife rack on the tiles, a wide gap after its first knife. Then Connor and Hank at the kitchen doorway, Hank just behind Connor's shoulder, photos pinned up on the wall behind them.
+SEQ:0201C_sNewReconMain2/BEGIN2=Connor and Hank stand side by side in the dim kitchen, both in profile before a window: the ring at Connor's temple glows blue; Hank looks down.
+SEQ:0201C_sNewReconMain2/TAKE1=Close on Hank's bearded face, half in shadow, then on Connor's.
+SEQ:0201C_sNewReconFail/FAIL=Hank faces Connor up close, grey hair falling over his forehead, his eyes on him. At the end, Connor stands alone by a window with blinds.
 
 # 01KB A New Home (observed in shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alice's room. Alice crawls into a tent of sheets in the corner, lit by strings of coloured lights.

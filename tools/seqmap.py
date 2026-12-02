@@ -2,7 +2,9 @@
 The mod log has game-relative times ("[  123.456] scenes: sequence 0101_sX/clip"); capture.py's index.tsv has wall
 times (HHMMSS) per frame. Subtitle lines appear in both: their median offset aligns the two clocks.
 
-  python -I tools/seqmap.py <mod log> <chapter capture dir> [sequence prefix]
+  python -I tools/seqmap.py <mod log> <chapter capture dir> [sequence prefix] [--since HHMMSS]
+--since: only capture rows from that wall time on, and only the last rows of the index (a chapter played several times
+in a day repeats its subtitles: the offsets of every run mixed and the frames came from older runs, 2026-12-02).
 Writes <capture dir>/seqmap.tsv: sequence/clip, wall time, the 3 frames from the clip's start on, and the
 subtitles spoken in the 10 s after it. Ambient clips (cyc, idle, loops) are left out as in tools/coverage.py."""
 import os, re, statistics, sys
@@ -16,8 +18,14 @@ def wall(hms):
 
 
 def main():
-    log, cap = sys.argv[1], sys.argv[2]
-    prefix = sys.argv[3] if len(sys.argv) > 3 else ''
+    args = sys.argv[1:]
+    since = None
+    if '--since' in args:
+        i = args.index('--since')
+        since = wall(args[i + 1])
+        del args[i:i + 2]
+    log, cap = args[0], args[1]
+    prefix = args[2] if len(args) > 2 else ''
     subs_log, seqs = [], []
     for line in open(log, encoding='utf-8', errors='replace'):
         m = re.match(r'\[\s*([\d.]+)\] (.*)', line)
@@ -31,7 +39,15 @@ def main():
             if name.startswith(prefix) and not AMBIENT.search(name):
                 seqs.append((t, name))
     frames, subs_cap = [], []
-    for line in open(os.path.join(cap, 'index.tsv'), encoding='utf-8', errors='replace'):
+    rows = open(os.path.join(cap, 'index.tsv'), encoding='utf-8', errors='replace').read().splitlines()
+    if since is not None:  # the rows of the last run: from the last row before `since` on
+        start = 0
+        for i, line in enumerate(rows):
+            r = line.split('\t')
+            if r and r[0].isdigit() and wall(r[0]) < since:
+                start = i + 1
+        rows = rows[start:]
+    for line in rows:
         r = line.rstrip('\n').split('\t')
         if len(r) < 5 or not r[0].isdigit():
             continue

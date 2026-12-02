@@ -1223,6 +1223,19 @@ void SearchStepLocked() {  // walk to the next search point; g_mu held
 void StartSearchLocked() {
     world::Pose me;
     if (!world::PlayerPose(me)) return;
+    // A close-up view that has no exit yet (02C, 2026-12-02: the inscriptions close-up waits for its ANALIZAR; a search
+    // for the bat walked five times from inside it, "Detenido a 11 metros"): no walk can start. Say so instead.
+    if (!g_search.active && !(world::CinematicCameraLayers() == 0 && world::GameplayCameraInput() == 1)) {
+        void* exitMovie = nullptr;
+        bool drawn = false;
+        for (auto& [m, q] : g_prompts) drawn |= q.visible && !q.ended && !IsLookHint(q);
+        if (drawn && !ExitVisibleLocked(exitMovie)) {
+            LOG("search: a view with no exit is open; not searching");
+            speech::Say(text::Mod("leave_stuck"));
+            g_focusAt = 0;
+            return;
+        }
+    }
     float d = std::hypot(g_focusPos.x - me.pos.x, g_focusPos.z - me.pos.z);
     if (!g_search.active) {
         g_search = {};

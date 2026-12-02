@@ -141,6 +141,15 @@ SEQ:0201C_sLookAtWindow3/mLookat=Snopovi blijede svjetlosti koso prolaze kroz iz
 SEQ:0201C_sDefaultShot/Movie=U dnevnoj sobi Connor stoji okrenut nam leđima ispred fotelje prekrivene crvenom dekom, pokraj koje su nagomilane vreće za smeće, a uz njega je Hank; u blizini policajac proučava tablet u bliještećem svjetlu reflektora.
 SEQ:0201C_sBedroomCloset/mStart=U spavaćoj sobi, ispod američke zastave obješene na zid, forenzičar u bijelom kombinezonu CSI stoji pokraj golog madraca. Connor uhvati vrata ormara, otvori ih i zaviri unutra.
 SEQ:0201C_sBedroomMagazine/Movie=Na stoliću osvijetljenom stolnom svjetiljkom Connor lista hrpu sjajnih časopisa, s plavokosom ženom na naslovnici gornjeg, i podiže jedan sa sjajnom ljubičastom naslovnicom ispisanom ružičastim kovrčavim slovima.
+SEQ:0201C_sShowerCurtain/mStatuMpar=Connor čuči pod tušem. Na prljavom popločanom podu, pokraj zdjelice, svjetleće cjevčice i nekoliko sitnih razbacanih predmeta, stoji mali crvenkastosmeđi kipić: gruba, ćelava ljudska figura dugoga tijela koje izgleda kao da je umotano u halju. Connor drži ruku ispod njega i proučava ga.
+SEQ:0201C_sKitchenMissingKnife/Movie_2=U kuhinji Connor stoji leđima okrenut prema nama kraj štednjaka. Na zidu s pločicama iznad njega, osvijetljenom policijskom svjetiljkom, magnetska letvica drži niz kuhinjskih noževa i škare, sa širokim razmakom nakon prvoga noža; na radnoj plohi ispod stoji žuta oznaka za dokaze.
+SEQ:0201C_sNewReconIntroTalkTo/mStart=U mračnoj dnevnoj sobi Connor prilazi i zastaje pokraj Hanka, tamne figure u prvom planu; iza njih forenzičar u sjajnom kombinezonu radi kraj svijetlog prozora.
+SEQ:0201C_sNewReconIntroKitchen/INTROLiving=Krupni plan Connorova smirenog lica pred prozorom sa žaluzinama. Zatim krupni plan Hanka, oslonjenog ramenom o zid, u kožnoj jakni preko košulje s uzorkom.
+SEQ:0201C_sNewReconIntroKitchen/mRight=Bljesak kuhinje: prozor iznad sudopera prekriven žičanom mrežom, niz ladica, stari bijeli štednjak i, na pločicama pokraj njega, nož na zidnom stalku iznad žute oznake za dokaze.
+SEQ:0201C_sNewReconIntroKitchen/mGoToKitchen=Bijeli bljeskovi između krupnih planova: oznaka za dokaze broj 9 pokraj bejzbolske palice na podu, zatim stalak za noževe na pločicama, sa širokim razmakom nakon prvoga noža. Zatim Connor i Hank na vratima kuhinje, Hank tik iza Connorova ramena, a na zidu iza njih pribodene fotografije.
+SEQ:0201C_sNewReconMain2/BEGIN2=Connor i Hank stoje jedan uz drugoga u mračnoj kuhinji, obojica iz profila pred prozorom: prsten na Connorovoj sljepoočnici svijetli plavo; Hank gleda dolje.
+SEQ:0201C_sNewReconMain2/TAKE1=Krupni plan Hankova bradatog lica, napola u sjeni, zatim Connorova.
+SEQ:0201C_sNewReconFail/FAIL=Hank stoji licem u lice s Connorom, posve blizu, sijeda mu kosa pada na čelo, a pogled mu je prikovan za njega. Na kraju Connor stoji sam kraj prozora sa žaluzinama.
 
 # 01KB Novi dom (opaženo u shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Aliceina soba. Alice se uvlači u šator od plahti u kutu, osvijetljen nizovima šarenih lampica.

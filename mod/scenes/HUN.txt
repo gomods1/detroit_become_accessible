@@ -141,6 +141,15 @@ SEQ:0201C_sLookAtWindow3/mLookat=Sápadt fénysávok vetülnek ferdén a konyha 
 SEQ:0201C_sDefaultShot/Movie=A nappaliban Connor háttal nekünk áll egy piros pléddel letakart fotel előtt, mellette szemeteszsákok halma, oldalán Hank; a közelben egy rendőr táblagépet tanulmányoz egy reflektor vakító fényében.
 SEQ:0201C_sBedroomCloset/mStart=A hálószobában, a falra akasztott amerikai zászló alatt, egy fehér CSI-overallos helyszínelő áll egy csupasz matrac mellett. Connor megragadja a szekrény ajtaját, kitárja és benéz.
 SEQ:0201C_sBedroomMagazine/Movie=Egy íróasztali lámpával megvilágított kis asztalon Connor fényes magazinok halmát lapozgatja, a legfelső címlapján egy szőke nővel, majd felemel egyet, amelynek fényes lila borítóján rózsaszín, kacskaringós betűk állnak.
+SEQ:0201C_sShowerCurtain/mStatuMpar=Connor leguggol a zuhanyzóban. A mocskos csempepadlón, egy tál, egy világító fénycső és néhány szétszórt apró tárgy mellett egy kis vörösesbarna szobrocska áll: durván megformált, kopasz emberalak, hosszú teste mintha köpenybe burkolózna. Connor alátartja a kezét, és szemügyre veszi.
+SEQ:0201C_sKitchenMissingKnife/Movie_2=A konyhában Connor háttal áll nekünk a tűzhely mellett. Fölötte a csempézett falon, egy rendőrségi lámpa fényében, mágneses léc tart egy sor konyhakést és egy ollót, az első kés után széles hézaggal; alatta a munkapulton egy sárga bizonyítékjelölő áll.
+SEQ:0201C_sNewReconIntroTalkTo/mStart=A homályos nappaliban Connor odalép Hank mellé, és megáll; Hank sötét alak az előtérben. Mögöttük egy fényes overallos helyszínelő dolgozik egy világos ablaknál.
+SEQ:0201C_sNewReconIntroKitchen/INTROLiving=Közeli Connor nyugodt arcáról egy redőnyös ablak előtt. Aztán közeli Hankről: vállát a falnak veti, bőrdzsekije alatt mintás ing.
+SEQ:0201C_sNewReconIntroKitchen/mRight=Egy villanás a konyhából: a mosogató fölött dróthálóval fedett ablak, egy sor fiók, a régi fehér tűzhely, mellette a csempén egy kés a fali tartón, egy sárga bizonyítékjelölő fölött.
+SEQ:0201C_sNewReconIntroKitchen/mGoToKitchen=Fehér villanások a közelik között: a 9-es bizonyítékjelölő a baseballütő mellett a padlón, aztán a késtartó a csempén, az első kés után széles hézaggal. Aztán Connor és Hank a konyhaajtóban, Hank közvetlenül Connor válla mögött, mögöttük a falra tűzött fényképek.
+SEQ:0201C_sNewReconMain2/BEGIN2=Connor és Hank egymás mellett áll a félhomályos konyhában, mindketten profilból, egy ablak előtt: Connor halántékán kéken világít a gyűrű; Hank lefelé néz.
+SEQ:0201C_sNewReconMain2/TAKE1=Közeli Hank szakállas arcáról, félig árnyékban, aztán Connoréról.
+SEQ:0201C_sNewReconFail/FAIL=Hank egészen közelről néz szembe Connorral, ősz haja a homlokába hull, tekintetét rajta tartja. A végén Connor egyedül áll egy redőnyös ablaknál.
 
 # 01KB Új otthon (megfigyelve: shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alice szobája. Alice bemászik a sarokban álló, lepedőkből épített sátorba, amelyet színes fényfüzérek világítanak meg.

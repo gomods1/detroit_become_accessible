@@ -141,6 +141,15 @@ SEQ:0201C_sLookAtWindow3/mLookat=Stråler av blekt lys faller skrått gjennom di
 SEQ:0201C_sDefaultShot/Movie=I stua står Connor med ryggen til oss foran en lenestol med et rødt teppe over, søppelsekker dynget opp ved siden av og Hank ved sin side; like ved studerer en politibetjent et nettbrett i det skarpe lyset fra en lyskaster.
 SEQ:0201C_sBedroomCloset/mStart=På soverommet, under et amerikansk flagg på veggen, står en krimtekniker i hvit CSI-drakt ved en naken madrass. Connor griper skapdørene, drar dem opp og kikker inn.
 SEQ:0201C_sBedroomMagazine/Movie=På et lite bord opplyst av en skrivebordslampe blar Connor gjennom en bunke glansede blader, med en blond kvinne på forsiden av det øverste, og holder opp ett med blankt lilla omslag og snirklete rosa bokstaver.
+SEQ:0201C_sShowerCurtain/mStatuMpar=Connor sitter på huk i dusjen. På det skitne flisgulvet, ved siden av en bolle, et lysende lysrør og noen få små spredte gjenstander, står en liten rødbrun figur: en grov, skallet menneskeskikkelse med en lang kropp som ser ut til å være svøpt i en kappe. Connor holder hånden under den og studerer den.
+SEQ:0201C_sKitchenMissingKnife/Movie_2=På kjøkkenet står Connor med ryggen til oss ved komfyren. På den flislagte veggen over, opplyst av en politilampe, holder en magnetlist en rad kjøkkenkniver og en saks, med et bredt tomrom etter den første kniven; på benken under står en gul bevismarkør.
+SEQ:0201C_sNewReconIntroTalkTo/mStart=I den dunkle stua går Connor bort og stopper ved siden av Hank, en mørk skikkelse i forgrunnen; bak dem arbeider en krimtekniker i blank drakt ved et lyst vindu.
+SEQ:0201C_sNewReconIntroKitchen/INTROLiving=Nærbilde av Connors ansikt, rolig, foran et vindu med persienner. Så nærbilde av Hank, med skulderen mot veggen og skinnjakken over en mønstret skjorte.
+SEQ:0201C_sNewReconIntroKitchen/mRight=Et glimt av kjøkkenet: vinduet dekket med netting over vasken, en rad skuffer, den gamle hvite komfyren og, på flisene ved siden av, en kniv i veggstativet over en gul bevismarkør.
+SEQ:0201C_sNewReconIntroKitchen/mGoToKitchen=Hvite blink mellom nærbilder: bevismarkør nummer 9 ved siden av balltreet på gulvet, så knivstativet på flisene, med et bredt tomrom etter den første kniven. Så Connor og Hank i kjøkkendøra, Hank like bak Connors skulder, med bilder festet på veggen bak dem.
+SEQ:0201C_sNewReconMain2/BEGIN2=Connor og Hank står side om side på det dunkle kjøkkenet, begge i profil foran et vindu: ringen ved Connors tinning lyser blått; Hank ser ned.
+SEQ:0201C_sNewReconMain2/TAKE1=Nærbilde av Hanks skjeggete ansikt, halvt i skygge, så av Connors.
+SEQ:0201C_sNewReconFail/FAIL=Hank står tett foran Connor, det grå håret faller ned i pannen, og blikket er festet på ham. Til slutt står Connor alene ved et vindu med persienner.
 
 # 01KB Et nytt hjem (observert i shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alices rom. Alice kryper inn i et telt av laken i hjørnet, opplyst av fargede lysslynger.

@@ -141,6 +141,15 @@ SEQ:0201C_sLookAtWindow3/mLookat=Paprsky bledého světla šikmo prostupují opa
 SEQ:0201C_sDefaultShot/Movie=V obýváku stojí Connor zády k nám před křeslem přikrytým červenou dekou, vedle se kupí pytle s odpadky a po jeho boku stojí Hank; nedaleko si policista v ostrém světle reflektoru prohlíží tablet.
 SEQ:0201C_sBedroomCloset/mStart=V ložnici pod americkou vlajkou pověšenou na zdi stojí technik v bílé kombinéze CSI u holé matrace. Connor uchopí dvířka skříně, rozevře je a nahlédne dovnitř.
 SEQ:0201C_sBedroomMagazine/Movie=Na stolku osvětleném stolní lampou listuje Connor hromádkou lesklých časopisů, na obálce toho horního je blondýnka, a zvedne jeden s lesklou fialovou obálkou a růžovým zakrouceným písmem.
+SEQ:0201C_sShowerCurtain/mStatuMpar=Connor se krčí ve sprše. Na špinavé dlažbě vedle misky, svítící trubičky a několika malých rozházených předmětů stojí malá červenohnědá soška: hrubě tvarovaná holohlavá lidská postava, jejíž dlouhé tělo vypadá jako zahalené do pláště. Connor pod ni drží ruku a zkoumá ji.
+SEQ:0201C_sKitchenMissingKnife/Movie_2=V kuchyni stojí Connor zády k nám u sporáku. Na obkládané zdi nad ním, osvětlené policejní lampou, drží magnetická lišta řadu kuchyňských nožů a nůžky, se širokou mezerou za prvním nožem; na lince pod ní stojí žlutá značka stopy.
+SEQ:0201C_sNewReconIntroTalkTo/mStart=V šerém obýváku Connor přijde a zastaví se vedle Hanka, tmavé postavy v popředí; za nimi u jasného okna pracuje technik v lesklé kombinéze.
+SEQ:0201C_sNewReconIntroKitchen/INTROLiving=Detail Connorovy klidné tváře před oknem se žaluziemi. Potom detail Hanka, opřeného ramenem o zeď, v kožené bundě přes vzorovanou košili.
+SEQ:0201C_sNewReconIntroKitchen/mRight=Záblesk kuchyně: okno nad dřezem zakryté drátěným pletivem, řada zásuvek, starý bílý sporák a na obkladu vedle něj nůž na nástěnném stojanu nad žlutou značkou stopy.
+SEQ:0201C_sNewReconIntroKitchen/mGoToKitchen=Bílé záblesky mezi detaily: značka stopy číslo 9 vedle baseballové pálky na podlaze, pak stojan na nože na obkladu, se širokou mezerou za prvním nožem. Pak Connor a Hank ve dveřích kuchyně, Hank těsně za Connorovým ramenem, a na zdi za nimi připíchnuté fotky.
+SEQ:0201C_sNewReconMain2/BEGIN2=Connor a Hank stojí vedle sebe v šeré kuchyni, oba z profilu před oknem: kroužek na Connorově spánku svítí modře; Hank hledí dolů.
+SEQ:0201C_sNewReconMain2/TAKE1=Detail Hankovy vousaté tváře napůl ve stínu, potom Connorovy.
+SEQ:0201C_sNewReconFail/FAIL=Hank stojí těsně proti Connorovi, šedivé vlasy mu padají do čela, oči upírá na něj. Na konci stojí Connor sám u okna se žaluziemi.
 
 # 01KB Nový domov (pozorováno v shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alicin pokoj. Alice leze do stanu z prostěradel v rohu, osvětleného řetězy barevných světýlek.

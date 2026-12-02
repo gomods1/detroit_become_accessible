@@ -141,6 +141,15 @@ SEQ:0201C_sLookAtWindow3/mLookat=Strålar av blekt ljus faller snett genom diset
 SEQ:0201C_sDefaultShot/Movie=I vardagsrummet står Connor med ryggen mot oss framför en fåtölj med en röd filt över, sopsäckar i en hög bredvid och Hank vid sin sida; i närheten studerar en polis en surfplatta i det skarpa skenet från en strålkastare.
 SEQ:0201C_sBedroomCloset/mStart=I sovrummet, under en amerikansk flagga på väggen, står en kriminaltekniker i vit CSI-overall vid en bar madrass. Connor tar tag i garderobsdörrarna, drar upp dem och tittar in.
 SEQ:0201C_sBedroomMagazine/Movie=På ett litet bord upplyst av en skrivbordslampa bläddrar Connor i en hög glansiga tidningar, med en blond kvinna på det översta omslaget, och håller upp en med blankt lila omslag och slingrande rosa bokstäver.
+SEQ:0201C_sShowerCurtain/mStatuMpar=Connor sitter på huk i duschen. På det smutsiga klinkergolvet, bredvid en skål, ett lysande ljusrör och några små utspridda föremål, står en liten rödbrun figur: en grov, flintskallig människogestalt vars långa kropp ser ut att vara insvept i en mantel. Connor håller handen under den och studerar den.
+SEQ:0201C_sKitchenMissingKnife/Movie_2=I köket står Connor med ryggen mot oss vid spisen. På den kaklade väggen ovanför, upplyst av en polislampa, håller en magnetlist en rad köksknivar och en sax, med en bred lucka efter den första kniven; på bänken nedanför står en gul bevismarkering.
+SEQ:0201C_sNewReconIntroTalkTo/mStart=I det dunkla vardagsrummet går Connor fram och stannar bredvid Hank, en mörk gestalt i förgrunden; bakom dem arbetar en kriminaltekniker i glänsande overall vid ett ljust fönster.
+SEQ:0201C_sNewReconIntroKitchen/INTROLiving=Närbild på Connors ansikte, lugnt, framför ett fönster med persienner. Sedan närbild på Hank, med axeln mot väggen och skinnjackan över en mönstrad skjorta.
+SEQ:0201C_sNewReconIntroKitchen/mRight=En glimt av köket: fönstret täckt av metallnät ovanför diskhon, en rad lådor, den gamla vita spisen och, på kaklet bredvid, en kniv i väggstället ovanför en gul bevismarkering.
+SEQ:0201C_sNewReconIntroKitchen/mGoToKitchen=Vita blixtar mellan närbilder: bevismarkering nummer 9 bredvid basebollträet på golvet, sedan knivstället på kaklet, med en bred lucka efter den första kniven. Sedan Connor och Hank i köksdörren, Hank alldeles bakom Connors axel, med foton uppsatta på väggen bakom dem.
+SEQ:0201C_sNewReconMain2/BEGIN2=Connor och Hank står sida vid sida i det dunkla köket, båda i profil framför ett fönster: ringen vid Connors tinning lyser blått; Hank tittar ner.
+SEQ:0201C_sNewReconMain2/TAKE1=Närbild på Hanks skäggiga ansikte, till hälften i skugga, sedan på Connors.
+SEQ:0201C_sNewReconFail/FAIL=Hank står tätt framför Connor, det grå håret faller ner över pannan och blicken är fäst på honom. Till sist står Connor ensam vid ett fönster med persienner.
 
 # 01KB Ett nytt hem (observerat i shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alices rum. Alice kryper in i ett tält av lakan i hörnet, upplyst av slingor med färgade lampor.

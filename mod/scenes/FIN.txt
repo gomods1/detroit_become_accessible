@@ -141,6 +141,15 @@ SEQ:0201C_sLookAtWindow3/mLookat=Kalpeat valokeilat viistävät keittiön utuise
 SEQ:0201C_sDefaultShot/Movie=Olohuoneessa Connor seisoo selin meihin nojatuolin edessä, jonka päälle on levitetty punainen huopa, vieressä kasa jätesäkkejä ja Hank hänen rinnallaan; lähellä poliisi tutkii tablettia valonheittimen häikäisevässä valossa.
 SEQ:0201C_sBedroomCloset/mStart=Makuuhuoneessa, seinälle ripustetun Yhdysvaltain lipun alla, valkoiseen CSI-haalariin pukeutunut rikosteknikko seisoo paljaan patjan vieressä. Connor tarttuu vaatekaapin oviin, vetää ne auki ja katsoo sisään.
 SEQ:0201C_sBedroomMagazine/Movie=Pöytälampun valaisemalla pikkupöydällä Connor selaa pinoa kiiltäviä aikakauslehtiä, päällimmäisen kannessa vaalea nainen, ja nostaa esiin lehden, jonka kiiltävää violettia kantta koristaa kiemurainen vaaleanpunainen teksti.
+SEQ:0201C_sShowerCurtain/mStatuMpar=Connor on kyykyssä suihkussa. Likaisella laattalattialla kulhon, hehkuvan valoputken ja muutaman pienen hajallaan olevan esineen vieressä seisoo pieni punaruskea hahmo: karkea, kalju ihmisen muoto, jonka pitkä vartalo näyttää kaapuun kääriytyneeltä. Connor pitää kättään sen alla ja tutkii sitä.
+SEQ:0201C_sKitchenMissingKnife/Movie_2=Keittiössä Connor seisoo selin meihin lieden luona. Sen yläpuolella laatoitetulla seinällä, poliisin valaisimen valossa, magneettilistassa on rivi keittiöveitsiä ja sakset, ja ensimmäisen veitsen jälkeen on leveä aukko; alapuolella työtasolla on keltainen todistemerkki.
+SEQ:0201C_sNewReconIntroTalkTo/mStart=Hämärässä olohuoneessa Connor kävelee Hankin luo ja pysähtyy hänen viereensä, Hank tummana hahmona etualalla; heidän takanaan kiiltävähaalarinen rikosteknikko työskentelee kirkkaan ikkunan ääressä.
+SEQ:0201C_sNewReconIntroKitchen/INTROLiving=Lähikuva Connorin rauhallisista kasvoista sälekaihtimin varustetun ikkunan edessä. Sitten lähikuva Hankista, olkapää seinää vasten, nahkatakki kuviollisen paidan päällä.
+SEQ:0201C_sNewReconIntroKitchen/mRight=Välähdys keittiöstä: tiskialtaan yllä verkolla peitetty ikkuna, rivi laatikoita, vanha valkoinen liesi ja sen vieressä laatoilla seinätelineessä veitsi keltaisen todistemerkin yläpuolella.
+SEQ:0201C_sNewReconIntroKitchen/mGoToKitchen=Valkoisia välähdyksiä lähikuvien välissä: todistemerkki numero 9 baseballmailan vieressä lattialla, sitten veitsiteline laatoilla, leveä aukko ensimmäisen veitsen jälkeen. Sitten Connor ja Hank keittiön ovella, Hank aivan Connorin olan takana, takanaan seinälle kiinnitettyjä valokuvia.
+SEQ:0201C_sNewReconMain2/BEGIN2=Connor ja Hank seisovat rinnakkain hämärässä keittiössä, molemmat profiilissa ikkunan edessä: Connorin ohimon rengas hehkuu sinisenä; Hank katsoo alas.
+SEQ:0201C_sNewReconMain2/TAKE1=Lähikuva Hankin partaisista kasvoista puoliksi varjossa, sitten Connorin kasvoista.
+SEQ:0201C_sNewReconFail/FAIL=Hank seisoo aivan Connorin edessä, harmaat hiukset otsalla, katse häneen naulittuna. Lopuksi Connor seisoo yksin sälekaihtimin varustetun ikkunan luona.
 
 # 01KB Uusi koti (havaittu: shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alicen huone. Alice ryömii nurkassa lakanoista tehtyyn telttaan, jota valaisevat värikkäät valosarjat.

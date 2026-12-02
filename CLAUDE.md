@@ -170,5 +170,12 @@ checked by `python -I tools/validate_lang.py` (all 25 languages present since se
 - Timed sections (02C investigation): `k.sh` with P=1 (or `keys.py away`) puts another window in front after each
   command so the game clock only runs while acting. Coding with the game in front lets the clock run out.
 - Prompt fDistance (GLOBAL_ACTION_01) is the camera's distance to the action, not the player's.
+- **Build with `cmd //c moduild.bat`** (2026-12-02): ninja had no header dependencies for ~10 objects (cl's
+  Spanish /showIncludes prefix garbled by some consoles), so a header change left stale objects (gesture::Spec member
+  added, reconstruct.cpp not rebuilt -> crash in ~Spec). build.bat rebuilds from scratch when any object lacks deps.
+- Look-around views (look icon angle always 330 = not a direction): clues can sit far down (02C statue ~1000 mouse
+  counts below eye level); the Enter scan sweeps rows to +1200 / -800.
+- Timed dialogue choices last ~5 s (02C report): send the answer key right after "choices: 1 read" appears in the log;
+  a key sent while the game is paused (P=1) lands before the choice is drawn.
 - Look-around views (fixed analyse camera, "look up-left" hint with no anchor on screen) hide ANALIZAR until the
   camera points at the clue: the mod scans the camera on Enter. The 02C shower view has none found yet (STATUS 25).
