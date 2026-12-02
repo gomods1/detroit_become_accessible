@@ -19,7 +19,7 @@ Chapters played before sequence logging (session 9) show "-": replay them with c
 | 02AC | Crossroads - Connor | no | 0 | 0 | - | - | - |
 | 02AK | Crossroads - Kara | no | 0 | 0 | - | - | - |
 | 02AM | Crossroads - Markus | no | 0 | 0 | - | - | - |
-| 02C | Partners | done | 8161 | 51 | 0201C 0201K | 90 / 194 | 3 |
+| 02C | Partners | done | 9161 | 51 | 0201C 0201K | 90 / 194 | 3 |
 | 02K | Stormy Night | done | 2171 | 15 | - | - | - |
 | 02M | Broken | done | 421 | 6 | - | - | - |
 | 03A | Night Of The Soul | no | 0 | 0 | - | - | - |
