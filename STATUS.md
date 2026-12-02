@@ -1,5 +1,30 @@
 # STATUS
 
+## SESSION 27 (2026-12-02) - timed-actions assist: engine clock slowed while a timed choice / QTE is drawn
+
+**Story position**: unchanged (saves restored from saves/session26_start after every test; tools/playtest/
+qte_fight_06cb.sh restores them itself). Logs dumps/logs/s27_*.log.
+
+- **Timed actions (user request: more time for QTEs and timed choices, opt-in)**. Two ways compared in game
+  (re/NAV_RE.md 9b): (1) dividing the engine time scale (+0xe4 of the clock object at exe global 0x142a171e0, what
+  the game's own slow motion uses) doubled the 02C car choice (5.7 -> 11.7 s) and plain fight QTEs, but NOT the QTEs
+  inside the fight's own slow motion (06CB warehouse: they ignore the time scale; 1.0 s at any scale), even with the
+  sequences' time-scale controller hooked; (2) slowing the engine clock tick itself (FUN_1405c6010: raw clock,
+  scaled clock, frame time) slows everything. **Chosen: (2)**, VERIFIED at x2: car choice 11.7 s; fight QTEs
+  1.31/1.51 -> 2.51/2.72 s; slow-motion QTEs 1.0/1.0/1.3/1.2 -> 1.94/2.01/2.51/2.41 s; mash 1.78 -> 3.49 s;
+  two-option QTE 5.25 -> 10.96 s. On from the first frame the prompt / choice is drawn (2 ms after the countdown
+  starts), off when it is answered or gone. features/assists; choices::TimedShown, prompts::TimedVisible.
+  Off by default; dev flags qte_time_2 / qte_time_3 until the settings tab exists. NOT checked: how voices and sound
+  sound while slowed (the user should listen once), and whether QTE successes still register (all were unanswered).
+- Dropped: the difficulty-factor loader hook of session 26 (no effect on any timer).
+- 02K route_02k_fight.sh is broken: Enter at Alice's door says "a door passed on the way to Alice; not searching"
+  and the walk continues; walking to "DNCorridor Door Todd" arrives with no prompt drawn. Not investigated.
+
+**Next (in order)**
+0. Mod settings tab in the game's Options (rule 18, ROADMAP M9): first setting "more time for timed actions"
+   (off / x1.5 / x2 / x3), persisted; then README entry (rule 22). Ask the user to listen to one slowed QTE.
+1. Session 26 list (02C built items, 02C to the end, open findings).
+
 ## SESSION 26 (2026-12-02) - 02C shower lock solved; stale-object crash; search / naming fixes; 02C report reached
 
 **Story position**: unchanged (saves restored from saves/session26_start at the end; newest chapter file 0701K;
