@@ -33,6 +33,7 @@
 #include "features/autowalk.h"
 #include "features/gesture.h"
 #include "features/facing.h"
+#include "features/reconstruct.h"
 #include "features/rooms.h"
 #include "features/scanner.h"
 #include "features/screens.h"
@@ -235,8 +236,10 @@ std::string InputText(const Prompt& p, const std::string& keyLabel) {
     std::string base;
     switch (p.device) {
         case kDevStick:
+            // The look icon's angle is always 330 and says nothing about where to look (02C: the clues were down):
+            // "press Enter to look around" (the camera scan).
             if (p.gameplay == kGameplayHokami)
-                base = text::Format("in_look", DirName(p.angle));
+                base = text::Mod("in_look_around");
             else if (p.gameplay == kGameplayStickWiggle)
                 base = text::Mod(p.deviceId == 1 ? "in_wiggle_enter" : "in_wiggle_keys");
             else if (p.action == kActRotation)
@@ -528,7 +531,8 @@ bool ActionFor(const std::string& key, world::Interaction& out, bool hiddenToo, 
 }
 
 // The name of what an engine action at `at` acts on: its own point of interest ("sl…"), else the nearest point of
-// interest within 2 m, else the nearest script object within 1.5 m.
+// interest within 2 m, else the nearest script object within 1.5 m. Distances in 3D (02C, 2026-12-02: the body's
+// EXAMINAR took "Living Inscriptions", written on the wall 0.8 m above it, over "Living Body" by floor distance).
 bool HandleName(const std::string& n) {  // camera / UI anchors, effects: not things the prompt acts on
     for (const char* k : {"Handle", "Fx", "Camera", "CAMERA", "Locator", "Shader", "GM ", "Fake", "Mocap"})
         if (n.find(k) != std::string::npos) return true;
@@ -541,7 +545,7 @@ std::string NameAt(const world::Interaction& act, const std::vector<world::Inter
     float nd = 2.0f;
     for (auto& a : acts) {
         if (a.name.rfind("sl", 0) != 0 || HandleName(a.name)) continue;
-        float d = std::hypot(a.pos.x - act.pos.x, a.pos.z - act.pos.z);
+        float d = std::hypot(a.pos.x - act.pos.x, a.pos.y - act.pos.y, a.pos.z - act.pos.z);
         if (d < nd && std::fabs(a.pos.y - act.pos.y) < 2.0f) {
             nd = d;
             name = PrettyName(a.name);
@@ -550,7 +554,7 @@ std::string NameAt(const world::Interaction& act, const std::vector<world::Inter
     if (!name.empty()) return name;
     nd = 1.5f;
     for (auto& e : world::Instances(world::kScriptObject)) {
-        float d = std::hypot(e.pos.x - act.pos.x, e.pos.z - act.pos.z);
+        float d = std::hypot(e.pos.x - act.pos.x, e.pos.y - act.pos.y, e.pos.z - act.pos.z);
         if (d < nd && std::fabs(e.pos.y - act.pos.y) < 1.5f && !HandleName(e.name)) {
             nd = d;
             name = PrettyName(e.name);
@@ -597,6 +601,25 @@ std::string TargetName(const std::string& key, double wantDist) {
     world::Interaction act;
     if (!ActionFor(key, act, false, wantDist)) return {};
     return NameAt(act, world::Interactions());
+}
+
+// What an unlabelled prompt acts on (02C shower, 2026-12-02: the statue's prompt draws only an arrow, "flecha abajo"):
+// the visible, usable engine action without a label whose distance to the camera matches the prompt's fDistance.
+// Not the placeholder actions at the world origin (the look icon's sits at (0, 0, 1)). "" when none fits.
+std::string UnlabelledTarget(double wantDist) {
+    world::Pose cam;
+    if (wantDist < 0 || !world::CameraPose(cam)) return {};
+    auto acts = world::Interactions();
+    const world::Interaction* best = nullptr;
+    float bestD = 1.0f;  // within 1 m of the prompt's distance
+    for (auto& a : acts) {
+        if (!a.label.empty() || !a.visible || !a.interactive) continue;
+        if (std::hypot(a.pos.x, a.pos.y, a.pos.z) < 1.5f) continue;
+        float d3 = std::hypot(a.pos.x - cam.pos.x, a.pos.y - cam.pos.y, a.pos.z - cam.pos.z);
+        float d = std::fabs(d3 - float(wantDist));
+        if (d < bestD) bestD = d, best = &a;
+    }
+    return best ? NameAt(*best, acts) : std::string();
 }
 
 // The prompt is drawn: its texts are the translated label and, for keys, the key's name.
@@ -654,6 +677,11 @@ void Announce(const PendingShow& ps) {
         line = g_chainLabel;
         p.chained = true;
     }
+    // An unlabelled prompt says what it acts on when the engine knows ("Shower Statue, down arrow").
+    if (line.empty() && !input.empty() && p.key.size() < 2 && p.type != kTypeFight && !IsLookHint(p) &&
+        p.gameplay != kGameplayParkour && !analysis::InMarkerView() && !analysis::Active() &&
+        !reconstruct::Active())  // not clue markers / reconstruction events ("Clues Carlos 02": their views say them)
+        line = UnlabelledTarget(p.distance);
     if (!input.empty()) line += line.empty() ? input : ", " + input;
     LOG("prompt %p: '%s' (key %s, dist %.1f)", ps.movie, line.c_str(), p.key.c_str(), p.distance);
     if (!label.empty() && p.gameplay != kGameplayParkour) LearnLabel(p.key, label);
@@ -1032,6 +1060,28 @@ bool AnchorNamed(const std::string& spoken, world::Interaction& out) {
 }
 
 bool DoorKey(const std::string& k);
+
+// Another drawn prompt takes the same input (02C, 2026-12-02: the body's EXAMINAR and the knife's beside it were both
+// "down arrow" and both interactive; the drag went to both, the knife won and the body's failed). A sighted player steps
+// on until only the wanted one is drawn: the search does not perform while this holds. g_mu held.
+bool ClashLocked(void* movie) {
+    auto it = g_prompts.find(movie);
+    if (it == g_prompts.end()) return false;
+    const Prompt& p = it->second;
+    for (auto& [m, q] : g_prompts) {
+        if (m == movie || !q.visible || q.ended || IsLookHint(q) || q.type == kTypeFight) continue;
+        if (q.device == p.device && q.deviceId == p.deviceId && q.action == p.action && q.gameplay == p.gameplay &&
+            std::fabs(q.angle - p.angle) < 1 && std::fabs(q.rotation - p.rotation) < 1 && q.keyCode == p.keyCode) {
+            static std::string last;  // once per pair (checked every tick while walking)
+            if (last != p.spoken + q.spoken) {
+                last = p.spoken + q.spoken;
+                LOG("search: '%s' shares its input with '%s'; not yet", p.spoken.c_str(), q.spoken.c_str());
+            }
+            return true;
+        }
+    }
+    return false;
+}
 
 // maxD: how far from the focus a prompt's action may sit. While walking only one on the spot counts (02C, 2026-12-01:
 // a search for "Living Body" performed the knife's EXAMINAR, drawn first on the way, 1 m from the body); on arrival
@@ -1502,7 +1552,8 @@ void Tick() {
             void* m = nullptr;
             const Prompt* fp = FocusPromptLocked(m, 0.6f);
             world::Interaction act;
-            if (fp && fp->visible && !fp->spoken.empty() && (!ActionFor(fp->key, act) || act.interactive)) {
+            if (fp && fp->visible && !fp->spoken.empty() && (!ActionFor(fp->key, act, false, fp->distance) || act.interactive) &&
+                !ClashLocked(m)) {
                 LOG("walk: '%s' drawn on the way to '%s'; stopping here", fp->spoken.c_str(), g_focusName.c_str());
                 g_focusWalkStopped = g_focusAt;
                 autowalk::Cancel(true);
@@ -1540,11 +1591,15 @@ void Tick() {
     if (g_search.phase == 0) {  // walking
         bool moving = autowalk::Active() || facing::Steering();
         // The prompt appeared on the way and the game would take it now: stop walking and perform it.
+        // Only the engine's interactive action takes the input: the prompt's own action, matched by its distance
+        // (02C, 2026-12-02: the body's EXAMINAR was performed while the knife's beside it was the interactive one;
+        // the drag failed the body and opened the knife).
         if (moving && now - g_search.since > 600) {
             void* m = nullptr;
             const Prompt* fp = FocusPromptLocked(m, 0.6f);
             world::Interaction act;
-            if (fp && fp->visible && !fp->spoken.empty() && (!ActionFor(fp->key, act) || act.interactive)) {
+            if (fp && fp->visible && !fp->spoken.empty() && (!ActionFor(fp->key, act, false, fp->distance) || act.interactive) &&
+                !ClashLocked(m)) {
                 LOG("search: prompt drawn while walking (attempt %d)", g_search.attempt);
                 autowalk::Cancel(true);
                 facing::CancelSteer();
@@ -1573,7 +1628,7 @@ void Tick() {
     }
     if (now - g_search.since < 1200) return;  // settling: prompts appear after a moment
     void* movie = nullptr;
-    if (FocusPromptLocked(movie)) {
+    if (FocusPromptLocked(movie) && !ClashLocked(movie)) {  // a clash: on to the next spot around the place
         LOG("search: prompt drawn after attempt %d", g_search.attempt);
         g_search.active = false;
         if (g_search.door) g_resume.at = now + 3000;  // let the door open, then go on to the place
@@ -2002,13 +2057,17 @@ void PerformCurrent() {
                 }
         }
     }
-    if (g.kind == gesture::kLook)  // a look-around view: the scan stops when anything but a look hint is drawn
+    if (g.kind == gesture::kLook) {  // a look-around view: the scan stops when anything but a look hint is drawn
+        // As soon as it is shown, before its text is read (an unlabelled prompt is read 2.5 s later: the scan had
+        // turned past it by then).
         g.found = [movie] {
             std::lock_guard lk(g_mu);
             for (auto& [m, q] : g_prompts)
-                if (m != movie && q.visible && !q.ended && !IsLookHint(q) && !q.spoken.empty()) return true;
+                if (m != movie && q.visible && !q.ended && !IsLookHint(q)) return true;
             return false;
         };
+        g.scanned = [](bool none) { speech::Say(text::Mod(none ? "look_scan_none" : "look_scan")); };
+    }
     g.screenPos = [movie](float& x, float& y) {
         std::lock_guard lk(g_mu);
         auto it = g_prompts.find(movie);

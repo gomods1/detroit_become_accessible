@@ -185,40 +185,50 @@ void Run(int job, Spec s) {
                 if (i % 10 == 0) LOG("gesture: look %d pos %.2f,%.2f", i, x, y);
                 if (x > 1.5f || y > 1.5f) {
                     // Off screen in a look-around view (02C shower and backyard door, 2026-12-02: a fixed "analyse"
-                    // camera, "look up-left" with no anchor on screen; the clue's ANALIZAR prompt is drawn only with
-                    // the camera turned onto it, found by sweeping): scan the camera, left then right at three
-                    // heights, and stop as soon as another prompt is drawn. The player acts on it.
+                    // camera, the game's look icon with no anchor on screen; the clue's prompt is drawn only with the
+                    // camera turned onto it): scan the camera and stop as soon as another prompt is drawn. The player
+                    // acts on it. The icon's direction (always 330) is not where the clue is: the backyard door's was
+                    // down-left, the shower statue's about 1000 counts down (the old rows reached 320 and missed it).
+                    // Rows from eye level down, then up; each row sweeps from one side to the other (serpentine), so a
+                    // view that stops turning at its edges keeps the rows aligned.
                     if (s.found) {
                         if (s.found()) break;
+                        if (s.scanned) s.scanned(false);
                         bool hit = false;
-                        auto seen = [&] {
-                            for (int w = 0; w < 6; ++w) {
+                        int lastDx = 0, lastDy = 0;
+                        auto seen = [&] {  // a prompt shows ~0.4 s after the camera reaches it
+                            for (int w = 0; w < 9; ++w) {
                                 if (s.found()) return true;
                                 Sleep(50);
                             }
                             return s.found();
                         };
-                        const int kStep = 120, kSteps = 18;
-                        for (int dyLevel : {0, -160, 320, 160, -640}) {  // level, up, down, further down, high
+                        auto move = [&](int dx, int dy) {
+                            Mouse(dx, dy);
+                            lastDx = dx, lastDy = dy;
+                            return (hit = seen());
+                        };
+                        const int kStep = 240, kHalf = 7;  // 120 counts turned about 5 degrees (2026-11-25)
+                        auto sweep = [&](int dir, int steps) {
+                            for (int k = 0; k < steps && alive() && !hit; ++k) move(dir * kStep, 0);
+                        };
+                        sweep(-1, kHalf);
+                        sweep(1, 2 * kHalf);
+                        int dir = -1, row = 0;
+                        for (int dy : {400, 400, 400, -1600, -400}) {  // rows +400, +800, +1200, -400, -800
                             if (!alive() || hit) break;
-                            if (dyLevel) {
-                                Mouse(0, dyLevel);
-                                if ((hit = seen())) break;
-                            }
-                            for (int dir : {-1, 1}) {
-                                for (int k = 0; k < kSteps && alive(); ++k) {
-                                    Mouse(dir * kStep, 0);
-                                    if ((hit = seen())) {
-                                        LOG("gesture: look scan found a prompt (step %d, level %d)", dir * (k + 1), dyLevel);
-                                        break;
-                                    }
-                                }
-                                if (hit) break;
-                                Mouse(-dir * kStep * kSteps, 0);
-                                Sleep(150);
-                            }
+                            row += dy;
+                            if (!move(0, dy)) sweep(dir, 2 * kHalf);
+                            dir = -dir;
                         }
-                        if (!hit) LOG("gesture: look scan found nothing");
+                        if (hit) {
+                            LOG("gesture: look scan found a prompt (row %d)", row);
+                            Sleep(400);
+                            if (!s.found()) Mouse(-lastDx, -lastDy);  // overshot: the prompt hid again
+                        } else {
+                            LOG("gesture: look scan found nothing");
+                            if (s.scanned && alive()) s.scanned(true);
+                        }
                         break;
                     }
                     Mouse(120, 0);  // no scan: sweep to the right (about 5 degrees a step) until it shows

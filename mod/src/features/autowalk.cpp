@@ -194,6 +194,7 @@ bool g_retrying = false;
 constexpr int kStoreyRetries = 3;
 // The walk was retried after a step out of a doorway (once per destination).
 bool g_steppedOut = false;
+bool g_floorRetried = false;  // a raised target was retried at the player's floor height
 // Go-tos the engine ended short after the player moved (resubmitted), and where the current one began.
 int g_shortLegs = 0;
 world::Vec3 g_legFrom{};
@@ -800,6 +801,17 @@ void Frame(void*) {
             g_retryAt = now + 1400;
             return;
         }
+        // A raised target on this storey (a locator at head height beside a person: 02C "Talk To Hank Recon", y 1.38
+        // over a floor at 0.26, 2026-12-02): the engine's path ended in the next room, behind the wall, at the same x.
+        // Once: walk again to the point on the player's floor below it.
+        const float dyT = g_walkTarget.y - p.pos.y;
+        if (!g_floorRetried && dyT > 0.6f && dyT <= 2.2f && hdist > std::max(g_arrive, 1.5f)) {
+            g_floorRetried = true;
+            g_walkTarget.y = p.pos.y;
+            LOG("autowalk: raised target %.1f m above the floor; walking again to the floor below it", dyT);
+            g_retryAt = now + 500;
+            return;
+        }
         // Another storey and the walk never got going: the engine's path leads onto something it cannot take (05M,
         // 2026-11-28: from the top of the up escalator toward "Escalator Down" Markus stood still through every
         // retry, while W along the down escalator took him down). Steer at the target instead.
@@ -833,7 +845,7 @@ void WalkTo(const world::Vec3& target, const std::string& name, float arrive, bo
     g_quietNext = false;
     g_extraNext.clear();
     g_extraNearNext = false;
-    if (!g_retrying) g_storeyRetries = 0, g_steppedOut = false;  // a new destination
+    if (!g_retrying) g_storeyRetries = 0, g_steppedOut = false, g_floorRetried = false;  // a new destination
     g_retryAt = 0;
     g_arriveNext = arrive;
     g_pendingStart = true;
