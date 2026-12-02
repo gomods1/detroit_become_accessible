@@ -244,6 +244,22 @@ void FocusSelected() {
     if (it.hasApproach) prompts::SetApproach(it.approach);
 }
 
+// Spots of the level's script zones 1.5-10 m from a person, nearest to them first (at most 12): where to go when the
+// person is shut away (02C, 2026-12-02: Hank behind the police cordon; the cordon's zones are on the street side).
+static std::vector<world::Vec3> NearPersonSpots(const world::Vec3& pos) {
+    std::vector<world::Vec3> out;
+    for (auto& z : world::Zones())
+        for (auto& sp : z.shapes) {
+            float d = std::hypot(sp.x - pos.x, sp.z - pos.z);
+            if (d >= 1.5f && d <= 10.0f && std::fabs(sp.y - pos.y) < 2.2f) out.push_back(sp);
+        }
+    std::sort(out.begin(), out.end(), [&](const world::Vec3& a, const world::Vec3& b) {
+        return std::hypot(a.x - pos.x, a.z - pos.z) < std::hypot(b.x - pos.x, b.z - pos.z);
+    });
+    if (out.size() > 12) out.resize(12);
+    return out;
+}
+
 void WalkToSelected() {
     if (g_view == 0) {  // actions are performed with Enter, where they are
         speech::Say(text::Mod("walk_actions"));
@@ -282,6 +298,7 @@ void WalkToSelected() {
     // No path to the place itself (05M Qr Code 04, behind a fence): its script zones' spots next; the one on the
     // street side is where EXAMINAR is offered.
     if (!it.approaches.empty()) autowalk::AddApproaches(it.approaches);
+    else if (it.cat == 1) autowalk::AddApproaches(NearPersonSpots(it.pos), true);
 }
 
 void FaceSelected() {
@@ -601,7 +618,8 @@ void FollowTick() {
         keep.last = them.pos;
         keep.walkEnded = 0;
         autowalk::WalkTo(them.pos, keep.name, 1.3f, true);
-        autowalk::QuietNext();  // the first walk was announced; the re-walks talk over no scene
+        autowalk::QuietNext();
+        autowalk::AddApproaches(NearPersonSpots(them.pos), true);  // the first walk was announced; the re-walks talk over no scene
         g_follow = keep;
     }
 }

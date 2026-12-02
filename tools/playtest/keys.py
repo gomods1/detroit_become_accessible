@@ -57,6 +57,12 @@ if __name__=='__main__':
         if a.startswith('wait'): time.sleep(int(a[4:])/1000); continue
         if a.startswith('mouse:'):  # mouse:dx,dy[,steps]  relative move
             v=[int(x) for x in a[6:].split(',')]; mouse_move(v[0],v[1],v[2] if len(v)>2 else 20); continue
+        if a=='focusclick':  # a real click near the top-right corner: SetForegroundWindow alone leaves the game
+            # without keyboard input (injected arrows / Enter / Home vanished, letters passed; 2026-12-02). Only
+            # while no menu button is focused (at launch, before the main menu): a click presses the focused one.
+            class R(ctypes.Structure): _fields_=[('l',W.LONG),('t',W.LONG),('r',W.LONG),('b',W.LONG)]
+            r=R(); u.GetWindowRect(game_window(),ctypes.byref(r))
+            u.SetCursorPos(r.r-40,r.t+40); time.sleep(0.15); mouse(0,0,0x2); time.sleep(0.08); mouse(0,0,0x4); time.sleep(0.3); continue
         if a in ('lmb','rmb'):  # click
             d,up=(0x2,0x4) if a=='lmb' else (0x8,0x10); mouse(0,0,d); time.sleep(0.08); mouse(0,0,up); time.sleep(0.2); continue
         if a.startswith('lmb:') or a.startswith('rmb:'):  # hold ms

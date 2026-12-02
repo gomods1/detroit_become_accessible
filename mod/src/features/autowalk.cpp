@@ -94,6 +94,13 @@ bool g_altMoved = false;  // the player moved during the current approach-point 
 constexpr int kAlts = 1 + 16;
 bool g_onFloorNext = false, g_onFloor = false;
 
+// Extra places "near" the target (AddApproaches near=true): spots the level defines around a person who may be shut
+// away (02C, 2026-12-02: Hank behind the police cordon; every ring point was inside the tape, and points on the line
+// back to Connor lay on the road, not walkable; the cordon's own zones were reachable). Reaching one is not reaching
+// the target: the walk ends with "stopped N m away".
+bool g_extraNearNext = false, g_extraNear = false;
+bool IsNearPoint(int k) { return g_extraNear && k >= kAlts; }
+
 world::Vec3 AltPoint(const world::Vec3& t, int k) {
     if (k >= kAlts && k - kAlts < int(g_extra.size())) return g_extra[k - kAlts];  // AddApproaches
     // Objects on furniture: the floor below them; people upstairs: the same height (02K, 2026-11-27: Alice's point
@@ -523,6 +530,7 @@ void Frame(void*) {
             g_onFloor = g_onFloorNext;
             g_look = g_lookNext;
             g_extra = g_extraNext;
+            g_extraNear = g_extraNearNext;
             g_hasLook = g_hasLookNext;
             g_quiet = g_quietNext;
         }
@@ -614,6 +622,7 @@ void Frame(void*) {
     }
     // Walking to an extra approach place (AddApproaches): that place is the destination now.
     const world::Vec3 dest = g_alt >= kAlts ? AltPoint(g_walkTarget, g_alt) : g_walkTarget;
+    const bool onLine = g_alt > 0 && IsNearPoint(g_alt);
     float tdx = dest.x - p.pos.x, tdz = dest.z - p.pos.z;
     float hdist = std::sqrt(tdx * tdx + tdz * tdz);
     float tdist = hdist;
@@ -636,7 +645,14 @@ void Frame(void*) {
     // spot beside the furniture may not be reachable exactly, and it then paces back and forth (Carl's bed).
     // People standing on the floor: 2 m (05K: Zlatko in a doorway; stopping 3 m away left Kara short of the spot
     // where his welcome scene starts).
-    else if (tdist <= (g_alt && g_altMoved ? std::max(g_arrive, g_onFloor ? 2.0f : 3.0f) : g_arrive) &&
+    else if (onLine && !err && havePose && std::hypot(dest.x - p.pos.x, dest.z - p.pos.z) <= 1.5f &&
+             now - g_started > 300) {
+        float rd = std::hypot(g_walkTarget.x - p.pos.x, g_walkTarget.z - p.pos.z);
+        Stop("as close as the way goes", nullptr);
+        if (!g_quiet) speech::SayEvent(ShortText(rd, g_walkTarget.y - p.pos.y));
+        facing::Face(g_hasLook ? g_look : g_walkTarget);
+    }
+    else if (!onLine && tdist <= (g_alt && g_altMoved ? std::max(g_arrive, g_onFloor ? 2.0f : 3.0f) : g_arrive) &&
              now - g_started > 300) {
         Stop("within 2.5 m", "walk_arrived");
         facing::Face(g_hasLook ? g_look : g_walkTarget);  // the target's prompt is drawn only while it is on screen
@@ -668,7 +684,8 @@ void Frame(void*) {
         world::Vec3 a = AltPoint(g_walkTarget, ++g_alt);
         uintptr_t ch = PlayerCharacter(), req = 0, loco = 0;
         int rc = ch ? StartRaw(ch, a.x, a.y, a.z, g_speed, req, loco) : 10;
-        LOG("autowalk: no path; approach point %d (%.2f, %.2f, %.2f): rc %d", g_alt, a.x, a.y, a.z, rc);
+        LOG("autowalk: no path; %s point %d (%.2f, %.2f, %.2f): rc %d", IsNearPoint(g_alt) ? "near" : "approach", g_alt,
+            a.x, a.y, a.z, rc);
         if (rc == 0) {
             g_req = req;
             g_loco = loco;
@@ -682,8 +699,21 @@ void Frame(void*) {
     else if (err && now - g_started > (g_alt ? 350u : 1500u) && !g_pathRetried && havePose && g_via.empty() &&
              std::hypot(p.pos.x - g_startPos.x, p.pos.z - g_startPos.z) < 0.3f) {
         g_pathRetried = true;
-        LOG("autowalk: no path and not moved; trying again in 2 s");
         CancelRaw(g_loco, g_req);
+        // The planner cannot leave some spots (02C, 2026-12-02: Connor just out of the car; no path to Hank, to any
+        // ring or line point, even 2 m away; waiting 2 s changed nothing, a step did). Step 1.2 m toward the
+        // target, then the whole ladder again from there.
+        float sdx = g_walkTarget.x - p.pos.x, sdz = g_walkTarget.z - p.pos.z, sd = std::hypot(sdx, sdz);
+        if (sd > 2.0f) {
+            world::Vec3 step = p.pos;
+            step.x += sdx / sd * 1.2f;
+            step.z += sdz / sd * 1.2f;
+            LOG("autowalk: no path and not moved; stepping 1.2 m toward the target, then the path again");
+            facing::Nudge(step, 900);
+        } else {
+            LOG("autowalk: no path and not moved; trying again in 2 s");
+        }
+        g_alt = 0;
         g_pathRetryAt = now + 2000;
     }
     else if (err && now - g_started > (g_alt ? 350u : 1500u)) {
@@ -708,7 +738,12 @@ void Frame(void*) {
     }
     else if (st == 0 && now - g_started > 500) {
         float d = tdist;
-        if (d <= std::max(2.0f, g_arrive + 0.3f)) {
+        if (onLine) {  // ended on the way to a line point: say how far the real target still is
+            Stop("ended on the line", nullptr);
+            if (!g_quiet && havePose)
+                speech::SayEvent(ShortText(std::hypot(g_walkTarget.x - p.pos.x, g_walkTarget.z - p.pos.z),
+                                           g_walkTarget.y - p.pos.y));
+        } else if (d <= std::max(2.0f, g_arrive + 0.3f)) {
             Stop("arrived", "walk_arrived");
             facing::Face(g_hasLook ? g_look : g_walkTarget);
         } else if (g_shortLegs < 20 && havePose && std::hypot(p.pos.x - g_legFrom.x, p.pos.z - g_legFrom.z) > 0.4f &&
@@ -797,6 +832,7 @@ void WalkTo(const world::Vec3& target, const std::string& name, float arrive, bo
     g_hasLookNext = false;
     g_quietNext = false;
     g_extraNext.clear();
+    g_extraNearNext = false;
     if (!g_retrying) g_storeyRetries = 0, g_steppedOut = false;  // a new destination
     g_retryAt = 0;
     g_arriveNext = arrive;
@@ -863,9 +899,10 @@ bool PathFailedSince(unsigned long tick) { DWORD f = g_pathFailedAt; return f &&
 
 unsigned long StartedAt() { return g_active ? g_begun : 0; }
 
-void AddApproaches(const std::vector<world::Vec3>& pts) {
+void AddApproaches(const std::vector<world::Vec3>& pts, bool near_) {
     std::lock_guard lk(g_mu);
     g_extraNext = pts;
+    g_extraNearNext = near_;
 }
 
 void LookOnArrival(const world::Vec3& look) {

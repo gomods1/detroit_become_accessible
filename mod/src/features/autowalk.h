@@ -19,7 +19,8 @@ void LookOnArrival(const world::Vec3& look);
 void QuietNext();
 // Right after WalkTo: more places to try when the target has no path, after the points around it (the script zones
 // of a graffiti behind a fence: one is on the street side, where its prompt is offered).
-void AddApproaches(const std::vector<world::Vec3>& pts);
+// near_: spots near a target that may be shut away (a person behind a cordon): reaching one is "stopped N m away".
+void AddApproaches(const std::vector<world::Vec3>& pts, bool near_ = false);
 unsigned long StartedAt();  // GetTickCount when the current walk started (0: none yet)
 void Cancel(bool quiet = false);  // any thread; quiet: no "walk cancelled" (the mod's own stop)
 // Restarts the walk cancelled within the last `withinMs` (a choice stopped it but turned out optional). Any thread.
