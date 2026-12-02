@@ -23,6 +23,18 @@ qte_fight_06cb.sh restores them itself). Logs dumps/logs/s27_*.log.
 **Next (in order)**
 0. Mod settings tab in the game's Options (rule 18, ROADMAP M9): first setting "more time for timed actions"
    (off / x1.5 / x2 / x3), persisted; then README entry (rule 22). Ask the user to listen to one slowed QTE.
+   Plan (read from extract/as3/MENU_OPTIONS_PC, not built): MENU_OPTIONS_01._initPages builds pages with
+   new MenuOptionsPage*(id, backId) and _menu.addPage(page); MenuMainOptions.createButton(locKey, pageId) (private)
+   adds a MenuButton_v2 to _list (protected) with VALIDATE -> _onButtonValidate (protected) -> CHANGE_PAGE(targetID).
+   Controls: MenuCheckBox(label, onText, offText, engineEvent, varName) / MenuChoicesList_v2(label,
+   Vector.<MenuChoiceData>, engineEvent, varName); page.addComponentWithEvent(c); a change dispatches
+   SEND_ENGINE_EVENT -> ExternalInterface.call(engineEvent, {varName: value}) (the mod sees these); select(i) /
+   selectData(v) set the shown value. Native side: AS3 MovieRoot vtable exe+19fc978 (found by the string
+   "Exception in CreateObject"): [56] CreateObject(Value*, className, args, nargs) FUN_14103cfe0, [57]/[58] likely
+   CreateArray / CreateFunction; get the root from MovieImpl (check +0x238 at runtime). Needed: an abc.cpp operation
+   that makes chosen private/protected traits public (_menu, _main, _list, _menuButtons, _onButtonValidate), then in
+   the options movie's own context (movie affinity) create the page and its controls, add the page and a main-list
+   button. Labels: mod strings (non-'$' text; check QDText shows raw text). Store the value in dbh_access.
 1. Session 26 list (02C built items, 02C to the end, open findings).
 
 ## SESSION 26 (2026-12-02) - 02C shower lock solved; stale-object crash; search / naming fixes; 02C report reached
