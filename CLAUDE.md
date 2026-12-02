@@ -164,3 +164,11 @@ checked by `python -I tools/validate_lang.py` (all 25 languages present since se
 - When the game seems to ignore keys or the mouse, first check that its window is in front (user, 2026-12-01: "the
   game had lost focus"): a 02C reconstruction looked impossible to leave or turn; with focus, Backspace and mouse
   turns worked. Never probe input with SendInput while another window is in front (it types there).
+- **Focus the game with a real click after launch** (user, 2026-12-02): SetForegroundWindow alone left injected arrows /
+  Home / Enter swallowed system-wide (letters, F-keys passed); restart.ps1 runs `keys.py focusclick` during the logos.
+  Never click with a menu button focused (it presses it). This was sessions 23-24's "other program's keyboard hook".
+- Timed sections (02C investigation): `k.sh` with P=1 (or `keys.py away`) puts another window in front after each
+  command so the game clock only runs while acting. Coding with the game in front lets the clock run out.
+- Prompt fDistance (GLOBAL_ACTION_01) is the camera's distance to the action, not the player's.
+- Look-around views (fixed analyse camera, "look up-left" hint with no anchor on screen) hide ANALIZAR until the
+  camera points at the clue: the mod scans the camera on Enter. The 02C shower view has none found yet (STATUS 25).

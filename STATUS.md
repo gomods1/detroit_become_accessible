@@ -1,5 +1,63 @@
 # STATUS
 
+## SESSION 25 (2026-12-02) - focus click fixes "swallowed keys"; 02C cordon, look-around views, close-ups
+
+**Story position**: unchanged. CONTINUAR resumes from the checkpoint file, which holds **06CB's warehouse**
+(endMissionFailedBeforeWarehouse), not 07K as session 24 wrote; the newest chapter file is still 0701K. Saves
+restored at the end from saves/session25_start (taken at the start). Game launched directly, speech_log_only.
+
+- **Swallowed keys solved (user's diagnosis)**: injected arrows / Home / Enter vanished system-wide (letters, F-keys,
+  Shift passed) because the game window never got real focus at launch; SetForegroundWindow says "front" but is not
+  enough. restart.ps1 now does `keys.py focusclick` (one click near the top-right corner during the logos). VERIFIED:
+  menus, chapter select and play took injected keys all session. Never click while a menu button is focused: the
+  click pressed CONTINUAR. (Sessions 23-24's "another program's hook" was this.)
+- Harness: `keys.py away` / `k.sh P=1` put another window in front (injected Alt+Tab) after each command so the game
+  clock stops between commands (02C's investigation is timed: Hank left, "crime unsolved", while I was coding).
+  SetForegroundWindow on the terminal was refused, then hung, so Alt+Tab only.
+- VERIFIED 02C fixes:
+  - Following Hank from the car: Hank is behind the police tape (no path to him or to any ring point). People now
+    get the level's script-zone spots within 10 m as fallback destinations ("near" points; arriving says "stopped N
+    m away"): the walk reached a cordon zone and the cordon scene played (17 s; before, 40 s of steering into the
+    crowd). A no-path walk that never moved now steps 1.2 m toward the target before retrying.
+  - Backspace in a close-up that has no exit yet (knife: waits for its two actions) says 2.5 s later "La vista sigue
+    abierta: el juego espera una de sus acciones" (string leave_stuck).
+  - Labelled hold-Q actions (ANALIZAR in close-ups) say "mantén Q", not "mantén Q para mirar".
+  - **Look-around views** (fixed "analyse" camera after opening a door / curtain, hint "pulsa Intro para mirar hacia
+    arriba a la izquierda", no anchor on screen): Enter now scans the camera (left/right at five heights) and stops
+    when another prompt is drawn. Backyard door: found ANALIZAR after 35 s, Enter analysed it ("HUELLA DE ZAPATO",
+    "EL SOSPECHOSO NO ESCAPÓ POR AQUÍ"). The bat search took the bat's own prompt. The Enter-only body analysis and
+    reconstructions worked again.
+  - Holding Q on a "mantén Q para mirar" hint in the living room analysed blood on the floor (clue 6/10): look hints
+    are part of the investigation.
+- Built, logged, not checked: prompts matched to their engine action by the game's fDistance, which is the
+  **camera's** distance (body prompts 7.6 / 7.9 m with the player 1.5 / 2.5 m away): searches took the wrong
+  same-label prompt ("EXAMINAR (Kitchen Fallen Chair)" opened the magazine, "(Living Knife)" was the inscriptions).
+  Read the `actionfor:` lines in the log next run. Unnamed actions still take the nearest locator's name (both body
+  prompts are called "Living Inscriptions": NameAt).
+- 6 new 02C descriptions (backyard door, two kitchen window looks, living-room default shot, closet, bedroom
+  magazines) in ENG + SPA by a describer agent; other languages by a translator agent (validate_lang). Logs:
+  dumps/logs/s25_02C_run1-9.log; captures in shots/capture/02C.
+- 02C chain from the objective texts (THOUGHTS_0201C_*): report to Hank -> find the deviant -> blue-blood scan (R2 /
+  RMB, TUTOBBLOOD) -> "did not escape this way" -> ladder -> clues lead to the attic -> deviant found.
+
+**Open findings (02C)**
+1. **Shower blocks the player**: after ABRIR the curtain the view locks on the rA9 wall with "look up-left"; no
+   prompt shows at any camera angle (scan and manual sweeps); Tab / Backspace / WASD do nothing; Connor stays there
+   (also session 24). Level script 0001c_94 (zBathCurtain) listens for RAxis_Ver/Hor (right stick) and has Statue /
+   STATUE_EXAMINED ("¿OFRENDA RELIGIOSA?"). Next: the engine's right-stick axis vs the mouse, the statue
+   ("carlosstatue" object) prompt, the game's gamepad mapping.
+2. "Report to Hank": no talk prompt at "Talk To Hank Recon" nor next to Hank after 5-6/10 clues.
+3. Walking toward the ladder trace froze Connor near the bathroom door (turns, never moves): likely zBathCurtain's zone.
+   Places lists "House Corridor Ladder Trace" from the street (a hint of the attic: user to decide).
+4. The look scan is slow (35 s): try the hint's direction first and a coarser step.
+5. Car exit: B before SALIR says "Detenido a 2 metros" (no walk while seated).
+6. "Caminata cancelada" is spoken when a search's walk stops because its prompt appeared.
+
+**Next (session 25 onward, in order)**
+1. 02C shower lock (finding 1), then report to Hank and the attic; capture + describe the attic and the deviant.
+2. Check the fDistance matching (actionfor lines) and NameAt for unnamed actions.
+3. Session 24 list: 03M replay + describe, 01C other endings, 01KA shop intro, 05K areas, 06CB warehouse, 07K.
+
 ## SESSION 24 (2026-12-01) - 01MB replayed + described (25 languages); 02C replayed (captured); many walk / helper fixes
 
 **Story position**: unchanged in intent (07K next), but chapter-select replays of 01MB and 02C overwrote the saves:
