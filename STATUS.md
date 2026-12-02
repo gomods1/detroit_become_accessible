@@ -34,11 +34,29 @@ players start with Off.
   at the next launch / pause. Per-setting help when there are several settings (one description text now).
 - Session 26 finding 3 ("1" ignored at HABLAR after the walk was cancelled): the s26 log shows the walk was NOT resumed
   ("offer near 'dev point'; not resuming") and digit keys are not logged: needs a repro during the 02C replay.
+- **02C replayed twice** (chapter select "SOCIOS" / "LLEGAN A LA ESCENA"; logs dumps/logs/s28_02C_run2.log):
+  - VERIFIED built items of session 26: (1) Enter on a place inside the inscriptions close-up says "La vista sigue
+    abierta: el juego espera una de sus acciones" and does not walk; (2) analysis markers and reconstruction events say
+    "pulsa Intro" (no dev names).
+  - NEW, VERIFIED: Backspace in a reconstruction before every event is analysed (the game draws "Salir" only then,
+    QDF_showExit) says "La reconstrucción no se cierra hasta analizar todos los sucesos. Intro busca el siguiente."
+    (string reconstruct_not_done; before: silent, the Tab did nothing). After the last event the exit works.
+  - **Finding: 02C's investigation has a time limit.** Both runs ended about 10 minutes (log time, game mostly in
+    front) after "INVESTIGA LA ESCENA DEL CRIMEN": sequence 0201C_sHouseHankLeave ("Bueno, yo me largo"; Connor:
+    "Solo necesito cinco minutos"), Hank leaves, chapter ends (43 % with 2/10 clues, 51 % with 4/10), the next
+    chapter (02K) starts. Leads: TopStartOpenSpaceTimer in extract/lua/000d6_26 ("00 - Intro"), 0201C_sTimerHankLeave.
+    The timed-actions setting does not cover it. What costs the time on the blind route: searches that find nothing
+    (Kitchen Missing Knife, Corridor Kitchen Door Blood: 30-50 s each, "No aparece ninguna acción aquí"), a search for
+    one item that ignores another drawn prompt (arrows are not taken while a search walks: "down" for the knife did
+    nothing until B cancelled the search), and harness overhead. Ask the user: an opt-in "more time for
+    investigations" (measure the timer first) and/or faster searches.
+  - 0201C_sCorridorKitchDoorBlood (Connor tastes the blood at the kitchen door) seen without capture frames (capture
+    not restarted for run 2): capture it next 02C run, then describe.
 
 **Next (in order)**
 0. Ask the user to listen to one slowed QTE / timed choice (x2 is set on this machine) and to try the settings page.
-1. Session 26 list: verify the two built 02C items (Enter for a place while a close-up waits; analysis markers
-   without names); 02C to the end (report with chosen answers, now with x2 time; blue-blood scan, ladder, attic,
+1. 02C investigation timer (finding above): measure it from the Lua, ask the user about an assist; make failed
+   searches cheaper; let arrows act on a drawn prompt during a search. Then 02C to the end (report with chosen answers, now with x2 time; blue-blood scan, ladder, attic,
    deviant; capture + describe); finding 3 repro (log digit keys); ask the user about the attic items in Places.
 2. Session 24 list: 03M replay + describe, 01C other endings, 01KA shop intro, 05K areas, 06CB warehouse, 07K.
 3. More settings on the page (speech verbosity, cues) as features need them (ROADMAP M9).

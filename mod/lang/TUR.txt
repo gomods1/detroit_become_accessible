@@ -202,3 +202,4 @@ set_off=Kapalı
 set_times_15=1,5 kat
 set_times_2=2 kat
 set_times_3=3 kat
+reconstruct_not_done=Tüm olaylar analiz edilene kadar yeniden oluşturma açık kalır. Enter sıradakini bulur.

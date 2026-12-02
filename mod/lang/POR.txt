@@ -202,3 +202,4 @@ set_off=Desativado
 set_times_15=1,5 vez
 set_times_2=2 vezes
 set_times_3=3 vezes
+reconstruct_not_done=A reconstrução só fecha depois de analisados todos os acontecimentos. Enter procura o seguinte.

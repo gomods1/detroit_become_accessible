@@ -202,3 +202,4 @@ set_off=Aus
 set_times_15=1,5-mal
 set_times_2=2-mal
 set_times_3=3-mal
+reconstruct_not_done=Die Rekonstruktion bleibt offen, bis alle Ereignisse analysiert sind. Eingabe sucht das nächste.

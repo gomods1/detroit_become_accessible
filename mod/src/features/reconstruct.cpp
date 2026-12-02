@@ -45,6 +45,9 @@ bool g_tracking = false;            // MP_TIMELINE_TRACKING (memory video) rathe
 std::map<int, Chunk> g_chunks;      // tracking: one per android's memory (g_mu)
 bool g_found = false;               // tracking: the suspect's position was found (g_mu)
 bool g_missing = false;             // tracking: this memory never shows the suspect (QDF_missingData) (g_mu)
+// The game draws its exit ("Salir", QDF_showExit) only once every event is analysed: Tab does nothing before
+// (02C body reconstruction, 2026-12-02: two silent Backspaces with 1 of 3 events found). (g_mu)
+bool g_exitShown = false;
 std::atomic<int> g_job{0};
 std::atomic<bool> g_busy{false};
 std::atomic<DWORD> g_openedAt{0};
@@ -71,6 +74,7 @@ void OnTrace(void* movie, const gfx::Value* a, unsigned n) {
             g_chunks.clear();
             g_found = false;
             g_missing = false;
+            g_exitShown = false;
             g_progress = 0;
             g_progressAt = GetTickCount();
             g_shown = true;
@@ -82,6 +86,8 @@ void OnTrace(void* movie, const gfx::Value* a, unsigned n) {
             // Played to its end without the suspect: "EL SOSPECHOSO NO ESTÁ A LA VISTA. REVISA A OTRO ANDROIDE".
             g_missing = true;
             LOG("reconstruct: tracking data missing");
+        } else if (m == "QDF_showExit") {
+            g_exitShown = true;
         } else if (m == "QDF_onShow") {
             g_movie = movie;
             g_gen = uiframe::Generation(movie);
@@ -339,7 +345,13 @@ void Enter() {
 
 void Leave() {
     ++g_job;
-    LOG("reconstruct: leaving (Tab)");
+    bool locked;
+    {
+        std::lock_guard lk(g_mu);
+        locked = !g_tracking && !g_exitShown;
+    }
+    if (locked) speech::Say(text::Mod("reconstruct_not_done"));  // still tried: the game decides
+    LOG("reconstruct: leaving (Tab)%s", locked ? ", exit not shown yet" : "");
     gesture::Spec g;
     g.kind = gesture::kKey;
     g.behavior = gesture::kHold;  // a tap did not close it (06CB, 2026-11-29): held until the view is gone, max 2 s

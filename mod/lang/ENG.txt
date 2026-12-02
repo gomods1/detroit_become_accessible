@@ -202,3 +202,4 @@ set_off=Off
 set_times_15=1.5 times
 set_times_2=2 times
 set_times_3=3 times
+reconstruct_not_done=The reconstruction stays open until every event is analysed. Enter finds the next one.

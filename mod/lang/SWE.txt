@@ -202,3 +202,4 @@ set_off=Av
 set_times_15=1,5 gånger
 set_times_2=2 gånger
 set_times_3=3 gånger
+reconstruct_not_done=Rekonstruktionen förblir öppen tills alla händelser är analyserade. Enter hittar nästa.

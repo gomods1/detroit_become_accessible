@@ -202,3 +202,4 @@ set_off=オフ
 set_times_15=1.5倍
 set_times_2=2倍
 set_times_3=3倍
+reconstruct_not_done=すべての出来事を分析するまで、再現は閉じられません。エンターで次の出来事を探します。

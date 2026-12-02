@@ -211,3 +211,4 @@ set_off=Vypnuto
 set_times_15=1,5krát
 set_times_2=2krát
 set_times_3=3krát
+reconstruct_not_done=Rekonstrukce zůstane otevřená, dokud nejsou analyzovány všechny události. Enter najde další.

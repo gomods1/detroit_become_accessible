@@ -202,3 +202,4 @@ set_off=끔
 set_times_15=1.5배
 set_times_2=2배
 set_times_3=3배
+reconstruct_not_done=모든 사건을 분석할 때까지 재구성은 닫히지 않습니다. 엔터로 다음 사건을 찾습니다.

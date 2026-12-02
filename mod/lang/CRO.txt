@@ -220,3 +220,4 @@ set_off=Isključeno
 set_times_15=1,5 puta
 set_times_2=2 puta
 set_times_3=3 puta
+reconstruct_not_done=Rekonstrukcija ostaje otvorena dok se ne analiziraju svi događaji. Enter traži sljedeći.

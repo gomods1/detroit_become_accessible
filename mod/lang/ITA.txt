@@ -202,3 +202,4 @@ set_off=Disattivato
 set_times_15=1,5 volte
 set_times_2=2 volte
 set_times_3=3 volte
+reconstruct_not_done=La ricostruzione resta aperta finché non hai analizzato tutti gli eventi. Invio cerca il prossimo.

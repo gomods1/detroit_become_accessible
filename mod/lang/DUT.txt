@@ -202,3 +202,4 @@ set_off=Uit
 set_times_15=1,5 keer
 set_times_2=2 keer
 set_times_3=3 keer
+reconstruct_not_done=De reconstructie blijft open tot alle gebeurtenissen geanalyseerd zijn. Enter zoekt de volgende.

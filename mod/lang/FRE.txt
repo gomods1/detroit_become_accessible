@@ -202,3 +202,4 @@ set_off=Désactivé
 set_times_15=1,5 fois
 set_times_2=2 fois
 set_times_3=3 fois
+reconstruct_not_done=La reconstitution reste ouverte tant que tous les événements n'ont pas été analysés. Entrée cherche le suivant.

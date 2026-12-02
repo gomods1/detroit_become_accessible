@@ -220,3 +220,4 @@ set_off=Wyłączone
 set_times_15=1,5 raza
 set_times_2=2 razy
 set_times_3=3 razy
+reconstruct_not_done=Rekonstrukcja pozostaje otwarta, dopóki nie przeanalizujesz wszystkich zdarzeń. Enter znajduje następne.

@@ -202,3 +202,4 @@ set_off=Kikapcsolva
 set_times_15=1,5-szer
 set_times_2=2-szer
 set_times_3=3-szor
+reconstruct_not_done=A rekonstrukció nyitva marad, amíg minden eseményt nem elemeztél. Az Enter megkeresi a következőt.

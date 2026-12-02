@@ -202,3 +202,4 @@ set_off=Pois päältä
 set_times_15=1,5 kertaa
 set_times_2=2 kertaa
 set_times_3=3 kertaa
+reconstruct_not_done=Rekonstruktio pysyy auki, kunnes kaikki tapahtumat on analysoitu. Enter etsii seuraavan.
