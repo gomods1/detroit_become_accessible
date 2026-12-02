@@ -208,3 +208,25 @@ Zones are the level scripts' triggers (zStudioPlaceCarl: the wheelchair entering
   advances and where the timeout fires is NOT found yet. Next: the writers of +0x204, or the engine time scale
   (strings "GameTime_NoTimeScale" FUN_140767a50, "TimescaleControl", "If enabled, will ignore game options altering
   time (ex:timescale)") to slow the clock while a timed choice / QTE is drawn.
+
+### 9b. The engine clock and the timed-actions assist (2026-12-02, session 27)
+
+- Engine clock: exe global 0x142a171e0 -> object (vtable exe+1df63d0). Tick FUN_1405c6010(clock), once a frame from
+  FUN_1405c5e30: elapsed = real ms since last tick (+0xc8); +0xa0 raw clock += elapsed; +0xa8 scaled clock +=
+  elapsed * (+0xec * +0xe4); +0xd8 += +0xd4 * scaled advance; +0xb8 frame time (ms, double) = clamped advance of +0xa0
+  (consumers multiply by 0.001). +0xe4 float = time scale: SetTimeScale command (handler 0x140698cf0), sequences'
+  TimescaleControl (FUN_140a893b0 eases to +0x2a0 over +0x29c, every frame; FUN_140a891b0 resets 1.0), pause 0
+  (FUN_14017dc80), level reset 1.0 (FUN_140a08620). ~200 systems read +0xe4 * +0xb8.
+- FUN_14017d7c0 (an application frame that saves the time scale on entry and restores it on exit) is NOT called in
+  play (hooked: never ran).
+- Choice countdown (FUN_140b5fcd0): dt = +0xec * +0xe4 * +0xb8. MEASURED: time scale 0.5 (dev "timescale 0.5")
+  -> 02C car choice 11.8 s (5.7 s at 1.0).
+- Fight QTE prompt widget FUN_1409008f0(widget): action A = *(widget+0x90); countdown = *(A+0x5f8)+0x70 (0..1, a new
+  timer object per prompt, vtable exe+1e38f88) when A+0x544. Timers flagged IgnoreTimeScale use +0xb8 alone
+  (sibling class FUN_140873b80: action config +0x118 type 2 and +0x1c set -> raw dt). MEASURED (06CB warehouse fight,
+  unanswered): the QTEs inside the fight's own slow motion (time scale 0.55-0.79) last 1.0-1.3 s whatever +0xe4 is.
+- Assist (features/assists): hook FUN_1405c6010; while a timed choice / fight prompt is drawn, the advance of +0xa0,
+  +0xa8, +0xd8 and +0xb8 is divided by the factor. MEASURED x2: car choice 11.7 s; fight QTEs 1.31/1.51 -> 2.51/2.72,
+  slow-motion QTEs 1.0/1.0/1.3/1.2 -> 1.94/2.01/2.51/2.41, mash 1.78 -> 3.49, two-option QTE 5.25 -> 10.96.
+- Game config commands SetTimescaleActionDifficultyFactor / MinLength (handlers 0x1407cb090 / 0x1407cb280) send
+  messages 0xc8 / 0xc9 to service 0x1078: the game's own slow motion for actions (not used by the mod).

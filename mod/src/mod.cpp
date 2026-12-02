@@ -70,7 +70,6 @@ void Init() {
     // Until the mod settings screen exists (rule 18): dev flags qte_time_2 / qte_time_3 turn the timed-action assist on.
     if (devflags::On("qte_time_2")) assists::SetTimeFactor(2.0f);
     if (devflags::On("qte_time_3")) assists::SetTimeFactor(3.0f);
-    if (devflags::On("qte_time_half")) assists::SetTimeFactor(0.5f);  // measuring whether the factor acts
 #endif
 }
 
@@ -137,6 +136,8 @@ void DevCommands() {
         }
     }
     else if (cmd.rfind("qtetime ", 0) == 0) assists::SetTimeFactor(float(atof(cmd.c_str() + 8)));
+    else if (cmd == "timeobj") assists::DevDumpTime();
+    else if (cmd.rfind("timescale ", 0) == 0) assists::DevSetScale(float(atof(cmd.c_str() + 10)));
     else if (cmd == "rooms") rooms::DumpGraph();
     else if (cmd == "zones") {  // every script zone with its shapes (centre, matrix axis lengths)
         for (auto& z : world::Zones(6)) {

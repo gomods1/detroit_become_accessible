@@ -22,6 +22,7 @@ void PerformCurrent();
 // false when no such prompt is drawn.
 bool PerformDirection(double angleDeg);
 bool AnyVisible();  // any thread
+bool TimedVisible();  // any thread, never blocks: a timed (QTE) prompt is drawn
 // The drawn action prompts as (key "$GUI_ACTION_…", spoken text), look-at hints excluded (any thread).
 std::vector<std::pair<std::string, std::string>> VisibleActions();
 // The last spoken line of an action key's prompt ("AGARRAR, pulsa W"), "" if never read. Any thread.

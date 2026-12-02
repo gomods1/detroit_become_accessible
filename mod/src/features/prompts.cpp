@@ -986,6 +986,17 @@ bool AnyVisibleLocked() {
     return false;
 }
 
+// Timed (fight) prompts: QTEs, drawn until won, lost or hidden. Called by the main thread every frame: never blocks.
+bool TimedVisible() {
+    static std::atomic<bool> last{false};
+    std::unique_lock lk(g_mu, std::try_to_lock);
+    if (!lk.owns_lock()) return last;
+    bool t = false;
+    for (auto& [m, p] : g_prompts) t = t || (p.visible && !p.ended && p.type == kTypeFight);
+    last = t;
+    return t;
+}
+
 bool AnyVisible() {
     std::lock_guard lk(g_mu);
     for (auto& [m, p] : g_prompts)

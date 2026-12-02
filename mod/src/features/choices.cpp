@@ -10,6 +10,7 @@
 #include <cmath>
 #include <map>
 #include <memory>
+#include <atomic>
 #include <mutex>
 #include <string>
 #include <vector>
@@ -214,6 +215,16 @@ void Init() {
 bool AnyShown() {
     std::lock_guard lk(g_mu);
     return !VisibleSorted().empty();
+}
+
+bool TimedShown() {
+    static std::atomic<bool> last{false};
+    std::unique_lock lk(g_mu, std::try_to_lock);
+    if (!lk.owns_lock()) return last;  // the UI thread is updating the choices: keep the last answer one frame
+    bool t = false;
+    for (auto& [m, c] : g_choices) t = t || (c.visible && c.timed);
+    last = t;
+    return t;
 }
 
 bool SpeakCurrent() {
