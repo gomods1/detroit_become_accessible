@@ -6,7 +6,9 @@
 cd "$(dirname "$0")/../.."
 L="/s/steam/steamapps/common/Detroit Become Human/dbh_access/DetroitAccess.log"
 ND=""; [ "$1" = "--nodeploy" ] && { ND="-NoDeploy"; shift; }
-pwsh -NoProfile -File tools/playtest/restart.ps1 -Wait 3 $ND > /dev/null
+# --norestart: the game is already at the main menu (dev settings made there are kept).
+NR=""; [ "$1" = "--norestart" ] && { NR=1; shift; }
+[ -z "$NR" ] && pwsh -NoProfile -File tools/playtest/restart.ps1 -Wait 3 $ND > /dev/null
 for i in $(seq 1 40); do python tools/playtest/keys.py 2>/dev/null && break; sleep 2; done
 timeout 120 sh -c "until grep -q \"focus: MenuMainContinueButton\" \"$L\" 2>/dev/null; do python tools/playtest/keys.py >/dev/null 2>&1; sleep 2; done" || { echo "no main menu"; exit 1; }
 sleep 5

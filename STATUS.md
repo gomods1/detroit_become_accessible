@@ -37,6 +37,17 @@ ESCENA"), game launched directly, speech_log_only. Logs dumps/logs/s26_02C_run1-
   (the bat search walked 5 times from inside the inscriptions close-up, "Detenido a 11 metros"); no unlabelled names
   on analysis markers / reconstruction events ("Clues Carlos 02, pulsa Intro", "Living Body, pulsa Intro" were said).
 
+- **User request (later in session 26): more time for all QTEs and timed choices, opt-in, through the game if it
+  can, else through the mod.** Findings (re/NAV_RE.md section 9): the game's own difficulty factors for "PAR" QTEs and
+  dialog choices are 1.0 at every difficulty (its maximum; Casual gives no extra time); writing 3.0 or 0.5 into them
+  (also through a hook on the game's own settings loader, before the actions start) left the 02C car choice at
+  5.2 s: they do not drive that countdown. So the game cannot do it: it must be the mod. Built, inert by default:
+  features/assists (timed-actions factor, loader hook + re-apply; dev flags qte_time_2 / qte_time_3 / qte_time_half,
+  dev command "qtetime X"), dev commands "cfg" / "cfgset OFF VAL", dev stack capture of the countdown callers.
+  Choice countdown RE in progress (FUN_140b604e0, timer object +0x204). Still needed: (1) find what advances the choice
+  and QTE timers (or the engine time scale) and slow it while a timed choice / QTE is drawn; (2) the setting itself
+  in a mod settings tab of the game's options (rule 18; ROADMAP M9), off by default; (3) README entry (rule 22).
+
 **Open findings (02C)**
 1. Timed report choices (5 s) are too short to hear the options: the game's Casual difficulty timer factor
    (SetDifficulty*TimerFactor) or an opt-in assist (rule 22); user to decide.
@@ -49,6 +60,8 @@ ESCENA"), game launched directly, speech_log_only. Logs dumps/logs/s26_02C_run1-
 5. Knife rack clue (THOUGHTS_0201C_EXAMINERACK02): no prompt found at Kitchen Missing Knife (the search gave up).
 
 **Next (in order)**
+0. Timed-actions assist (user request): finish the timer RE (re/NAV_RE.md 9), implement, measure on the 02C car
+   choice (5.2 s) and a QTE; then the mod settings tab (rule 18) so the player can turn it on.
 1. Verify the two built items (02C: Enter for a place while a close-up waits; analysis markers without names).
 2. 02C to the end: report with chosen answers (play the timed choices quickly), blue-blood scan, ladder, attic,
    deviant; capture + describe. Ask the user about open findings 1 (timed choices) and 4 (attic in Places).

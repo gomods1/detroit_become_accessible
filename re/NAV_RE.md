@@ -188,3 +188,23 @@ Zones are the level scripts' triggers (zStudioPlaceCarl: the wheelchair entering
 - Target off the floor (bed, table top): FUN_140bfdee0 snaps it onto an isolated navmesh island; the path fails
   (status 3, FUN_14075c8a0 true within ~170 ms). Lowering the target 1.3 m makes it snap to the floor beside it.
 - Closed door between the player and the target: same symptom; a go-to to a point on the player's side works.
+
+## 9. Timed actions: difficulty factors and the choice countdown (2026-12-02, session 26)
+
+- GAME_CONFIG inst (svc+0x160) holds the difficulty block at +0x128 (same layout as the save state loaded by
+  FUN_1407b36a0): +0x760 CurrentPlayer, +0x764 DifficultyVarId (hash), ActionSettings at +0x768: PAR timer factor 0..2
+  (+0x768/+0x76c/+0x770), Dialog timer factor 0..2 (+0x774..+0x77c), MashFrequencyFactor 0..2 (+0x780..+0x788),
+  VisibilityHelpDistance 0..2 (+0x78c..+0x794); ScriptTimerFactor 0..2 (+0x7a8..+0x7b0); CurrentDifficulty +0x7b4
+  (0 in the test save). Config command handlers 0x1407a6990.. clamp PAR / dialog to [0.1, 1.0], script to [0.1, 2.0].
+  ActionSettings loader FUN_1407aaf70(float* block, data*) runs at every chapter / checkpoint load.
+- Live: main menu PAR 1/1/1, dialog 1/1/1, mash 0.75/1/1.25, script 1/0.8/0.8; after loading 02C: PAR 1/1/1,
+  dialog 1/1/0.8, mash 1/1/1. The game's maximum QTE / choice time is 1.0 at every difficulty.
+- MEASURED: the 02C car choice (PACIENTE / FIRME / DIPLOMATICO) times out in 5.2 s with dialog factors 1, 3 or 0.5
+  (written by the loader hook, before the chapter's actions start): these factors do not drive that countdown.
+- Choice countdown: FUN_140b604e0 (choice group update) sets group+0x514 = timerObj+0x204 * c / duration and calls
+  FUN_140b6f160 -> AS3 QDF_setTimerValue (queued, drawn on the UI thread: exe+bc7cf4 / bc7f44 / bc2b02).
+  duration = FUN_140b63c10 = smallest option data +0x108 (display only; its sole caller is FUN_140b604e0).
+  timerObj = FUN_140b64190 (from the current player record, inst+0x128 + player*0x150, +0x128 ...); where +0x204
+  advances and where the timeout fires is NOT found yet. Next: the writers of +0x204, or the engine time scale
+  (strings "GameTime_NoTimeScale" FUN_140767a50, "TimescaleControl", "If enabled, will ignore game options altering
+  time (ex:timescale)") to slow the clock while a timed choice / QTE is drawn.

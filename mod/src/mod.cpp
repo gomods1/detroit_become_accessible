@@ -2,6 +2,7 @@
 
 #include <windows.h>
 
+#include "core/devflags.h"
 #include "core/hooks.h"
 #include "core/audio.h"
 #include "core/input.h"
@@ -11,6 +12,7 @@
 #include <cstdio>
 #include "core/speech.h"
 #include "core/text.h"
+#include "features/assists.h"
 #include "features/gesture.h"
 #include "features/help.h"
 #include "features/autowalk.h"
@@ -63,6 +65,13 @@ void Init() {
     reconstruct::Init();
     scenes::Init();
     difilter::SetGate([] { return !screens::MenuOpen(); });
+    assists::Init();
+#ifdef DBHA_DEV
+    // Until the mod settings screen exists (rule 18): dev flags qte_time_2 / qte_time_3 turn the timed-action assist on.
+    if (devflags::On("qte_time_2")) assists::SetTimeFactor(2.0f);
+    if (devflags::On("qte_time_3")) assists::SetTimeFactor(3.0f);
+    if (devflags::On("qte_time_half")) assists::SetTimeFactor(0.5f);  // measuring whether the factor acts
+#endif
 }
 
 // Keys follow the shared grammar of the access mods (START_HERE.md, sections 10.4 and 12):
@@ -112,6 +121,22 @@ void DevCommands() {
         world::Vec3 t;
         if (sscanf_s(cmd.c_str() + 5, "%f %f %f", &t.x, &t.y, &t.z) == 3) autowalk::WalkTo(t, "dev point", 1.0f);
     }
+    else if (cmd == "cfg" || cmd.rfind("cfgset ", 0) == 0) {  // GAME_CONFIG floats (difficulty factors); cfgset OFF VAL
+        uintptr_t inst = world::GameConfig();
+        unsigned off = 0;
+        float val = 0;
+        if (inst && sscanf_s(cmd.c_str(), "cfgset %x %f", &off, &val) == 2 && off >= 0x600 && off < 0x800) {
+            *reinterpret_cast<float*>(inst + off) = val;
+            LOG("cfg: +0x%x = %.3f", off, val);
+        }
+        for (unsigned o = 0x620; inst && o < 0x7c0; o += 0x10) {
+            const float* f = reinterpret_cast<const float*>(inst + o);
+            const uint32_t* u = reinterpret_cast<const uint32_t*>(inst + o);
+            LOG("cfg +0x%03x: %8.3f %8.3f %8.3f %8.3f | %08x %08x %08x %08x", o, f[0], f[1], f[2], f[3], u[0], u[1], u[2],
+                u[3]);
+        }
+    }
+    else if (cmd.rfind("qtetime ", 0) == 0) assists::SetTimeFactor(float(atof(cmd.c_str() + 8)));
     else if (cmd == "rooms") rooms::DumpGraph();
     else if (cmd == "zones") {  // every script zone with its shapes (centre, matrix axis lengths)
         for (auto& z : world::Zones(6)) {
@@ -154,6 +179,7 @@ void LeaveCheckTick() {
 
 void Tick() {
     LeaveCheckTick();
+    assists::Tick();
     static bool audioUp = (audio::Init(), true);  // mod thread, not under the loader lock
     (void)audioUp;
     DevCommands();

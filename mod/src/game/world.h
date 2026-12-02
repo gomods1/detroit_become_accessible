@@ -34,6 +34,9 @@ enum ClassId : uint32_t {
 };
 
 bool PlayerPose(Pose& out, uintptr_t* playerEntity = nullptr);
+// The GS_GAME_CONFIG service instance (difficulty factors: +0x768 PAR / +0x774 dialog / +0x780 mash / +0x7a8 script
+// timers, three floats each, one per difficulty; handlers of the SetDifficulty*Factor_N config commands). 0 if absent.
+uintptr_t GameConfig();
 void LogPlayers();  // dev command "players": the player records the engine holds
 
 // ACTION3D points of interest and prompts (re/NAV_RE.md section 6, verified 2026-11-25): manager *(0x2b43fc0) →

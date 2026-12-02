@@ -85,6 +85,11 @@ bool EntityPose(uintptr_t ent, Pose& out) {
     return std::isfinite(out.pos.x) && std::isfinite(out.pos.z);
 }
 
+uintptr_t GameConfig() {
+    uintptr_t gc = P(hooks::Base() + kRvaGameConfig);
+    return gc ? P(gc + 0x160) : 0;
+}
+
 bool PlayerPose(Pose& out, uintptr_t* playerEntity) {
     uintptr_t gc = P(hooks::Base() + kRvaGameConfig);
     uintptr_t inst = gc ? P(gc + 0x160) : 0;

@@ -21,6 +21,7 @@
 #include <string>
 #include <vector>
 
+#include "core/hooks.h"
 #include "core/log.h"
 #include "core/speech.h"
 #include "core/text.h"
@@ -814,6 +815,27 @@ void OnTrace(void* movie, const gfx::Value* a, unsigned n) {
     std::string tag = gfx::ToString(a[1]);
     if (tag == "QD_UI_DATA.QDF_OnRelease" || tag == "GLOBAL_ACTION_01.QDF_OnRelease" || tag == "QD_UI_DATA.QDF_Kill")
         OnRelease(movie);
+#ifdef DBHA_DEV
+    // Engine callers of the timed-choice / QTE countdowns (RE for the timed-actions assist, 2026-12-02): the engine
+    // invokes these AS3 methods synchronously, so the native stack here holds its timer code. Twice per method.
+    if (tag == "MP_TEXTBLOCK_01.QDF_setTimerValue" || tag == "GLOBAL_ACTION_01.QDF_setProgressValue") {
+        static std::map<std::string, int> stacks;
+        if (stacks[tag]++ < 2) {
+            void* fr[48] = {};
+            USHORT k = RtlCaptureStackBackTrace(0, 48, fr, nullptr);
+            std::string line;
+            const uintptr_t base = hooks::Base();
+            for (USHORT i = 0; i < k; ++i) {
+                uintptr_t a = reinterpret_cast<uintptr_t>(fr[i]);
+                char b[24];
+                if (a >= base && a < base + 0x4000000) snprintf(b, sizeof b, " exe+%llx", (unsigned long long)(a - base));
+                else snprintf(b, sizeof b, " %llx", (unsigned long long)a);
+                line += b;
+            }
+            LOG("stack %s:%s", tag.c_str(), line.c_str());
+        }
+    }
+#endif
     // Discovery log, rate-limited per method.
     static std::map<std::string, int> counts;
     int c = ++counts[tag];
