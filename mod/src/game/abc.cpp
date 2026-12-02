@@ -48,11 +48,13 @@ struct Multiname {
     uint32_t ns = 0, name = 0;
 };
 
-void SkipTraits(Reader& r, std::vector<std::pair<uint32_t, uint32_t>>* methods /* (name mn, method) */) {
+void SkipTraits(Reader& r, std::vector<std::pair<uint32_t, uint32_t>>* methods /* (name mn, method) */,
+                std::vector<uint32_t>* names = nullptr /* every trait's name multiname */) {
     uint32_t count = r.u30();
     for (uint32_t t = 0; t < count; ++t) {
         uint32_t name = r.u30();
         uint8_t kind = r.u8();
+        if (names) names->push_back(name);
         switch (kind & 0x0f) {
             case 0: case 6: {  // slot, const
                 r.u30(); r.u30();
@@ -172,17 +174,24 @@ Result Patch(const uint8_t* abc, size_t size, const std::vector<Injection>& inj,
         uint32_t nClass = r.u30();
         std::vector<std::pair<uint32_t, uint32_t>> instMethods;
         std::map<uint32_t, uint32_t> methodClass;  // method -> instance name multiname
+        std::map<uint32_t, uint32_t> methodInst;   // method -> instance index
+        struct Inst { uint32_t name, super; std::vector<uint32_t> traits; };
+        std::vector<Inst> insts(nClass);
         for (uint32_t k = 0; k < nClass; ++k) {
             uint32_t instName = r.u30();
-            r.u30();
+            insts[k].name = instName;
+            insts[k].super = r.u30();
             uint8_t flags = r.u8();
             if (flags & 0x08) r.u30();
             uint32_t ic = r.u30();
             for (uint32_t j = 0; j < ic; ++j) r.u30();
             r.u30();  // iinit
             size_t before = instMethods.size();
-            SkipTraits(r, &instMethods);
-            for (size_t j = before; j < instMethods.size(); ++j) methodClass[instMethods[j].second] = instName;
+            SkipTraits(r, &instMethods, &insts[k].traits);
+            for (size_t j = before; j < instMethods.size(); ++j) {
+                methodClass[instMethods[j].second] = instName;
+                methodInst[instMethods[j].second] = k;
+            }
         }
         for (uint32_t k = 0; k < nClass; ++k) { r.u30(); SkipTraits(r, nullptr); }
         uint32_t nScript = r.u30();
@@ -190,7 +199,34 @@ Result Patch(const uint8_t* abc, size_t size, const std::vector<Injection>& inj,
         size_t bodiesStart = r.i;
 
         // ---- which methods to patch
-        std::map<uint32_t, const Injection*> targets;
+        std::map<uint32_t, std::vector<const Injection*>> targets;
+        auto mnName = [&](uint32_t m) -> const std::string* {
+            if (m == 0 || m >= mn.size() || mn[m].name >= strings.size()) return nullptr;
+            return &strings[mn[m].name];
+        };
+        // A member of `this` for a method: the trait's own name multiname in its class or a superclass (by name).
+        auto findMember = [&](uint32_t method, const std::string& member) -> uint32_t {
+            auto it = methodInst.find(method);
+            if (it == methodInst.end()) return 0;
+            uint32_t k = it->second;
+            for (int guard = 0; guard < 64; ++guard) {
+                for (uint32_t t : insts[k].traits) {
+                    const std::string* n = mnName(t);
+                    if (n && *n == member && (mn[t].kind == 0x07 || mn[t].kind == 0x0D)) return t;
+                }
+                const std::string* sup = mnName(insts[k].super);
+                if (!sup) return 0;
+                uint32_t next = UINT32_MAX;
+                for (uint32_t j = 0; j < nClass; ++j) {
+                    const std::string* n = mnName(insts[j].name);
+                    if (n && *n == *sup) { next = j; break; }
+                }
+                if (next == UINT32_MAX) return 0;
+                k = next;
+            }
+            return 0;
+        };
+        std::map<std::pair<uint32_t, const Injection*>, std::vector<uint32_t>> memberMn;
         for (auto& [nameMn, method] : instMethods) {
             if (nameMn >= mn.size() || method >= nMethods) continue;
             const Multiname& m = mn[nameMn];
@@ -202,15 +238,26 @@ Result Patch(const uint8_t* abc, size_t size, const std::vector<Injection>& inj,
                 if (prefix ? nm.compare(0, in.methodName.size() - 1, in.methodName, 0, in.methodName.size() - 1) != 0
                            : nm != in.methodName)
                     continue;
-                if (targets.count(method)) continue;  // first matching injection wins
+                auto& list = targets[method];
+                if (!list.empty() && !list.back()->chain) continue;  // first matching injection wins
                 if (!in.className.empty()) {
                     uint32_t cmn = methodClass.count(method) ? methodClass[method] : 0;
                     if (cmn >= mn.size() || mn[cmn].name >= strings.size() || strings[mn[cmn].name] != in.className)
                         continue;
                 }
-                targets[method] = &in;
+                std::vector<uint32_t> mems;
+                bool ok = true;
+                for (auto& m : in.members) {
+                    uint32_t t = findMember(method, m);
+                    if (!t) { ok = false; break; }
+                    mems.push_back(t);
+                }
+                if (!ok) continue;
+                memberMn[{method, &in}] = std::move(mems);
+                list.push_back(&in);
             }
         }
+        for (auto it = targets.begin(); it != targets.end();) it = it->second.empty() ? targets.erase(it) : ++it;
         if (targets.empty()) {
             out.assign(abc, abc + size);
             res.ok = true;
@@ -252,8 +299,10 @@ Result Patch(const uint8_t* abc, size_t size, const std::vector<Injection>& inj,
         {
             std::map<uint32_t, uint32_t> methodName;
             for (auto& [nameMn, method] : instMethods) methodName[method] = nameMn;
-            for (auto& [method, in] : targets) {
-                if (in->methodName.empty() || in->methodName.back() != '*') continue;
+            for (auto& [method, ins] : targets) {
+                bool prefix = false;
+                for (auto* in : ins) prefix |= !in->methodName.empty() && in->methodName.back() == '*';
+                if (!prefix) continue;
                 std::string cls = "?";
                 auto c = methodClass.find(method);
                 if (c != methodClass.end() && c->second < mn.size() && mn[c->second].name < strings.size())
@@ -316,35 +365,52 @@ Result Patch(const uint8_t* abc, size_t size, const std::vector<Injection>& inj,
                 Wbytes(out, abc + bodyStart, bodyEnd - bodyStart);
                 continue;
             }
-            const Injection& in = *t->second;
-            uint32_t extra = uint32_t(in.passArgs) < paramCount[method] ? uint32_t(in.passArgs) : paramCount[method];
             std::vector<uint8_t> pro;
-            pro.push_back(0x60); W30(pro, mnEI);                 // getlex ExternalInterface
-            pro.push_back(0x2c); W30(pro, cbString[&in]);        // pushstring callback
-            pro.push_back(0xd0);                                 // getlocal0 (this)
-            uint32_t tag = tagString.count(method) ? 1 : 0;
-            if (tag) { pro.push_back(0x2c); W30(pro, tagString[method]); }  // pushstring "<Class>.<method>"
-            for (uint32_t a = 1; a <= extra; ++a) {              // getlocal a
-                if (a <= 3) pro.push_back(uint8_t(0xd0 + a));
-                else { pro.push_back(0x62); W30(pro, a); }
+            struct Guard { uint32_t from, to, target; };
+            std::vector<Guard> guards;
+            uint32_t needStack = 0;
+            for (const Injection* inp : t->second) {
+                const Injection& in = *inp;
+                uint32_t extra = uint32_t(in.passArgs) < paramCount[method] ? uint32_t(in.passArgs) : paramCount[method];
+                const auto& mems = memberMn[{method, inp}];
+                bool isPrefix = !in.methodName.empty() && in.methodName.back() == '*';
+                uint32_t tag = isPrefix && tagString.count(method) ? 1 : 0;
+                uint32_t from = uint32_t(pro.size());
+                pro.push_back(0x60); W30(pro, mnEI);                 // getlex ExternalInterface
+                pro.push_back(0x2c); W30(pro, cbString[&in]);        // pushstring callback
+                pro.push_back(0xd0);                                 // getlocal0 (this)
+                if (tag) { pro.push_back(0x2c); W30(pro, tagString[method]); }  // pushstring "<Class>.<method>"
+                for (uint32_t a = 1; a <= extra; ++a) {              // getlocal a
+                    if (a <= 3) pro.push_back(uint8_t(0xd0 + a));
+                    else { pro.push_back(0x62); W30(pro, a); }
+                }
+                for (uint32_t m : mems) {                            // getlocal0; getproperty <trait QName>
+                    pro.push_back(0xd0);
+                    pro.push_back(0x66); W30(pro, m);
+                }
+                uint32_t argc = 2 + tag + extra + uint32_t(mems.size());
+                pro.push_back(0x4f); W30(pro, mnCall); W30(pro, argc);  // callpropvoid call, n
+                uint32_t jumpAt = uint32_t(pro.size());
+                pro.push_back(0x10); pro.push_back(1); pro.push_back(0); pro.push_back(0);  // jump +1 (over pop)
+                uint32_t popAt = uint32_t(pro.size());
+                pro.push_back(0x29);                                 // pop (exception handler: drop the error)
+                guards.push_back({from, jumpAt, popAt});
+                if (argc + 2 > needStack) needStack = argc + 2;
             }
-            pro.push_back(0x4f); W30(pro, mnCall); W30(pro, 2 + tag + extra);  // callpropvoid call, n
-            uint32_t jumpAt = uint32_t(pro.size());
-            pro.push_back(0x10); pro.push_back(1); pro.push_back(0); pro.push_back(0);  // jump +1 (over pop)
-            uint32_t popAt = uint32_t(pro.size());
-            pro.push_back(0x29);                                 // pop (exception handler: drop the error)
             uint32_t shift = uint32_t(pro.size());
 
             W30(out, method);
-            W30(out, maxStack < 4 + extra ? 4 + extra : maxStack);
+            W30(out, maxStack < needStack ? needStack : maxStack);
             W30(out, localCount);
             W30(out, initScope);
             W30(out, maxScope);
             W30(out, codeLen + shift);
             Wbytes(out, pro.data(), pro.size());
             Wbytes(out, code, codeLen);
-            W30(out, nExc + 1);
-            W30(out, 0); W30(out, jumpAt); W30(out, popAt); W30(out, 0); W30(out, 0);  // our guard first
+            W30(out, nExc + uint32_t(guards.size()));
+            for (auto& g : guards) {  // our guards first
+                W30(out, g.from); W30(out, g.to); W30(out, g.target); W30(out, 0); W30(out, 0);
+            }
             for (auto& e : exc) {
                 W30(out, e.from + shift); W30(out, e.to + shift); W30(out, e.target + shift);
                 W30(out, e.type); W30(out, e.var);

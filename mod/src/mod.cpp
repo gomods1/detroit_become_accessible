@@ -33,6 +33,7 @@
 #include "features/scanner.h"
 #include "features/screens.h"
 #include "features/scenes.h"
+#include "features/settings.h"
 #include "game/as3bridge.h"
 #include "game/gcwatch.h"
 #include "game/gfx.h"
@@ -67,7 +68,8 @@ void Init() {
     difilter::SetGate([] { return !screens::MenuOpen(); });
     assists::Init();
 #ifdef DBHA_DEV
-    // Until the mod settings screen exists (rule 18): dev flags qte_time_2 / qte_time_3 turn the timed-action assist on.
+    settings::Init();  // the player's settings (Options, Detroit Access); after the features they apply to
+    // Dev overrides of the timed-action setting (tests): dev flags qte_time_2 / qte_time_3.
     if (devflags::On("qte_time_2")) assists::SetTimeFactor(2.0f);
     if (devflags::On("qte_time_3")) assists::SetTimeFactor(3.0f);
 #endif

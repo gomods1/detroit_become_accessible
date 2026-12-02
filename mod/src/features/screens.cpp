@@ -1094,9 +1094,21 @@ void Frame(void* cur) {
         ReadValue();
         g_value.Clear();
     }
-    if (g_desc && g_desc.movie == cur && !g_show && g_desc.Age() >= kDescDelayMs) {
-        ReadDescription();
-        g_desc.Clear();
+    // Titles type themselves out (MenuBigTitle.show -> QDText.launchTypeWrite): a long one was read cut ("Detroit
+    // Acce", the mod's own options page, 2026-12-02). Read once two reads 150 ms apart agree (at most 2.5 s).
+    static std::vector<std::string> descPrev;
+    static DWORD descNext = 0;
+    if (g_desc && g_desc.movie == cur && !g_show && g_desc.Age() >= kDescDelayMs && GetTickCount() >= descNext) {
+        auto texts = ScreenTexts(*g_desc.obj, false);
+        if (texts != descPrev && g_desc.Age() < 2500) {
+            descPrev = std::move(texts);
+            descNext = GetTickCount() + 150;
+        } else {
+            ReadDescription();
+            g_desc.Clear();
+            descPrev.clear();
+            descNext = 0;
+        }
     }
     if (!g_watch.empty()) ProcessWatch(cur);
 }

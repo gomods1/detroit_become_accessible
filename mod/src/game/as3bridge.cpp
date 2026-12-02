@@ -75,6 +75,12 @@ const std::vector<abc::Injection>& Injections() {
         {"QDF_clearInteraction", "DBHA_iclear", 0, "GLOBAL_ACTION_01"},
         {"QDF_update", "DBHA_iupdate", 1, "GLOBAL_ACTION_01"},
         {"QDF_setProgressValue", "DBHA_iprogress", 1, "GLOBAL_ACTION_01"},
+        // The mod's settings page in the game's Options (features/settings): the objects it needs, protected
+        // members included. QDF_OnInitialize also keeps its DBHA_trace call (chain).
+        {"QDF_OnInitialize", "DBHA_optinit", 1, "MENU_OPTIONS_PC", {"_menu"}, true},
+        {"setFromMainMenu", "DBHA_optmain", 1, "MenuMainOptions", {"_list", "_menuButtons", "_onButtonValidate"}},
+        {"setInitVars", "DBHA_optpage", 0, "MenuOptionsPage", {"_list", "_container"}},
+        {"_changeChoice", "DBHA_choice", 1, "MenuChoicesList_v2", {"_data"}},
         // Discovery: every other C++ -> AS3 entry point (QDF_*), with its first argument.
         {"QDF_*", "DBHA_trace", 1},
     };

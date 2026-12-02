@@ -1,5 +1,48 @@
 # STATUS
 
+## SESSION 28 (2026-12-02) - mod settings page in the game's Options ("DETROIT ACCESS")
+
+**Story position**: unchanged (saves restored from saves/session26_start after every test). Game launched directly,
+speech_log_only. dbh_access/settings.txt on the dev machine holds timed_actions=20 (x2) for the 02C report tests;
+players start with Off.
+
+- **Settings tab (rule 18) VERIFIED**: Options now lists "DETROIT ACCESS" after CONTROLES (main menu and pause menu:
+  the pause menu builds its own options movie, the page is added there too). Enter opens a page made of the game's
+  own MenuChoicesList_v2: "MÁS TIEMPO PARA ACCIONES CON LÍMITE, DESACTIVADO" + the help text drawn as the Difficulty
+  page's description. Up / Down change the value (Desactivado / 1,5 / 2 / 3 veces), spoken by the existing value
+  reader, applied at once (assists::SetTimeFactor), saved to dbh_access/settings.txt; restart -> loaded, the control
+  opens on the saved value. Escape goes back. features/settings (its header explains the build).
+- How: abc.cpp injections can now pass **members of `this`** (protected / private, by the trait's own QName) and be
+  **chained** (several calls in one prologue). Four injections (PATCH_TARGETS "AS3 injections"):
+  MENU_OPTIONS_PC.QDF_OnInitialize(+_menu) -> new MenuOptionsPage(14) + addPage; MenuMainOptions.setFromMainMenu
+  (+_list, _menuButtons, _onButtonValidate) -> MenuButton_v2 with targetID 14; MenuOptionsPage.setInitVars
+  (+_list, _container) -> controls; MenuChoicesList_v2._changeChoice(index)(+_data) -> value change (and lends a typed
+  Vector.<MenuChoiceData>: a throwaway MenuCheckBox's vector, slice(0,0)). gfx::CreateObject = AS3 MovieRoot slot 47
+  (root at MovieImpl+0x18, vtable 0x19fc9c0; +0x58 was wrong), gfx::SetMember. Page id 14: the button bar's table has
+  0..13 (13 = video apply bar); 14 -> back-only bar.
+- End to end: 06CB fight QTEs with the stored setting x2 (no dev flag): 1.0 s slow-motion QTEs -> 1.7-2.0 s, plain
+  ones 2.0-2.6 s, mash 3.45 s, two-option 10.95 s (as session 27).
+- Load-crash re-measure (AS3 change): crashloop_vanilla.sh 10 with the mod, CONTINUAR route: **10/10 alive**
+  (dumps/s28_crashloop.txt). The script now takes DBH_LAUNCH=direct and does the focus click.
+- screens: descriptions are read once two reads 150 ms apart agree (max 2.5 s): page titles type themselves out and
+  "Detroit Acce" was read cut; now "Detroit Access. <help>".
+- Strings settings_title, set_timed, set_timed_help, set_off, set_times_15/2/3 in 25 languages (translator agent;
+  validate_lang 24/24). README.md created: install, settings, difficulty advice, honest assist list (rule 22).
+- Harness: the first key sent right after keys.py brings the game to the front is often lost (main menu): start key
+  sequences with `wait400`.
+- Not done: the labels follow the mod's language at options init; a language change inside Options relabels them only
+  at the next launch / pause. Per-setting help when there are several settings (one description text now).
+- Session 26 finding 3 ("1" ignored at HABLAR after the walk was cancelled): the s26 log shows the walk was NOT resumed
+  ("offer near 'dev point'; not resuming") and digit keys are not logged: needs a repro during the 02C replay.
+
+**Next (in order)**
+0. Ask the user to listen to one slowed QTE / timed choice (x2 is set on this machine) and to try the settings page.
+1. Session 26 list: verify the two built 02C items (Enter for a place while a close-up waits; analysis markers
+   without names); 02C to the end (report with chosen answers, now with x2 time; blue-blood scan, ladder, attic,
+   deviant; capture + describe); finding 3 repro (log digit keys); ask the user about the attic items in Places.
+2. Session 24 list: 03M replay + describe, 01C other endings, 01KA shop intro, 05K areas, 06CB warehouse, 07K.
+3. More settings on the page (speech verbosity, cues) as features need them (ROADMAP M9).
+
 ## SESSION 27 (2026-12-02) - timed-actions assist: engine clock slowed while a timed choice / QTE is drawn
 
 **Story position**: unchanged (saves restored from saves/session26_start after every test; tools/playtest/

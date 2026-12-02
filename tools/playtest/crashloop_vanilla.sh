@@ -19,8 +19,13 @@ ok=0; crash=0
 for i in $(seq 1 "$N"); do
   pwsh -NoProfile -Command "Stop-Process -Name DetroitBecomeHuman -Force -ErrorAction SilentlyContinue"; sleep 4
   d0=$(dumps)
-  pwsh -NoProfile -Command 'Start-Process "steam://rungameid/1222140"'
+  if [ "$DBH_LAUNCH" = "direct" ]; then  # Steam busy elsewhere: the exe directly
+    pwsh -NoProfile -Command '$env:SteamAppId="1222140"; $env:SteamGameId="1222140"; Start-Process -FilePath "S:\steam\steamapps\common\Detroit Become Human\DetroitBecomeHuman.exe" -WorkingDirectory "S:\steam\steamapps\common\Detroit Become Human"'
+  else
+    pwsh -NoProfile -Command 'Start-Process "steam://rungameid/1222140"'
+  fi
   for j in $(seq 1 45); do alive && break; sleep 2; done
+  for j in $(seq 1 30); do python tools/playtest/keys.py focusclick >/dev/null 2>&1 && break; sleep 2; done  # input focus
   sleep 45                       # intro logos + main menu
   $K >/dev/null 2>&1; sleep 2
   $K enter:150; sleep 75         # CONTINUAR + level load

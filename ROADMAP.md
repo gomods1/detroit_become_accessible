@@ -111,7 +111,9 @@ authored from tools/playtest/capture.py screenshots + subtitle logs (observed, n
 - [ ] PLAYTEST.md: coverage map + edge-case matrix (17.2, 17.4); story coverage stays in COVERAGE.md
 - [~] F1 help: browsable list (Up/Down, Escape closes), one help context per screen and play mode, game's keys too (15) -
   6 contexts verified 2026-12-01 (menu, explore, choice, analysis, reconstruct; preconstruct not yet)
-- [ ] Mod settings in the game's options (rule 18, 16): sections speech / cues / assists; grouped; changes apply at once
+- [~] Mod settings in the game's options (rule 18, 16): sections speech / cues / assists; grouped; changes apply at once -
+  "DETROIT ACCESS" page in Options with the game's own choice list, first setting "more time for timed actions",
+  saved and applied at once: verified 2026-12-02 (session 28); more settings (speech, cues) still to come
 - [ ] Audio (13.7, CUES.md): audio glossary with previews; per-family enable + volume in settings; cues rendered with
   genny-reloaded after a listening session with the user; positional cues for exploration (M4)
 - [ ] Speech scheduler for real-time play (13.8): channel key, priority, time-to-live (QTE prompts, countdowns,

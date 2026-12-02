@@ -23,6 +23,9 @@ Menus (`screens::MenuOpen`): every key goes to the game; the mod only speaks foc
 
 ## Features (features/)
 
+- `settings`: the "Detroit Access" page in the game's Options (rule 18): the game's own controls created through
+  AS3 CreateObject, values in dbh_access\settings.txt, applied at once. Settings so far: timed actions (assists).
+- `assists`: opt-in assists (rule 22): timed actions (engine clock slowed while a QTE / timed choice is drawn).
 - `help`: F1 help list, one context per play mode / screen (texts `help_<context>` in lang/, entries split on '|').
 - `prompts` (largest): GLOBAL_ACTION_01 prompts: spoken text, input kind, Enter's perform, focus search (walk
   around a target until its prompt shows), door detour (`OpenDoorLocked` / `OnPathError`), Actions view entries.

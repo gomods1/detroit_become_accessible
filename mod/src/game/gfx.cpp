@@ -376,6 +376,55 @@ bool Invoke(const Value& obj, const char* name, Value* result, const Value* args
     return InvokeRaw(obj.pObjectInterface, obj.data, result, name, args, nargs, IsDObj(obj));
 }
 
+bool SetMember(const Value& obj, const char* name, const Value& v) {
+    if (!IsObject(obj) || Foreign(obj.pObjectInterface, "SetMember")) return false;
+    CheckThread("SetMember");
+    using SetMemberFn = bool(__fastcall*)(void* oi, void* pdata, const char* name, const Value& v, bool isdobj);
+    __try {
+        return Slot<SetMemberFn>(obj.pObjectInterface, 0x28)(obj.pObjectInterface, obj.data, name, v, IsDObj(obj));
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        return false;
+    }
+}
+
+static bool CreateObjectRaw(void* root, Value* out, const char* cls, const Value* args, size_t n) {
+    using CreateFn = void(__fastcall*)(void* root, Value* out, const char* cls, const Value* args, unsigned n);
+    __try {
+        reinterpret_cast<CreateFn>((*reinterpret_cast<void***>(root))[47])(root, out, cls, args, unsigned(n));
+        return true;
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        return false;
+    }
+}
+
+bool CreateObject(void* movie, const char* className, Value* out, const Value* args, size_t nargs) {
+    if (!movie || movie != uiframe::Current()) {
+        LOG("gfx: CreateObject(%s) outside its movie's context - refused", className);
+        return false;
+    }
+    CheckThread("CreateObject");
+    void* root = nullptr;
+    __try {
+        root = *reinterpret_cast<void**>(static_cast<uint8_t*>(movie) + 0x18);
+        if (!root || *reinterpret_cast<uintptr_t*>(root) != reinterpret_cast<uintptr_t>(GetModuleHandleW(nullptr)) + 0x19fc9c0)
+            root = nullptr;
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        root = nullptr;
+    }
+    if (!root) {
+        LOG("gfx: CreateObject(%s): movie %p has no AS3 movie root", className, movie);
+        return false;
+    }
+    Note("create", movie);
+    if (!CreateObjectRaw(root, out, className, args, nargs)) return false;
+    if (KindOf(*out) < kObject || !out->data) {
+        LOG("gfx: CreateObject(%s) made no object (type %#x)", className, out->type);
+        return false;
+    }
+    NoteMovie(out->pObjectInterface, movie);
+    return true;
+}
+
 namespace {
 struct Visitor;
 using VisitCb = const std::function<void(const char*, const Value&)>*;

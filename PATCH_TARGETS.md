@@ -14,6 +14,7 @@ Verified = observed working in the running game (date). Everything else is label
 | AS2 `ExternalInterface.call` | 0xef96d0 | not used by the game's movies |
 | GFx::Value | — | 0x30 bytes: pNext, pPrev, pObjectInterface(+0x10), type(+0x18; 0x40 managed; 6 string, 8 object, 10 display object), value(+0x20), aux(+0x28) |
 | AS3 ObjectInterface vtable | data 0x19ff1d8 | verified 2026-11-25 (decompiled + used in game): +0x08 ObjectAddRef(oi, Value*, pdata) **links the Value into the list at oi+0x10** (held Values must not move), +0x10 ObjectRelease(oi, Value*, pdata) unlinks, +0x18 HasMember(oi, pdata, name, isdobj), +0x20 GetMember(oi, pdata, name, Value* out, isdobj), +0x28 SetMember, +0x30 Invoke(oi, pdata, Value* result, name, const Value* args, size_t n, isdobj). Base dtor (0x10419c0) does **not** invalidate held Values → hold only briefly. Managed string: data → node {char* +0, refcount +0x18} |
+| AS3 MovieRoot | MovieImpl+0x18, vtable data 0x19fc9c0 | verified 2026-12-02: slot 47 (+0x178) = CreateObject FUN_14103cfe0 (root, Value* out, const char* "package.Class", const Value* args, unsigned n) ("Exception in CreateObject"). MovieImpl+0x58 is another object (vtable 0x19fe938). ObjectInterface +0x28 SetMember used for `targetID`, `x`, `y` |
 | MovieImpl vtable | data 0x1a06e78 | +0xC0 = 0x10a88b0 `float Advance(movie, float dt, int catchUp, bool capture)` — per frame per movie on the UI thread (Frida call counts + decompile, 2026-11-25). Hooked by game/uiframe.cpp |
 
 ## AS3 injections (game/as3bridge.cpp, all verified in game 2026-11-25)
@@ -27,6 +28,13 @@ Verified = observed working in the running game (date). Everything else is label
 | `SurveyPopup.show` | DBHA_popup(this) | CyberLife survey questions 2..N (QDF_next -> displayPopup); verified 2026-11-28 |
 | `MainDisplay.show(instant)` (POLICEWORKS_INTERFACE_01) | DBHA_pwpage(this, instant) | 03C case file page; instant=true during the scan-all animation (ignored); verified 2026-11-28 |
 | `UpdatableListEntry.show` | DBHA_pwscan(this) | 03C "scan all files" entry (hold the shown key); verified 2026-11-28 |
+| `MENU_OPTIONS_PC.QDF_OnInitialize(vars)` + member `_menu` (chained: DBHA_trace too) | DBHA_optinit | mod settings page created + `addPage` (features/settings); verified 2026-12-02 |
+| `MenuMainOptions.setFromMainMenu` + `_list`, `_menuButtons`, `_onButtonValidate` | DBHA_optmain | "DETROIT ACCESS" button in the options list; verified 2026-12-02 |
+| `MenuOptionsPage.setInitVars` + `_list`, `_container` | DBHA_optpage | the page's controls (only on page id 14); verified 2026-12-02 |
+| `MenuChoicesList_v2._changeChoice(index)` + `_data` | DBHA_choice | a setting's new value; `_data` also lends the mod a typed Vector.<MenuChoiceData>; verified 2026-12-02 |
+
+Members (abc::Injection::members) are read in the injected prologue with `getlocal0; getproperty <trait QName>`, the
+trait's own (protected/private) QName from the class or a superclass in the same ABC: AVM2 checks namespaces only.
 
 Calls arrive at method entry; screens/features read one or more frames later from uiframe.
 

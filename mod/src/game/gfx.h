@@ -39,6 +39,11 @@ struct Value {
     // Drops a Value that was never linked into a movie (or was already released by ReleaseForMovie). A linked value
     // must go through Release() so the node stays valid for its movie.
     void Forget() { Release(); }
+    // Plain (unmanaged) values to pass as arguments; the string is copied by the callee, keep it alive until then.
+    void SetString(const char* str) { Release(); type = 6; s = str; }
+    void SetNumber(double v) { Release(); type = 5; d = v; }
+    void SetInt(int v) { Release(); type = 3; i = v; }
+    void SetBool(bool v) { Release(); type = 2; data = nullptr; b = v; }
 };
 static_assert(sizeof(Value) == 0x30, "GFx::Value size");
 
@@ -69,6 +74,12 @@ double ToNumber(const Value& v, double dflt);
 // All are guarded with SEH: a failure returns false and leaves *out undefined.
 bool GetMember(const Value& obj, const char* name, Value* out);
 bool Invoke(const Value& obj, const char* name, Value* result, const Value* args = nullptr, size_t nargs = 0);
+bool SetMember(const Value& obj, const char* name, const Value& v);
+// new <className>(args...) in the movie running on this thread (uiframe::Current). AS3 MovieRoot::CreateObject
+// FUN_14103cfe0 ("Exception in CreateObject"): slot 47 of the root's vtable exe+0x19fc9c0, the root at MovieImpl+0x18
+// (seen in the running game 2026-12-02; the vtable is checked before the call). className is "package.Class".
+// False (and *out undefined) when the movie is not the current one, the root is not the AS3 one, or AS3 threw.
+bool CreateObject(void* movie, const char* className, Value* out, const Value* args = nullptr, size_t nargs = 0);
 
 // Dynamic members of an object (e.g. the {…} the engine passes to QDF_ functions). Slot +0x50; the visitor gets a
 // temporary Value: read it inside the callback only.

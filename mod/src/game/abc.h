@@ -15,6 +15,13 @@ struct Injection {
     std::string callback;    // first argument of ExternalInterface.call, e.g. "DBHA_focus"
     int passArgs = 0;        // also pass the method's first N parameters (after `this`)
     std::string className;   // only this class (instance name, without package); empty = any class
+    // Also pass these members of `this` (after the arguments), whatever their namespace (protected / private): each
+    // is read with getproperty and the trait's own QName, found in the method's class or its superclasses (same ABC).
+    // A method member arrives as a bound closure. A member that cannot be resolved leaves the method unpatched.
+    std::vector<std::string> members;
+    // Normally the first matching injection is the only one for a method; a chained one lets later matches add their
+    // own call too (each call has its own guard).
+    bool chain = false;
 };
 
 struct Result {
