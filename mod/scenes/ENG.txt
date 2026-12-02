@@ -135,6 +135,12 @@ SEQ:0201C_sUnlockReconBatAndroid/Analysis=Another moment: a wireframe figure on 
 SEQ:0201C_sShowerCurtain/CamIco=Connor draws back a grimy shower curtain. The tiles behind are covered with the same scrawl, rA9, written over and over in dark, shaky letters.
 SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor stands in the dark corridor with his back to us, RK800 glowing on his jacket, facing the kitchen doorway; a small lamp lights the wall beyond.
 SEQ:0201C_sTimerHankLeave/ENDING2=Close on Connor's face, the blue ring glowing at his temple. Hank stands right at his shoulder, grey-haired and bearded, then turns his head away.
+SEQ:0201C_sCorridorBackyardDoor/mStart=Connor stands in profile at the back door at the end of the dark corridor, the ring at his temple glowing blue against cracked, peeling paint.
+SEQ:0201C_sLookAtWindow4/mLookat=Pale light from a window falls across the kitchen in bars, striping an old mattress propped against the wall and anyone who walks past; dirty dishes and rubbish litter the tiled floor.
+SEQ:0201C_sLookAtWindow3/mLookat=Shafts of pale light slant through the haze in the kitchen, over a wooden chair and the tiled floor, where the window frame casts a grid of shadow; planks lean against the far wall.
+SEQ:0201C_sDefaultShot/Movie=In the living room, Connor stands with his back to us before an armchair draped with a red blanket, bin bags heaped beside it, Hank at his side; nearby, a police officer studies a tablet in the glare of a floodlight.
+SEQ:0201C_sBedroomCloset/mStart=In the bedroom, under an American flag hung on the wall, a CSI officer in white overalls stands by a bare mattress. Connor grips the closet doors, pulls them open and looks in.
+SEQ:0201C_sBedroomMagazine/Movie=On a small table lit by a desk lamp, Connor leafs through a pile of glossy magazines, a blonde woman on the top cover, and holds up one with a shiny purple cover lettered in swirling pink.
 
 # 01KB A New Home (observed in shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alice's room. Alice crawls into a tent of sheets in the corner, lit by strings of coloured lights.

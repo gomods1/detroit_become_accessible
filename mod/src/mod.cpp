@@ -141,7 +141,19 @@ void DevCommands() {
 #endif
 }
 
+// Backspace pressed the game's exit: 2.5 s later, still not back in free play with prompts drawn = the view has no
+// exit yet (02C knife close-up, 2026-12-02: it stays until the blood sample is taken; the mod had said "leaving").
+DWORD g_leaveCheckAt = 0;
+void LeaveCheckTick() {
+    if (!g_leaveCheckAt || LONG(GetTickCount() - g_leaveCheckAt) < 0) return;
+    g_leaveCheckAt = 0;
+    const bool freePlay = world::CinematicCameraLayers() == 0 && world::GameplayCameraInput() == 1;
+    LOG("keys: Backspace check: free play %d, prompts %d", freePlay, prompts::AnyVisible());
+    if (!freePlay && prompts::AnyVisible()) speech::Say(text::Mod("leave_stuck"));
+}
+
 void Tick() {
+    LeaveCheckTick();
     static bool audioUp = (audio::Init(), true);  // mod thread, not under the loader lock
     (void)audioUp;
     DevCommands();
@@ -223,6 +235,7 @@ void Tick() {
                 g.maxHoldMs = 1200;
                 gesture::Perform(g);
                 speech::Say(text::Mod("leave_view"));
+                g_leaveCheckAt = GetTickCount() + 2500;
             }
         }
     }

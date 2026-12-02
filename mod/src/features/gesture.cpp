@@ -184,7 +184,44 @@ void Run(int job, Spec s) {
                 if (!s.screenPos || !s.screenPos(x, y)) break;
                 if (i % 10 == 0) LOG("gesture: look %d pos %.2f,%.2f", i, x, y);
                 if (x > 1.5f || y > 1.5f) {
-                    Mouse(120, 0);  // off screen: sweep to the right (about 5 degrees a step) until it shows
+                    // Off screen in a look-around view (02C shower and backyard door, 2026-12-02: a fixed "analyse"
+                    // camera, "look up-left" with no anchor on screen; the clue's ANALIZAR prompt is drawn only with
+                    // the camera turned onto it, found by sweeping): scan the camera, left then right at three
+                    // heights, and stop as soon as another prompt is drawn. The player acts on it.
+                    if (s.found) {
+                        if (s.found()) break;
+                        bool hit = false;
+                        auto seen = [&] {
+                            for (int w = 0; w < 6; ++w) {
+                                if (s.found()) return true;
+                                Sleep(50);
+                            }
+                            return s.found();
+                        };
+                        const int kStep = 120, kSteps = 18;
+                        for (int dyLevel : {0, -160, 320, 160, -640}) {  // level, up, down, further down, high
+                            if (!alive() || hit) break;
+                            if (dyLevel) {
+                                Mouse(0, dyLevel);
+                                if ((hit = seen())) break;
+                            }
+                            for (int dir : {-1, 1}) {
+                                for (int k = 0; k < kSteps && alive(); ++k) {
+                                    Mouse(dir * kStep, 0);
+                                    if ((hit = seen())) {
+                                        LOG("gesture: look scan found a prompt (step %d, level %d)", dir * (k + 1), dyLevel);
+                                        break;
+                                    }
+                                }
+                                if (hit) break;
+                                Mouse(-dir * kStep * kSteps, 0);
+                                Sleep(150);
+                            }
+                        }
+                        if (!hit) LOG("gesture: look scan found nothing");
+                        break;
+                    }
+                    Mouse(120, 0);  // no scan: sweep to the right (about 5 degrees a step) until it shows
                     Sleep(40);
                     continue;
                 }

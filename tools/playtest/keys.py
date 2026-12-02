@@ -48,9 +48,19 @@ def front(tries=8):
         time.sleep(0.6)
         if u.GetForegroundWindow()==h: return True
     return False
+def away():
+    """Put another window in front (injected Alt+Tab): the game only runs while its own window is in front, so this
+    pauses its clock between commands (timed investigations: 02C's Hank leaves after some minutes of game time).
+    SetForegroundWindow with thread attach was refused or hung (2026-12-02)."""
+    if not is_front(): return True
+    for name,up in (('lalt',False),('tab',False),('tab',True),('lalt',True)):
+        fl=0x8|(0x2 if up else 0); i=IN(1,KI(0,SC[name],fl,0,0)); u.SendInput(1,ctypes.byref(i),ctypes.sizeof(i)); time.sleep(0.05)
+    time.sleep(0.4)
+    return not is_front()
 def guard():
     if not is_front() and not front(): sys.exit('game not in front: refusing to send keys')
 if __name__=='__main__':
+    if sys.argv[1:]==['away']: sys.exit(0 if away() else 'game still in front')
     if not front(): sys.exit('game not in front')
     for a in sys.argv[1:]:
         guard()

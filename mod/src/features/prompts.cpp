@@ -257,7 +257,10 @@ std::string InputText(const Prompt& p, const std::string& keyLabel) {
                      p.gameplay != kGameplayHokami && p.gameplay != kGameplayStickWiggle;
     // One Enter does the whole mouse-button gesture (hold or repeat): "press Enter".
     if (mouseButton && p.device != kDevStick) return text::Format("in_press", base);
-    if (p.gameplay == kGameplayHokami && p.device != kDevStick) return text::Format("in_look_hold", base);
+    // "Hold Q to look" only for the game's look hints; a labelled action of the same kind ("ANALIZAR" in the 02C knife
+    // close-up, 2026-12-02) is a plain hold.
+    if (IsLookHint(p) && p.device != kDevStick) return text::Format("in_look_hold", base);
+    if (p.gameplay == kGameplayHokami && p.device != kDevStick) return text::Format("in_hold", base);
     if (mouseMove) return base;  // "down arrow": the arrow does the move (a hold too)
     if (p.behavior == kBehHold) return text::Format("in_hold", base);
     if (p.behavior == kBehMash) return text::Format("in_mash", base);
@@ -427,7 +430,7 @@ void DropPending(void* movie) {
     }
 }
 
-bool ActionFor(const std::string& key, world::Interaction& out, bool hiddenToo = false);
+bool ActionFor(const std::string& key, world::Interaction& out, bool hiddenToo = false, double wantDist = -1);
 
 std::atomic<DWORD> g_lastWin{0};
 // An action done in several steps shows its label on the first step only (03M: "REPTAR, mantén Q", then bare
@@ -456,7 +459,7 @@ void OnEvent(const char* what, void* movie, const gfx::Value*, unsigned) {
     if (!strcmp(what, "iwin") && p.key.size() > 1) {  // done: no longer offered from the remembered list
         std::string k = p.key[0] == '$' ? p.key.substr(1) : p.key;
         world::Interaction act;
-        bool havePos = ActionFor(p.key, act);
+        bool havePos = ActionFor(p.key, act, false, p.distance);
         g_seen.erase(std::remove_if(g_seen.begin(), g_seen.end(),
                                     [&](const Seen& sn) {
                                         return sn.key == k && (!havePos || std::hypot(sn.pos.x - act.pos.x,
@@ -485,15 +488,36 @@ void OnRelease(void* movie) {
 std::string PrettyName(const std::string& n) { return text::DevName(n); }
 
 // The engine action behind a prompt (same label key, visible, nearest to the player).
-bool ActionFor(const std::string& key, world::Interaction& out, bool hiddenToo) {
+// wantDist: the prompt's own fDistance. Several actions can share a label (02C, 2026-12-02: two EXAMINAR by the body,
+// more in the kitchen); the nearest one to the player named the prompt wrongly ("EXAMINAR (Kitchen Fallen Chair)"
+// opened the magazine) and searches took the wrong prompt. With the distance known, the action whose distance to the
+// camera matches it best is the prompt's (fDistance is the camera's distance: 02C body prompts 7.6 / 7.9 with the
+// player 1.5 / 2.5 m away and the camera across the room).
+bool ActionFor(const std::string& key, world::Interaction& out, bool hiddenToo, double wantDist) {
     std::string want = key.size() > 1 && key[0] == '$' ? key.substr(1) : key;
     world::Pose me;
     if (want.empty() || !world::PlayerPose(me)) return false;
     float bestD = 1e9f;
     bool found = false;
+    int n = 0;
+    world::Pose cam;
+    const bool haveCam = wantDist >= 0 && world::CameraPose(cam);
     for (auto& a : world::Interactions()) {
         if (a.label != want || (!a.visible && !hiddenToo)) continue;
         float d = std::hypot(a.pos.x - me.pos.x, a.pos.z - me.pos.z);
+        if (wantDist >= 0) {
+            const world::Vec3& o = haveCam ? cam.pos : me.pos;
+            float d3 = std::sqrt((a.pos.x - o.x) * (a.pos.x - o.x) + (a.pos.y - o.y) * (a.pos.y - o.y) +
+                                 (a.pos.z - o.z) * (a.pos.z - o.z));
+            static DWORD lastLog = 0;
+            if (GetTickCount() - lastLog > 500 || n) {
+                LOG("actionfor: %s want %.2f cand '%s' d2 %.2f d3 %.2f inter %d", want.c_str(), wantDist, a.name.c_str(),
+                    d, d3, a.interactive);
+                lastLog = GetTickCount();
+            }
+            ++n;
+            d = std::fabs(d3 - float(wantDist));
+        }
         if (d < bestD) {
             bestD = d;
             out = a;
@@ -568,10 +592,10 @@ std::string ParkourVerb() {
     return loc::Translate(key);
 }
 
-std::string TargetName(const std::string& key) {
+std::string TargetName(const std::string& key, double wantDist) {
     if (GenericKey(key)) return {};
     world::Interaction act;
-    if (!ActionFor(key, act)) return {};
+    if (!ActionFor(key, act, false, wantDist)) return {};
     return NameAt(act, world::Interactions());
 }
 
@@ -619,7 +643,7 @@ void Announce(const PendingShow& ps) {
     // Markus' clue hint points at the next graffiti, not at whatever locator is nearest ("SIGUIENTE GRAFITI (Alias Prop)").
     if (label.empty() && p.gameplay == kGameplayParkour) label = ParkourVerb();
     bool clue = p.key.rfind("$GUI_ACTION_CLUE", 0) == 0;
-    std::string target = analysis::InMarkerView() || p.type == kTypeFight || clue ? std::string() : TargetName(p.key);
+    std::string target = analysis::InMarkerView() || p.type == kTypeFight || clue ? std::string() : TargetName(p.key, p.distance);
     std::string line = label;
     if (!target.empty() && !line.empty()) line += " (" + target + ")";
     std::string input = InputText(p, keyLabel);
@@ -636,7 +660,7 @@ void Announce(const PendingShow& ps) {
     if (line.empty()) return;
     if (!label.empty() && p.gameplay != kGameplayHokami && p.type != kTypeFight) {
         world::Interaction act;
-        if (ActionFor(p.key, act)) {
+        if (ActionFor(p.key, act, false, p.distance)) {
             std::string k = p.key.size() > 1 && p.key[0] == '$' ? p.key.substr(1) : p.key;
             Seen sn{k, label, target, act.pos, GetTickCount()};
             bool found = false;
@@ -844,7 +868,8 @@ std::vector<ActEntry> ActionEntriesLocked() {
         for (auto& [m, p] : g_prompts)
             if (p.visible && (p.key == sn.key || p.key == "$" + sn.key)) {
                 world::Interaction act;
-                if (ActionFor(p.key, act) && std::hypot(act.pos.x - sn.pos.x, act.pos.z - sn.pos.z) < 0.7f) drawn = true;
+                if (ActionFor(p.key, act, false, p.distance) && std::hypot(act.pos.x - sn.pos.x, act.pos.z - sn.pos.z) < 0.7f)
+                    drawn = true;
             }
         if (drawn) continue;
         ActEntry e;
@@ -1839,7 +1864,7 @@ void PerformCurrent() {
                 // Markus' clue hint is redrawn after every prompt and has no engine action: never "the scene's next
                 // step" (05M roof, 2026-11-28: Enter held Shift + EXAMINAR, and the search view did not open).
                 if (p.key.rfind("$GUI_ACTION_CLUE", 0) == 0) continue;
-                bool scripted = p.key.empty() || !ActionFor(p.key, act);
+                bool scripted = p.key.empty() || !ActionFor(p.key, act, false, p.distance);
                 bool atFocus = !scripted && std::hypot(act.pos.x - g_focusPos.x, act.pos.z - g_focusPos.z) < 3.0f;
                 if (p.visible && !p.ended && !IsLookHint(p) && int(p.shownAt - g_focusAt) > 0 && (scripted || atFocus) &&
                     (!best || p.shownAt > best->shownAt)) {
@@ -1937,7 +1962,7 @@ void PerformCurrent() {
         // Several prompts can be drawn, but only the engine's best action is interactive: if the chosen one is not,
         // walk to it first (the player presses Enter again on arrival).
         world::Interaction act;
-        if (ActionFor(p.key, act) && !act.interactive) {
+        if (ActionFor(p.key, act, false, p.distance) && !act.interactive) {
             LOG("perform: '%s' not interactive, walking to its anchor", p.spoken.c_str());
             speech::Say(text::Mod("prompt_approach"));
             autowalk::WalkTo(act.pos, p.spoken, 0.8f);
@@ -1977,6 +2002,13 @@ void PerformCurrent() {
                 }
         }
     }
+    if (g.kind == gesture::kLook)  // a look-around view: the scan stops when anything but a look hint is drawn
+        g.found = [movie] {
+            std::lock_guard lk(g_mu);
+            for (auto& [m, q] : g_prompts)
+                if (m != movie && q.visible && !q.ended && !IsLookHint(q) && !q.spoken.empty()) return true;
+            return false;
+        };
     g.screenPos = [movie](float& x, float& y) {
         std::lock_guard lk(g_mu);
         auto it = g_prompts.find(movie);

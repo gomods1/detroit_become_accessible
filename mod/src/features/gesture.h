@@ -21,6 +21,7 @@ struct Spec {
     std::function<bool()> finished;  // true once the prompt succeeded / failed / hid (ends holds and mashes)
     int maxHoldMs = 30000;           // kHold: let go after this long even if `finished` never says so
     std::function<bool(float&, float&)> screenPos;  // kLook: the prompt's screen position (-1..1), false if gone
+    std::function<bool()> found;  // kLook: another prompt is drawn (stops the camera scan of a look-around view)
 };
 
 void Perform(Spec s);
