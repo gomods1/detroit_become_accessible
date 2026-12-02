@@ -77,8 +77,10 @@ const std::vector<abc::Injection>& Injections() {
         {"QDF_setProgressValue", "DBHA_iprogress", 1, "GLOBAL_ACTION_01"},
         // The mod's settings page in the game's Options (features/settings): the objects it needs, protected
         // members included. QDF_OnInitialize also keeps its DBHA_trace call (chain).
-        {"QDF_OnInitialize", "DBHA_optinit", 1, "MENU_OPTIONS_PC", {"_menu"}, true},
-        {"setFromMainMenu", "DBHA_optmain", 1, "MenuMainOptions", {"_list", "_menuButtons", "_onButtonValidate"}},
+        // Built when the player opens Options (QDF_onShow), never during a level load: a hang (session 28, 1 of
+        // 21 pause-menu loops) came while the main menu's options movie was built at QDF_OnInitialize.
+        {"QDF_onShow", "DBHA_optinit", 1, "MENU_OPTIONS_01", {"_menu"}, true},
+        {"show", "DBHA_optmain", 0, "MenuMainOptions", {"_list", "_menuButtons", "_onButtonValidate"}},
         {"setInitVars", "DBHA_optpage", 0, "MenuOptionsPage", {"_list", "_container"}},
         {"_changeChoice", "DBHA_choice", 1, "MenuChoicesList_v2", {"_data"}},
         // Discovery: every other C++ -> AS3 entry point (QDF_*), with its first argument.

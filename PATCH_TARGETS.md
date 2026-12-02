@@ -28,9 +28,9 @@ Verified = observed working in the running game (date). Everything else is label
 | `SurveyPopup.show` | DBHA_popup(this) | CyberLife survey questions 2..N (QDF_next -> displayPopup); verified 2026-11-28 |
 | `MainDisplay.show(instant)` (POLICEWORKS_INTERFACE_01) | DBHA_pwpage(this, instant) | 03C case file page; instant=true during the scan-all animation (ignored); verified 2026-11-28 |
 | `UpdatableListEntry.show` | DBHA_pwscan(this) | 03C "scan all files" entry (hold the shown key); verified 2026-11-28 |
-| `MENU_OPTIONS_PC.QDF_OnInitialize(vars)` + member `_menu` (chained: DBHA_trace too) | DBHA_optinit | mod settings page created + `addPage` (features/settings); verified 2026-12-02 |
-| `MenuMainOptions.setFromMainMenu` + `_list`, `_menuButtons`, `_onButtonValidate` | DBHA_optmain | "DETROIT ACCESS" button in the options list; verified 2026-12-02 |
-| `MenuOptionsPage.setInitVars` + `_list`, `_container` | DBHA_optpage | the page's controls (only on page id 14); verified 2026-12-02 |
+| `MENU_OPTIONS_01.QDF_onShow(vars)` + member `_menu` (chained: DBHA_trace too) | DBHA_optinit | the player opens Options: mod settings page created + `addPage` + `setInitVars({})` (features/settings); verified 2026-12-02. (First built at MENU_OPTIONS_PC.QDF_OnInitialize, i.e. during level loads: moved after a hang, see STATUS session 28) |
+| `MenuMainOptions.show` + `_list`, `_menuButtons`, `_onButtonValidate` | DBHA_optmain | "DETROIT ACCESS" button in the options list (once per movie); verified 2026-12-02 |
+| `MenuOptionsPage.setInitVars` + `_list`, `_container` | DBHA_optpage | the page's controls (only on page id 14, called by the mod itself); verified 2026-12-02 |
 | `MenuChoicesList_v2._changeChoice(index)` + `_data` | DBHA_choice | a setting's new value; `_data` also lends the mod a typed Vector.<MenuChoiceData>; verified 2026-12-02 |
 
 Members (abc::Injection::members) are read in the injected prologue with `getlocal0; getproperty <trait QName>`, the

@@ -24,6 +24,17 @@ players start with Off.
   ones 2.0-2.6 s, mash 3.45 s, two-option 10.95 s (as session 27).
 - Load-crash re-measure (AS3 change): crashloop_vanilla.sh 10 with the mod, CONTINUAR route: **10/10 alive**
   (dumps/s28_crashloop.txt). The script now takes DBH_LAUNCH=direct and does the focus click.
+- **Stability of the settings page (all crash / hang loops, this build)**: CONTINUAR loop 10/10; chapter-select loop
+  (crashloop.sh "SOCIOS" "LLEGAN A LA ESCENA") 15/15; new tools/playtest/crashloop_pauseopts.sh (CONTINUAR -> pause ->
+  Options -> DETROIT ACCESS -> change the value and back -> MENÚ PRINCIPAL -> CONTINUAR: three options movies with the
+  page destroyed around level loads): **1 hang in 21** with the page built at QDF_OnInitialize (run 1: UI frame
+  stalled while the main menu's options movie was being built during the level -> menu transition; a game thread
+  waiting in its cross-thread dispatch FUN_140302550, no mod code on any blocked stack; dumps/s28_hang_pauseopts1.dmp,
+  tools/re/allstacks.py), 20/20 with the page disabled (dev flags skip_DBHA_opt*). Not proven causal, but the page is
+  now built **only when the player opens Options** (MENU_OPTIONS_01.QDF_onShow + MenuMainOptions.show; setInitVars({})
+  hands over the page's members): nothing at startup or during loads. Lazy build: **30/30** pause loops clean; the
+  page verified from the main menu and the pause menu. (The 8 gcwatch "skipped root push" lines at ~10 s are in every
+  log since session 24: not new.)
 - screens: descriptions are read once two reads 150 ms apart agree (max 2.5 s): page titles type themselves out and
   "Detroit Acce" was read cut; now "Detroit Access. <help>".
 - Strings settings_title, set_timed, set_timed_help, set_off, set_times_15/2/3 in 25 languages (translator agent;

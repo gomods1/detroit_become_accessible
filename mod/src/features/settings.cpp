@@ -140,7 +140,7 @@ bool MakeChoiceVector(void* movie, gfx::Value* out) {
     return gfx::Invoke(grabbed, "slice", out, sl, 2) && gfx::IsObject(*out);
 }
 
-// MENU_OPTIONS_PC.QDF_OnInitialize: [this, vars, _menu]
+// MENU_OPTIONS_01.QDF_onShow(vars): [this, vars, _menu] (the player opens Options)
 void OnOptionsInit(void* movie, const gfx::Value* a, unsigned n) {
     if (n < 3 || !gfx::IsObject(a[2])) return;
     if (!Once(movie, 0)) return;
@@ -153,11 +153,15 @@ void OnOptionsInit(void* movie, const gfx::Value* a, unsigned n) {
     if (!gfx::CreateObject(movie, "comData.menu_options_01.pages.MenuOptionsPage", &page, args, 3)) return;
     bool ok = gfx::Invoke(a[2], "addPage", &r, &page, 1);
     LOG("settings: options page %d added (%d)", kPageId, ok);
+    // Its controls: setInitVars hands the mod the page's protected _list and _container (OnPageInit).
+    gfx::Value vars;
+    if (gfx::CreateObject(movie, "Object", &vars)) gfx::Invoke(page, "setInitVars", &r, &vars, 1);
 }
 
-// MenuMainOptions.setFromMainMenu: [this, fromMainMenu, _list, _menuButtons, _onButtonValidate]
+// MenuMainOptions.show: [this, _list, _menuButtons, _onButtonValidate] (inside QDF_onShow, after OnOptionsInit;
+// again each time the main list comes back: once per movie)
 void OnMainPage(void* movie, const gfx::Value* a, unsigned n) {
-    if (n < 5 || !gfx::IsObject(a[2]) || !gfx::IsObject(a[3]) || !gfx::IsObject(a[4])) return;
+    if (n < 4 || !gfx::IsObject(a[1]) || !gfx::IsObject(a[2]) || !gfx::IsObject(a[3])) return;
     if (!Once(movie, 1)) return;
     std::string label = text::Mod("settings_title");
     gfx::Value args[3];
@@ -171,10 +175,10 @@ void OnMainPage(void* movie, const gfx::Value* a, unsigned n) {
     gfx::SetMember(bt, "targetID", id);
     gfx::Value ev[2];
     ev[0].SetString("MenuComponent.Validate");  // MenuComponent.VALIDATE
-    ev[1].CopyFrom(a[4]);
+    ev[1].CopyFrom(a[3]);
     bool l = gfx::Invoke(bt, "addEventListener", &r, ev, 2);
-    bool p = gfx::Invoke(a[3], "push", &r, &bt, 1);
-    bool c = gfx::Invoke(a[2], "addComponent", &r, &bt, 1);
+    bool p = gfx::Invoke(a[2], "push", &r, &bt, 1);
+    bool c = gfx::Invoke(a[1], "addComponent", &r, &bt, 1);
     LOG("settings: main list button added (listener %d, push %d, list %d)", l, p, c);
 }
 
