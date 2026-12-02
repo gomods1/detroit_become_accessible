@@ -135,6 +135,12 @@ SEQ:0201C_sUnlockReconBatAndroid/Analysis=Un autre moment : une silhouette filai
 SEQ:0201C_sShowerCurtain/CamIco=Connor tire un rideau de douche crasseux. Derrière, le carrelage est couvert du même gribouillis, rA9, écrit encore et encore en lettres sombres et tremblantes.
 SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor, de dos dans le couloir sombre, RK800 lumineux sur sa veste, fait face à la porte de la cuisine ; au fond, une petite lampe éclaire le mur.
 SEQ:0201C_sTimerHankLeave/ENDING2=Gros plan sur le visage de Connor, l'anneau bleu allumé à sa tempe. Hank, cheveux et barbe gris, se tient tout contre son épaule, puis détourne la tête.
+SEQ:0201C_sCorridorBackyardDoor/mStart=Connor, de profil, se tient devant la porte de derrière, au bout du couloir sombre, l'anneau de sa tempe brillant en bleu sur la peinture craquelée et écaillée.
+SEQ:0201C_sLookAtWindow4/mLookat=La lumière pâle d'une fenêtre tombe en barres sur la cuisine et zèbre un vieux matelas appuyé contre le mur, ainsi que quiconque passe devant ; vaisselle sale et détritus jonchent le carrelage.
+SEQ:0201C_sLookAtWindow3/mLookat=Des rais de lumière pâle traversent en oblique la brume de la cuisine, sur une chaise en bois et le carrelage, où le cadre de la fenêtre projette un quadrillage d'ombre ; des planches sont appuyées contre le mur du fond.
+SEQ:0201C_sDefaultShot/Movie=Dans le salon, Connor, de dos, se tient devant un fauteuil recouvert d'une couverture rouge, des sacs-poubelle entassés à côté, Hank à ses côtés ; tout près, un policier consulte une tablette dans la lumière crue d'un projecteur.
+SEQ:0201C_sBedroomCloset/mStart=Dans la chambre, sous un drapeau américain accroché au mur, un technicien de la police scientifique en combinaison blanche marquée CSI se tient près d'un matelas nu. Connor saisit les portes du placard, les ouvre en grand et regarde à l'intérieur.
+SEQ:0201C_sBedroomMagazine/Movie=Sur une petite table éclairée par une lampe de bureau, Connor feuillette une pile de magazines sur papier glacé, une femme blonde en couverture du premier, et en brandit un à la couverture violette brillante, au titre en lettres roses tout en arabesques.
 
 # 01KB Un nouveau foyer (observé dans shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=La chambre d'Alice. Alice se glisse à quatre pattes sous une tente de draps dressée dans un coin, éclairée de guirlandes lumineuses multicolores.

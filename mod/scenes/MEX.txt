@@ -136,6 +136,12 @@ SEQ:0201C_sUnlockReconBatAndroid/Analysis=Otro momento: una figura de líneas en
 SEQ:0201C_sShowerCurtain/CamIco=Connor corre una cortina de regadera mugrosa. Los azulejos de atrás están cubiertos del mismo garabato, rA9, escrito una y otra vez con letras oscuras y temblorosas.
 SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor, de espaldas en el pasillo a oscuras, con RK800 iluminado en el saco, mira hacia la puerta de la cocina; al fondo, una lamparita ilumina la pared.
 SEQ:0201C_sTimerHankLeave/ENDING2=Primer plano del rostro de Connor, con el anillo azul encendido en la sien. Hank, canoso y con barba, está pegado a su hombro y luego voltea la cabeza hacia otro lado.
+SEQ:0201C_sCorridorBackyardDoor/mStart=Connor, de perfil, se detiene frente a la puerta trasera al fondo del pasillo a oscuras, con el anillo de la sien brillando en azul contra la pintura cuarteada y descarapelada.
+SEQ:0201C_sLookAtWindow4/mLookat=Por una ventana entra una luz pálida que cae en franjas sobre la cocina y raya un colchón viejo recargado en la pared y a cualquiera que pase por enfrente; el piso de mosaico está regado de trastes sucios y basura.
+SEQ:0201C_sLookAtWindow3/mLookat=Haces de luz pálida atraviesan en diagonal la neblina de la cocina y caen sobre una silla de madera y el piso de mosaico, donde el marco de la ventana proyecta una cuadrícula de sombra; al fondo, unas tablas recargadas en la pared.
+SEQ:0201C_sDefaultShot/Movie=En la sala, Connor, de espaldas, está frente a un sillón cubierto con una cobija roja, con bolsas de basura amontonadas al lado y Hank junto a él; cerca, un policía revisa una tableta bajo la luz intensa de un reflector.
+SEQ:0201C_sBedroomCloset/mStart=En la recámara, bajo una bandera estadounidense colgada en la pared, un perito con overol blanco de CSI está junto a un colchón sin sábanas. Connor agarra las puertas del clóset, las abre de par en par y mira adentro.
+SEQ:0201C_sBedroomMagazine/Movie=Sobre una mesita iluminada por una lámpara de escritorio, Connor hojea una pila de revistas satinadas, con una mujer rubia en la portada de la primera, y levanta una de portada morada y brillante con letras rosas llenas de florituras.
 
 # 01KB Un nuevo hogar (observado en shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=La habitación de Alice. Alice se mete gateando en una casita de sábanas en el rincón, iluminada con series de luces de colores.

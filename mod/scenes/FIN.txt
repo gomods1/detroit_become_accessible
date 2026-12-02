@@ -135,6 +135,12 @@ SEQ:0201C_sUnlockReconBatAndroid/Analysis=Toinen hetki: rautalankahahmo tuolilla
 SEQ:0201C_sShowerCurtain/CamIco=Connor vetää syrjään likaisen suihkuverhon. Sen takana laatat ovat täynnä samaa töherrystä, rA9, kirjoitettuna yhä uudelleen tummin, vapisevin kirjaimin.
 SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor seisoo pimeässä käytävässä selin meihin, RK800 hehkuu hänen takissaan, kasvot keittiön oviaukkoa kohti; sen takana pieni lamppu valaisee seinää.
 SEQ:0201C_sTimerHankLeave/ENDING2=Lähikuva Connorin kasvoista, sininen rengas hehkuu ohimolla. Harmaahiuksinen ja partainen Hank seisoo aivan hänen olkansa vieressä ja kääntää sitten päänsä pois.
+SEQ:0201C_sCorridorBackyardDoor/mStart=Connor seisoo profiilissa takaovella pimeän käytävän päässä, ja ohimon rengas hehkuu sinisenä halkeillutta, hilseilevää maalia vasten.
+SEQ:0201C_sLookAtWindow4/mLookat=Ikkunasta lankeaa kalpeaa valoa juovina keittiön poikki, ja se raidoittaa seinää vasten nojaavan vanhan patjan ja jokaisen ohi kulkevan; likaisia astioita ja roskia lojuu pitkin laattalattiaa.
+SEQ:0201C_sLookAtWindow3/mLookat=Kalpeat valokeilat viistävät keittiön utuisen ilman läpi puutuolin ja laattalattian ylle, ja ikkunanpuitteet heittävät lattialle varjoristikon; perimmäistä seinää vasten nojaa lankkuja.
+SEQ:0201C_sDefaultShot/Movie=Olohuoneessa Connor seisoo selin meihin nojatuolin edessä, jonka päälle on levitetty punainen huopa, vieressä kasa jätesäkkejä ja Hank hänen rinnallaan; lähellä poliisi tutkii tablettia valonheittimen häikäisevässä valossa.
+SEQ:0201C_sBedroomCloset/mStart=Makuuhuoneessa, seinälle ripustetun Yhdysvaltain lipun alla, valkoiseen CSI-haalariin pukeutunut rikosteknikko seisoo paljaan patjan vieressä. Connor tarttuu vaatekaapin oviin, vetää ne auki ja katsoo sisään.
+SEQ:0201C_sBedroomMagazine/Movie=Pöytälampun valaisemalla pikkupöydällä Connor selaa pinoa kiiltäviä aikakauslehtiä, päällimmäisen kannessa vaalea nainen, ja nostaa esiin lehden, jonka kiiltävää violettia kantta koristaa kiemurainen vaaleanpunainen teksti.
 
 # 01KB Uusi koti (havaittu: shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alicen huone. Alice ryömii nurkassa lakanoista tehtyyn telttaan, jota valaisevat värikkäät valosarjat.

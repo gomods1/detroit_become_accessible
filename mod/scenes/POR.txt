@@ -135,6 +135,12 @@ SEQ:0201C_sUnlockReconBatAndroid/Analysis=Outro momento: uma figura de arame num
 SEQ:0201C_sShowerCurtain/CamIco=O Connor puxa uma cortina de duche imunda. Os azulejos por trás estão cobertos do mesmo rabisco, rA9, escrito vezes sem conta em letras escuras e trémulas.
 SEQ:0201C_sCorridorLivingDorBlood/Movie=O Connor está de costas no corredor às escuras, com RK800 aceso no casaco, virado para a porta da cozinha; ao fundo, um pequeno candeeiro ilumina a parede.
 SEQ:0201C_sTimerHankLeave/ENDING2=Grande plano do rosto do Connor, com o anel azul aceso na têmpora. O Hank, grisalho e de barba, está mesmo encostado ao ombro dele e depois desvia a cabeça.
+SEQ:0201C_sCorridorBackyardDoor/mStart=O Connor está de perfil junto à porta das traseiras, ao fundo do corredor às escuras, com o anel da têmpora a brilhar azul contra a tinta estalada e descascada.
+SEQ:0201C_sLookAtWindow4/mLookat=Uma luz pálida entra por uma janela e cai às riscas sobre a cozinha, listrando um colchão velho encostado à parede e quem passa à frente; o chão de mosaico está juncado de loiça suja e lixo.
+SEQ:0201C_sLookAtWindow3/mLookat=Feixes de luz pálida atravessam na diagonal a neblina da cozinha e caem sobre uma cadeira de madeira e o chão de mosaico, onde o caixilho da janela projeta uma grelha de sombra; ao fundo, umas tábuas encostadas à parede.
+SEQ:0201C_sDefaultShot/Movie=Na sala, o Connor está de costas diante de um cadeirão coberto com uma manta vermelha, com sacos do lixo amontoados ao lado e o Hank junto dele; ali perto, um agente consulta um tablet à luz crua de um projetor.
+SEQ:0201C_sBedroomCloset/mStart=No quarto, debaixo de uma bandeira americana pendurada na parede, um técnico forense de fato branco da CSI está junto a um colchão sem lençóis. O Connor agarra as portas do roupeiro, abre-as de par em par e espreita lá para dentro.
+SEQ:0201C_sBedroomMagazine/Movie=Numa mesinha iluminada por um candeeiro de secretária, o Connor folheia uma pilha de revistas de papel brilhante, com uma mulher loira na capa da primeira, e ergue uma de capa roxa e brilhante com letras cor-de-rosa cheias de arabescos.
 
 # 01KB Um novo lar (observado em shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=O quarto da Alice. A Alice entra de gatas numa tenda de lençóis ao canto, iluminada por fios de luzes coloridas.

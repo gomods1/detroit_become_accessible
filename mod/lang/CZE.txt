@@ -109,6 +109,7 @@ prompt_not_found=Žádná akce se tu neobjevuje.
 sweep_start=Rozhlížím se.
 door_first=Cesta nevede; nejdřív: {1}.
 leave_view=Opouštím tento pohled.
+leave_stuck=Pohled zůstává otevřený: hra čeká na jednu ze svých akcí.
 tuto_key=Použijte {1}.
 marker_search=Hledám možné pohyby.
 marker_count={1} možných pohybů. Tabulátor: další; Enter: provést.

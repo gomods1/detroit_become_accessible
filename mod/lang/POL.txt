@@ -112,6 +112,7 @@ prompt_not_found=Żadna akcja się tu nie pojawia.
 sweep_start=Rozglądam się.
 door_first=Brak drogi; najpierw: {1}.
 leave_view=Opuszczam ten widok.
+leave_stuck=Widok pozostaje otwarty: gra czeka na jedną ze swoich akcji.
 tuto_key=Naciśnij {1}.
 marker_search=Szukam możliwych ruchów.
 marker_count={1} możliwych ruchów. Tab: następny; Enter: wykonaj.

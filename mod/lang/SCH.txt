@@ -106,6 +106,7 @@ prompt_not_found=这里没有出现任何动作。
 sweep_start=正在环顾四周。
 door_first=没有路径；先执行：{1}。
 leave_view=离开此视角。
+leave_stuck=此视角仍保持打开：游戏正在等待它的某个操作。
 tuto_key=按键：{1}。
 marker_search=正在寻找可行的动作。
 marker_count={1}个可行的动作。Tab键：下一个；回车键：执行。

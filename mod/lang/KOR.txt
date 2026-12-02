@@ -106,6 +106,7 @@ prompt_not_found=이곳에는 행동이 나타나지 않습니다.
 sweep_start=주변을 둘러봅니다.
 door_first=경로가 없어 먼저 이것을 합니다: {1}.
 leave_view=이 시점에서 나갑니다.
+leave_stuck=시점이 그대로 유지됩니다. 게임이 특정 동작을 기다리고 있습니다.
 tuto_key=키: {1}.
 marker_search=가능한 동작을 찾는 중입니다.
 marker_count=가능한 동작 {1}개. 탭: 다음. 엔터: 실행.

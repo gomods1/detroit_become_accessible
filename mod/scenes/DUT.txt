@@ -135,6 +135,12 @@ SEQ:0201C_sUnlockReconBatAndroid/Analysis=Een ander moment: een draadfiguur op e
 SEQ:0201C_sShowerCurtain/CamIco=Connor schuift een smerig douchegordijn opzij. De tegels erachter zijn bedekt met hetzelfde gekrabbel, rA9, steeds opnieuw geschreven in donkere, beverige letters.
 SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor staat met zijn rug naar ons toe in de donkere gang, RK800 oplichtend op zijn jack, met zijn gezicht naar de keukendeur; daarachter verlicht een klein lampje de muur.
 SEQ:0201C_sTimerHankLeave/ENDING2=Close-up van Connors gezicht, de blauwe ring op zijn slaap verlicht. Hank, met grijs haar en een baard, staat vlak bij zijn schouder en draait dan zijn hoofd weg.
+SEQ:0201C_sCorridorBackyardDoor/mStart=Connor staat en profil bij de achterdeur aan het eind van de donkere gang, de ring op zijn slaap blauw oplichtend tegen gebarsten, afbladderende verf.
+SEQ:0201C_sLookAtWindow4/mLookat=Bleek licht valt door een raam in banen over de keuken en tekent strepen op een oude matras die tegen de muur staat en op iedereen die erlangs loopt; vuile vaat en afval liggen verspreid over de tegelvloer.
+SEQ:0201C_sLookAtWindow3/mLookat=Bundels bleek licht vallen schuin door de nevel in de keuken, over een houten stoel en de tegelvloer, waar het raamkozijn een raster van schaduw werpt; tegen de achterste muur staan planken.
+SEQ:0201C_sDefaultShot/Movie=In de woonkamer staat Connor met zijn rug naar ons toe voor een fauteuil met een rode deken eroverheen, met vuilniszakken ernaast opgestapeld en Hank aan zijn zijde; vlakbij bestudeert een agent een tablet in het felle licht van een schijnwerper.
+SEQ:0201C_sBedroomCloset/mStart=In de slaapkamer, onder een Amerikaanse vlag aan de muur, staat een forensisch rechercheur in een witte CSI-overall bij een kale matras. Connor pakt de kastdeuren vast, trekt ze open en kijkt erin.
+SEQ:0201C_sBedroomMagazine/Movie=Op een tafeltje in het licht van een bureaulamp bladert Connor door een stapel glossy tijdschriften, met een blonde vrouw op de bovenste cover, en houdt er een omhoog met een glanzend paarse cover vol sierlijke roze letters.
 
 # 01KB Een nieuw thuis (waargenomen in shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=De kamer van Alice. Alice kruipt in de hoek in een tent van lakens, verlicht door snoeren met gekleurde lampjes.

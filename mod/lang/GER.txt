@@ -106,6 +106,7 @@ prompt_not_found=Hier erscheint keine Aktion.
 sweep_start=Ich sehe mich um.
 door_first=Kein Weg; ich öffne zuerst {1}.
 leave_view=Diese Ansicht wird verlassen.
+leave_stuck=Die Ansicht bleibt offen: Das Spiel wartet auf eine seiner Aktionen.
 tuto_key=Taste: {1}.
 marker_search=Ich suche die möglichen Bewegungen.
 marker_count={1} mögliche Bewegungen. Tab: nächste; Eingabe: ausführen.

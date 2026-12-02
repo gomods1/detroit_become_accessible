@@ -135,6 +135,12 @@ SEQ:0201C_sUnlockReconBatAndroid/Analysis=Un altro momento: una figura a fil di 
 SEQ:0201C_sShowerCurtain/CamIco=Connor scosta una lurida tenda della doccia. Le piastrelle dietro sono coperte dello stesso scarabocchio, rA9, scritto più e più volte in lettere scure e tremolanti.
 SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor è in piedi di spalle nel corridoio buio, la scritta RK800 illuminata sulla giacca, rivolto verso la porta della cucina; più in là, una piccola lampada illumina la parete.
 SEQ:0201C_sTimerHankLeave/ENDING2=Primo piano del volto di Connor, con l'anello blu acceso sulla tempia. Hank, capelli e barba grigi, gli sta proprio accanto alla spalla, poi volta la testa dall'altra parte.
+SEQ:0201C_sCorridorBackyardDoor/mStart=Connor è di profilo davanti alla porta sul retro, in fondo al corridoio buio, con l'anello sulla tempia che brilla di blu contro la vernice crepata e scrostata.
+SEQ:0201C_sLookAtWindow4/mLookat=Una luce pallida entra da una finestra e cade a strisce sulla cucina, rigando un vecchio materasso appoggiato al muro e chiunque passi lì davanti; piatti sporchi e rifiuti ingombrano il pavimento piastrellato.
+SEQ:0201C_sLookAtWindow3/mLookat=Fasci di luce pallida attraversano di sbieco la foschia della cucina, su una sedia di legno e sul pavimento piastrellato, dove il telaio della finestra proietta una griglia d'ombra; in fondo, alcune assi appoggiate alla parete.
+SEQ:0201C_sDefaultShot/Movie=In soggiorno, Connor è di spalle davanti a una poltrona su cui è stesa una coperta rossa, con sacchi della spazzatura ammucchiati accanto e Hank al suo fianco; lì vicino, un agente consulta un tablet nella luce abbagliante di un faro.
+SEQ:0201C_sBedroomCloset/mStart=In camera da letto, sotto una bandiera americana appesa al muro, un agente della scientifica in tuta bianca con la scritta CSI è in piedi accanto a un materasso spoglio. Connor afferra le ante dell'armadio, le spalanca e guarda dentro.
+SEQ:0201C_sBedroomMagazine/Movie=Su un tavolino illuminato da una lampada da scrivania, Connor sfoglia una pila di riviste patinate, con una donna bionda sulla copertina della prima, e ne solleva una dalla copertina viola lucida, con il titolo in svolazzanti lettere rosa.
 
 # 01KB Una nuova casa (osservato in shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=La stanza di Alice. Alice si infila carponi in una tenda di lenzuola nell'angolo, illuminata da fili di lucine colorate.

@@ -106,6 +106,7 @@ prompt_not_found=Ingen handling dyker upp här.
 sweep_start=Jag ser mig omkring.
 door_first=Ingen väg; jag öppnar {1} först.
 leave_view=Lämnar den här vyn.
+leave_stuck=Vyn förblir öppen: spelet väntar på en av sina handlingar.
 tuto_key=Tangent: {1}.
 marker_search=Jag letar efter möjliga rörelser.
 marker_count={1} möjliga rörelser. Tabb: nästa; Enter: utför den.

@@ -106,6 +106,7 @@ prompt_not_found=Der dukker ingen handling op her.
 sweep_start=Jeg ser mig omkring.
 door_first=Ingen vej; jeg åbner først {1}.
 leave_view=Forlader denne visning.
+leave_stuck=Visningen forbliver åben: spillet venter på en af sine handlinger.
 tuto_key=Tast: {1}.
 marker_search=Jeg leder efter de mulige bevægelser.
 marker_count={1} mulige bevægelser. Tab: næste; Enter: udfør den.

@@ -135,6 +135,12 @@ SEQ:0201C_sUnlockReconBatAndroid/Analysis=Ein weiterer Moment: eine Drahtgitterf
 SEQ:0201C_sShowerCurtain/CamIco=Connor zieht einen schmuddeligen Duschvorhang zurück. Die Fliesen dahinter sind mit demselben Gekritzel bedeckt, rA9, immer und immer wieder in dunklen, zittrigen Buchstaben geschrieben.
 SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor steht mit dem Rücken zu uns im dunklen Flur, RK800 leuchtet auf seiner Jacke, den Blick zur Küchentür; dahinter beleuchtet eine kleine Lampe die Wand.
 SEQ:0201C_sTimerHankLeave/ENDING2=Nahaufnahme von Connors Gesicht, der blaue Ring an seiner Schläfe leuchtet. Hank, grauhaarig und bärtig, steht direkt an seiner Schulter und wendet dann den Kopf ab.
+SEQ:0201C_sCorridorBackyardDoor/mStart=Connor steht im Profil an der Hintertür am Ende des dunklen Flurs, der Ring an seiner Schläfe leuchtet blau vor rissiger, abblätternder Farbe.
+SEQ:0201C_sLookAtWindow4/mLookat=Fahles Licht fällt durch ein Fenster in Streifen über die Küche und zeichnet Streifen auf eine alte Matratze, die an der Wand lehnt, und auf jeden, der vorbeigeht; schmutziges Geschirr und Müll liegen über den Fliesenboden verstreut.
+SEQ:0201C_sLookAtWindow3/mLookat=Bahnen von fahlem Licht fallen schräg durch den Dunst in der Küche, auf einen Holzstuhl und den Fliesenboden, wo der Fensterrahmen ein Gitter aus Schatten wirft; an der hinteren Wand lehnen Bretter.
+SEQ:0201C_sDefaultShot/Movie=Im Wohnzimmer steht Connor mit dem Rücken zu uns vor einem Sessel, über dem eine rote Decke liegt, daneben ein Haufen Müllsäcke, Hank an seiner Seite; in der Nähe studiert ein Polizist im grellen Licht eines Scheinwerfers ein Tablet.
+SEQ:0201C_sBedroomCloset/mStart=Im Schlafzimmer steht unter einer amerikanischen Flagge an der Wand ein Spurensicherer im weißen CSI-Overall neben einer nackten Matratze. Connor packt die Schranktüren, zieht sie auf und schaut hinein.
+SEQ:0201C_sBedroomMagazine/Movie=Auf einem kleinen Tisch im Licht einer Schreibtischlampe blättert Connor einen Stapel Hochglanzmagazine durch, auf dem obersten Cover eine blonde Frau, und hält eines mit glänzend lila Cover und verschnörkelter rosa Schrift hoch.
 
 # 01KB Ein neues Zuhause (beobachtet in shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alices Zimmer. Alice krabbelt in der Ecke in ein Zelt aus Laken, beleuchtet von bunten Lichterketten.

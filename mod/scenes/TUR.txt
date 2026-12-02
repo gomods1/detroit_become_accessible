@@ -135,6 +135,12 @@ SEQ:0201C_sUnlockReconBatAndroid/Analysis=Başka bir an: ocağın yanında bir s
 SEQ:0201C_sShowerCurtain/CamIco=Connor kirli bir duş perdesini çekiyor. Arkasındaki fayanslar aynı karalamayla kaplı: rA9, koyu, titrek harflerle tekrar tekrar yazılmış.
 SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor karanlık koridorda sırtı bize dönük duruyor, ceketinde RK800 yazısı parlıyor; yüzü mutfak kapısına dönük, ötede küçük bir lamba duvarı aydınlatıyor.
 SEQ:0201C_sTimerHankLeave/ENDING2=Connor'ın yüzüne yakın çekim, şakağındaki mavi halka parlıyor. Kır saçlı, sakallı Hank tam omzunun dibinde duruyor, sonra başını öbür yana çeviriyor.
+SEQ:0201C_sCorridorBackyardDoor/mStart=Connor karanlık koridorun sonundaki arka kapının önünde profilden duruyor; şakağındaki halka, çatlamış ve dökülen boyanın önünde mavi mavi parlıyor.
+SEQ:0201C_sLookAtWindow4/mLookat=Bir pencereden giren solgun ışık mutfağa şeritler hâlinde düşüyor; duvara dayalı eski bir şilteyi ve önünden geçen herkesi çizgi çizgi boyuyor. Fayans zemine kirli bulaşıklar ve çöpler saçılmış.
+SEQ:0201C_sLookAtWindow3/mLookat=Solgun ışık huzmeleri mutfaktaki pusu çapraz kesip ahşap bir sandalyenin ve fayans zeminin üzerine düşüyor; pencere çerçevesi zemine ızgara gibi bir gölge düşürüyor. Arka duvara tahtalar dayanmış.
+SEQ:0201C_sDefaultShot/Movie=Oturma odasında Connor, sırtı bize dönük, üzerine kırmızı bir battaniye örtülmüş bir koltuğun önünde duruyor; koltuğun yanına çöp torbaları yığılmış, Hank de yanında. Yakında bir polis, bir projektörün göz kamaştırıcı ışığında bir tableti inceliyor.
+SEQ:0201C_sBedroomCloset/mStart=Yatak odasında, duvara asılı bir Amerikan bayrağının altında, beyaz CSI tulumlu bir olay yeri inceleme uzmanı çıplak bir şiltenin yanında duruyor. Connor dolabın kapaklarını kavrayıp açıyor ve içine bakıyor.
+SEQ:0201C_sBedroomMagazine/Movie=Bir masa lambasının aydınlattığı küçük bir masada Connor bir yığın parlak dergiyi karıştırıyor; en üsttekinin kapağında sarışın bir kadın var. Sonra parlak mor kapaklı, üzerinde kıvrımlı pembe harfler olan bir dergiyi kaldırıyor.
 
 # 01KB Yeni bir ev (shots/capture/01KB içinde gözlemlendi, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alice'in odası. Alice, köşede çarşaflardan yapılmış, renkli ışık zincirleriyle aydınlatılmış bir çadırın içine emekleyerek giriyor.

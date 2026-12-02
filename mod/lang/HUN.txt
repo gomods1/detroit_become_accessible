@@ -106,6 +106,7 @@ prompt_not_found=Itt nem jelenik meg művelet.
 sweep_start=Körülnézés.
 door_first=Nincs útvonal; előbb ezt nyitom ki: {1}.
 leave_view=Kilépés ebből a nézetből.
+leave_stuck=A nézet nyitva marad: a játék valamelyik saját műveletére vár.
 tuto_key=Billentyű: {1}.
 marker_search=A lehetséges mozdulatok keresése.
 marker_count={1} lehetséges mozdulat. Tab: következő; Enter: végrehajtás.

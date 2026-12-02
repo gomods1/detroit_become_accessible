@@ -135,6 +135,12 @@ SEQ:0201C_sUnlockReconBatAndroid/Analysis=Další okamžik: drátěná postava n
 SEQ:0201C_sShowerCurtain/CamIco=Connor odhrne špinavý sprchový závěs. Dlaždice za ním pokrývá stále týž nápis, rA9, psaný znovu a znovu tmavými, roztřesenými písmeny.
 SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor stojí v temné chodbě zády k nám, na bundě mu svítí RK800, a hledí ke dveřím do kuchyně; za nimi malá lampa osvětluje zeď.
 SEQ:0201C_sTimerHankLeave/ENDING2=Detail Connorovy tváře, modrý kroužek na spánku mu svítí. Hank, šedivý a vousatý, stojí těsně u jeho ramene a pak odvrátí hlavu.
+SEQ:0201C_sCorridorBackyardDoor/mStart=Connor stojí z profilu u zadních dveří na konci temné chodby a kroužek na spánku mu modře svítí proti popraskané, oprýskané barvě.
+SEQ:0201C_sLookAtWindow4/mLookat=Bledé světlo z okna dopadá v pruzích do kuchyně a kreslí pruhy na starou matraci opřenou o zeď i na každého, kdo jde kolem; po dlaždicích se válí špinavé nádobí a odpadky.
+SEQ:0201C_sLookAtWindow3/mLookat=Paprsky bledého světla šikmo prostupují oparem v kuchyni a padají na dřevěnou židli a dlaždicovou podlahu, kam okenní rám vrhá mřížku stínu; u zadní stěny jsou opřená prkna.
+SEQ:0201C_sDefaultShot/Movie=V obýváku stojí Connor zády k nám před křeslem přikrytým červenou dekou, vedle se kupí pytle s odpadky a po jeho boku stojí Hank; nedaleko si policista v ostrém světle reflektoru prohlíží tablet.
+SEQ:0201C_sBedroomCloset/mStart=V ložnici pod americkou vlajkou pověšenou na zdi stojí technik v bílé kombinéze CSI u holé matrace. Connor uchopí dvířka skříně, rozevře je a nahlédne dovnitř.
+SEQ:0201C_sBedroomMagazine/Movie=Na stolku osvětleném stolní lampou listuje Connor hromádkou lesklých časopisů, na obálce toho horního je blondýnka, a zvedne jeden s lesklou fialovou obálkou a růžovým zakrouceným písmem.
 
 # 01KB Nový domov (pozorováno v shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alicin pokoj. Alice leze do stanu z prostěradel v rohu, osvětleného řetězy barevných světýlek.

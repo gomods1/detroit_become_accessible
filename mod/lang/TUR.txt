@@ -106,6 +106,7 @@ prompt_not_found=Burada hiçbir eylem görünmüyor.
 sweep_start=Etrafa bakılıyor.
 door_first=Yol yok; önce şu açılıyor: {1}.
 leave_view=Bu görünümden çıkılıyor.
+leave_stuck=Görünüm açık kalıyor: oyun kendi eylemlerinden birini bekliyor.
 tuto_key=Tuş: {1}.
 marker_search=Olası hareketler aranıyor.
 marker_count={1} olası hareket. Tab: sonraki; Enter: yap.

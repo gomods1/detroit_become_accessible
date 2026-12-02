@@ -112,6 +112,7 @@ prompt_not_found=Ovdje se ne pojavljuje nijedna radnja.
 sweep_start=Gledam oko sebe.
 door_first=Nema puta; najprije: {1}.
 leave_view=Napuštam ovaj prikaz.
+leave_stuck=Prikaz ostaje otvoren: igra čeka jednu od svojih radnji.
 tuto_key=Upotrijebi {1}.
 marker_search=Tražim moguće poteze.
 marker_count={1} mogućih poteza. Tab: sljedeći; Enter: izvedi.

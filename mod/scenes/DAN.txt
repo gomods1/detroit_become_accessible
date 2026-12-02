@@ -135,6 +135,12 @@ SEQ:0201C_sUnlockReconBatAndroid/Analysis=Et andet øjeblik: en trådfigur på e
 SEQ:0201C_sShowerCurtain/CamIco=Connor trækker et snavset badeforhæng til side. Fliserne bag det er dækket af den samme kradsede tekst, rA9, skrevet igen og igen med mørke, rystende bogstaver.
 SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor står med ryggen til os i den mørke gang med RK800 lysende på jakken, vendt mod køkkendøren; længere inde lyser en lille lampe væggen op.
 SEQ:0201C_sTimerHankLeave/ENDING2=Tæt på Connors ansigt, den blå ring ved tindingen lyser. Hank står helt tæt ved hans skulder, gråhåret og skægget, og vender så hovedet væk.
+SEQ:0201C_sCorridorBackyardDoor/mStart=Connor står i profil ved bagdøren for enden af den mørke gang, og ringen ved tindingen lyser blåt mod revnet, afskallet maling.
+SEQ:0201C_sLookAtWindow4/mLookat=Blegt lys fra et vindue falder i striber hen over køkkenet og tegner striber på en gammel madras, der står op ad væggen, og på enhver, der går forbi; beskidt service og affald ligger spredt ud over flisegulvet.
+SEQ:0201C_sLookAtWindow3/mLookat=Stråler af blegt lys falder skråt gennem disen i køkkenet, hen over en træstol og flisegulvet, hvor vinduesrammen kaster et gitter af skygge; brædder står lænet op ad den bageste væg.
+SEQ:0201C_sDefaultShot/Movie=I stuen står Connor med ryggen til os foran en lænestol med et rødt tæppe over, en bunke skraldeposer ved siden af og Hank ved sin side; tæt ved studerer en betjent en tablet i det skarpe lys fra en projektør.
+SEQ:0201C_sBedroomCloset/mStart=I soveværelset, under et amerikansk flag på væggen, står en tekniker i hvid CSI-dragt ved en bar madras. Connor griber fat i skabslågerne, trækker dem op og kigger ind.
+SEQ:0201C_sBedroomMagazine/Movie=På et lille bord oplyst af en skrivebordslampe bladrer Connor i en stak blanke blade med en blond kvinde på forsiden af det øverste, og holder et op med et skinnende lilla omslag og snirklede lyserøde bogstaver.
 
 # 01KB Et nyt hjem (observeret i shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alices værelse. Alice kravler ind i et telt af lagner i hjørnet, oplyst af kulørte lyskæder.

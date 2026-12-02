@@ -135,6 +135,12 @@ SEQ:0201C_sUnlockReconBatAndroid/Analysis=Inny moment: postać z linii na krześ
 SEQ:0201C_sShowerCurtain/CamIco=Connor odsuwa brudną zasłonę prysznicową. Kafelki za nią pokrywa wciąż ten sam bazgroł, rA9, wypisany raz po raz ciemnymi, drżącymi literami.
 SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor stoi tyłem do nas w ciemnym korytarzu, zwrócony w stronę drzwi do kuchni, a na jego kurtce świeci napis RK800; w głębi mała lampka oświetla ścianę.
 SEQ:0201C_sTimerHankLeave/ENDING2=Zbliżenie na twarz Connora, niebieski pierścień na jego skroni świeci. Hank, siwy i brodaty, stoi tuż przy jego ramieniu, a potem odwraca głowę.
+SEQ:0201C_sCorridorBackyardDoor/mStart=Connor stoi profilem przy tylnych drzwiach na końcu ciemnego korytarza, a pierścień na jego skroni świeci na niebiesko na tle popękanej, łuszczącej się farby.
+SEQ:0201C_sLookAtWindow4/mLookat=Blade światło z okna pada pasami na kuchnię, kreśląc prążki na starym materacu opartym o ścianę i na każdym, kto przechodzi obok; na podłodze z płytek walają się brudne naczynia i śmieci.
+SEQ:0201C_sLookAtWindow3/mLookat=Smugi bladego światła przecinają ukośnie mgiełkę w kuchni, padając na drewniane krzesło i podłogę z płytek, na którą rama okna rzuca kratę cienia; pod przeciwległą ścianą stoją oparte deski.
+SEQ:0201C_sDefaultShot/Movie=W salonie Connor stoi tyłem do nas przed fotelem przykrytym czerwonym kocem, obok piętrzą się worki na śmieci, a u jego boku stoi Hank; nieopodal policjant przegląda tablet w ostrym świetle reflektora.
+SEQ:0201C_sBedroomCloset/mStart=W sypialni, pod amerykańską flagą zawieszoną na ścianie, technik w białym kombinezonie CSI stoi przy gołym materacu. Connor chwyta drzwi szafy, otwiera je na oścież i zagląda do środka.
+SEQ:0201C_sBedroomMagazine/Movie=Na stoliku oświetlonym lampką biurkową Connor przegląda stos błyszczących magazynów, z blondynką na okładce pierwszego, i unosi jeden z lśniącą fioletową okładką i różowym napisem pełnym zawijasów.
 
 # 01KB Nowy dom (zaobserwowano w shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Pokój Alice. Alice wczołguje się do namiotu z prześcieradeł w kącie, oświetlonego girlandami kolorowych lampek.

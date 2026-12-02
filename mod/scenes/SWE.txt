@@ -135,6 +135,12 @@ SEQ:0201C_sUnlockReconBatAndroid/Analysis=Ett annat ögonblick: en trådfigur p�
 SEQ:0201C_sShowerCurtain/CamIco=Connor drar undan ett smutsigt duschdraperi. Kaklet bakom är täckt av samma klotter, rA9, skrivet om och om igen med mörka, darriga bokstäver.
 SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor står med ryggen mot oss i den mörka korridoren, med RK800 lysande på jackan, vänd mot köksdörren; längre in lyser en liten lampa upp väggen.
 SEQ:0201C_sTimerHankLeave/ENDING2=Närbild på Connors ansikte, den blå ringen vid tinningen lyser. Hank står tätt intill hans axel, gråhårig och skäggig, och vänder sedan bort huvudet.
+SEQ:0201C_sCorridorBackyardDoor/mStart=Connor står i profil vid bakdörren längst bort i den mörka korridoren, och ringen vid tinningen lyser blått mot sprucken, flagnande färg.
+SEQ:0201C_sLookAtWindow4/mLookat=Blekt ljus från ett fönster faller i strimmor över köket och randar en gammal madrass som står lutad mot väggen och alla som går förbi; smutsig disk och skräp ligger utspridda över klinkergolvet.
+SEQ:0201C_sLookAtWindow3/mLookat=Strålar av blekt ljus faller snett genom diset i köket, över en trästol och klinkergolvet, där fönsterkarmen kastar ett rutnät av skugga; plankor står lutade mot bortre väggen.
+SEQ:0201C_sDefaultShot/Movie=I vardagsrummet står Connor med ryggen mot oss framför en fåtölj med en röd filt över, sopsäckar i en hög bredvid och Hank vid sin sida; i närheten studerar en polis en surfplatta i det skarpa skenet från en strålkastare.
+SEQ:0201C_sBedroomCloset/mStart=I sovrummet, under en amerikansk flagga på väggen, står en kriminaltekniker i vit CSI-overall vid en bar madrass. Connor tar tag i garderobsdörrarna, drar upp dem och tittar in.
+SEQ:0201C_sBedroomMagazine/Movie=På ett litet bord upplyst av en skrivbordslampa bläddrar Connor i en hög glansiga tidningar, med en blond kvinna på det översta omslaget, och håller upp en med blankt lila omslag och slingrande rosa bokstäver.
 
 # 01KB Ett nytt hem (observerat i shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Alices rum. Alice kryper in i ett tält av lakan i hörnet, upplyst av slingor med färgade lampor.

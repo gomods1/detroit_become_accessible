@@ -135,6 +135,12 @@ SEQ:0201C_sUnlockReconBatAndroid/Analysis=Drugi trenutak: žičani lik na stolic
 SEQ:0201C_sShowerCurtain/CamIco=Connor razgrne prljavu zavjesu tuša. Pločice iza nje prekrivene su istom škrabotinom, rA9, ispisanom iznova i iznova tamnim, drhtavim slovima.
 SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor stoji u mračnom hodniku, okrenut nam leđima, s oznakom RK800 koja mu svijetli na jakni, gledajući prema vratima kuhinje; u dubini mala svjetiljka osvjetljava zid.
 SEQ:0201C_sTimerHankLeave/ENDING2=Krupni plan Connorova lica, plavi prsten na sljepoočnici mu svijetli. Hank, sijede kose i brade, stoji tik uz njegovo rame, a zatim okrene glavu u stranu.
+SEQ:0201C_sCorridorBackyardDoor/mStart=Connor stoji iz profila kod stražnjih vrata na kraju mračnog hodnika, a prsten na sljepoočnici svijetli mu plavo naspram ispucale, oljuštene boje.
+SEQ:0201C_sLookAtWindow4/mLookat=Blijeda svjetlost s prozora pada u prugama preko kuhinje i išarava prugama stari madrac naslonjen na zid i svakoga tko prođe pokraj; po popločanom podu razbacani su prljavo posuđe i smeće.
+SEQ:0201C_sLookAtWindow3/mLookat=Snopovi blijede svjetlosti koso prolaze kroz izmaglicu u kuhinji i padaju na drvenu stolicu i popločani pod, na koji prozorski okvir baca mrežu sjene; uz stražnji zid naslonjene su daske.
+SEQ:0201C_sDefaultShot/Movie=U dnevnoj sobi Connor stoji okrenut nam leđima ispred fotelje prekrivene crvenom dekom, pokraj koje su nagomilane vreće za smeće, a uz njega je Hank; u blizini policajac proučava tablet u bliještećem svjetlu reflektora.
+SEQ:0201C_sBedroomCloset/mStart=U spavaćoj sobi, ispod američke zastave obješene na zid, forenzičar u bijelom kombinezonu CSI stoji pokraj golog madraca. Connor uhvati vrata ormara, otvori ih i zaviri unutra.
+SEQ:0201C_sBedroomMagazine/Movie=Na stoliću osvijetljenom stolnom svjetiljkom Connor lista hrpu sjajnih časopisa, s plavokosom ženom na naslovnici gornjeg, i podiže jedan sa sjajnom ljubičastom naslovnicom ispisanom ružičastim kovrčavim slovima.
 
 # 01KB Novi dom (opaženo u shots/capture/01KB, 2026-11-27)
 X0101K_ALICE_ROOM_PC_X01KKARA_TIDY=Aliceina soba. Alice se uvlači u šator od plahti u kutu, osvijetljen nizovima šarenih lampica.
