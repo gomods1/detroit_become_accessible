@@ -105,6 +105,7 @@ look_spot=Katsottava: {1}
 buf_descriptions=Kuvaukset
 prompt_searching=Etsitään toimintoa ympäriltä; se tehdään, kun se ilmestyy.
 prompt_not_found=Tähän ei ilmesty toimintoa.
+search_scene_played=Tämän paikan kohtaus käynnistyi; etsintä lopetettiin.
 sweep_start=Katsotaan ympärille.
 door_first=Ei reittiä; avataan ensin {1}.
 leave_view=Poistutaan näkymästä.

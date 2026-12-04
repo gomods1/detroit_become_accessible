@@ -230,3 +230,33 @@ Zones are the level scripts' triggers (zStudioPlaceCarl: the wheelchair entering
   slow-motion QTEs 1.0/1.0/1.3/1.2 -> 1.94/2.01/2.51/2.41, mash 1.78 -> 3.49, two-option QTE 5.25 -> 10.96.
 - Game config commands SetTimescaleActionDifficultyFactor / MinLength (handlers 0x1407cb090 / 0x1407cb280) send
   messages 0xc8 / 0xc9 to service 0x1078: the game's own slow motion for actions (not used by the mod).
+
+### 9c. Script messages and the 02C investigation time limit (2026-12-04, session 29)
+
+- 02C time limit = Hank's "agenda" (Lua template fHankAgenda, extract/lua/0040d_10): stages are GM_fNPCAction
+  objects (template 405e8e52…, extract/lua/00031_0) that play sequences through SEQUENCE_CONTROLLER_PLAY
+  (Pause / Resume are engine messages registered in FUN_140710c10). Measured with no analysis (game in front):
+  A +12 s after "INVESTIGA LA ESCENA DEL CRIMEN", B +20 s (voice chain, 38 s), C +72 s, D +95 s,
+  0201C_sHouseHankLeave at D +158..171 s: about 4.4 minutes of free play in all. D lasted 222 s when Connor spent
+  ~60 s in the inscriptions close-up (and 300+ s in earlier runs with analyses): **the game holds the stage during
+  close-ups / analyses**, and that hold sent no HANK.* script message (all script messages logged).
+- Script messages: CppCall(MESSAGE_SERVICE, "DispatchMessage", name) -> handler FUN_1404509c0(service, args):
+  name string record at *(args+0x40)+0x10 (char* +0, length +0x48); record = FUN_14059b910(service+0x128, &name)
+  (CRC32 of the bytes; find-or-create FUN_14059bb90, refcount +0x90 raised; records without listeners are freed on
+  release); fire FUN_14059b770(record, &DAT_142b1a938, 0) calls the listener list +0x78; refcount -1; release
+  FUN_14059bae0(service+0x128, record). Subscribe = FUN_14059b9a0(table, &name, listener) (6 native callers only).
+- The service: FUN_1404368c0() returns a registry entry, NOT the service: the service is *(entry+0x160) (as the
+  MESSAGE_CONTROLLER sender FUN_1407fc8c0 uses it); captured at runtime as the handler's `this` (verified equal).
+  Using entry+0x128 as the table hung the game (a "lock" that never frees).
+- Threads: sending from the engine clock tick (main thread, frame start) hung; sending inside the script
+  DispatchMessage hook or the sequence-event hook (after the original) works (no hang, 2 runs).
+- HANK.AGENDA.PAUSE had **no listener** from D's start to +20 s (retried at every safe point). The script senders
+  (extract/lua/00410_*, 00411_*, 003a8_* with bHankAgendaPaused) are Hank scene scripts, not the analyses. So the
+  agenda's PAUSE pair is not listening while D plays freely: the mod cannot hold D with that message.
+- D's clip object, sequence instance (obj+0x1b8) and handle do not change at all over time or between free play
+  and a close-up (dev seqwatch / seqdump, 0x600 bytes each): the playback clock and the hold flag live elsewhere.
+- Next leads: what holds a stage during a close-up (a SEQUENCE_CONTROLLER_PLAY "Pause" message raised by native
+  code? the global PauseSequencesForAutomations command FUN_1407ce810?); find the SEQUENCE_CONTROLLER_PLAY instance
+  (class 0x10c2, size 0x250) whose Sequence is D and its message switch.
+- Frida hooks on the clock tick / script dispatch / sequence event together stalled the game (resumed on detach):
+  use mod-side hooks for this area.

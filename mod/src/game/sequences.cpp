@@ -128,7 +128,8 @@ const char* QdName(uint8_t* field) {
 }
 
 // Copies the sequence and movie names; false on any fault. No C++ objects here (SEH).
-bool ReadNames(uint32_t** handle, char* seq, size_t seqCap, char* movie, size_t movieCap) {
+bool ReadNames(uint32_t** handle, char* seq, size_t seqCap, char* movie, size_t movieCap,
+               uintptr_t* objOut = nullptr, uintptr_t* seqOut = nullptr) {
     __try {
         uint32_t* h = *handle;
         if (!h) return false;
@@ -146,24 +147,84 @@ bool ReadNames(uint32_t** handle, char* seq, size_t seqCap, char* movie, size_t 
         const char* s = seqObj ? QdName(*reinterpret_cast<uint8_t**>(seqObj + 0x10) + 0x20) : "";
         strncpy_s(seq, seqCap, s, _TRUNCATE);
         strncpy_s(movie, movieCap, m, _TRUNCATE);
+        if (objOut) *objOut = reinterpret_cast<uintptr_t>(obj);
+        if (seqOut) *seqOut = reinterpret_cast<uintptr_t>(seqObj);
         return seq[0] != 0;
     } __except (EXCEPTION_EXECUTE_HANDLER) {
         return false;
     }
 }
 
+void (*g_safePoint)() = nullptr;
+std::mutex g_watchMu;
+std::string g_watchPart;                    // dev: sequence name part to watch
+uintptr_t g_watchObj = 0, g_watchSeq = 0, g_watchHandle = 0;
+
 void __fastcall My_SeqEvent(void* twitch, uint32_t** handle, const char* ev) {
     if (ev && handle && strcmp(ev, "StartMovie") == 0) {
         char seq[160], movie[64];
-        if (ReadNames(handle, seq, sizeof seq, movie, sizeof movie)) {
-            std::lock_guard lk(g_mu);
-            if (g_started.size() < 256) g_started.push_back({Short(seq), movie, GetTickCount()});
+        uintptr_t obj = 0, seqObj = 0;
+        if (ReadNames(handle, seq, sizeof seq, movie, sizeof movie, &obj, &seqObj)) {
+            {
+                std::lock_guard lk(g_mu);
+                if (g_started.size() < 256) g_started.push_back({Short(seq), movie, GetTickCount()});
+            }
+            std::lock_guard lk(g_watchMu);
+            if (!g_watchPart.empty() && strstr(seq, g_watchPart.c_str())) {
+                g_watchObj = obj;
+                g_watchSeq = seqObj;
+                g_watchHandle = reinterpret_cast<uintptr_t>(*handle);
+                g_watchPart.clear();
+                LOG("seqwatch: %s/%s obj %llx seq %llx handle %llx", seq, movie, (unsigned long long)obj,
+                    (unsigned long long)seqObj, (unsigned long long)g_watchHandle);
+            }
         }
     }
     o_SeqEvent(twitch, handle, ev);
+    if (g_safePoint) g_safePoint();
 }
 
 }  // namespace
+
+void SetSafePoint(void (*fn)()) { g_safePoint = fn; }
+
+void DevWatch(const std::string& part) {
+    std::lock_guard lk(g_watchMu);
+    g_watchPart = part;
+    LOG("seqwatch: waiting for a clip of a sequence containing '%s'", part.c_str());
+}
+
+namespace {
+bool CopyBytes(uintptr_t p, uint8_t* out, size_t n) {
+    __try {
+        memcpy(out, reinterpret_cast<const void*>(p), n);
+        return true;
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        return false;
+    }
+}
+}  // namespace
+
+void DevDump(const std::string& tag) {
+    uintptr_t ptrs[3];
+    {
+        std::lock_guard lk(g_watchMu);
+        ptrs[0] = g_watchObj, ptrs[1] = g_watchSeq, ptrs[2] = g_watchHandle;
+    }
+    static const char* kNames[] = {"obj", "seq", "handle"};
+    for (int k = 0; k < 3; ++k) {
+        uint8_t b[0x600];
+        if (!ptrs[k] || !CopyBytes(ptrs[k], b, sizeof b)) {
+            LOG("seqdump %s %s: unreadable", tag.c_str(), kNames[k]);
+            continue;
+        }
+        for (size_t row = 0; row < sizeof b; row += 0x20) {
+            char line[0x20 * 2 + 1];
+            for (size_t i = 0; i < 0x20; ++i) sprintf_s(line + i * 2, 3, "%02x", b[row + i]);
+            LOG("seqdump %s %s +%03zx %s", tag.c_str(), kNames[k], row, line);
+        }
+    }
+}
 
 std::string Short(const std::string& full) {
     std::string s = full;

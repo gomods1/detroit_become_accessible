@@ -111,6 +111,7 @@ look_spot=Do obejrzenia: {1}
 buf_descriptions=Opisy
 prompt_searching=Szukam akcji w pobliżu; zostanie wykonana, gdy się pojawi.
 prompt_not_found=Żadna akcja się tu nie pojawia.
+search_scene_played=Scena tego miejsca została odtworzona; przerywam szukanie.
 sweep_start=Rozglądam się.
 door_first=Brak drogi; najpierw: {1}.
 leave_view=Opuszczam ten widok.

@@ -179,3 +179,7 @@ checked by `python -I tools/validate_lang.py` (all 25 languages present since se
   a key sent while the game is paused (P=1) lands before the choice is drawn.
 - Look-around views (fixed analyse camera, "look up-left" hint with no anchor on screen) hide ANALIZAR until the
   camera points at the clue: the mod scans the camera on Enter. The 02C shower view has none found yet (STATUS 25).
+- Script messages (re/NAV_RE.md 9c): send them only inside the game's own messaging (the script DispatchMessage hook,
+  after sequence events); from the engine clock tick the game hung. FUN_1404368c0 returns a registry entry: the
+  message service is *(entry+0x160) / the DispatchMessage handler's `this`. Frida hooks on those hot paths stalled
+  the game until detach (2026-12-04).

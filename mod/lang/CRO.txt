@@ -111,6 +111,7 @@ look_spot=Pogledaj: {1}
 buf_descriptions=Opisi
 prompt_searching=Tražim radnju u okolici; izvest će se kada se pojavi.
 prompt_not_found=Ovdje se ne pojavljuje nijedna radnja.
+search_scene_played=Scena ovog mjesta se pokrenula; traženje je zaustavljeno.
 sweep_start=Gledam oko sebe.
 door_first=Nema puta; najprije: {1}.
 leave_view=Napuštam ovaj prikaz.

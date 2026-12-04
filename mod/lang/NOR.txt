@@ -105,6 +105,7 @@ look_spot=Se på: {1}
 buf_descriptions=Beskrivelser
 prompt_searching=Jeg leter etter handlingen rundt den; den utføres når den dukker opp.
 prompt_not_found=Ingen handling dukker opp her.
+search_scene_played=Scenen for dette stedet ble spilt av; søket er stoppet.
 sweep_start=Jeg ser meg rundt.
 door_first=Ingen vei; jeg åpner {1} først.
 leave_view=Forlater denne visningen.

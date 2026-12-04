@@ -19,7 +19,9 @@
 #include "core/text.h"
 #include "features/scanner.h"
 #include "features/analysis.h"
+#include "features/assists.h"
 #include "features/preconstruct.h"
+#include "features/prompts.h"
 #include "features/screens.h"
 #include "features/trail.h"
 #include "game/as3bridge.h"
@@ -318,6 +320,8 @@ void PollSequences() {
                 }
             }
             for (auto& k : keys) Fire(k, "sequence");
+            prompts::OnSequence(e.sequence);
+            assists::OnSequence(e.sequence);
         }
         // Videos (TV channels, screens, full-screen videos): "VID:<file name>".
         for (auto& v : sequences::TakeVideos()) {

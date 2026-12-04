@@ -140,6 +140,10 @@ void DevCommands() {
     else if (cmd.rfind("qtetime ", 0) == 0) assists::SetTimeFactor(float(atof(cmd.c_str() + 8)));
     else if (cmd == "timeobj") assists::DevDumpTime();
     else if (cmd.rfind("timescale ", 0) == 0) assists::DevSetScale(float(atof(cmd.c_str() + 10)));
+    else if (cmd.rfind("msg ", 0) == 0) assists::DevSendMessage(cmd.substr(4));
+    else if (cmd.rfind("investtime ", 0) == 0) assists::SetInvestigationMinutes(atoi(cmd.c_str() + 11));
+    else if (cmd.rfind("seqwatch ", 0) == 0) sequences::DevWatch(cmd.substr(9));
+    else if (cmd.rfind("seqdump ", 0) == 0) sequences::DevDump(cmd.substr(8));
     else if (cmd == "rooms") rooms::DumpGraph();
     else if (cmd == "zones") {  // every script zone with its shapes (centre, matrix axis lengths)
         for (auto& z : world::Zones(6)) {

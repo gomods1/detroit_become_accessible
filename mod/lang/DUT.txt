@@ -105,6 +105,7 @@ look_spot=Om naar te kijken: {1}
 buf_descriptions=Beschrijvingen
 prompt_searching=Ik zoek rondom naar de actie; die wordt uitgevoerd zodra ze verschijnt.
 prompt_not_found=Hier verschijnt geen actie.
+search_scene_played=De scène van deze plek is afgespeeld; zoeken gestopt.
 sweep_start=Ik kijk rond.
 door_first=Geen pad; ik open eerst {1}.
 leave_view=Deze weergave wordt verlaten.

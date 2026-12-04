@@ -111,6 +111,7 @@ look_spot=للنظر: {1}
 buf_descriptions=الأوصاف
 prompt_searching=جارٍ البحث عن الإجراء من حوله؛ سيتم تنفيذه عند ظهوره.
 prompt_not_found=لا يظهر أي إجراء هنا.
+search_scene_played=تم تشغيل مشهد هذا المكان؛ توقف البحث.
 sweep_start=جارٍ النظر حولك.
 door_first=لا يوجد طريق؛ سيتم أولًا تنفيذ: {1}.
 leave_view=مغادرة هذا العرض.

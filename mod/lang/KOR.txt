@@ -105,6 +105,7 @@ look_spot=볼 곳: {1}
 buf_descriptions=설명
 prompt_searching=주변에서 행동을 찾는 중입니다. 나타나면 실행합니다.
 prompt_not_found=이곳에는 행동이 나타나지 않습니다.
+search_scene_played=이 장소의 장면이 재생되었습니다. 찾기를 중단했습니다.
 sweep_start=주변을 둘러봅니다.
 door_first=경로가 없어 먼저 이것을 합니다: {1}.
 leave_view=이 시점에서 나갑니다.

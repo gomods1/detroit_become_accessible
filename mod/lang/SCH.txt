@@ -105,6 +105,7 @@ look_spot=观看：{1}
 buf_descriptions=描述
 prompt_searching=正在周围寻找该动作；出现时就会执行。
 prompt_not_found=这里没有出现任何动作。
+search_scene_played=这个地点的场景已触发；已停止寻找。
 sweep_start=正在环顾四周。
 door_first=没有路径；先执行：{1}。
 leave_view=离开此视角。

@@ -11,6 +11,7 @@
 
 #include <algorithm>
 #include <atomic>
+#include <cctype>
 #include <thread>
 #include <cstring>
 #include <deque>
@@ -178,6 +179,9 @@ struct Search {
     DWORD since = 0;
     world::Vec3 from;    // where the player stood when the search began (sides are relative to it)
     bool door = false;   // the current focus is a door opened on the way to `resume`
+    // A cinematic sequence named after the searched place started during the search (OnSequence): the place's own
+    // scene. The search does not go round to the next side after that.
+    std::string scene;
 } g_search;
 // The walk or search a door interrupted: walked / searched again once the door is open.
 struct Resume {
@@ -1697,6 +1701,18 @@ void Tick() {
         g_resume.at = now + 500;
         return;
     }
+    // The place's own scene played while the search walked (02C, 2026-12-02: "Corridor Kitchen Door Blood": its
+    // sequence 0201C_sHokamiKitchenDoorBlood played at the first spot and the search walked on to three more sides
+    // for 12 s). It is not ended at the scene itself: a clue's prompt can be drawn just after its scene starts (02C
+    // Living Body: sequence 0201C_sLivingBody at 307.4 s, its prompt at 307.9 s, then performed).
+    if (!g_search.door && !g_search.scene.empty()) {
+        LOG("search: the place's scene '%s' played; not going round '%s'", g_search.scene.c_str(), g_focusName.c_str());
+        g_search.active = false;
+        g_focusAt = 0;
+        lk.unlock();
+        speech::Say(text::Mod("search_scene_played"));
+        return;
+    }
     if (++g_search.attempt > kSearchSides) {
         // A door search that found nothing: the way on may be open anyway (the door opened by itself while the
         // search went round it). Go on rather than look around.
@@ -1762,7 +1778,50 @@ bool EndPlaceSearch(unsigned long objectiveAt) {
 }
 
 namespace {
+// Lowercase words of a dev name, split at CamelCase and non-letters ("0201C_sHokamiKitchenDoorBlood" -> hokami, kitchen,
+// door, blood); words under 3 letters and anything with a digit are dropped.
+std::vector<std::string> NameWords(const std::string& s) {
+    std::vector<std::string> out;
+    std::string w;
+    bool digit = false;
+    auto flush = [&] {
+        if (w.size() >= 3 && !digit) out.push_back(w);
+        w.clear();
+        digit = false;
+    };
+    for (size_t i = 0; i < s.size(); ++i) {
+        unsigned char c = static_cast<unsigned char>(s[i]);
+        if (std::isupper(c) && !w.empty() && !std::isupper(static_cast<unsigned char>(s[i - 1]))) flush();
+        if (std::isalpha(c)) w += char(std::tolower(c));
+        else if (std::isdigit(c)) w += char(c), digit = true;
+        else flush();
+    }
+    flush();
+    return out;
+}
 }  // namespace
+
+void OnSequence(const std::string& sequence) {
+    std::lock_guard lk(g_mu);
+    if (!g_search.active || g_search.door || !g_focusIsPlace || !g_search.scene.empty()) return;
+    // Words of the place that are not the building's: "House Kitchen Missing Knife" -> kitchen, missing, knife.
+    static const char* kGeneric[] = {"house", "room", "the", "and"};
+    std::vector<std::string> place;
+    for (auto& w : NameWords(g_focusName))
+        if (std::find_if(std::begin(kGeneric), std::end(kGeneric), [&](const char* g) { return w == g; }) ==
+            std::end(kGeneric))
+            place.push_back(w);
+    if (place.empty()) return;
+    // Only the sequence's name, not its clip ("0201C_sLivingKnife/HUB_START").
+    auto seq = NameWords(sequence.substr(0, sequence.find('/')));
+    size_t shared = 0;
+    for (auto& w : place) shared += std::find(seq.begin(), seq.end(), w) != seq.end();
+    // Every word of a one- or two-word place, else at least three ("Corridor Kitchen Door Blood" / HokamiKitchenDoorBlood:
+    // kitchen, door, blood). A clue's idle loop sharing one word ("LivingKnife" for "Living Body") is not it.
+    if (shared < std::min<size_t>(place.size(), 3)) return;
+    LOG("search: sequence '%s' is the scene of '%s'", sequence.c_str(), g_focusName.c_str());
+    g_search.scene = sequence;
+}
 
 // Look around: turn the camera through 8 headings (45 degrees apart, from the current one) and let the prompts of
 // whatever comes into view be drawn and recorded (g_seen); then read the Actions view.

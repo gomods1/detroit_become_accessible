@@ -225,9 +225,11 @@ void OnPageInit(void* movie, const gfx::Value* a, unsigned n) {
         gfx::Value cy;
         if (gfx::GetMember(comp, "y", &cy)) y = gfx::ToNumber(cy, 0);
     }
-    // The help of the setting, drawn like the Difficulty page's description (one setting so far).
+    // The settings' help, drawn like the Difficulty page's description (one text for the page: each setting's help
+    // in turn).
     if (copy.empty()) return;
-    std::string help = text::Mod(copy[0].helpKey);
+    std::string help;
+    for (auto& s : copy) help += (help.empty() ? "" : " ") + text::Mod(s.helpKey);
     gfx::Value w, desc;
     w.SetInt(960);
     if (!gfx::CreateObject(movie, "comLib.QD_LIB_COMPONENTS.SimpleQDText", &desc, &w, 1)) return;

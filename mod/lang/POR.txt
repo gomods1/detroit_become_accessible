@@ -105,6 +105,7 @@ look_spot=Para olhar: {1}
 buf_descriptions=Descrições
 prompt_searching=A procurar a ação à volta; será executada quando aparecer.
 prompt_not_found=Não aparece nenhuma ação aqui.
+search_scene_played=A cena deste local foi ativada; procura interrompida.
 sweep_start=A olhar em volta.
 door_first=Sem caminho; primeiro abro {1}.
 leave_view=A sair desta vista.

@@ -105,6 +105,7 @@ look_spot=見る場所：{1}
 buf_descriptions=説明
 prompt_searching=周りでアクションを探しています。表示されたら実行します。
 prompt_not_found=ここにはアクションが表示されません。
+search_scene_played=この場所のシーンが再生されました。探すのをやめました。
 sweep_start=周りを見回しています。
 door_first=経路がありません。先にこれを行います：{1}。
 leave_view=このビューを離れます。

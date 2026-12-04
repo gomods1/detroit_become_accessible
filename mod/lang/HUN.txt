@@ -105,6 +105,7 @@ look_spot=Ide nézhetsz: {1}
 buf_descriptions=Leírások
 prompt_searching=A művelet keresése a környékén; amint megjelenik, végrehajtom.
 prompt_not_found=Itt nem jelenik meg művelet.
+search_scene_played=Lejátszódott ennek a helynek a jelenete; a keresés leállt.
 sweep_start=Körülnézés.
 door_first=Nincs útvonal; előbb ezt nyitom ki: {1}.
 leave_view=Kilépés ebből a nézetből.

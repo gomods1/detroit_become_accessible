@@ -105,6 +105,7 @@ look_spot=Look at: {1}
 buf_descriptions=Descriptions
 prompt_searching=Looking around it for the action; it will be performed when it appears.
 prompt_not_found=No action appears here.
+search_scene_played=This place's scene played; search stopped.
 sweep_start=Looking around.
 door_first=No path; opening {1} first.
 leave_view=Leaving this view.

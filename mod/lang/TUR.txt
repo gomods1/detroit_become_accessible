@@ -105,6 +105,7 @@ look_spot=Bakılacak yer: {1}
 buf_descriptions=Betimlemeler
 prompt_searching=Eylem için çevresine bakılıyor; görününce yapılacak.
 prompt_not_found=Burada hiçbir eylem görünmüyor.
+search_scene_played=Bu yerin sahnesi oynatıldı; arama durduruldu.
 sweep_start=Etrafa bakılıyor.
 door_first=Yol yok; önce şu açılıyor: {1}.
 leave_view=Bu görünümden çıkılıyor.

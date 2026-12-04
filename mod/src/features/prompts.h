@@ -55,6 +55,10 @@ void CancelSearch();  // the player moved by hand
 // Ends the search and its walk; door detours go on. Any thread.
 bool EndPlaceSearch(unsigned long objectiveAt);  // objectiveAt: GetTickCount when the objective arrived
 bool Searching();
+// A cinematic sequence started (scenes, every new clip): when it is named after the place being searched ("0201C_s
+// HokamiKitchenDoorBlood" for "Corridor Kitchen Door Blood"), the search stops after its current spot instead of
+// going round the place. Any thread.
+void OnSequence(const std::string& sequence);
 // A reading / close-up view is open (its "exit" prompt is drawn): performs the exit and returns true.
 bool LeaveView();     // a focus search (or a door detour) is running
 

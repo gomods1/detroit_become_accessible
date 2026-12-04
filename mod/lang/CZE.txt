@@ -108,6 +108,7 @@ look_spot=K prohlédnutí: {1}
 buf_descriptions=Popisy
 prompt_searching=Hledám akci v okolí; provede se, jakmile se objeví.
 prompt_not_found=Žádná akce se tu neobjevuje.
+search_scene_played=Scéna tohoto místa se spustila; hledání zastaveno.
 sweep_start=Rozhlížím se.
 door_first=Cesta nevede; nejdřív: {1}.
 leave_view=Opouštím tento pohled.

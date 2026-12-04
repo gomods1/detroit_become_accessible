@@ -1,5 +1,34 @@
 # STATUS
 
+## SESSION 29 (2026-12-04) - 02C time limit measured; "more investigation time" NOT working yet; scene ends a search
+
+**Story position**: unchanged (saves restored from saves/session26_start at the end). Six 02C runs from chapter select
+("SOCIOS" / "LLEGAN A LA ESCENA"), game launched directly, speech_log_only. settings.txt back to timed_actions=20.
+
+- **User decision (2026-12-04)**: the 02C time limit gets an opt-in "more investigation time" setting (not only faster
+  searches, not a freeze while browsing lists).
+- **Measured** (re/NAV_RE.md 9c): Hank's agenda A..D then 0201C_sHouseHankLeave; with no analysis Hank leaves ~265 s
+  after "INVESTIGA LA ESCENA DEL CRIMEN" (D +158..171 s). The game itself holds stage D while Connor is in a close-up
+  (D lasted 222 s with a ~60 s inscriptions close-up) and sends no HANK.* message for that.
+- **Built, dormant**: assists can send script messages like the scripts' MESSAGE_SERVICE.DispatchMessage (service =
+  the handler's `this`, captured; sends only at safe points: inside the script DispatchMessage hook and after sequence
+  events; the clock tick hung the game, and FUN_1404368c0's object is a registry entry, not the service: hung too,
+  dumps/s29_hang_invest*.dmp). The hold sends HANK.AGENDA.PAUSE when D starts and retries until heard: **nobody
+  listens** during D (20 s of retries), so Hank still left at D +158 s. Not on the settings page; dev commands
+  `investtime N`, `msg NAME`, `seqwatch PART` / `seqdump TAG` (D's clip / sequence / handle bytes never change: the
+  clock is elsewhere).
+- **Built, NOT verified in game**: a place search stops going round the place once a sequence named after the place
+  played during the search (02C "Corridor Kitchen Door Blood" / 0201C_sHokamiKitchenDoorBlood walked 12 s more);
+  says search_scene_played (25 languages). The scene alone does not end it (Living Body's prompt comes 0.5 s after
+  its scene).
+
+**Next (in order)**
+1. More investigation time: find what holds a SEQUENCE_CONTROLLER_PLAY stage during a close-up (re/NAV_RE.md 9c
+   leads) and hold D the same way from a safe point; then the setting (off / 5 / 10 / 20 min) on the page,
+   strings in 25 languages, README. Ask the user to try the timed-actions page meanwhile (session 28 item 0).
+2. Verify the scene-ends-search change on the 02C kitchen door; then session 28's list (failed searches cheaper,
+   arrows on a drawn prompt during a search, 02C to the end, finding 3 repro).
+
 ## SESSION 28 (2026-12-02) - mod settings page in the game's Options ("DETROIT ACCESS")
 
 **Story position**: unchanged (saves restored from saves/session26_start after every test). Game launched directly,
