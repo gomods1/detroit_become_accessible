@@ -2,6 +2,7 @@
 
 #include <windows.h>
 
+#include <atomic>
 #include <cctype>
 #include <cstdio>
 #include <cstring>
@@ -155,16 +156,126 @@ bool ReadNames(uint32_t** handle, char* seq, size_t seqCap, char* movie, size_t 
     }
 }
 
-void (*g_safePoint)() = nullptr;
 std::mutex g_watchMu;
 std::string g_watchPart;                    // dev: sequence name part to watch
 uintptr_t g_watchObj = 0, g_watchSeq = 0, g_watchHandle = 0;
+std::atomic<uintptr_t> g_watchMovie{0};     // dev: the live movie (handle - 0xd0) of the watched clip
+
+// Movie update (re/NAV_RE.md 9d, read 2026-12-04): FUN_140826440(movie, float dt) is called once a frame for every
+// playing movie by FUN_1408284d0 (dt = clock +0xec * +0xe4 * +0xb8 * 1000, i.e. scaled ms). Body: +0x294 bit 0
+// playing; bit 4 set -> advance 0 (held); else advance FUN_140825650(movie, dt * speed(+0x1f8) * 0.001).
+// StartMovie FUN_140824530(movie, ...) passes movie + 0xd0 as the event handle.
+constexpr uintptr_t kRvaMovieUpdate = 0x826440;
+using MovieUpdateFn = void(__fastcall*)(uint8_t* movie, float dt);
+MovieUpdateFn o_MovieUpdate = nullptr;
+struct WatchStats {
+    uint32_t calls = 0, flags = 0;
+    float dt = 0, speed = 0;
+    DWORD since = 0;
+} g_ws;  // only touched by the movie update thread
+
+bool ReadMovieState(uint8_t* m, uint32_t* flags, float* speed, float* t1e4, float* t1ec) {
+    __try {
+        *flags = *reinterpret_cast<uint32_t*>(m + 0x294);
+        *speed = *reinterpret_cast<float*>(m + 0x1f8);
+        *t1e4 = *reinterpret_cast<float*>(m + 0x1e4);
+        *t1ec = *reinterpret_cast<float*>(m + 0x1ec);
+        return true;
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        return false;
+    }
+}
+
+// Timer-stage hold (SetHold). g_holdMovie / g_holdLeft are written by the sequence events when a held clip starts and
+// by the movie update while it runs (both on the game's sequence thread); g_holdSecs / g_holdSeqs by the settings.
+std::atomic<uintptr_t> g_holdMovie{0};
+std::atomic<double> g_holdLeft{0};   // seconds of play still withheld from the held clip
+std::atomic<bool> g_holdOver{false};
+std::atomic<bool> g_holdOn{false};   // the held clip has been withheld at least once (logged once)
+std::mutex g_holdMu;
+std::vector<std::string> g_holdSeqs;  // g_holdMu
+double g_holdSecs = 0;                // g_holdMu
+
+bool ReadFlags(uint8_t* m, uint32_t* flags) {
+    __try {
+        *flags = *reinterpret_cast<uint32_t*>(m + 0x294);
+        return true;
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        return false;
+    }
+}
+
+// The held clip gets no playback time while it plays freely (flags bit 0 playing, bit 4 clear: the game is not
+// holding it itself), until its budget is spent; the rest of that frame's dt goes through.
+float HoldDt(uint8_t* movie, float dt) {
+    uint32_t flags = 0;
+    if (!(dt > 0) || !ReadFlags(movie, &flags) || (flags & 0x11) != 0x1) return dt;
+    const double left = g_holdLeft.load() - dt;
+    if (!g_holdOn.exchange(true)) LOG("sequences: hold started (%.0f s)", g_holdLeft.load());
+    if (left > 0) {
+        g_holdLeft = left;
+        return 0.0f;
+    }
+    g_holdLeft = 0;
+    g_holdMovie = 0;
+    g_holdOver = true;
+    LOG("sequences: hold over; the clip plays on");
+    return float(-left);
+}
+
+void __fastcall My_MovieUpdate(uint8_t* movie, float dt) {
+    if (movie && reinterpret_cast<uintptr_t>(movie) == g_holdMovie.load(std::memory_order_relaxed))
+        dt = HoldDt(movie, dt);
+    if (movie && reinterpret_cast<uintptr_t>(movie) == g_watchMovie.load(std::memory_order_relaxed)) {
+        uint32_t flags = 0;
+        float speed = 0, t1e4 = 0, t1ec = 0;
+        if (ReadMovieState(movie, &flags, &speed, &t1e4, &t1ec)) {
+            DWORD now = GetTickCount();
+            if (!g_ws.since) g_ws.since = now;
+            if (flags != g_ws.flags || speed != g_ws.speed)
+                LOG("moviewatch: flags %#x -> %#x speed %.3f -> %.3f (+0x1e4 %.3f +0x1ec %.3f)", g_ws.flags, flags,
+                    g_ws.speed, speed, t1e4, t1ec);
+            g_ws.flags = flags, g_ws.speed = speed;
+            ++g_ws.calls, g_ws.dt += dt;
+            if (now - g_ws.since >= 1000) {
+                LOG("moviewatch: %u calls, dt %.0f ms in %lu ms, flags %#x speed %.3f +0x1e4 %.3f +0x1ec %.3f",
+                    g_ws.calls, g_ws.dt, now - g_ws.since, flags, speed, t1e4, t1ec);
+                g_ws.calls = 0, g_ws.dt = 0, g_ws.since = now;
+            }
+        }
+    }
+    o_MovieUpdate(movie, dt);
+}
+
+// A clip started or stopped on the movie object `mv` (pooled: another clip can reuse it later).
+void HoldEvent(bool start, uintptr_t mv, const char* seq) {
+    if (mv == g_holdMovie) {
+        g_holdMovie = 0;
+        LOG("sequences: held clip %s with %.0f s left", start ? "replaced" : "stopped", g_holdLeft.load());
+    }
+    if (!start) return;
+    std::lock_guard lk(g_holdMu);
+    if (g_holdSecs <= 0) return;
+    const std::string name = Short(seq);
+    for (auto& h : g_holdSeqs)
+        if (name == h) {
+            g_holdLeft = g_holdSecs;
+            g_holdOn = false;
+            g_holdMovie = mv;
+            LOG("sequences: %s started; withholding %.0f s of its play", name.c_str(), g_holdSecs);
+            return;
+        }
+}
 
 void __fastcall My_SeqEvent(void* twitch, uint32_t** handle, const char* ev) {
+    // StartMovie / StopMovie FUN_140824530 / FUN_140825de0(movie) pass movie + 0xd0 as the handle.
+    const uintptr_t mv = reinterpret_cast<uintptr_t>(handle) - 0xd0;
+    if (ev && handle && strcmp(ev, "StopMovie") == 0) HoldEvent(false, mv, "");
     if (ev && handle && strcmp(ev, "StartMovie") == 0) {
         char seq[160], movie[64];
         uintptr_t obj = 0, seqObj = 0;
         if (ReadNames(handle, seq, sizeof seq, movie, sizeof movie, &obj, &seqObj)) {
+            HoldEvent(true, mv, seq);
             {
                 std::lock_guard lk(g_mu);
                 if (g_started.size() < 256) g_started.push_back({Short(seq), movie, GetTickCount()});
@@ -174,19 +285,30 @@ void __fastcall My_SeqEvent(void* twitch, uint32_t** handle, const char* ev) {
                 g_watchObj = obj;
                 g_watchSeq = seqObj;
                 g_watchHandle = reinterpret_cast<uintptr_t>(*handle);
+                g_watchMovie = mv;
                 g_watchPart.clear();
-                LOG("seqwatch: %s/%s obj %llx seq %llx handle %llx", seq, movie, (unsigned long long)obj,
-                    (unsigned long long)seqObj, (unsigned long long)g_watchHandle);
+                LOG("seqwatch: %s/%s obj %llx seq %llx handle %llx movie %llx", seq, movie, (unsigned long long)obj,
+                    (unsigned long long)seqObj, (unsigned long long)g_watchHandle,
+                    (unsigned long long)g_watchMovie.load());
             }
         }
     }
     o_SeqEvent(twitch, handle, ev);
-    if (g_safePoint) g_safePoint();
 }
 
 }  // namespace
 
-void SetSafePoint(void (*fn)()) { g_safePoint = fn; }
+void SetHold(std::vector<std::string> sequences, double seconds) {
+    std::lock_guard lk(g_holdMu);
+    g_holdSeqs = std::move(sequences);
+    g_holdSecs = seconds > 0 ? seconds : 0;
+    if (g_holdSecs <= 0 && g_holdMovie) {
+        g_holdMovie = 0;
+        LOG("sequences: hold turned off");
+    }
+}
+
+bool TakeHoldOver() { return g_holdOver.exchange(false); }
 
 void DevWatch(const std::string& part) {
     std::lock_guard lk(g_watchMu);
@@ -206,13 +328,13 @@ bool CopyBytes(uintptr_t p, uint8_t* out, size_t n) {
 }  // namespace
 
 void DevDump(const std::string& tag) {
-    uintptr_t ptrs[3];
+    uintptr_t ptrs[4];
     {
         std::lock_guard lk(g_watchMu);
-        ptrs[0] = g_watchObj, ptrs[1] = g_watchSeq, ptrs[2] = g_watchHandle;
+        ptrs[0] = g_watchObj, ptrs[1] = g_watchSeq, ptrs[2] = g_watchHandle, ptrs[3] = g_watchMovie;
     }
-    static const char* kNames[] = {"obj", "seq", "handle"};
-    for (int k = 0; k < 3; ++k) {
+    static const char* kNames[] = {"obj", "seq", "handle", "movie"};
+    for (int k = 0; k < 4; ++k) {
         uint8_t b[0x600];
         if (!ptrs[k] || !CopyBytes(ptrs[k], b, sizeof b)) {
             LOG("seqdump %s %s: unreadable", tag.c_str(), kNames[k]);
@@ -241,6 +363,7 @@ std::string Short(const std::string& full) {
 
 void Init() {
     hooks::Install(kRvaSeqEvent, &My_SeqEvent, &o_SeqEvent, "sequence events (cinematics)");
+    hooks::Install(kRvaMovieUpdate, &My_MovieUpdate, &o_MovieUpdate, "movie update");
     if (HMODULE bink = GetModuleHandleW(L"bink2w64.dll"))
         if (void* open = (void*)GetProcAddress(bink, "BinkOpen"))
         {

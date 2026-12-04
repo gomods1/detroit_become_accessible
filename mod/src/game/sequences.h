@@ -16,11 +16,15 @@ struct Event {
 };
 
 void Init();  // installs the hooks (before hooks::EnableAll)
-// Called after every sequence event (StartMovie / StopMovie), on the thread that runs it: a point where the game
-// itself plays sequences and sends script messages (assists sends its messages there; see assists.cpp).
-void SetSafePoint(void (*fn)());
-// Dev (RE): remember the objects of the next sequence clip whose name contains `part` ("seqwatch HankAgendaD"), and
-// log their bytes ("seqdump <tag>": the clip object, its sequence instance and the handle, 0x600 bytes each).
+// Timer-stage hold (re/NAV_RE.md 9d): each time a clip of one of `sequences` (short names, "0201C_sHouseHankAgendaD")
+// starts, the mod withholds `seconds` of play from it: its movie update gets dt 0, the way the game itself holds it
+// (movie flags +0x294 bit 4) while Connor is in a close-up; time the game holds it itself does not count. Then it
+// plays on normally. seconds 0 = off (also releases a clip being held). Any thread.
+void SetHold(std::vector<std::string> sequences, double seconds);
+bool TakeHoldOver();  // a held clip's withheld time ran out since the last call
+// Dev (RE): remember the objects of the next sequence clip whose name contains `part` ("seqwatch HankAgendaD"): log
+// its live movie's update once a second and on every flag change ("moviewatch"), and dump the bytes on "seqdump
+// <tag>" (the clip resource, its sequence instance, the handle and the live movie, 0x600 bytes each).
 void DevWatch(const std::string& part);
 void DevDump(const std::string& tag);
 std::vector<Event> TakeStarted();  // StartMovie events since the last call

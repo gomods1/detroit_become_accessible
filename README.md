@@ -22,6 +22,7 @@ focused setting; it applies at once and is remembered. Escape goes back.
 | Setting | Values | Default |
 |---|---|---|
 | More time for timed actions | Off, 1.5 times, 2 times, 3 times | Off |
+| More investigation time | Off, 5 minutes, 10 minutes, 20 minutes | Off |
 
 ## Difficulty
 
@@ -34,6 +35,10 @@ the setting below does.
 - **More time for timed actions** (setting, off by default). While a quick-time event or a timed dialogue choice is
   on screen, the whole game runs 1.5, 2 or 3 times slower, voices and sounds included, until you answer or the
   action is gone. Everything else runs at normal speed.
+- **More investigation time** (setting, off by default). Some investigations end when your partner loses patience
+  and leaves (chapter Partners: Hank leaves the house about four minutes after the investigation starts). With this
+  setting the partner's last waiting stage is held for 5, 10 or 20 more minutes of play, the same way the game holds
+  it while you examine a clue up close; then it runs on as usual. Nothing else changes.
 - **Walk to** (B, each time you ask): walks the character to the chosen place, person or object with the game's
   own path finding. Moving yourself (W A S D) or B again stops it.
 - **Follow** (B on a person): keeps walking after that person until you stop it.

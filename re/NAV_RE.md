@@ -260,3 +260,24 @@ Zones are the level scripts' triggers (zStudioPlaceCarl: the wheelchair entering
   (class 0x10c2, size 0x250) whose Sequence is D and its message switch.
 - Frida hooks on the clock tick / script dispatch / sequence event together stalled the game (resumed on detach):
   use mod-side hooks for this area.
+
+### 9d. Live movies and the close-up hold (2026-12-04, session 30)
+
+- The sequence-event handle is **movie + 0xd0**: StartMovie FUN_140824530(movie, ...) and StopMovie
+  FUN_140825de0(movie) pass `movie + 0xd0` to FUN_140715ce0. *handle resolves to the clip **resource** (static data:
+  name +0x10, sequence +0x1b8), which is why session 29's dumps never changed. Movie objects are pooled: Hank's
+  agenda A and then B played on the same object.
+- Movie update: FUN_1408284d0 walks the playing movies (list at +0x38) and calls **FUN_140826440(movie, float dt)**
+  (dt = clock +0xec * +0xe4 * +0xb8 * 0.001: scaled seconds; FUN_1408263d0 does the same for one movie). Body:
+  +0x294 bit 0 playing; bit 4 set -> FUN_140825650(movie, 0) and return (held); else
+  FUN_140825650(movie, dt * speed(+0x1f8 float, 1.0) * 1000) then end checks (StopMovie when +0x229 and +0x70 and
+  +0x1e4 <= 0). **+0x1e4 = the movie's current time (ms)**.
+- MEASURED (02C, dev seqwatch/moviewatch): stage D's movie in free play: flags 0x1, speed 1.0, +0x1e4 +1000 per
+  second; the inscriptions close-up (Enter on EXAMINAR) -> flags **0x11** at once, +0x1e4 frozen (32164 ms for
+  23+ s). That is the game's hold of Hank's agenda during close-ups (no script message involved).
+- Mod (sequences::SetHold, assists "investigation_time"): hook FUN_140826440; the clip of a listed timer stage gets
+  dt 0 while flags & 0x11 == 0x1, for the setting's minutes of game time; never writes game memory.
+- Other leads seen on the way (not used): a "time ratio" sequence brick (FUN_140ae6dd0 registers FadeInTime /
+  FadeOutTime / RatioTarget / UseSystemTime / RatioVariable; runtime FUN_140ae6ae0, vtable 0x141e70d80);
+  SEQUENCE_CONTROLLER_PLAY vtable 0x141e09800 (ctor FUN_14070fca0); config commands PauseSequences /
+  PauseSequencesForAutomations / PauseAllSequence are debug-console registrations (FUN_1407ce810, FUN_1407bd790).

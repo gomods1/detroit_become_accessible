@@ -24,8 +24,9 @@ Menus (`screens::MenuOpen`): every key goes to the game; the mod only speaks foc
 ## Features (features/)
 
 - `settings`: the "Detroit Access" page in the game's Options (rule 18): the game's own controls created through
-  AS3 CreateObject, values in dbh_access\settings.txt, applied at once. Settings so far: timed actions (assists).
-- `assists`: opt-in assists (rule 22): timed actions (engine clock slowed while a QTE / timed choice is drawn).
+  AS3 CreateObject, values in dbh_access\settings.txt, applied at once. Settings so far: timed actions, investigation time (assists).
+- `assists`: opt-in assists (rule 22): timed actions (engine clock slowed while a QTE / timed choice is drawn);
+  investigation time (a partner's last agenda stage held through sequences::SetHold, the movie update hook).
 - `help`: F1 help list, one context per play mode / screen (texts `help_<context>` in lang/, entries split on '|').
 - `prompts` (largest): GLOBAL_ACTION_01 prompts: spoken text, input kind, Enter's perform, focus search (walk
   around a target until its prompt shows), door detour (`OpenDoorLocked` / `OnPathError`), Actions view entries.
@@ -43,7 +44,8 @@ Menus (`screens::MenuOpen`): every key goes to the game; the mod only speaks foc
 - `screens`: menus, HUD text watcher (objectives, tutorials, gauges; running percentages throttled).
 - `scenes`: audio descriptions (anchors: subtitles, objectives, SEQ:, VID:, @chapter), objective -> helper.
 - `control`: "You're in control" chime + line when the gameplay camera takes the view back after a cinematic
-  camera (1 s) or a level load (10 s); world::CinematicCameraLayers reads the engine's camera director.
+  camera (1 s) or a level load (10 s); world::CinematicCameraLayers reads the engine's camera director. Also
+  cancels a running walk once a scene has held the camera and the player's input for 1 s.
 - `subtitles`: subtitle history (not spoken by default), tutorial key names, last tutorial loc key (screens speaks
   `tuto_<key>` mod strings instead of mouse tutorials).
 
@@ -51,7 +53,7 @@ Menus (`screens::MenuOpen`): every key goes to the game; the mod only speaks foc
 
 `world` (entities, poses, interactions, zones; dev `players`), `uiframe` (per-movie frame callbacks, movie
 affinity), `gfx` (Scaleform values), `as3bridge` + `abc` (AS3 patch -> DBHA_* callbacks), `loc` (game's own
-translations at runtime), `sequences` (cinematic clip events), `selection` (selection-view locators),
+translations at runtime), `sequences` (cinematic clip events, live movie update: timer-stage hold), `selection` (selection-view locators),
 `objectives`, `gcwatch` (AS3 GC guard).
 
 ## Core (core/)

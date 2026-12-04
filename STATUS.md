@@ -1,5 +1,42 @@
 # STATUS
 
+## SESSION 30 (2026-12-04) - "More investigation time" VERIFIED (movie hold); a scene ends a walk
+
+**Story position**: saves NOT restored (the save-folder removal before the copy was blocked by a Claude Code safety
+check): the INTER_3 folders hold 02C chapter-select progress from this session's runs. Restore them from
+saves/session26_start (cp -rp, keep file times) before the next story test. dbh_access/settings.txt: timed_actions=20,
+investigation_time=0.
+
+- **Found the close-up hold** (re/NAV_RE.md 9d): the sequence-event handle is movie + 0xd0 (session 29 watched the
+  static clip resource). Every playing movie is advanced by FUN_140826440(movie, dt seconds); +0x294 bit 4 = held
+  (advance 0), +0x1e4 = movie time ms, +0x1f8 speed. MEASURED: entering the inscriptions close-up sets Hank's stage-D
+  movie flags 0x1 -> 0x11 and freezes its time; no script message is involved.
+- **"More investigation time" VERIFIED in game**: sequences::SetHold hooks FUN_140826440 and gives the clip of a listed
+  timer stage (0201C_sHouseHankAgendaD) dt 0 while it plays freely (flags & 0x11 == 0x1) for the setting's minutes
+  of game time, then lets it run; no game memory written. 02C with 2 min: D held 383 -> 503 s (time 0), then played,
+  Hank left at D +278 s (D +158..171 s without). The session-29 message sender, its DispatchMessage hook and safe
+  points are removed (dev command "msg" gone; "investtime N" stays).
+- **Settings page VERIFIED**: second control "MÁS TIEMPO PARA INVESTIGAR" (Off / 5 / 10 / 20 minutes); on the page
+  Left / Right move between controls, Up / Down change the value. 10 minutes -> applied, spoken ("10 MINUTOS"),
+  saved, loaded after a restart. Strings in all 25 languages (translator agents; validate_lang 24/24 + ENG). README:
+  settings table and assist entry.
+- **Blind-route bug fixed and VERIFIED (02C)**: a walk to Hank running when the cordon scene starts went on after it
+  toward Hank's old spot in the street, back out through the cordon, where no path leads in again (Connor stuck in the
+  crowd, "Atascado"). features/control now cancels any walk while a sequence camera holds the player (camera layers
+  > 0 and player input != 1) for 1 s ("Caminata cancelada"); after the scene B aims at where Hank is now. Run 3
+  reached "INVESTIGA LA ESCENA DEL CRIMEN".
+- New tools/playtest/route_02c_investigate.sh (checkpoint -> investigation with the player's keys; dev commands as
+  arguments). dev seqwatch now logs the live movie once a second ("moviewatch") and seqdump includes it.
+- Finding, not fixed: the 02C camera tutorial (THOUGHTS_0101M_TUTO_CAMSWITCH_PC, iPadButton 7) is drawn with
+  **L Ctrl** on screen (shots/s30_yard.png) but the mod says "Tecla: E." (the R1 binding it reads).
+- Crash check of the movie hook: crashloop.sh 10 "SOCIOS" "LLEGAN A LA ESCENA": **10/10 loaded**, 0 crashes
+  (dumps/s30_crashloop.txt; the 8 gcwatch "pushes blocked" lines are in every log since session 24).
+
+**Next (in order)**
+1. Restore the saves (above). Ask the user to try both settings (timed actions, investigation time).
+2. Camera tutorial key: find where GLOBAL_TUTORIAL_01 takes the PC key for CAMSWITCH (L Ctrl) and speak that.
+3. Session 29 item 2: verify the scene-ends-search change on the 02C kitchen door; then session 28's list.
+
 ## SESSION 29 (2026-12-04) - 02C time limit measured; "more investigation time" NOT working yet; scene ends a search
 
 **Story position**: unchanged (saves restored from saves/session26_start at the end). Six 02C runs from chapter select

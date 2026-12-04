@@ -43,11 +43,14 @@ struct Setting {
 };
 
 void ApplyTimed(int v) { assists::SetTimeFactor(v <= 10 ? 1.0f : v / 10.0f); }
+void ApplyInvest(int v) { assists::SetInvestigationMinutes(v); }
 
 std::vector<Setting>& All() {
     static std::vector<Setting> s = {
         {"timed_actions", "set_timed", "set_timed_help",
          {{10, "set_off"}, {15, "set_times_15"}, {20, "set_times_2"}, {30, "set_times_3"}}, 10, ApplyTimed, 10},
+        {"investigation_time", "set_invest", "set_invest_help",
+         {{0, "set_off"}, {5, "set_minutes_5"}, {10, "set_minutes_10"}, {20, "set_minutes_20"}}, 0, ApplyInvest, 0},
     };
     return s;
 }
