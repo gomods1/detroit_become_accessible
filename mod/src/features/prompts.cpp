@@ -182,6 +182,7 @@ struct Search {
     // A cinematic sequence named after the searched place started during the search (OnSequence): the place's own
     // scene. The search does not go round to the next side after that.
     std::string scene;
+    DWORD sceneAt = 0;
 } g_search;
 // The walk or search a door interrupted: walked / searched again once the door is open.
 struct Resume {
@@ -1165,7 +1166,10 @@ const Prompt* FocusPromptLocked(void*& movie, float maxD = 1.5f) {
             // destination was chosen (one already up belongs to where the player stands: Qr Code 04's EXAMINAR stopped
             // a walk to the plank behind the fence).
             // Not a prompt that names another thing (02C: the chair's EXAMINAR, anchored by Connor walking past it).
-            const bool namesOther = !named && !related && p.spoken.find(" (") != std::string::npos;
+            // A shared word is not enough here: the anchor says nothing about where the action belongs (02C, session
+            // 31: a search for "Corridor Kitchen Door Blood" performed "ANALIZAR (Living Carlos Blood)", drawn on the
+            // way and anchored on Connor).
+            const bool namesOther = !named && p.spoken.find(" (") != std::string::npos;
             if (haveMe && !namesOther && p.shownAt >= g_focusAt && std::hypot(a.pos.x - me.pos.x, a.pos.z - me.pos.z) < 0.6f &&
                 std::fabs(a.pos.y - me.pos.y) < 2.0f && std::hypot(g_focusPos.x - me.pos.x, g_focusPos.z - me.pos.z) < 8.0f) {
                 raw = 0.5f;
@@ -1642,6 +1646,25 @@ void Tick() {
         }
     }
     if (!g_search.active) return;
+    // The place's own scene played while the search walked (02C, 2026-12-02: "Corridor Kitchen Door Blood": its
+    // sequence 0201C_sHokamiKitchenDoorBlood played and the search walked on round the place). Not at the scene
+    // itself: a clue's prompt can be drawn just after its scene starts (02C Living Body: sequence 0201C_sLivingBody at
+    // 307.4 s, its prompt at 307.9 s, then performed). 2.5 s later with no prompt of the place drawn, the search ends
+    // and so does its walk (session 31: it waited for the walk in progress, 12 s, and the walk went on after it).
+    if (!g_search.door && !g_search.scene.empty() && now - g_search.sceneAt > 2500) {
+        void* m = nullptr;
+        if (!FocusPromptLocked(m)) {
+            LOG("search: the place's scene '%s' played; not going round '%s'", g_search.scene.c_str(),
+                g_focusName.c_str());
+            g_search.active = false;
+            g_focusAt = 0;
+            autowalk::Cancel(true);
+            facing::CancelSteer();
+            lk.unlock();
+            speech::Say(text::Mod("search_scene_played"));
+            return;
+        }
+    }
     if (g_search.phase == 0) {  // walking
         bool moving = autowalk::Active() || facing::Steering();
         // The prompt appeared on the way and the game would take it now: stop walking and perform it.
@@ -1703,18 +1726,6 @@ void Tick() {
         LOG("search: no prompt at door '%s' (may open by itself); going on", g_focusName.c_str());
         g_search.active = false;
         g_resume.at = now + 500;
-        return;
-    }
-    // The place's own scene played while the search walked (02C, 2026-12-02: "Corridor Kitchen Door Blood": its
-    // sequence 0201C_sHokamiKitchenDoorBlood played at the first spot and the search walked on to three more sides
-    // for 12 s). It is not ended at the scene itself: a clue's prompt can be drawn just after its scene starts (02C
-    // Living Body: sequence 0201C_sLivingBody at 307.4 s, its prompt at 307.9 s, then performed).
-    if (!g_search.door && !g_search.scene.empty()) {
-        LOG("search: the place's scene '%s' played; not going round '%s'", g_search.scene.c_str(), g_focusName.c_str());
-        g_search.active = false;
-        g_focusAt = 0;
-        lk.unlock();
-        speech::Say(text::Mod("search_scene_played"));
         return;
     }
     if (++g_search.attempt > kSearchSides) {
@@ -1825,6 +1836,7 @@ void OnSequence(const std::string& sequence) {
     if (shared < std::min<size_t>(place.size(), 3)) return;
     LOG("search: sequence '%s' is the scene of '%s'", sequence.c_str(), g_focusName.c_str());
     g_search.scene = sequence;
+    g_search.sceneAt = GetTickCount();
 }
 
 // Look around: turn the camera through 8 headings (45 degrees apart, from the current one) and let the prompts of
