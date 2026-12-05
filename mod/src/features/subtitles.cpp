@@ -45,7 +45,7 @@ void OnTutorial(const gfx::Value& self, const gfx::Value& d) {
     lastAt = GetTickCount();
     LOG("tutorial %s iPadButton %d", key.c_str(), b);
     // Pad buttons 1..8 (Cross .. R2) are drawn with the key the player bound to them (THOUGHTS_0101M_TUTO_CAMSWITCH_PC:
-    // iPadButton 7 = R1, the camera switch, 2026-11-27).
+    // iPadButton 7 = R1, the camera switch: on keyboard drawn with iKeybinding_Switch_Cam, see PadButtonKeyName).
     // On keyboard the tutorial draws a mouse for 3 / 19 (left button), 8 (right button) and 11 (mouse move)
     // (GLOBAL_TUTORIAL_01.QDF_setText -> MouseDisplay); the tutorial text names them, the key binding would not.
     if (b == 3 || b == 8 || b == 11 || b == 19) return;

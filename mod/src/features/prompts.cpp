@@ -282,10 +282,8 @@ std::string InputText(const Prompt& p, const std::string& keyLabel) {
 // On PC a pad-button prompt (iDeviceType 0) is drawn with the key the player bound to that button: the movie asks
 // QD_UI_DATA.getKeyBinding(id) = QDF_GetVariable(VARTYPE_INT, "iKeyBinding_<button>") (extract/as3 GLOBAL_ACTION_01,
 // QD_UI_DATA.as). Special keys (Shift, Space…) are drawn as textures, so the code is the only reliable source.
-int BindingFor(const gfx::Value& self, int deviceId) {
-    static const char* kNames[] = {nullptr, "Cross", "Circle", "Triangle", "Square", "L1", "L2", "R1", "R2"};
-    if (deviceId < 1 || deviceId > 8 || !gfx::IsObject(self)) return 0;
-    std::string var = std::string("iKeyBinding_") + kNames[deviceId];
+int IntVariable(const gfx::Value& self, const std::string& var) {
+    if (!gfx::IsObject(self)) return 0;
     gfx::Value args[2];
     args[0].type = gfx::kInt;
     args[0].i = 2;  // VARTYPE_INT
@@ -297,6 +295,12 @@ int BindingFor(const gfx::Value& self, int deviceId) {
     args[1].type = 0;  // unmanaged: nothing to release
     args[1].s = nullptr;
     return code;
+}
+
+int BindingFor(const gfx::Value& self, int deviceId) {
+    static const char* kNames[] = {nullptr, "Cross", "Circle", "Triangle", "Square", "L1", "L2", "R1", "R2"};
+    if (deviceId < 1 || deviceId > 8) return 0;
+    return IntVariable(self, std::string("iKeyBinding_") + kNames[deviceId]);
 }
 
 // QDKeyCode keyboard codes 2001..2083 are DirectInput scan codes + 2000; later ones are listed in QDKeyCode order.
@@ -2266,7 +2270,12 @@ void PerformCurrent() {
 }
 
 std::string PadButtonKeyName(const gfx::Value& self, int button) {
-    std::string k = KeyLabelFor(BindingFor(self, button));
+    // The tutorial draws pad button 7 (R1) with the camera-switch key, not the R1 binding (GLOBAL_TUTORIAL_01
+    // KeyboardDisplay.pushItem -> getR1Binding = QDF_GetVariable(VARTYPE_INT, "iKeybinding_Switch_Cam"), lowercase b;
+    // 02C: L Ctrl drawn, "E" spoken from iKeyBinding_R1, session 30).
+    int code = button == 7 ? IntVariable(self, "iKeybinding_Switch_Cam") : 0;
+    if (!code) code = BindingFor(self, button);
+    std::string k = KeyLabelFor(code);
     if (k == "LMB" || k == "RMB" || k == "MMB") return text::Mod("key_enter");  // never the mouse: Enter does it
     return k;
 }
