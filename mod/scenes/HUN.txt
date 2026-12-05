@@ -134,6 +134,7 @@ SEQ:0201C_sUnlockReconBatKnife/Analysis=A rekonstrukcióban egy termetes drótv�
 SEQ:0201C_sUnlockReconBatAndroid/Analysis=Egy másik pillanat: egy drótvázas alak egy széken a tűzhely mellett, felemelt ököllel, mögötte a fali tartón egy pirossal körvonalazott kés; a közelben a másik alak a piros ütőt markolja.
 SEQ:0201C_sShowerCurtain/CamIco=Connor elhúz egy mocskos zuhanyfüggönyt. A mögötte lévő csempét ugyanaz a firka borítja, rA9, újra és újra leírva sötét, remegő betűkkel.
 SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor háttal nekünk áll a sötét folyosón, zakóján világít az RK800 felirat, és a konyhaajtó felé néz; az ajtón túl egy kis lámpa világítja meg a falat.
+SEQ:0201C_sCorridorKitchDoorBlood/Movie=Connor a félhomályban áll a konyha ajtajában. Bent a konyhában: egy cetlikkel teleragasztott hűtő egy kis piros lámpa alatt, egy faszék egy fénykörben, és egy másik szék feldőlve egy felfordított piros fotel mellett.
 SEQ:0201C_sTimerHankLeave/ENDING2=Közeli Connor arcáról, halántékán világít a kék gyűrű. Hank, ősz hajjal és szakállal, közvetlenül a válla mellett áll, aztán elfordítja a fejét.
 SEQ:0201C_sCorridorBackyardDoor/mStart=Connor profilból áll a hátsó ajtónál, a sötét folyosó végén; halántékán kéken világít a gyűrű a repedezett, hámló festék előtt.
 SEQ:0201C_sLookAtWindow4/mLookat=Egy ablakon át sápadt fény hull csíkokban a konyhára, és csíkosra festi a falnak támasztott régi matracot meg mindenkit, aki elhalad előtte; a csempés padlón piszkos edények és szemét hevernek szanaszét.

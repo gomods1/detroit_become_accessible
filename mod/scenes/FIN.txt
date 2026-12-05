@@ -134,6 +134,7 @@ SEQ:0201C_sUnlockReconBatKnife/Analysis=Rekonstruktiossa tanakka rautalankahahmo
 SEQ:0201C_sUnlockReconBatAndroid/Analysis=Toinen hetki: rautalankahahmo tuolilla lieden vieressä nyrkit koholla, takanaan seinätelineessä punaisella ääriviivalla merkitty veitsi; lähellä toinen hahmo puristaa punaista mailaa.
 SEQ:0201C_sShowerCurtain/CamIco=Connor vetää syrjään likaisen suihkuverhon. Sen takana laatat ovat täynnä samaa töherrystä, rA9, kirjoitettuna yhä uudelleen tummin, vapisevin kirjaimin.
 SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor seisoo pimeässä käytävässä selin meihin, RK800 hehkuu hänen takissaan, kasvot keittiön oviaukkoa kohti; sen takana pieni lamppu valaisee seinää.
+SEQ:0201C_sCorridorKitchDoorBlood/Movie=Connor seisoo hämärässä keittiön oviaukossa. Sisällä keittiössä: muistilappujen peittämä jääkaappi pienen punaisen lampun alla, puutuoli valokeilassa ja toinen tuoli kaatuneena ylösalaisin olevan punaisen nojatuolin vieressä.
 SEQ:0201C_sTimerHankLeave/ENDING2=Lähikuva Connorin kasvoista, sininen rengas hehkuu ohimolla. Harmaahiuksinen ja partainen Hank seisoo aivan hänen olkansa vieressä ja kääntää sitten päänsä pois.
 SEQ:0201C_sCorridorBackyardDoor/mStart=Connor seisoo profiilissa takaovella pimeän käytävän päässä, ja ohimon rengas hehkuu sinisenä halkeillutta, hilseilevää maalia vasten.
 SEQ:0201C_sLookAtWindow4/mLookat=Ikkunasta lankeaa kalpeaa valoa juovina keittiön poikki, ja se raidoittaa seinää vasten nojaavan vanhan patjan ja jokaisen ohi kulkevan; likaisia astioita ja roskia lojuu pitkin laattalattiaa.

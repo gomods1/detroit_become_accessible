@@ -134,6 +134,7 @@ SEQ:0201C_sUnlockReconBatKnife/Analysis=重建画面中，一个壮硕的线框�
 SEQ:0201C_sUnlockReconBatAndroid/Analysis=另一个片刻：一个线框人影坐在灶台旁的椅子上，举着拳头，身后墙上的刀架上有一把红色勾勒的刀；附近，另一个人影紧握着红色球棍。
 SEQ:0201C_sShowerCurtain/CamIco=康纳拉开一道脏兮兮的浴帘。后面的瓷砖上写满了同样的涂鸦 rA9，一遍又一遍，字迹深暗而颤抖。
 SEQ:0201C_sCorridorLivingDorBlood/Movie=康纳背对着我们站在昏暗的走廊里，外套上的 RK800 字样发着光，面朝厨房门口；更远处，一盏小灯照亮墙面。
+SEQ:0201C_sCorridorKitchDoorBlood/Movie=康纳站在昏暗的厨房门口。门内的厨房里：一台贴满便条的冰箱，上方一盏红色小灯；一把木椅笼罩在一圈灯光下；另一把椅子倒在地上，旁边是一张翻倒的红色扶手椅。
 SEQ:0201C_sTimerHankLeave/ENDING2=康纳脸部的特写，太阳穴上的蓝色光环亮着。汉克紧挨在他肩旁，头发灰白、留着胡子，接着把头转开。
 SEQ:0201C_sCorridorBackyardDoor/mStart=康纳侧身站在昏暗走廊尽头的后门前，太阳穴上的光环在龟裂剥落的油漆前泛着蓝光。
 SEQ:0201C_sLookAtWindow4/mLookat=窗外透进的苍白光线一道道落在厨房里，在靠墙立着的旧床垫上、在每个经过的人身上投下条纹；瓷砖地板上散落着脏碗碟和垃圾。

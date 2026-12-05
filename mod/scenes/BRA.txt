@@ -134,6 +134,7 @@ SEQ:0201C_sUnlockReconBatKnife/Analysis=Na reconstituição, uma figura de arame
 SEQ:0201C_sUnlockReconBatAndroid/Analysis=Outro momento: uma figura de arame numa cadeira ao lado do fogão, de punhos erguidos, com uma faca contornada em vermelho no suporte da parede atrás dela; perto, a outra figura segura firme o taco vermelho.
 SEQ:0201C_sShowerCurtain/CamIco=Connor puxa uma cortina de chuveiro imunda. Os azulejos atrás estão cobertos do mesmo rabisco, rA9, escrito sem parar em letras escuras e trêmulas.
 SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor está de costas no corredor escuro, com RK800 aceso na jaqueta, de frente para a porta da cozinha; ao fundo, uma pequena luminária ilumina a parede.
+SEQ:0201C_sCorridorKitchDoorBlood/Movie=Connor, na penumbra, à porta da cozinha. Lá dentro: uma geladeira coberta de bilhetes sob uma pequena luminária vermelha, uma cadeira de madeira num foco de luz e outra caída ao lado de uma poltrona vermelha virada.
 SEQ:0201C_sTimerHankLeave/ENDING2=Close no rosto de Connor, com o anel azul aceso na têmpora. Hank, grisalho e barbudo, está colado ao ombro dele e depois vira a cabeça para o lado.
 SEQ:0201C_sCorridorBackyardDoor/mStart=Connor está de perfil diante da porta dos fundos, no fim do corredor escuro, com o anel da têmpora brilhando em azul contra a pintura rachada e descascada.
 SEQ:0201C_sLookAtWindow4/mLookat=Uma luz pálida entra por uma janela e cai em faixas sobre a cozinha, listrando um colchão velho encostado na parede e quem passa na frente; o piso de ladrilhos está coberto de louça suja e lixo.

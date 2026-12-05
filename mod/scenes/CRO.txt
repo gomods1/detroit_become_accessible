@@ -134,6 +134,7 @@ SEQ:0201C_sUnlockReconBatKnife/Analysis=U rekonstrukciji krupni žičani lik zam
 SEQ:0201C_sUnlockReconBatAndroid/Analysis=Drugi trenutak: žičani lik na stolici kraj štednjaka, podignutih šaka, iza njega na zidnom stalku nož ocrtan crvenom; u blizini drugi lik steže crvenu palicu.
 SEQ:0201C_sShowerCurtain/CamIco=Connor razgrne prljavu zavjesu tuša. Pločice iza nje prekrivene su istom škrabotinom, rA9, ispisanom iznova i iznova tamnim, drhtavim slovima.
 SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor stoji u mračnom hodniku, okrenut nam leđima, s oznakom RK800 koja mu svijetli na jakni, gledajući prema vratima kuhinje; u dubini mala svjetiljka osvjetljava zid.
+SEQ:0201C_sCorridorKitchDoorBlood/Movie=Connor stoji u polumraku na vratima kuhinje. Unutra, u kuhinji: hladnjak prekriven porukama pod malom crvenom svjetiljkom, drvena stolica u krugu svjetla i druga, prevrnuta, pokraj crvene fotelje koja leži naopako.
 SEQ:0201C_sTimerHankLeave/ENDING2=Krupni plan Connorova lica, plavi prsten na sljepoočnici mu svijetli. Hank, sijede kose i brade, stoji tik uz njegovo rame, a zatim okrene glavu u stranu.
 SEQ:0201C_sCorridorBackyardDoor/mStart=Connor stoji iz profila kod stražnjih vrata na kraju mračnog hodnika, a prsten na sljepoočnici svijetli mu plavo naspram ispucale, oljuštene boje.
 SEQ:0201C_sLookAtWindow4/mLookat=Blijeda svjetlost s prozora pada u prugama preko kuhinje i išarava prugama stari madrac naslonjen na zid i svakoga tko prođe pokraj; po popločanom podu razbacani su prljavo posuđe i smeće.

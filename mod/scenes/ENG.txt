@@ -134,6 +134,7 @@ SEQ:0201C_sUnlockReconBatKnife/Analysis=In the reconstruction, a heavy wireframe
 SEQ:0201C_sUnlockReconBatAndroid/Analysis=Another moment: a wireframe figure on a chair by the cooker, fists raised, a knife outlined in red on the wall rack behind it; nearby, the other figure grips the red bat.
 SEQ:0201C_sShowerCurtain/CamIco=Connor draws back a grimy shower curtain. The tiles behind are covered with the same scrawl, rA9, written over and over in dark, shaky letters.
 SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor stands in the dark corridor with his back to us, RK800 glowing on his jacket, facing the kitchen doorway; a small lamp lights the wall beyond.
+SEQ:0201C_sCorridorKitchDoorBlood/Movie=Connor stands in the dim kitchen doorway. Beyond it, in the kitchen: a fridge covered in notes under a small red lamp, a wooden chair in a pool of light, and another chair knocked over beside an upturned red armchair.
 SEQ:0201C_sTimerHankLeave/ENDING2=Close on Connor's face, the blue ring glowing at his temple. Hank stands right at his shoulder, grey-haired and bearded, then turns his head away.
 SEQ:0201C_sCorridorBackyardDoor/mStart=Connor stands in profile at the back door at the end of the dark corridor, the ring at his temple glowing blue against cracked, peeling paint.
 SEQ:0201C_sLookAtWindow4/mLookat=Pale light from a window falls across the kitchen in bars, striping an old mattress propped against the wall and anyone who walks past; dirty dishes and rubbish litter the tiled floor.

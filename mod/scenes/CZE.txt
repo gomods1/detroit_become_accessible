@@ -134,6 +134,7 @@ SEQ:0201C_sUnlockReconBatKnife/Analysis=V rekonstrukci se statná drátěná pos
 SEQ:0201C_sUnlockReconBatAndroid/Analysis=Další okamžik: drátěná postava na židli u sporáku se zdviženými pěstmi, za ní na nástěnném stojanu nůž obtažený červeně; opodál druhá postava svírá červenou pálku.
 SEQ:0201C_sShowerCurtain/CamIco=Connor odhrne špinavý sprchový závěs. Dlaždice za ním pokrývá stále týž nápis, rA9, psaný znovu a znovu tmavými, roztřesenými písmeny.
 SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor stojí v temné chodbě zády k nám, na bundě mu svítí RK800, a hledí ke dveřím do kuchyně; za nimi malá lampa osvětluje zeď.
+SEQ:0201C_sCorridorKitchDoorBlood/Movie=Connor stojí v šeru ve dveřích kuchyně. Uvnitř v kuchyni: lednice polepená vzkazy pod malou červenou lampičkou, dřevěná židle v kuželu světla a další židle převržená vedle červeného křesla, které leží vzhůru nohama.
 SEQ:0201C_sTimerHankLeave/ENDING2=Detail Connorovy tváře, modrý kroužek na spánku mu svítí. Hank, šedivý a vousatý, stojí těsně u jeho ramene a pak odvrátí hlavu.
 SEQ:0201C_sCorridorBackyardDoor/mStart=Connor stojí z profilu u zadních dveří na konci temné chodby a kroužek na spánku mu modře svítí proti popraskané, oprýskané barvě.
 SEQ:0201C_sLookAtWindow4/mLookat=Bledé světlo z okna dopadá v pruzích do kuchyně a kreslí pruhy na starou matraci opřenou o zeď i na každého, kdo jde kolem; po dlaždicích se válí špinavé nádobí a odpadky.

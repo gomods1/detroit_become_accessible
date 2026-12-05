@@ -19,7 +19,7 @@ Chapters played before sequence logging (session 9) show "-": replay them with c
 | 02AC | Crossroads - Connor | no | 0 | 0 | - | - | - |
 | 02AK | Crossroads - Kara | no | 0 | 0 | - | - | - |
 | 02AM | Crossroads - Markus | no | 0 | 0 | - | - | - |
-| 02C | Partners | done | 9161 | 51 | 0201C 0201K | 90 / 194 | 3 |
+| 02C | Partners | done | 10039 | 52 | 0201C 0201K | 90 / 194 | 2 |
 | 02K | Stormy Night | done | 2171 | 15 | - | - | - |
 | 02M | Broken | done | 421 | 6 | - | - | - |
 | 03A | Night Of The Soul | no | 0 | 0 | - | - | - |
@@ -82,7 +82,6 @@ No sequence of these engine chapter codes was ever logged, so their GUI chapter 
 ## Seen, not described (write descriptions from shots/capture)
 
 - 01C `0101K_sShopIntro` (clips: ANRDOIDSCYC, ANRDOIDSCYC_2, ANRDOIDSCYC_3, ANRDOIDSCYC_4, FIRST_PERSON_INTRO, NPCOUTSIDE, OLDCOUPLE01CYC1, TODDSALESMANCYC, YOUNGCOUPLE01)
-- 02C `0201C_sCorridorKitchDoorBlood` (clips: ConnorTaste, Movie)
 - 02C `0201K_sDoorBathroomTP` (clips: Movie)
 - 02C `0201K_sIntro` (clips: mNewIntro_2)
 - 04K `0401K_sAndGraphCleaner01` (clips: CYC)

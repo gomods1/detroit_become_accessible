@@ -134,6 +134,7 @@ SEQ:0201C_sUnlockReconBatKnife/Analysis=I rekonstruktionen svinger en tung tråd
 SEQ:0201C_sUnlockReconBatAndroid/Analysis=Et andet øjeblik: en trådfigur på en stol ved komfuret med løftede næver og en rødt omridset kniv i vægstativet bag sig; tæt ved griber den anden figur om det røde bat.
 SEQ:0201C_sShowerCurtain/CamIco=Connor trækker et snavset badeforhæng til side. Fliserne bag det er dækket af den samme kradsede tekst, rA9, skrevet igen og igen med mørke, rystende bogstaver.
 SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor står med ryggen til os i den mørke gang med RK800 lysende på jakken, vendt mod køkkendøren; længere inde lyser en lille lampe væggen op.
+SEQ:0201C_sCorridorKitchDoorBlood/Movie=Connor står i halvmørket i døråbningen til køkkenet. Inde i køkkenet: et køleskab dækket af sedler under en lille rød lampe, en træstol i en lyskegle og en anden stol væltet ved siden af en rød lænestol, der ligger på hovedet.
 SEQ:0201C_sTimerHankLeave/ENDING2=Tæt på Connors ansigt, den blå ring ved tindingen lyser. Hank står helt tæt ved hans skulder, gråhåret og skægget, og vender så hovedet væk.
 SEQ:0201C_sCorridorBackyardDoor/mStart=Connor står i profil ved bagdøren for enden af den mørke gang, og ringen ved tindingen lyser blåt mod revnet, afskallet maling.
 SEQ:0201C_sLookAtWindow4/mLookat=Blegt lys fra et vindue falder i striber hen over køkkenet og tegner striber på en gammel madras, der står op ad væggen, og på enhver, der går forbi; beskidt service og affald ligger spredt ud over flisegulvet.

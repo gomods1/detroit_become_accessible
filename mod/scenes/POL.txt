@@ -134,6 +134,7 @@ SEQ:0201C_sUnlockReconBatKnife/Analysis=W rekonstrukcji postawna postać z linii
 SEQ:0201C_sUnlockReconBatAndroid/Analysis=Inny moment: postać z linii na krześle przy kuchence, z uniesionymi pięściami, za nią na ściennym wieszaku nóż obrysowany na czerwono; nieopodal druga postać ściska czerwony kij.
 SEQ:0201C_sShowerCurtain/CamIco=Connor odsuwa brudną zasłonę prysznicową. Kafelki za nią pokrywa wciąż ten sam bazgroł, rA9, wypisany raz po raz ciemnymi, drżącymi literami.
 SEQ:0201C_sCorridorLivingDorBlood/Movie=Connor stoi tyłem do nas w ciemnym korytarzu, zwrócony w stronę drzwi do kuchni, a na jego kurtce świeci napis RK800; w głębi mała lampka oświetla ścianę.
+SEQ:0201C_sCorridorKitchDoorBlood/Movie=Connor stoi w półmroku w progu kuchni. W środku: lodówka oklejona karteczkami pod małą czerwoną lampką, drewniane krzesło w kręgu światła i drugie, przewrócone, obok wywróconego czerwonego fotela.
 SEQ:0201C_sTimerHankLeave/ENDING2=Zbliżenie na twarz Connora, niebieski pierścień na jego skroni świeci. Hank, siwy i brodaty, stoi tuż przy jego ramieniu, a potem odwraca głowę.
 SEQ:0201C_sCorridorBackyardDoor/mStart=Connor stoi profilem przy tylnych drzwiach na końcu ciemnego korytarza, a pierścień na jego skroni świeci na niebiesko na tle popękanej, łuszczącej się farby.
 SEQ:0201C_sLookAtWindow4/mLookat=Blade światło z okna pada pasami na kuchnię, kreśląc prążki na starym materacu opartym o ścianę i na każdym, kto przechodzi obok; na podłodze z płytek walają się brudne naczynia i śmieci.
