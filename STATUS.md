@@ -1,5 +1,46 @@
 # STATUS
 
+## SESSION 31 (2026-12-05) - camera tutorial key; search: neighbours and the place's scene; 02C kitchen door described
+
+**Story position**: saves restored from saves/session26_start (cp -p, file times kept; checked with diff -rq). The
+session-30 state is kept in saves/session30_end. Five 02C runs from chapter select, game launched directly,
+speech_log_only. dbh_access/settings.txt unchanged (timed_actions=20, investigation_time=0).
+
+- **Camera tutorial key VERIFIED**: GLOBAL_TUTORIAL_01 draws pad button 7 with KeyboardDisplay.getR1Binding =
+  QDF_GetVariable(VARTYPE_INT, "iKeybinding_Switch_Cam") (lowercase b), not iKeyBinding_R1. prompts::PadButtonKeyName
+  reads it for button 7: 02C now says "Tecla: Control." (was E); a lone Left Ctrl switched the camera with the mod
+  running (shots/s31_cam_a/b.png). Ctrl is not hidden by difilter.
+- **Search fixes VERIFIED (02C, Corridor Kitchen Door Blood)**:
+  1. A prompt anchored on the player counts for the place only if it names the place: a shared word ("Blood") made the
+     search perform "ANALIZAR (Living Carlos Blood)" on the way.
+  2. While walking, a search (and a B walk's stop-on-the-way) ignores prompts that name another thing
+     (FocusPromptLocked ownOnly): "ANALIZAR (Corridor Living Door Blood)" was performed at the kitchen door 0.5 s
+     before the kitchen door's own ANALIZAR was drawn; run 5: drawn on the way, not performed. On arrival both count;
+     one naming the place wins.
+  3. The place's scene ends the search 2.5 s after it starts when no prompt of the place is drawn, and cancels the
+     walk (before: at the end of the walk in progress, 12 s, and the walk went on after "búsqueda detenida").
+- 02C kitchen door, measured: before other clues, walking there plays 0201C_sCorridorKitchDoorBlood (taste); once the
+  body was analysed, only the look hint 0201C_sHokamiKitchenDoorBlood ("mantén Q para mirar") plays at the door and
+  then again entering the kitchen; no ANALIZAR there in that state. The search ends on the hint ("Se ha activado la
+  escena de este lugar"). Holding Q there looked at the body, not the door.
+- **Described**: SEQ:0201C_sCorridorKitchDoorBlood/Movie (kitchen doorway), 25 languages (translator agent),
+  validate_lang 24/24; heard in run 5. COVERAGE regenerated.
+- CLAUDE.md: the build note held a literal backspace byte ("mod\build.bat" eaten): fixed; build from Git Bash with
+  cmd //c 'mod\build.bat' (from PowerShell the deps check fails).
+- Findings, not fixed: (a) run 5 spoke the Bedroom Magazines description (Connor leafing through magazines) while
+  Connor stood at the kitchen door, ~10 m away: check which sequence fires it (dumps/logs/s31_02C_run5.log, 330.2 s).
+  (b) A search started right after the route's last line can meet an Enter-announced prompt: Enter performed
+  "EXAMINAR (Living Inscriptions)" just announced (correct behaviour; test scripts should wait before Enter).
+  (c) The report's objective ("EL INFORME HA CONCLUIDO") arrives ~30 s after "INVESTIGA LA ESCENA" and ends a search
+  in progress ("a new objective while searching").
+
+**Next (in order)**
+1. Ask the user to try both settings (timed actions, investigation time) and the camera tutorial line.
+2. Finding (a) above; then session 28's list: failed searches cheaper, arrows on a drawn prompt during a search, 02C to
+   the end (capture + describe), finding 3 repro (log digit keys).
+3. Description debt (COVERAGE "seen, not described"): 01C shop intro, 02C 0201K_sDoorBathroomTP / 0201K_sIntro,
+   04K, 05C, 05K, 05M, 06CB, 06MB items.
+
 ## SESSION 30 (2026-12-04) - "More investigation time" VERIFIED (movie hold); a scene ends a walk
 
 **Story position**: saves NOT restored (the save-folder removal before the copy was blocked by a Claude Code safety
