@@ -1128,7 +1128,11 @@ bool ClashLocked(void* movie) {
 // maxD: how far from the focus a prompt's action may sit. While walking only one on the spot counts (02C, 2026-12-01:
 // a search for "Living Body" performed the knife's EXAMINAR, drawn first on the way, 1 m from the body); on arrival
 // the nearest within 1.5 m.
-const Prompt* FocusPromptLocked(void*& movie, float maxD = 1.5f) {
+// ownOnly (while walking): not a prompt that names another thing. A neighbour sharing a word can be drawn first at the
+// spot and take the input before the place's own prompt (02C, session 31: walking to "Corridor Kitchen Door Blood",
+// "ANALIZAR (Corridor Living Door Blood)" was drawn and performed; the kitchen door's own came 0.5 s later). On
+// arrival both count, and one naming the place wins.
+const Prompt* FocusPromptLocked(void*& movie, float maxD = 1.5f, bool ownOnly = false) {
     auto acts = world::Interactions();
     world::Pose me;
     const bool haveMe = world::PlayerPose(me);
@@ -1157,6 +1161,7 @@ const Prompt* FocusPromptLocked(void*& movie, float maxD = 1.5f) {
                 related = !named && SharesWord(pt, fb);
             }
         }
+        if (ownOnly && !named && p.spoken.find(" (") != std::string::npos) continue;
         for (auto& a : acts) {
             if (a.label != want) continue;
             float raw = std::hypot(a.pos.x - g_focusPos.x, a.pos.z - g_focusPos.z);
@@ -1608,7 +1613,7 @@ void Tick() {
         DWORD st = autowalk::StartedAt();
         if (st && st - g_focusAt < 2000 && now - st > 600) {
             void* m = nullptr;
-            const Prompt* fp = FocusPromptLocked(m, 0.6f);
+            const Prompt* fp = FocusPromptLocked(m, 0.6f, true);
             world::Interaction act;
             if (fp && fp->visible && !fp->spoken.empty() && (!ActionFor(fp->key, act, false, fp->distance) || act.interactive) &&
                 !ClashLocked(m)) {
@@ -1673,7 +1678,7 @@ void Tick() {
         // the drag failed the body and opened the knife).
         if (moving && now - g_search.since > 600) {
             void* m = nullptr;
-            const Prompt* fp = FocusPromptLocked(m, 0.6f);
+            const Prompt* fp = FocusPromptLocked(m, 0.6f, true);
             world::Interaction act;
             if (fp && fp->visible && !fp->spoken.empty() && (!ActionFor(fp->key, act, false, fp->distance) || act.interactive) &&
                 !ClashLocked(m)) {
