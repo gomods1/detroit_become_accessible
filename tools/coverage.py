@@ -8,7 +8,7 @@ Sources:
 - every story sequence: re/story_sequences.txt (engine scripts, names <engine chapter>_<sequence>);
 - played: tools/played.txt (hand-kept), shots/capture/<chapter>/index.tsv (capture.py), and the mod logs in the
   game's dbh_access folder ("scenes: sequence <seq>/<clip>", "scenes: chapter <code> loaded");
-- described: mod/scenes/ENG.txt keys (SEQ:<seq>[/<clip>], @<chapter>, X<engine code>_..., THOUGHTS_<engine code>...).
+- described: mod/scenes/ENG.txt keys (SEQ: or USE:<seq>[/<clip>], @<chapter>, X<engine code>_..., THOUGHTS_<engine code>...).
 Engine chapter codes (0501K) are mapped to GUI chapters (05K) from the captures, where both are logged.
 Ambient sequences (crowd extras, idle loops, sounds) are counted apart: they need no description.
 """
@@ -23,7 +23,7 @@ SKIP_SEQ = re.compile(r'^9999X_')  # main menu (Chloe): described by X5002X_MAIN
 
 def engine_code(name):
     # The hostage chapter's scripts carry no chapter letter (DETROIT_0101_HOSTAGE_*: logged '0101_s...').
-    m = re.match(r'(?:SEQ:|X|THOUGHTS_)?(\d{4}[A-Z]?)(?=_)', name)
+    m = re.match(r'(?:SEQ:|USE:|X|THOUGHTS_)?(\d{4}[A-Z]?)(?=_)', name)
     return m.group(1) if m else None
 
 
@@ -86,7 +86,7 @@ def main():
             if ec and not k.startswith('@'):
                 votes[ec][ch] += 1
     ec2ch = {ec: c.most_common(1)[0][0] for ec, c in votes.items()}
-    desc_seq = {k[4:].split('/')[0] for k in desc if k.startswith('SEQ:')}
+    desc_seq = {k[4:].split('/')[0] for k in desc if k.startswith(('SEQ:', 'USE:'))}
     # Sequences reviewed against the captures and found to need no description (tools/coverage_reviewed.txt:
     # "<sequence or prefix*> <reason>"): NPC actions under the play camera, door prompts, loops, duplicates.
     reviewed = []

@@ -58,6 +58,7 @@ struct Prompt {
     std::string spoken;  // what was said for it (label + input)
     std::string keyLabel;  // drawn key name for key prompts ("E", "1")
     std::string label;     // the drawn action label ("" for bare "mantén E")
+    std::string target;    // the named point it acts on, as spoken in brackets ("Bedroom Magazines"), "" none
     bool chained = false;  // its label was inherited from the action just completed
     int keyCode = 0;       // the player's binding for a pad button (QDKeyCode: 1.. mouse, 2001.. keyboard), 0 unknown
     DWORD shownAt = 0;
@@ -446,6 +447,8 @@ void DropPending(void* movie) {
 bool ActionFor(const std::string& key, world::Interaction& out, bool hiddenToo = false, double wantDist = -1);
 
 std::atomic<DWORD> g_lastWin{0};
+std::atomic<DWORD> g_lastStart{0};
+std::string g_lastStartTarget;  // g_mu
 // An action done in several steps shows its label on the first step only (03M: "REPTAR, mantén Q", then bare
 // "mantén E" / "mantén Q" for each pull). A bare prompt right after a labelled win continues that action. (g_mu)
 std::string g_chainLabel;
@@ -456,11 +459,13 @@ std::map<std::string, std::string> g_spokenByKey;  // g_mu: last spoken line of 
 void OnEvent(const char* what, void* movie, const gfx::Value*, unsigned) {
     LOG("%s %p", what, movie);
     if (!strcmp(what, "iwin")) g_lastWin = GetTickCount();
+    if (!strcmp(what, "istart")) g_lastStart = GetTickCount();
     std::lock_guard lk(g_mu);
     auto it = g_prompts.find(movie);
     if (it == g_prompts.end()) return;
     Prompt& p = it->second;
     if (strcmp(what, "istart")) p.done = true;
+    else g_lastStartTarget = p.target;
     if (!strcmp(what, "iwin") || !strcmp(what, "ilose")) {
         p.ended = true;
         if (movie == g_announced) g_announcedEnded = true;
@@ -681,6 +686,7 @@ void Announce(const PendingShow& ps) {
     if (!target.empty() && !line.empty()) line += " (" + target + ")";
     std::string input = InputText(p, keyLabel);
     p.label = label;
+    p.target = target;
     p.chained = false;
     if (label.empty() && !input.empty() && p.type != kTypeFight && !IsLookHint(p) && !g_chainLabel.empty() &&
         GetTickCount() - g_chainAt < kChainMs) {
@@ -1913,6 +1919,11 @@ bool PerformDirection(double angle) {
 }
 
 unsigned long LastWinTick() { return g_lastWin; }
+unsigned long LastStartTick() { return g_lastStart; }
+std::string LastStartTarget() {
+    std::lock_guard lk(g_mu);
+    return g_lastStartTarget;
+}
 
 std::string SpokenFor(const std::string& key) {
     std::lock_guard lk(g_mu);

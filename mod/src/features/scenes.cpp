@@ -5,6 +5,7 @@
 #include <windows.h>
 
 #include <algorithm>
+#include <cctype>
 #include <cstdio>
 #include <map>
 #include <mutex>
@@ -275,6 +276,8 @@ void OnTrace(void*, const gfx::Value* a, unsigned n) {
                 FireChapter(ch);
             }).detach();
         }
+    } else if (tag == "GLOBAL_LOADING_BARPMU.QDF_OnInitialize") {
+        sequences::ClearPlaying();  // a load starts: the old level's clips go without StopMovie
     } else if (tag == "GLOBAL_LOADING_BARPMU.QDF_hide") {
         std::string ch;
         {
@@ -436,6 +439,54 @@ bool Describe(const std::string& key) {
     }
     Fire(key, "described");
     return true;
+}
+
+// "USE:<sequence>[/<clip>]" (2026-12-06, 02C magazines): interactive sequences start their clip when Connor comes
+// near, not when he acts ("0201C_sBedroomMagazine/Movie" started while he walked past the bedroom after Hank, and its
+// close-up description was spoken 10 m from the magazines). Performing the prompt starts no new clip: the close-up is
+// the cinematic camera taking over right after the player starts the interaction. So a USE: description fires then,
+// for every clip still playing (started, not stopped) that it names. An idle clip keeps playing after Connor walks
+// on, so when the prompt named its point ("EXAMINAR (Kitchen Baseball Bat)") only sequences named like that point
+// count: another interaction near the bedroom must not speak the magazines.
+bool SequenceNamesPoint(const std::string& clip, const std::string& point) {
+    std::string seq = clip.substr(0, clip.find('/')), low;
+    for (char c : seq) low += static_cast<char>(tolower(static_cast<unsigned char>(c)));
+    int words = 0, found = 0;
+    std::string w;
+    auto word = [&] {
+        if (w.size() >= 4) {  // "Bat", "01": too short to tell
+            ++words;
+            if (low.find(w.substr(0, 5)) != std::string::npos) ++found;  // "magazines" -> "magaz" in "bedroommagazine"
+        }
+        w.clear();
+    };
+    for (char c : point) {
+        if (isalnum(static_cast<unsigned char>(c))) w += static_cast<char>(tolower(static_cast<unsigned char>(c)));
+        else word();
+    }
+    word();
+    return words > 0 && found >= (words < 2 ? words : 2);  // "Corridor Living Door Blood" vs "...LivingDorBlood"
+}
+
+void InteractionCamera(const std::string& point) {
+    std::vector<std::string> keys;
+    {
+        std::lock_guard lk(g_mu);
+        EnsureLoaded();
+        auto first = g_desc.lower_bound("USE:");
+        if (first == g_desc.end() || first->first.rfind("USE:", 0) != 0) return;
+        for (auto& clip : sequences::Playing()) {
+            for (std::string k : {"USE:" + clip, "USE:" + clip.substr(0, clip.find('/'))}) {
+                if (!g_desc.count(k) || std::find(keys.begin(), keys.end(), k) != keys.end()) continue;
+                if (!point.empty() && !SequenceNamesPoint(clip, point)) {
+                    LOG("scenes: %s playing, not for '%s'", k.c_str(), point.c_str());
+                    continue;
+                }
+                keys.push_back(k);
+            }
+        }
+    }
+    for (auto& k : keys) Fire(k, "interaction");
 }
 
 std::string Title(const std::string& description) { return TitleOf(description); }

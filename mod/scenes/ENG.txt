@@ -2,6 +2,8 @@
 # THOUGHTS_…) spoken when that text appears, or @<chapter code> spoken after the chapter loads (codes:
 # GUI_MENU_CHAPTERS_<code> in the loc tables). Run "python -I tools/scenes.py anchors" after adding loc keys.
 # SEQ:<chapter>_<sequence>[/<clip>] fires when that cinematic plays (no dialogue needed; "scenes: sequence" log lines list them),
+# USE:<sequence>[/<clip>] fires when the player starts an interaction and its close-up camera takes over while that clip
+# plays (interactive sequences start their clip as Connor comes near, before he acts: anchor close-ups on USE:).
 # VID:<w>x<h>_<frames>f_<hash> when a video starts playing ("scenes: video"). Prefer SEQ anchors for cinematics.
 # Write only what was observed in the game (screenshots, logs) - template rule 13. Keep entries short.
 
@@ -117,7 +119,7 @@ SEQ:0201C_sDistrictCordon/CONDITION GAUCHE=At the police line in front of the ho
 SEQ:0201C_sDistrictCordon2/mAlways=By the house waits a heavyset detective with a grey moustache, in a dark jacket over a black roll-neck, rain running down his face.
 SEQ:0201C_sDistrictCordon2/mAlways_2=From above, the front yard of the house: a littered patch of weeds lit by police floodlights, two white bins by the path, and beyond the fence the crowd of onlookers and a van with its back doors open.
 SEQ:0201C_sHouseAgendaNew01/START=Up a sagging wooden porch and into the house: dark, filthy rooms with peeling walls, the floor strewn with rubbish, bin bags and old clothes heaped under a folding table. Police floodlights cut the gloom, where forensic officers in shiny CSI overalls work.
-SEQ:0201C_sLivingBody/mStart=Close on the body: a heavy man with long dark hair and a moustache lies slumped against the wall, eyes closed, skin grey. His dark T-shirt is torn by many stab wounds; the wall behind him is smeared with blood.
+USE:0201C_sLivingBody=Close on the body: a heavy man with long dark hair and a moustache lies slumped against the wall, eyes closed, skin grey. His dark T-shirt is torn by many stab wounds; the wall behind him is smeared with blood.
 SEQ:0201C_sLivingKnife/AnalyzeKnife=Close on a kitchen knife lying on the carpet beside a yellow evidence marker, its blade crusted with dark, dried blood.
 SEQ:0201C_sLivingCoke/mStart_withCSI_2=Close on a cluttered table: among cans, jars and bottles lie a small plastic bag and a scatter of red crystals.
 SEQ:0201C_sLivingBlood/ConnorTaste=Connor crouches by a yellow evidence marker, touches two fingers to the blood on the floor and raises them to his lips. Then he holds the two fingers up as he turns to Hank.
@@ -128,7 +130,7 @@ SEQ:0201C_sUnlockReconCarlosblood1/Analysis=Another moment of the reconstruction
 SEQ:0201C_sUnlockReconCarlosblood2/Analysis=The reconstruction reaches a door at the back of the room: a wireframe figure stands in the doorway, a tiled floor beyond; in its hand, something outlined in red.
 SEQ:0201C_sHouseHankLeave=In the dim living room, Hank turns to leave, tired and drawn, the words I AM ALIVE painted on the wall behind him. Then Connor stands alone in the gloom.
 SEQ:0201C_sKitchenFallenChair/mStart=The kitchen: a cramped room lit by a single wall lamp and a police floodlight, an old fridge covered in photos and notes, a calendar, a radiator. A wooden chair lies tipped over; a masked police officer stands by.
-SEQ:0201C_sKitchenBaseballBat/mStart=On the kitchen floor, beside yellow evidence marker 9, lies a dark baseball bat; Connor's hand reaches toward it.
+USE:0201C_sKitchenBaseballBat=On the kitchen floor, beside yellow evidence marker 9, lies a dark baseball bat; Connor's hand reaches toward it.
 SEQ:0201C_sNewReconstructBat/mReconstruct=Reconstruction in the kitchen, grainy grey-blue: a baseball bat outlined in red tumbles to the floor, and a wireframe figure lies sprawled among scattered things.
 SEQ:0201C_sUnlockReconBatKnife/Analysis=In the reconstruction, a heavy wireframe figure swings the red-outlined bat back over its shoulder; facing it, another figure throws up an open hand.
 SEQ:0201C_sUnlockReconBatAndroid/Analysis=Another moment: a wireframe figure on a chair by the cooker, fists raised, a knife outlined in red on the wall rack behind it; nearby, the other figure grips the red bat.
@@ -141,7 +143,7 @@ SEQ:0201C_sLookAtWindow4/mLookat=Pale light from a window falls across the kitch
 SEQ:0201C_sLookAtWindow3/mLookat=Shafts of pale light slant through the haze in the kitchen, over a wooden chair and the tiled floor, where the window frame casts a grid of shadow; planks lean against the far wall.
 SEQ:0201C_sDefaultShot/Movie=In the living room, Connor stands with his back to us before an armchair draped with a red blanket, bin bags heaped beside it, Hank at his side; nearby, a police officer studies a tablet in the glare of a floodlight.
 SEQ:0201C_sBedroomCloset/mStart=In the bedroom, under an American flag hung on the wall, a CSI officer in white overalls stands by a bare mattress. Connor grips the closet doors, pulls them open and looks in.
-SEQ:0201C_sBedroomMagazine/Movie=On a small table lit by a desk lamp, Connor leafs through a pile of glossy magazines, a blonde woman on the top cover, and holds up one with a shiny purple cover lettered in swirling pink.
+USE:0201C_sBedroomMagazine=On a small table lit by a desk lamp, Connor leafs through a pile of glossy magazines, a blonde woman on the top cover, and holds up one with a shiny purple cover lettered in swirling pink.
 SEQ:0201C_sShowerCurtain/mStatuMpar=Connor crouches in the shower. On the dirty tiled floor, beside a bowl, a glowing light tube and a few small scattered objects, stands a little reddish-brown figurine: a crude, bald human shape whose long body looks wrapped in a robe. Connor holds his hand beneath it and studies it.
 SEQ:0201C_sKitchenMissingKnife/Movie_2=In the kitchen, Connor stands with his back to us by the cooker. On the tiled wall above it, lit by a police lamp, a magnetic strip holds a row of kitchen knives and a pair of scissors, with a wide gap after the first knife; a yellow evidence marker stands on the worktop below.
 SEQ:0201C_sNewReconIntroTalkTo/mStart=In the gloomy living room, Connor walks up and stops beside Hank, a dark figure in the foreground; behind them, a CSI officer in shiny overalls works by a bright window.

@@ -26,6 +26,9 @@ std::string Text(const std::string& key);
 // Speak description `key` (once per load, like every anchor) and keep it in the Descriptions buffer; false when it
 // has no description or was already spoken since the load.
 bool Describe(const std::string& key);
+// The cinematic camera took over right after the player started an interaction (features/control): fires the
+// "USE:<sequence>[/<clip>]" descriptions of the clips playing now. Mod thread.
+void InteractionCamera(const std::string& point);  // point: the started prompt's named point, "" none
 // First sentence of a description ("Red room. Pink neon ..." -> "Red room").
 std::string Title(const std::string& description);
 

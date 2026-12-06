@@ -108,6 +108,9 @@ checked by `python -I tools/validate_lang.py` (all 25 languages present since se
 - Line endings: files keep the ending the repo stores (`git ls-files --eol`; analysis/prompts/scanner.cpp are CRLF,
   the rest LF). Python edit scripts: read/write bytes and restore the ending; never `sed -i` an insert into a CRLF
   file. A mixed working tree makes `git diff` show whole-file rewrites.
+- Interactive sequences (examine close-ups) start their clip when the player comes near, not when they act: anchor a
+  close-up description on USE:<sequence> (fires at the camera take-over after the prompt), never SEQ: (2026-12-06,
+  02C magazines spoken 10 m away). tools/seqfree.py lists SEQ: descriptions that fired while the player was free.
 - Sequence names: sequences::Short strips `DETROIT_`, and a name with no chapter part stays bare ("sMWhereAreYouGoing"):
   write SEQ keys exactly as the mod logs them ("scenes: sequence ..."), never from re/story_sequences.txt names.
 - Story coverage (what was played / described / never seen): `python -I tools/coverage.py` -> COVERAGE.md;

@@ -10,6 +10,8 @@
 #include "core/speech.h"
 #include "core/text.h"
 #include "features/autowalk.h"
+#include "features/prompts.h"
+#include "features/scenes.h"
 #include "features/screens.h"
 #include "game/world.h"
 
@@ -26,6 +28,7 @@ bool g_fromLoad = false;  // the episode is a level load (no cinematic camera se
 DWORD g_freeSince = 0;    // gameplay camera with the player's input since
 int g_lastLayers = -2, g_lastInput = -2;
 DWORD g_heldSince = 0;  // a sequence camera and no player input since (0: not now)
+bool g_useDone = false;  // this hold was matched with an interaction start
 std::atomic<bool> g_loaded{false};
 
 }  // namespace
@@ -64,7 +67,19 @@ void Tick() {
     // taken before the scene moved everyone: after it, B aims at where the person is now. Only while the scene also
     // holds the player's input (a fixed camera the player walks under keeps input 1).
     if (layers > 0 && input != 1) {
-        if (!g_heldSince) g_heldSince = now;
+        if (!g_heldSince) {
+            g_heldSince = now;
+            g_useDone = false;
+        }
+        // An interaction's close-up: the camera takes the view as the player starts the prompt (02C: istart and
+        // camera within 70 ms, either first). USE: descriptions (features/scenes).
+        if (!g_useDone && now - g_heldSince <= 500) {
+            DWORD start = prompts::LastStartTick();
+            if (start && static_cast<LONG>(now - start) < 2000 + static_cast<LONG>(now - g_heldSince)) {
+                g_useDone = true;
+                scenes::InteractionCamera(prompts::LastStartTarget());
+            }
+        }
         if (now - g_heldSince >= kMinCinematicMs && autowalk::Active()) {
             LOG("control: a scene holds the player during a walk; walk cancelled");
             autowalk::Cancel();

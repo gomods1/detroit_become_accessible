@@ -8,6 +8,7 @@
 #include <cstring>
 #include <map>
 #include <mutex>
+#include <unordered_map>
 
 #include "core/hooks.h"
 #include "core/log.h"
@@ -28,6 +29,7 @@ SeqEventFn o_SeqEvent = nullptr;
 
 std::mutex g_mu;
 std::vector<Event> g_started;  // g_mu
+std::unordered_map<uintptr_t, std::string> g_playing;  // g_mu: movie object -> "sequence/clip" between Start and Stop
 std::vector<std::string> g_videos;  // g_mu
 // Videos are opened when a level loads (every TV channel at once, 04K motel): a video counts as shown when its frames
 // start advancing after a pause. HBINK -> fingerprint, and when it last advanced.
@@ -270,7 +272,11 @@ void HoldEvent(bool start, uintptr_t mv, const char* seq) {
 void __fastcall My_SeqEvent(void* twitch, uint32_t** handle, const char* ev) {
     // StartMovie / StopMovie FUN_140824530 / FUN_140825de0(movie) pass movie + 0xd0 as the handle.
     const uintptr_t mv = reinterpret_cast<uintptr_t>(handle) - 0xd0;
-    if (ev && handle && strcmp(ev, "StopMovie") == 0) HoldEvent(false, mv, "");
+    if (ev && handle && strcmp(ev, "StopMovie") == 0) {
+        HoldEvent(false, mv, "");
+        std::lock_guard lk(g_mu);
+        g_playing.erase(mv);
+    }
     if (ev && handle && strcmp(ev, "StartMovie") == 0) {
         char seq[160], movie[64];
         uintptr_t obj = 0, seqObj = 0;
@@ -279,6 +285,7 @@ void __fastcall My_SeqEvent(void* twitch, uint32_t** handle, const char* ev) {
             {
                 std::lock_guard lk(g_mu);
                 if (g_started.size() < 256) g_started.push_back({Short(seq), movie, GetTickCount()});
+                if (g_playing.size() < 4096) g_playing[mv] = Short(seq) + "/" + movie;
             }
             std::lock_guard lk(g_watchMu);
             if (!g_watchPart.empty() && strstr(seq, g_watchPart.c_str())) {
@@ -387,6 +394,19 @@ std::vector<Event> TakeStarted() {
     std::vector<Event> v;
     v.swap(g_started);
     return v;
+}
+
+std::vector<std::string> Playing() {
+    std::lock_guard lk(g_mu);
+    std::vector<std::string> v;
+    v.reserve(g_playing.size());
+    for (auto& [mv, name] : g_playing) v.push_back(name);
+    return v;
+}
+
+void ClearPlaying() {
+    std::lock_guard lk(g_mu);
+    g_playing.clear();
 }
 
 }  // namespace dbha::sequences

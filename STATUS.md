@@ -1,5 +1,42 @@
 # STATUS
 
+## SESSION 32 (2026-12-06) - USE: anchors: close-up descriptions wait for the interaction
+
+**Story position**: saves restored from saves/session26_start at the end (cp -rp, diff -rq identical). Three 02C runs
+from chapter select, game launched directly, speech_log_only. dbh_access/settings.txt unchanged.
+
+- **Finding (a) of session 31 explained and fixed**: interactive sequences start their clip when Connor comes near, not
+  when he acts (0201C_sBedroomMagazine/Movie + mStart_WithCSI started while he followed Hank past the bedroom; its
+  close-up description was spoken ~10 m away). Performing the prompt starts no new clip: the close-up is the cinematic
+  camera taking over (layers 4, input 0) within ~70 ms of istart, either first.
+- New description anchor **USE:<sequence>[/<clip>]** (features/scenes InteractionCamera, called by features/control
+  when a hold starts up to 2 s after / 0.5 s before a prompt istart): fires for clips still playing (sequences now
+  tracks Start/Stop per movie: Playing(); cleared when the loading bar initialises). When the started prompt named a
+  point ("EXAMINAR (Kitchen Baseball Bat)"), only sequences whose name holds its words count (5-letter prefixes of
+  words >= 4 letters, 2 needed), so an idle clip does not speak for another interaction ("scenes: ... playing, not
+  for" in the log). Converted in all 25 files: 0201C_sBedroomMagazine, 0201C_sLivingBody, 0201C_sKitchenBaseballBat
+  (the last two also fired early in old logs). New tools/seqfree.py lists SEQ: descriptions that fired while the
+  player was free: the rest are establishing / proximity views (corridor, kitchen, porch) or analysis /
+  reconstruction, right as SEQ:. scenes.py / coverage.py know USE:.
+- **VERIFIED in game**: walking to the magazines no longer speaks at the clip start; EXAMINAR -> "scenes: interaction
+  USE:0201C_sBedroomMagazine" at the close-up (camera 22 ms before istart). Bat: spoken at its close-up, twice (the
+  second with the name guard). Living Body: not reached in these runs (no "Living Body" scanner item right after the
+  report); same code path.
+- Harness: load_checkpoint.sh sends wait400 before every key (the first key after bringing the game to front was lost:
+  Enter on CAPITULOS did nothing, twice); route_02c_investigate.sh takes NORESTART=1. In one game instance keys kept
+  getting lost even so; a relaunch (focus click) cured it.
+- Findings, not fixed: (a) a search performed a prompt drawn at camera distance 6.9 m, the game cleared it 0.1 s later
+  and the gesture missed (Connor stopped; a second Enter worked). (b) In the third run the magazines search walked
+  back and forth ("Caminando hacia..." x3, "Has llegado") and the prompt never came. (c) Backspace in the bat
+  analysis view says "La vista sigue abierta": correct, but it could say what is left (2 clues).
+- sed -i rewrites CRLF files as LF (mod/scenes/hide.txt): edit those with Python bytes scripts only.
+
+**Next (in order)**
+1. Ask the user to try both settings (timed actions, investigation time) and the camera tutorial line.
+2. Verify USE:0201C_sLivingBody in game; findings (a), (b) above; session 28's list (failed searches cheaper, arrows
+   on a drawn prompt during a search, 02C to the end with capture + describe: new close-ups go to USE:).
+3. Description debt (COVERAGE "seen, not described").
+
 ## SESSION 31 (2026-12-05) - camera tutorial key; search: neighbours and the place's scene; 02C kitchen door described
 
 **Story position**: saves restored from saves/session26_start (cp -p, file times kept; checked with diff -rq). The

@@ -28,6 +28,10 @@ bool TakeHoldOver();  // a held clip's withheld time ran out since the last call
 void DevWatch(const std::string& part);
 void DevDump(const std::string& tag);
 std::vector<Event> TakeStarted();  // StartMovie events since the last call
+// Clips started and not stopped yet, "sequence/clip" (short names). A level load may destroy movies without a
+// StopMovie: features/scenes calls ClearPlaying when a level loads.
+std::vector<std::string> Playing();
+void ClearPlaying();
 // Bink videos opened since the last call (BinkOpen: TV channels and screens in the world, full-screen videos), as
 // the file name without folders and extension ("" fields when the game passes a file handle instead of a name).
 std::vector<std::string> TakeVideos();

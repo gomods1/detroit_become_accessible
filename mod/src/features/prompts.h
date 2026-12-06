@@ -28,6 +28,8 @@ std::vector<std::pair<std::string, std::string>> VisibleActions();
 // The last spoken line of an action key's prompt ("AGARRAR, pulsa W"), "" if never read. Any thread.
 std::string SpokenFor(const std::string& key);
 unsigned long LastWinTick();  // GetTickCount of the last prompt won (a move made)
+unsigned long LastStartTick();  // GetTickCount of the last prompt the player started (istart)
+std::string LastStartTarget();  // the named point of that prompt ("Bedroom Magazines"), "" when it named none
 // The scanner's "Actions" category: the visible prompts, nearest first. SelectStep(+1/-1) moves the choice and
 // speaks it (delta 0: announce the category and choose the nearest); Enter performs the chosen one.
 void SelectStep(int delta);

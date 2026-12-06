@@ -3,10 +3,11 @@
 # choice times out by itself, Left leaves the car, B walks to Hank (repeated: the police tape blocks the way until
 # the cordon scene), the report plays. Then prints the log time of the objective. ~6 min.
 # Usage: route_02c_investigate.sh [--nodeploy] ["dev command" ...]  (dev commands are sent once the level is loaded)
+# NORESTART=1: the game is already at the main menu (no relaunch).
 cd "$(dirname "$0")/../.."
 L="/s/steam/steamapps/common/Detroit Become Human/dbh_access/DetroitAccess.log"
 ND=""; [ "$1" = "--nodeploy" ] && { ND="--nodeploy"; shift; }
-DBH_LAUNCH=${DBH_LAUNCH:-direct} sh tools/playtest/load_checkpoint.sh $ND "SOCIOS" "LLEGAN A LA ESCENA" || exit 1
+DBH_LAUNCH=${DBH_LAUNCH:-direct} sh tools/playtest/load_checkpoint.sh $ND ${NORESTART:+--norestart} "SOCIOS" "LLEGAN A LA ESCENA" || exit 1
 for c in "$@"; do sh tools/playtest/dev.sh "$c" > /dev/null; done
 front() { python tools/playtest/keys.py > /dev/null 2>&1; }
 n=$(wc -l < "$L")
