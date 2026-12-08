@@ -56,7 +56,8 @@ labels) and menu strings are all there.
 
 Local git repo, branch `main` (user request 2026-11-28): commit at each verified step with a message saying what
 was verified. `.gitignore` keeps copyrighted material (extract/, re/ except NAV_RE.md, saves/) and local data (dumps/,
-shots/, build output) out; `.gitattributes` stores files byte-exact (`* -text`: .sh scripts must stay LF). No remote.
+shots/, build output) out; `.gitattributes` stores files byte-exact (`* -text`: .sh scripts must stay LF). Remote: public GitHub repo
+https://github.com/gomods1/detroit_become_accessible (origin, created 2026-12-08); push after committing.
 
 ## Toolchain
 
